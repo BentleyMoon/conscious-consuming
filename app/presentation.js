@@ -5,7 +5,9 @@
    engine and its current answer. The JSON fetch keeps served mode light. The
    generated presentation-data.js fallback keeps double-clicked file:// use honest.
 */
-const DISPLAY_NEED={'NOURISH':'Food & drink','CARE':'Personal care','KEEP A HOME':'Home','CONNECT':'Phones & internet','MOVE':'Getting around','LEARN':'Media & learning','GIVE & ACT':'Giving','PROTECT':'Money & privacy'};
+/* The eight needs keep their own names on every page, in sentence case (Bentley, 2026-10-29: "nourish").
+   A second set of plain names (Food & drink, Money & privacy) ran beside them from 28 Oct and was dropped. */
+const DISPLAY_NEED={'NOURISH':'Nourish','CARE':'Care','KEEP A HOME':'Keep a home','CONNECT':'Connect','MOVE':'Move','LEARN':'Learn','GIVE & ACT':'Give & act','PROTECT':'Protect'};
 function displayNeed(label){return DISPLAY_NEED[String(label||'').toUpperCase()]||label;}
 (function(root,factory){
   const api=factory(root);
@@ -57,7 +59,90 @@ function displayNeed(label){return DISPLAY_NEED[String(label||'').toUpperCase()]
     return set&&(set.cases||[]).find(function(item){return item.route===route;})||null;
   }
 
+  /* A live decision page passes model.live with its own title, path and evidence line, read from the
+     data. Until 2026-10-28 every page took those from the presentation fixture, a test case: the AI
+     assistants page was titled "AI assistants without comparable prices", the fixture's name for
+     its scenario, and each fixture's expected phrases were printed as chips so the check could find
+     them. Fixtures still drive the frame's own checks; they no longer write the live page. */
+  function liveCategoryFrame(packageValue,model){
+    const strings=packageValue&&packageValue.strings||{}, search=strings.search||{}, actions=strings.actions||{};
+    const route=model.route||('#decide/'+model.category);
+    const coverage=(strings.coverage||{})[model.state==='thin'?'thin':'rich']||{label:model.state==='thin'?'Some evidence is missing':'Sources cover this answer'};
+    const datasetHref=model.datasetHref||('./data/'+model.category+'.json');
+    const path=(model.path||[]).map(function(item,index,all){
+      const label=esc(displayNeed(item.label));
+      if(index===all.length-1)return '<span aria-current="page">'+label+'</span>';
+      return item.href?'<a href="'+esc(item.href)+'">'+label+'</a>':'<span>'+label+'</span>';
+    }).join('<i aria-hidden="true">›</i>');
+    return '<article class="presentation-page presentation-category dp" data-presentation-kind="category"'+
+      ' data-presentation-state="'+esc(model.state||'rich')+'" data-presentation-route="'+esc(route)+'"'+
+      ' data-presentation-instance="'+esc(model.instance||'conscious-consuming')+'">'+
+      '<form class="presentation-search" data-presentation-part="search" data-presentation-search-form role="search">'+
+        '<label for="presentation-search-input" class="sr-only">'+esc(search.label||'Search')+'</label>'+
+        '<span><input id="presentation-search-input" type="search" placeholder="'+esc(search.placeholder||'Search')+'" autocomplete="off">'+
+        '<button type="submit">'+esc(search.submit||'Search')+'</button></span></form>'+
+      '<nav class="presentation-path" data-presentation-part="path" aria-label="Where this decision sits">'+path+'</nav>'+
+      '<header class="decision-head presentation-lead dp-lead" data-presentation-part="lead"><h1>'+esc(model.title)+'</h1>'+
+        (model.read?'<p class="decision-read">'+esc(model.read)+'</p>':'')+'</header>'+
+      '<div class="dp-status">'+
+        '<p class="presentation-coverage dp-coverage" data-presentation-part="coverage"><strong>'+esc(coverage.label||'')+'.</strong> '+esc(model.coverageText||'')+'</p>'+
+        '<div class="presentation-main-action dp-save" data-presentation-part="main-action"><button class="linkbtn" id="decision-save-list" type="button" data-presentation-main-action>'+esc(actions.saveList||'Save this list')+'</button><span id="decision-save-status" aria-live="polite"></span></div>'+
+      '</div>'+
+      '<section class="presentation-facts dp-body" data-presentation-part="facts" aria-label="The comparison">'+
+        '<div data-presentation-slot="controls">'+(model.controlsHtml||'')+'</div>'+
+        '<section id="decision-answers" class="dp-applied" data-presentation-part="applied-values" aria-label="Rules applied to this list"></section>'+
+      '</section>'+
+      '<section class="dp-rated" data-presentation-part="sources">'+(model.ratedHtml||'')+'</section>'+
+      '<section class="dp-other" data-presentation-part="connections">'+(model.connectionsHtml||'')+'</section>'+
+      '<nav class="dp-links" aria-label="More about this comparison">'+
+        '<span data-presentation-part="links-here">'+(model.guideHref?'<a href="'+esc(model.guideHref)+'">Read the guide</a>':'')+'</span>'+
+        '<span data-presentation-part="correction-history"><a href="#contribute/problem/'+esc(model.category)+'">'+esc(actions.suggestCorrection||'Suggest a correction')+'</a>'+
+          (model.changesHref?' <a href="'+esc(model.changesHref)+'">Recent changes</a>':'')+'</span>'+
+        '<span class="presentation-machine" data-presentation-part="machine-twin"><a href="'+esc(datasetHref)+'" download>Download the data</a></span>'+
+      '</nav></article>';
+  }
+
+  /* A decision on the map that is not compared yet, on one screen: what it is, that it is not compared,
+     the closest decisions that are, and one way to ask for it. Until 2026-10-28 this took eight
+     sections ("What links here", "Data for agents") to say "not yet" four times. */
+  function liveGapFrame(packageValue,model){
+    const strings=packageValue&&packageValue.strings||{}, search=strings.search||{};
+    const route=model.route||('#not-yet-covered/'+model.category);
+    const path=(model.path||[]).map(function(item,index,all){
+      const label=esc(displayNeed(item.label));
+      if(index===all.length-1)return '<span aria-current="page">'+label+'</span>';
+      return item.href?'<a href="'+esc(item.href)+'">'+label+'</a>':'<span>'+label+'</span>';
+    }).join('<i aria-hidden="true">›</i>');
+    const ask='#contribute/want/'+encodeURIComponent(model.title);
+    const near=(model.nearest||[]).map(function(item){
+      return '<li><a href="'+esc(item.href)+'">'+esc(item.label)+'</a>'+(item.n?' <span>'+esc(String(item.n))+' compared</span>':'')+'</li>';
+    }).join('');
+    return '<article class="presentation-page presentation-category presentation-gap dp dp-gap" data-presentation-kind="category"'+
+      ' data-presentation-state="not-yet-covered" data-presentation-route="'+esc(route)+'"'+
+      ' data-presentation-instance="'+esc(model.instance||'conscious-consuming')+'">'+
+      '<form class="presentation-search" data-presentation-part="search" data-presentation-search-form role="search">'+
+        '<label for="presentation-search-input" class="sr-only">'+esc(search.label||'Search')+'</label>'+
+        '<span><input id="presentation-search-input" type="search" placeholder="'+esc(search.placeholder||'Search')+'" autocomplete="off">'+
+        '<button type="submit">'+esc(search.submit||'Search')+'</button></span></form>'+
+      '<nav class="presentation-path" data-presentation-part="path" aria-label="Where this decision sits">'+path+'</nav>'+
+      '<header class="decision-head presentation-lead dp-lead" data-presentation-part="lead"><h1>'+esc(model.title)+'</h1></header>'+
+      '<p class="presentation-coverage dp-coverage" data-presentation-part="coverage"><strong>Not compared yet.</strong> '+esc(model.coverageText||'')+'</p>'+
+      '<div class="presentation-main-action dp-gap-ask" data-presentation-part="main-action"><a class="savebtn" href="'+esc(ask)+'" data-presentation-main-action>Ask for this comparison</a></div>'+
+      '<section class="presentation-facts dp-body" data-presentation-part="facts" aria-labelledby="dp-gap-near">'+
+        (near?'<h2 id="dp-gap-near" class="dp-table-h">Closest decisions we compare</h2><ul class="dp-gap-near">'+near+'</ul>':'<h2 id="dp-gap-near" class="sr-only">Closest decisions</h2><p class="dp-hint">Nothing near this is compared yet.</p>')+
+        '<div data-presentation-part="applied-values"></div></section>'+
+      '<nav class="dp-links" aria-label="More about this decision">'+
+        '<span data-presentation-part="sources"><a href="'+esc(ask)+'">Suggest a source</a></span>'+
+        '<span data-presentation-part="connections">'+(model.needHref?'<a href="'+esc(model.needHref)+'">More in '+esc(displayNeed(model.needLabel||''))+'</a>':'')+'</span>'+
+        '<span data-presentation-part="links-here"><a href="#map">Explore</a></span>'+
+        '<span data-presentation-part="correction-history"></span>'+
+        '<span class="presentation-machine" data-presentation-part="machine-twin"><a href="./data/presentation.json" download>Download the map</a></span>'+
+      '</nav></article>';
+  }
+
   function categoryFrame(packageValue,model){
+    if(model&&model.live&&model.gap&&model.title)return liveGapFrame(packageValue,model);
+    if(model&&model.live&&model.title)return liveCategoryFrame(packageValue,model);
     const route=model.route||('#decide/'+model.category);
     const fixture=model.fixture||fixtureFor(packageValue,'category',route);
     if(!fixture)throw new Error('No presentation category fixture for '+route);
@@ -166,8 +251,12 @@ function displayNeed(label){return DISPLAY_NEED[String(label||'').toUpperCase()]
 
   function unknownFrame(packageValue,model){
     const strings=packageValue&&packageValue.strings||{}, search=strings.search||{}, errors=strings.errors||{};
-    return '<article class="presentation-page presentation-miss"><form class="presentation-search" data-presentation-search-form role="search"><label for="presentation-search-input">'+esc(search.label||'Search')+'</label><span><input id="presentation-search-input" type="search" placeholder="'+esc(search.placeholder||'Search')+'" value="'+esc(model.query||'')+'" autocomplete="off"><button type="submit">'+esc(search.submit||'Search')+'</button></span></form><header class="decision-head"><div class="decision-kicker">Address</div><h1>'+esc(errors.unknownPage||search.missTitle||'We could not find this page')+'</h1><p class="decision-read">'+esc(errors.invalidRoute||'This address is not valid.')+'</p></header><a class="savebtn" href="#map">Back to Explore</a></article>';
+    return '<article class="presentation-page presentation-miss dp"><header class="decision-head dp-lead"><h1>'+esc(errors.unknownPage||search.missTitle||'We could not find this page')+'</h1>'+
+      '<p class="decision-read">Nothing lives at this address. Search for what you were after, or browse everything on the map.</p></header>'+
+      '<form class="presentation-search" data-presentation-search-form role="search"><label for="presentation-search-input" class="sr-only">'+esc(search.label||'Search')+'</label><span><input id="presentation-search-input" type="search" placeholder="'+esc(search.placeholder||'Search')+'" value="'+esc(String(model.query||'').replace(/[-/]+/g,' ').trim())+'" autocomplete="off"><button type="submit">'+esc(search.submit||'Search')+'</button></span></form>'+
+      '<p><a class="savebtn" href="#map">Browse everything</a></p></article>';
   }
+
 
   return {load:load,current:current,fixtureFor:fixtureFor,categoryFrame:categoryFrame,entryFrame:entryFrame,unknownFrame:unknownFrame};
 });

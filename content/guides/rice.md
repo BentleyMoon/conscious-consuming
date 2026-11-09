@@ -43,7 +43,7 @@ For arsenic, stay calm and practical. FDA says rice can absorb arsenic more read
 - **Low-sodium ready rice** is the convenience upgrade that matters most when pouches are unavoidable.
 - **Organic labels** can matter for production standards, but USDA organic labels have defined categories and certifier review ([USDA organic labeling](https://www.ams.usda.gov/rules-regulations/organic/labeling)).
 - **Grain rotation** is a sensible default: oats, pasta, potatoes, legumes, quinoa, barley, millet, and other staples keep the pantry from depending on one crop.
-- **Packaging math is real.** EPA's reduce-and-reuse guidance favors avoiding waste in the first place, which is why daily microwave cups deserve scrutiny ([EPA reducing and reusing](https://www.epa.gov/recycle/reducing-and-reusing-basics)).
+- **Packaging math is real.** EPA's reduce-and-reuse guidance favors avoiding waste in the first place, which is why daily microwave cups deserve scrutiny ([EPA waste management hierarchy](https://www.epa.gov/smm/sustainable-materials-management-non-hazardous-materials-and-waste-management-hierarchy)).
 
 ## Choose the rice format by use
 
@@ -59,11 +59,11 @@ For arsenic, stay calm and practical. FDA says rice can absorb arsenic more read
 
 Rice gets easier when leftovers have a plan: fried rice, bowls, soup, burritos, rice pudding, or freezer portions. Store cooked rice safely, cool it promptly, and reheat thoroughly. A rice cooker, batch-cooking habit, or frozen portions can make plain low-packaging rice as convenient as a pouch for many households.
 
-## Set the rice floor without panic
+## What to check first
 
 Rice guidance should be practical, not anxious. The floor is a plain staple, a low-sodium convenience backup, and enough variety that one grain does not carry the whole pantry.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | plain dry rice is the default when you cook it often | lowest cost and packaging per serving |
 | convenience rice is a backup or access tool | useful when it prevents takeout, skipped meals, or food waste |

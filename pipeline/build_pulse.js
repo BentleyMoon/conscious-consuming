@@ -23,7 +23,9 @@ const WINDOW_DAYS = 90;
 // thirty new datasets pushed every older category out of the recent-changes window, including
 // banking, the reference category the fixtures assert on. A changes feed that only ever shows the
 // last few days of a busy week is not a change history.
-const MAX_ENTRIES = 120;
+// 2026-10-23. Raised 120 -> 160 for the same reason: 35 open-data decisions in one day pushed
+// banking out again.
+const MAX_ENTRIES = 160;
 const MAX_GUIDES_PER_COMMIT = 8;
 const ALLOWED_KINDS = new Set(['added', 'corrected', 'contested', 'stale']);
 
@@ -370,7 +372,18 @@ function buildAll() {
     deduped.push(clean);
   }
 
-  const entries = deduped.slice(0, MAX_ENTRIES);
+  // The newest MAX_ENTRIES, plus the latest entry for any page those would leave out. A release that
+  // touched 66 food categories at once (2026-10-28) filled the window by itself and dropped banking's
+  // history, which its changes page reads; every page now keeps its most recent change.
+  const head = deduped.slice(0, MAX_ENTRIES);
+  const covered = new Set(head.map(entry => entry.node));
+  const tail = [];
+  for (const entry of deduped.slice(MAX_ENTRIES)) {
+    if (covered.has(entry.node)) continue;
+    covered.add(entry.node);
+    tail.push(entry);
+  }
+  const entries = sortEntries([...head, ...tail]);
   return {
     format: 'ovs-pulse',
     version: '0.1',

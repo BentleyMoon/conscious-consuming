@@ -146,7 +146,7 @@ Buy one concentrated, transparent, HE-compatible detergent that fits your washer
 
 Powder is light, compact, and often low-packaging. Liquid dissolves easily but can mean plastic jugs and shipped water. Tablets and sheets can reduce measuring and packaging, but performance varies. Pods are convenient and premeasured, but can be too much for small loads and need careful storage around children. The best format is the one that gets measured correctly and keeps working in your machine, water, and routine.
 
-Useful anchors: DOE [Laundry](https://www.energy.gov/energysaver/laundry), ENERGY STAR [clothes washers](https://www.energystar.gov/products/clothes_washers), ENERGY STAR [clothes dryers](https://www.energystar.gov/products/clothes_dryers), EPA [Safer Choice](https://www.epa.gov/saferchoice), EPA [Safer Choice product search](https://www.epa.gov/saferchoice/products), EPA [reducing and reusing basics](https://www.epa.gov/recycle/reducing-and-reusing-basics), and the [Leaping Bunny shopping guide](https://www.leapingbunny.org/shopping-guide).
+Useful anchors: DOE [Laundry](https://www.energy.gov/energysaver/laundry), ENERGY STAR [clothes washers](https://www.energystar.gov/products/clothes_washers), ENERGY STAR [clothes dryers](https://www.energystar.gov/products/clothes_dryers), EPA [Safer Choice](https://www.epa.gov/saferchoice), EPA [Safer Choice product search](https://www.epa.gov/saferchoice/products), and the [Leaping Bunny shopping guide](https://www.leapingbunny.org/shopping-guide).
 
 ---
 

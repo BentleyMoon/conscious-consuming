@@ -182,7 +182,7 @@ function main() {
   // split, authoring their own contracts.
   // Moved 2026-09-29: cloud storage and notes flipped from digital-services facets to their
   // own datasets, wave two of the nine-way split; video calls, maps and social networks remain.
-  if (contracts.length !== 144) failures.push(`${decisionRel}: expected 144 decision contracts, found ${contracts.length}`);
+  if (contracts.length !== 179) failures.push(`${decisionRel}: expected 179 decision contracts, found ${contracts.length}`);
   for (const contract of contracts) {
     const label = contract.category || '(unknown category)';
     const summary = contract.reads && contract.reads.text || '';

@@ -163,7 +163,7 @@ const checks = {
   // 124 on 2026-08-26: the digital-services split gave messaging and browsers their own datasets.
   // 126 on 2026-09-23: the same split gave email and search their own datasets.
   // 128 on 2026-09-29: cloud storage and notes joined in wave two of the split.
-  'categories = 144': cats.length === 144 ? 144 : 'FAIL(' + cats.length + ')',
+  'categories = 179': cats.length === 179 ? 179 : 'FAIL(' + cats.length + ')',
   'all 15 live category domains': liveCategoryDomains.size === 15 ? 'yes' : 'FAIL(' + liveCategoryDomains.size + ')',
   'priced food have economical': PRICED.every(id => B.data[id] && B.data[id].criteria.some(c => c.key === 'economical')),
   'food with economical (all)': FOOD.filter(id => B.data[id] && B.data[id].criteria.some(c => c.key === 'economical')).length,

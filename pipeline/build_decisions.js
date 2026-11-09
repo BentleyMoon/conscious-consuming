@@ -176,6 +176,7 @@ const TRADEOFFS = {
   'economical|fair_trade': ['price-or-fair-trade', 'Price or fair trade', 'Lower observed price or fair-trade certification?', ['Lower price', 'Fair-trade certified']],
   'economical|health': ['cost-or-safety', 'Cost or body safety', 'Lower cost or stronger body safety?', ['Lower cost', 'Body safety']],
   'economical|low_sugar': ['price-or-sugar', 'Price or sugar', 'Lower observed price or less sugar?', ['Lower price', 'Less sugar']],
+  'economical|processing': ['price-or-processing', 'Price or processing', 'Lower observed price or less processed?', ['Lower price', 'Less processed']],
   'economical|nutrition_grade': ['price-or-nutrition', 'Price or nutrition', 'Lower observed price or stronger nutrition?', ['Lower price', 'Stronger nutrition']],
   'economical|openness': ['cost-or-openness', 'Cost or openness', 'Lower cost or a more open platform?', ['Lower cost', 'More open']],
   'economical|privacy': ['cost-or-privacy', 'Cost or privacy', 'Lower cost or less data exposure?', ['Lower cost', 'Less exposure']],

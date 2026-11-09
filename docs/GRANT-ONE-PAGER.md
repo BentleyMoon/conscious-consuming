@@ -18,10 +18,10 @@ The collective version is no better. When a group wants to act on shared values,
 
 Current working state:
 
-- **144 categories** across food, personal care, home, clothing, transport, learning and media, technology, money, giving, and mission-led businesses.
-- **24,998 entries**, including open-data food and beauty products plus hand-checked comparisons for choices such as banking, investing, AI assistants, payments, VPNs, clothing, news, and causes.
+- **179 categories** across food, personal care, home, clothing, transport, learning and media, technology, money, giving, and mission-led businesses.
+- **41,846 entries**, including open-data food and beauty products plus hand-checked comparisons for choices such as banking, investing, AI assistants, payments, VPNs, clothing, news, and causes.
 - **141 guides** and **4,228 shareable comparison pages**.
-- **An honest sourcing count**: 6,594 of those entries rest on more than one independent source domain; the rest rest on one, often the seller's own site. The gap is published, not hidden.
+- **An honest sourcing count**: 6,554 of those entries rest on more than one independent source domain; the rest rest on one, often the seller's own site. The gap is published, not hidden.
 - **100% hand-checked evidence coverage** by the app's evidence meter: shown facts are measured, certified, cited, or clearly marked as low-stakes convenience notes.
 - Static, local-first, installable, and offline-capable. Values and saved choices live on the user's own device.
 

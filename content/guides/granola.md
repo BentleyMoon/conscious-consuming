@@ -47,11 +47,11 @@ Finally, read the add-ins. Chocolate, vanilla, cocoa, coconut, dried fruit, nuts
 | Dessert crunch | chocolate, sweet clusters, richer flavors | wellness language hiding a treat |
 | Budget staple | oats plus nuts or seeds you add yourself | premium pouches for ordinary ingredients |
 
-## Set the granola floor
+## What to check first
 
 Granola needs a job before it needs a score. The floor is a product whose role is named: base, topping, snack, or treat.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | serving size matches the pour | granola looks different as a 30 g topping than as a full cereal bowl |
 | added sugar is visible | syrup, honey, chocolate, and sweet clusters can turn oats into dessert |
@@ -99,7 +99,7 @@ This also makes label tradeoffs clearer. A sugary granola can still have a place
 - **Fruit confusion.** Dried fruit is fine, but it concentrates sugar and can make a bowl much sweeter than it looks.
 - **Premium bag math.** A beautiful pouch can cost several times more per breakfast than oats plus nuts.
 - **Alternative sweeteners still count.** Honey, maple syrup, coconut sugar, and agave are still sweeteners in the product.
-- **Single-serve sachet drift.** Portion control can help, but EPA's reduce-and-reuse guidance is a reminder that extra packaging is still part of the product ([EPA reducing and reusing](https://www.epa.gov/recycle/reducing-and-reusing-basics)).
+- **Single-serve sachet drift.** Portion control can help, but EPA's reduce-and-reuse guidance is a reminder that extra packaging is still part of the product ([EPA waste management hierarchy](https://www.epa.gov/smm/sustainable-materials-management-non-hazardous-materials-and-waste-management-hierarchy)).
 
 ## A practical default
 

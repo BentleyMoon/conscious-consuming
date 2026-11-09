@@ -41,7 +41,7 @@ For climate and budget, legumes are one of the cleaner "boring wins." Our World 
 - **No-salt-added cans** make beans more flexible because you season the final dish.
 - **Plain dried lentils** are the fastest low-packaging entry point because most do not need soaking.
 - **Organic labels** can matter for farming standards, but USDA organic labels have defined categories and certifier review, so check the exact claim ([USDA organic labeling](https://www.ams.usda.gov/rules-regulations/organic/labeling)).
-- **Bigger bags are lower-waste only if you use them.** EPA says reducing and reusing are usually more effective than dealing with waste later, but pantry waste still counts ([EPA reducing and reusing](https://www.epa.gov/recycle/reducing-and-reusing-basics)).
+- **Bigger bags are lower-waste only if you use them.** EPA says reducing and reusing are usually more effective than dealing with waste later, but pantry waste still counts ([EPA waste management hierarchy](https://www.epa.gov/smm/sustainable-materials-management-non-hazardous-materials-and-waste-management-hierarchy)).
 - **BPA-free or liner claims** may matter to some households, but they are not substitutes for sodium, ingredient, and price checks.
 
 ## Pick the format by friction

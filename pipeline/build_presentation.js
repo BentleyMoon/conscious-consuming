@@ -323,20 +323,23 @@ function resolvedTaxonomy(ontology, index) {
   // 2026-08-14, Phase 10 serial promotion. Four built decisions added four source rows;
   // no existing row moved and the not-yet-covered count stayed at 87.
   // 223: six new rows joined in the ten-cid promotion, every row reachable through a subcategory.
-  assert(decisions.length === 225, `taxonomy: expected 225 decisions, found ${decisions.length}`);
+  // 259 on 2026-10-23: 34 rows for the Open Food Facts and Open Beauty Facts decisions from the search service.
+  assert(decisions.length === 259, `taxonomy: expected 259 decisions, found ${decisions.length}`);
   // 140 on 2026-09-29: the ten-cid promotion.
   // 141 on 2026-09-29: the parent digital-services dataset stays live on its own transitional row.
   // 142 on 2026-10-12: electric-vehicles, the first decision built by a register adapter (pipeline/sources).
   // 144 on 2026-10-13: new-cars and hybrid-and-plug-in-hybrid-cars from the same adapter; the hybrid row is new (225 rows).
-  assert(live.length === 144, `taxonomy: expected 144 live paths, found ${live.length}`);
+  // 179 on 2026-10-23: 33 food and 2 personal-care decisions from Open Food Facts and Open Beauty Facts.
+  assert(live.length === 179, `taxonomy: expected 179 live paths, found ${live.length}`);
   // 124 on 2026-08-26: messaging and browsers left the shared digital-services dataset and
   // gained their own, the first two of the nine-way split in docs/ONTOLOGY-RESEARCH.md 4.1.
   // 126 on 2026-09-23: email and search left the shared digital-services dataset in the same
   // split, the next two of the nine-way division.
   // 128 on 2026-09-29: cloud storage and notes, wave two of the digital-services split.
-  assert(liveIds.size === 144, `taxonomy: expected 144 live datasets, found ${liveIds.size}`);
+  assert(liveIds.size === 179, `taxonomy: expected 179 live datasets, found ${liveIds.size}`);
   // 83: four old gap rows gained their datasets in the promotion.
-  assert(gaps.length === 81, `taxonomy: expected 81 gaps, found ${gaps.length}`);
+  // 80 on 2026-10-23: the waiting Meat & poultry row gained its dataset.
+  assert(gaps.length === 80, `taxonomy: expected 80 gaps, found ${gaps.length}`);
   assert(duplicateValues(decisions.map((decision) => decision.id)).length === 0, 'taxonomy: duplicate decision id');
   assert(duplicateValues(decisions.map((decision) => decision.route)).length === 0, 'taxonomy: duplicate decision route');
   assert([...liveIds].every((id) => generatedIds.has(id)) && [...generatedIds].every((id) => liveIds.has(id)), 'taxonomy: generated category set disagrees with resolved live datasets');

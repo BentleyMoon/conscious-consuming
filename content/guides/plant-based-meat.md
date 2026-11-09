@@ -41,11 +41,11 @@ Plant-based meat is usually most compelling when it replaces animal meat, especi
 5. **Read allergens.** Soy, wheat/gluten, pea protein, and other ingredients may matter for households.
 6. **Price the meal, not the package.** A premium burger may be worth it occasionally and still not be the everyday route.
 
-## Set a nutrition floor for analogues
+## What to check first
 
 Plant-based meat can be a strong animal-welfare or climate swap and still be a salty prepared food. That is not a contradiction. It just means the label has two jobs: first, what it replaces; second, what it contains.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | sodium is reasonable for the meal | many burgers, sausages, nuggets, and deli slices are seasoned convenience foods |
 | saturated fat is visible | coconut oil and similar ingredients can change the health tradeoff |

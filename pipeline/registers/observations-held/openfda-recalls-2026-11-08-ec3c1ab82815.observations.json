@@ -1,0 +1,243 @@
+{
+  "format": "open-values-register-observations",
+  "version": "1.0.0",
+  "registerId": "openfda-recalls",
+  "snapshot": {
+    "manifest": "pipeline/registers/raw/openfda-recalls/2026-11-08-ec3c1ab82815.snapshot.json",
+    "snapshotId": "2026-11-08-ec3c1ab82815",
+    "payloadSha256": "4fe2bb6cde9214a4be08c52ca2631b37980d16850d9895944dfefb519d34084a"
+  },
+  "parser": {
+    "id": "openfda-enforcement-parser",
+    "version": "0.1.0"
+  },
+  "targets": [],
+  "filter": {
+    "pet_product": "\\b(dog|cat|pet)s?\\s+(food|treats?|kibble|diet|chews?)\\b|\\bfor\\s+(dogs|cats|pets)\\b|\\bfreshpet\\b",
+    "not_pet": "\\bpet\\s+bottle\\b|\\bhot\\s+dogs?\\b|\\bchili\\s+cheese\\s+dogs?\\b"
+  },
+  "counts": {
+    "matched_by_query": 15,
+    "kept": 4,
+    "excluded": 11
+  },
+  "observations": [
+    {
+      "recall_number": "F-1752-2019",
+      "event_id": "83178",
+      "recalling_firm": "C & S Wholesale Grocers, Inc.",
+      "product_description": "FRESHPET DOG JOY CHICKEN TREATS - 8OZ, UPC: 5189300144",
+      "classification": "Class II",
+      "status": "Terminated",
+      "report_date": "20190731",
+      "recall_initiation_date": "20190617",
+      "reason_for_recall": "Products were not held at an appropriate temperature due to a mechanical malfunction during transportation.",
+      "distribution_pattern": "Two Target Stores 1. 98 Veterans Memorial Highway in Commack, New York 2. 160 North Research Place in Central Islip, New York",
+      "voluntary_mandated": "Voluntary: Firm initiated",
+      "filter": "kept: pet product"
+    },
+    {
+      "recall_number": "F-1753-2019",
+      "event_id": "83178",
+      "recalling_firm": "C & S Wholesale Grocers, Inc.",
+      "product_description": "FRESHPET SELECT FRESH FROM THE KITCHEN - REFRIGERATED DOG FOOD - 1.75LB, UPC:2797501110",
+      "classification": "Class II",
+      "status": "Terminated",
+      "report_date": "20190731",
+      "recall_initiation_date": "20190617",
+      "reason_for_recall": "Products were not held at an appropriate temperature due to a mechanical malfunction during transportation.",
+      "distribution_pattern": "Two Target Stores 1. 98 Veterans Memorial Highway in Commack, New York 2. 160 North Research Place in Central Islip, New York",
+      "voluntary_mandated": "Voluntary: Firm initiated",
+      "filter": "kept: pet product"
+    },
+    {
+      "recall_number": "F-1806-2016",
+      "event_id": "74019",
+      "recalling_firm": "CRF Frozen Foods, LLC",
+      "product_description": "Diced Carrots, Brand Northwest Growers Select, Net Wt 20 lb, UPC 20100  Organic Diced Carrots, Brand Northwest Growers Select, Net Wt 50 lb, UPC 4635800019  Shoestring Carrots, Brand Northwest Growers Select, Net Wt 20 lb, UPC 4635800027  Organic Diced Carrots, Brand Organic by Nature , Net Wt 50 lb, UPC 20191  Carrots, Brand Chef Maxwell, Net Wt 30 lb, UPC 635302-5004  Diced Carrots, Brand Farmer's Bounty, Net Wt 50 lb, UPC 4635800029  Slice Carrots, Brand Farmer's Bounty, Net Wt 30 lb, UPC 463580008  Diced Carrots, Brand The Inn, Net Wt 20 lb, UPC\t8628920742  Crinkle Cut Carrots, Brand Parade, Net Wt 16 oz, UP 5070030668  Crinkle Cut Carrots, Brand Safeway Kitchens, Net Wt 24 oz, UPC 2113009109  Crinkle Cut Carrots, Brand Signature Kitchens, Net Wt 16 oz, UPC 2113009945  Crinkle Cut Carrots, Brand Signature Kitchens, Net Wt 24 oz, UPC 2113009945    *******BULK containers***************    Organic Carrots, Brand Hain, Net Wt 1250 lb    Carrots, Brand MRB Foods Sources, Net Wt 50 lb    Organic Carrots, Brand Pacific Foods, Net Wt 50 lb  Organic Carrots, Brand Pacific Foods, Net Wt 1600 lb    Organic Carrots, Brand Primal Pet Food Inc, Net Wt 50 lb  Organic Carrots, Brand Primal Pet Food Inc, Net Wt 1500 lb",
+      "classification": "Class I",
+      "status": "Terminated",
+      "report_date": "20160803",
+      "recall_initiation_date": "20160502",
+      "reason_for_recall": "Carrots are recalled because they have the potential to be contaminated with Listeria monocytogenes.",
+      "distribution_pattern": "US nationwide and in Canada & Japan.",
+      "voluntary_mandated": "Voluntary: Firm initiated",
+      "filter": "review: pet-food firm named, product may be an ingredient"
+    },
+    {
+      "recall_number": "F-1754-2019",
+      "event_id": "83178",
+      "recalling_firm": "C & S Wholesale Grocers, Inc.",
+      "product_description": "FRESHPET SELECT GRAIN FREE SMALL - REFRIGERATED DOG FOOD - 1LB, UPC: 2797501204",
+      "classification": "Class II",
+      "status": "Terminated",
+      "report_date": "20190731",
+      "recall_initiation_date": "20190617",
+      "reason_for_recall": "Products were not held at an appropriate temperature due to a mechanical malfunction during transportation.",
+      "distribution_pattern": "Two Target Stores 1. 98 Veterans Memorial Highway in Commack, New York 2. 160 North Research Place in Central Islip, New York",
+      "voluntary_mandated": "Voluntary: Firm initiated",
+      "filter": "kept: pet product"
+    }
+  ],
+  "excluded": [
+    {
+      "recall_number": "F-2766-2015",
+      "event_id": "71005",
+      "recalling_firm": "Coca-Cola Company  (The)",
+      "product_description": "Diet Dr. Pepper, 8 x 12 fl. oz. PET bottle, Bottled under the authority of Dr. Pepper Company, 5301 Legacy Drive, Plano, TX 85024.",
+      "classification": "Class II",
+      "status": "Terminated",
+      "report_date": "20150701",
+      "recall_initiation_date": "20150401",
+      "reason_for_recall": "A Diet Dr. Pepper labeled product contain regular Dr. Pepper.",
+      "distribution_pattern": "AL, AR, FL, GA, MS and TN.",
+      "voluntary_mandated": "Voluntary: Firm initiated",
+      "filter": "excluded: non-pet phrase"
+    },
+    {
+      "recall_number": "F-1909-2016",
+      "event_id": "74243",
+      "recalling_firm": "Let's Do Lunch, Inc.",
+      "product_description": "Integrated Food Service  Chicken Hot Dog   on a Whole Grain Bun  Code #941500",
+      "classification": "Class I",
+      "status": "Terminated",
+      "report_date": "20160817",
+      "recall_initiation_date": "20160523",
+      "reason_for_recall": "Potential Listeria monocytogenes contamination.",
+      "distribution_pattern": "U.S. distribution nationwide.     No foreign distribution.",
+      "voluntary_mandated": "Voluntary: Firm initiated",
+      "filter": "excluded: non-pet phrase"
+    },
+    {
+      "recall_number": "F-1911-2016",
+      "event_id": "74243",
+      "recalling_firm": "Let's Do Lunch, Inc.",
+      "product_description": "Integrated Food Service  Low Sodium, Reduced Fat   Chili Cheese Dog  Chicken Hot Dog with Chili & Cheese on a Whole Grain Hot Dog Bun  Code #C95200/952000",
+      "classification": "Class I",
+      "status": "Terminated",
+      "report_date": "20160817",
+      "recall_initiation_date": "20160523",
+      "reason_for_recall": "Potential Listeria monocytogenes contamination.",
+      "distribution_pattern": "U.S. distribution nationwide.     No foreign distribution.",
+      "voluntary_mandated": "Voluntary: Firm initiated",
+      "filter": "excluded: non-pet phrase"
+    },
+    {
+      "recall_number": "F-1527-2022",
+      "event_id": "90463",
+      "recalling_firm": "United Natural Foods, Inc.",
+      "product_description": "MEAT AND POULTRY PRODUCTS    1. FRESH MKT  BEEF POT PIE   38OZ    \tUPC 7818508518\t\t38   OZ             \tBUDD FOODS INC          2. PUERINGER SLC PEPPERONI BULK 5LB\tUPC 3442921977\t\t    5LB             \tPERFORMANCE FOOD GRO    3. INNOVASIAN GEN TSO CHKN KIT\tUPC 69511940200\t4\t    4LB             \tINNOVASIAN CUISINE E    4. FONTANINI ITALIAN SAUSGE CKD 5 LB\tUPC\t3943721515\t\t5    LB             \tPERFORMANCE FOOD GRO    5. FONTANINI ITALIAN SAUSGE CKD 5 LB\tUPC\t3943721515\t\t5    LB             \tVISTAR/ VSA             6. FRONTERA GROUND BEEF SKILLET POUCH 8 OZ  \tUPC\t60418312170\t6\t8    OZ             \tCONAGRA FOODS SALES     7. GOURMET BOUTIQUE TERIYAKI CHICKEN 4 Z\tUPC\t70612900142\t\t4    OZ             \tGOURMET BOUTIQUE LLC    8. SWIFT SLICED BACON BULK    \tUPC\t4531085094\t\t15   LB             \tDOT FOODS INC           9. COUNTRY CHEF CHICKEN POT PIE 9.5 OZ      \tUPC\t3805800325\t\t9.5  OZ             \tCARANDO GOURMET FROZ    10. GOURMET BOUTIQUE CHICKEN POT PIE 15 OZ   \tUPC\t70612903376\t\t15   OZ             \tGOURMET BOUTIQUE LLC    11. GOURMET BOUTIQUE CHICKEN POT PIE 15 OZ   \tUPC\t70612903376\t\t15   OZ             \tGOURMET BOUTIQUE LLC    12. KLEMENTS BEEF CHICAGO HOT DOG 5 LB\tUPC\t7360807271\t\t    5LB             \tKLEMENT SAUSAGE CO      13. KLEMENTS BEEF CHICAGO HOT DOG 5 LB\tUPC\t7360807271\t\t    5LB             \tKLEMENT SAUSAGE CO      14. SMTHFIELD BACON BITS 5LB   \tUPC 7080014265\t\t5    LB             \tSMITHFIELD PACKAGED     15. FIELDALE BONELESS BREAST\tUPC\t1394171288\t\t40   LB             \tFIELDALE FARMS CORPO    15. FIELDALE BONELESS BREAST\tUPC 1394171288\t\t40   LB             \tFIELDALE FARMS CORPO    16. FIELDALE BONELESS THIGHS\tUPC\t1394171491\t\t   20LB             \tFIELDALE FARMS CORPO    17. FIELDALE BONELESS THIGHS\tUPC\t1394171491\t1\t   20LB             \tFIELDALE FARMS CORPO    18. FIELDALE SPLIT BREAST\tUPC\t1394171058\t1\t40   LB             \tFIELDALE FARMS CORPO    19. FIELDALE SPLIT BREAST\tUPC\t1394171058\t1\t40   LB             \tFIELDALE FARMS CORPO    20. FIELDALE CUT WINGS\tUPC 1394171411\t1\t   20LB             \tFIELDALE FARMS CORPO    21. FIELDALE CUT WINGS\tUPC\t1394171411\t\t   20LB             \tFIELDALE FARMS CORPO    22. FIELDALE TENDERS\tUPC\t1394171463\t\t   20LB             \tFIELDALE FARMS CORPO    23. PREMIO CHORIZO      \tUPC\t2836420616\t\t10   LB             \tPREMIO FOODS INC        24. PREMIO SWEET 8\" SWEET SAUSAGE     UPC\t2836420725\t\t10   LB             \tPREMIO FOODS INC        25. IMPERIAL GARDEN CHICKEN EGG ROLL 4.2 OZ  \tUPC\t88012401870\t\t4.2  OZ             \tJYC ENTERPRISE INC      26. IMPERIAL GARDEN CHICKEN SPRING ROLL 1.5 OZ      UPC\t88012401490\t\t1.5  OZ             \tJYC ENTERPRISE INC      27. FRESH MARKET  WEEKEND DRY RUB APPLEWOOD BACON   \tUPC\t73709421040\t\t12   OZ             \tWELLSHIRE FARMS INC     28. FREIRICH BEEF PASTRAMI ROUND   7.5 LB    \tUPC\t3797100135\t\t7.5  LB             \tFREIRICH FOODS INC      29. FRESKET GOURMET WHITE CHICKEN SALAD   5 LB      UPC\t7790405199\t\t5    LB             \tELEVATION FOODS LLC     30. GOURMET MINI MEATLOAF W/KET\tUPC\t70612903379\t    5CT             \tGOURMET BOUTIQUE LLC    31. SPRINGER FC SAVORY WINGS   \tUPC\t1394104203\t\t5    LB             \tFIELDALE FARMS CORPO    32. SPRINGER FC SAVORY WINGS   \tUPC\t1394104203\t\t5    LB             \tFIELDALE FARMS CORPO    33. SMTHFIELD BACON BITS 5LB   UPC 7080014265\t\t    5LB             \tSMITHFIELD PACKAGED     34. TFM SPLIT BREAST    \tUPC\t1394107059\t   40LB             \tFIELDALE FARMS CORPO    35. TFM SPLIT BREAST    \tUPC\t1394107059\t   40LB             \tFIELDALE FARMS CORPO    36. FREIRICH ANGUS BEEF FRANK BULK 5 LB      \tUPC\t3797110706\t\t5    LB             \tFREIRICH FOODS INC      37. FREIRICH ANGUS BEEF FRANK BULK 5 LB      \tUPC\t3797110706\t\t5    LB             \tFREIRICH FOODS INC      38. VERONI  PRESLICED PROSCIUTTO ITLIANO   4OZ      UPC\t85680000657\t\t4    OZ             \tVERONI USA INC          39. VERONI  PRESLICED PROSCIUTTO ITLIANO   4OZ      \tUPC\t85680000657\t\t4    OZ             \tVERONI USA INC          40. VERONI PRE SLICED SALAME CALABRESE   4 OZ\tUPC\t856",
+      "classification": "Class II",
+      "status": "Terminated",
+      "report_date": "20220810",
+      "recall_initiation_date": "20220616",
+      "reason_for_recall": "Two food trailers holding various types and brands of frozen foods were temperature abused during deliver to two retail stores.",
+      "distribution_pattern": "AL, MS",
+      "voluntary_mandated": "Voluntary: Firm initiated",
+      "filter": "excluded: non-pet phrase"
+    },
+    {
+      "recall_number": "F-0361-2022",
+      "event_id": "89191",
+      "recalling_firm": "KEURIG DR PEPPER",
+      "product_description": "Diet Snapple Tea Peach Tea 16 oz. packaged in PET bottle. Expiration Date: February 5, 2022. UPC single bottles: 0 7618300314 5. UPC 12 Pack 0 7618300813 3.",
+      "classification": "Class II",
+      "status": "Terminated",
+      "report_date": "20220112",
+      "recall_initiation_date": "20211209",
+      "reason_for_recall": "Product labeled to be Diet and Zero Sugar in the ingredient statement may contain sugar due to an production error.",
+      "distribution_pattern": "Distributed to 11 warehouses who then further distributed product to retailer, institutions, businesses, etc. throughout the US.",
+      "voluntary_mandated": "Voluntary: Firm initiated",
+      "filter": "excluded: non-pet phrase"
+    },
+    {
+      "recall_number": "H-0010-2026",
+      "event_id": "97664",
+      "recalling_firm": "Pepsico Inc",
+      "product_description": "Lipton Green Tea Citrus. 16.9 ounce PET Bottle. sold as 12pk. Outer case label reads as , \"*** Lipton Green Tea Citrus (25g sugar)***\" Individual bottle label reads as \"*** Lipton Diet Green Tea Mixed Berry (0g sugar)***). Shelf stable.",
+      "classification": "Class II",
+      "status": "Terminated",
+      "report_date": "20251008",
+      "recall_initiation_date": "20250917",
+      "reason_for_recall": "Undeclared sugar in finished product-primary package does not reflect the product inside bottle.",
+      "distribution_pattern": "Products distributed in the following states: AZ, CO, NM, UT, TX, KS, NE, OK, WY, and SD.",
+      "voluntary_mandated": "Voluntary: Firm initiated",
+      "filter": "excluded: non-pet phrase"
+    },
+    {
+      "recall_number": "F-0377-2022",
+      "event_id": "89251",
+      "recalling_firm": "Bosket Bread Company, LLC",
+      "product_description": "Hot Dog Buns, Bosket Bread brand.  The Net weight of the products range from 1-1.5 lbs. No UPC.    Product is packaged in food grade plastic bag with the black Bosket Bread logo sticker on the front,  but without the ingredients statement affixed on a package.",
+      "classification": "Class II",
+      "status": "Terminated",
+      "report_date": "20220119",
+      "recall_initiation_date": "20211216",
+      "reason_for_recall": "Undeclared Wheat, Milk, Egg, Soy, or Sesame on retail packaged bread products due to no ingredient statements.",
+      "distribution_pattern": "Distributed in WA only.",
+      "voluntary_mandated": "Voluntary: Firm initiated",
+      "filter": "excluded: non-pet phrase"
+    },
+    {
+      "recall_number": "F-1910-2016",
+      "event_id": "74243",
+      "recalling_firm": "Let's Do Lunch, Inc.",
+      "product_description": "Integrated Food Service  Chili Cheese Dog  Whole Grain Hot Dog Bun, Chicken Frank, Chili Sauce and Reduced Sodium Reduced Fat American Cheese  Code #C95150/951500",
+      "classification": "Class I",
+      "status": "Terminated",
+      "report_date": "20160817",
+      "recall_initiation_date": "20160523",
+      "reason_for_recall": "Potential Listeria monocytogenes contamination.",
+      "distribution_pattern": "U.S. distribution nationwide.     No foreign distribution.",
+      "voluntary_mandated": "Voluntary: Firm initiated",
+      "filter": "excluded: non-pet phrase"
+    },
+    {
+      "recall_number": "F-1912-2016",
+      "event_id": "74243",
+      "recalling_firm": "Let's Do Lunch, Inc.",
+      "product_description": "Integrated Food Service  Original Wienerschnitzel  Chili Cheese Dog  All Meat Hot Dog with Chili & Cheese on a Whole Grain Hot Dog  Code #C96100/960000",
+      "classification": "Class I",
+      "status": "Terminated",
+      "report_date": "20160817",
+      "recall_initiation_date": "20160523",
+      "reason_for_recall": "Potential Listeria monocytogenes contamination.",
+      "distribution_pattern": "U.S. distribution nationwide.     No foreign distribution.",
+      "voluntary_mandated": "Voluntary: Firm initiated",
+      "filter": "excluded: non-pet phrase"
+    },
+    {
+      "recall_number": "F-1906-2016",
+      "event_id": "74243",
+      "recalling_firm": "Let's Do Lunch, Inc.",
+      "product_description": "Integrated Food Service  Chili Cheese Dog  on Whole Grain Buns  Code #809022",
+      "classification": "Class I",
+      "status": "Terminated",
+      "report_date": "20160817",
+      "recall_initiation_date": "20160523",
+      "reason_for_recall": "Potential Listeria monocytogenes contamination.",
+      "distribution_pattern": "U.S. distribution nationwide.     No foreign distribution.",
+      "voluntary_mandated": "Voluntary: Firm initiated",
+      "filter": "excluded: non-pet phrase"
+    },
+    {
+      "recall_number": "F-1605-2019",
+      "event_id": "83282",
+      "recalling_firm": "FLOWERS FOODS",
+      "product_description": "Hot Dog Buns sold under the brand names of: CLOVER VALLEY 8CT UPC 70210 00760 1; FAMILY STYLE 8CT UPC 70210 01297 1; FLOWERS RESTAURANT 12CT UPC 70210 00640 6, UPC 70210 00649 9 & UPC 70210 00964 3; FOOD DEPOT 8CT UPC 72250 02439 6; GREAT VALUE 8CT UPC 78742 09728 2; IDEAL 8CT UPC 72250 02463 1; IGA 8CT UPC 41270 04244 4; LAURA LYNN 8CT UPC 86854 00784 6; MARLET PANTRY 8 CT UPC 85239 70133 1; NATURAL GRAIN 12CT UPC 73105 92059 7; OVEN FRESH 8CT UPC 72250 02438 9; PIGGLY WIGGLY 8CT UPC 41290 01313 4; PUBLIX 8CT UPC 41415 30790 2; SE GROCERS 8CT UPC 38259 10183 4; SUNBEAM 8CT UPC 77633 06374 0 & WONDER 8CT UPC 72250 02108 1",
+      "classification": "Class II",
+      "status": "Completed",
+      "report_date": "20190731",
+      "recall_initiation_date": "20190709",
+      "reason_for_recall": "The products have the potential to contain small pieces of hard plastic introduced during production process.",
+      "distribution_pattern": "Product was shipped to the following states: AL, AR, FL, GA, IL, IN, KS, KY, LA, MO, MS, NC, OH, SC, TN, TX, VA & WV.",
+      "voluntary_mandated": "Voluntary: Firm initiated",
+      "filter": "excluded: non-pet phrase"
+    }
+  ],
+  "limits": [
+    "A record here means FDA published an enforcement report; absence of a brand means only that this query on this date found none, never that a product is safe.",
+    "openFDA food enforcement lacks FDA's pet-food recalls: recalls by Hill's Pet Nutrition (2019), Midwestern Pet Foods (2020-21) and Diamond Pet Foods (2012) return no records (checked 2026-11-08). This endpoint cannot support any absence statement for pet food; FDA's recall list on fda.gov can.",
+    "No entity mapping yet: targets is empty until a reviewed map exists."
+  ]
+}

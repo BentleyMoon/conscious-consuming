@@ -46,11 +46,11 @@ It is weaker at questions the package does not disclose. It cannot always know l
 | Ingredient list | Is it mostly food you recognize, or mostly stabilizers, flavor systems, and starches? |
 | Allergens | Are allergens and traces declared clearly enough for your household? |
 
-## Set the ready-meal floor
+## What to check first
 
 A ready meal earns its place when it solves a real constraint: time, energy, access, budget, or a rough day. The floor is not a perfect dinner. It is a package whose serving, sodium, substance, allergens, and price are clear enough for the job.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | the whole-package math is visible | trays and bowls often behave like one meal even when the label splits servings |
 | sodium is checked before the front claim | prepared food can spend a large share of the day quickly |

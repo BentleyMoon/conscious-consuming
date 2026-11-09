@@ -15,9 +15,9 @@ edge: Everything eaten or drunk, where it is bought, and where it is eaten. Food
 - Yogurt | cid: yogurt
 - Plant-based yogurt | cid: plant-based-yogurt
 - Cheese | cid: cheese
-- Plant-based cheese | aka: vegan cheese
+- Plant-based cheese | cid: plant-based-cheese | aka: vegan cheese
 - Butter and spreads | cid: butter | aka: butter, margarine
-- Cream and creamers
+- Cream and creamers | cid: cream-and-creamers
 - Eggs | cid: eggs
 - Egg replacers | aka: egg substitute
 
@@ -26,8 +26,8 @@ edge: Everything eaten or drunk, where it is bought, and where it is eaten. Food
 - Breakfast cereal | cid: breakfast-cereal
 - Granola and muesli | cid: granola
 - Oats | cid: oats | aka: porridge oats
-- Bakery and pastries
-- Flatbreads and tortillas | aka: wraps, pita
+- Bakery and pastries | cid: bakery-and-pastries
+- Flatbreads and tortillas | cid: flatbreads-and-tortillas | aka: wraps, pita
 
 ### Fruit and vegetables | cadence: weekly
 - Fresh fruit
@@ -36,33 +36,33 @@ edge: Everything eaten or drunk, where it is bought, and where it is eaten. Food
 - Fresh herbs
 - Potatoes and roots
 - Frozen vegetables | cid: frozen-vegetables
-- Frozen fruit
+- Frozen fruit | cid: frozen-fruit
 - Canned vegetables | cid: canned-vegetables
 - Canned tomatoes | cid: canned-tomatoes
-- Canned fruit
+- Canned fruit | cid: canned-fruit
 
 ### Meat, fish and protein
-- Meat and poultry | aka: beef, chicken, pork
+- Meat and poultry | cid: meat-and-poultry | aka: beef, chicken, pork
 - Fish and seafood | cid: fish-seafood
 - Canned fish | cid: canned-fish | aka: canned tuna and fish, tinned tuna
-- Deli and cured meat | aka: ham, salami, charcuterie
+- Deli and cured meat | cid: deli-and-cured-meat | aka: ham, salami, charcuterie
 - Plant-based meat | cid: plant-based-meat | aka: meat alternatives, vegan meat
 - Tofu | cid: tofu
-- Tempeh and seitan
+- Tempeh and seitan | cid: tempeh-and-seitan
 - Beans and legumes | cid: legumes | aka: lentils, chickpeas, pulses
 
 ### Store cupboard | aka: pantry staples, pantry and cooking
 - Rice | cid: rice
 - Pasta | cid: pasta
-- Noodles
+- Noodles | cid: noodles
 - Flour and baking | cid: flour-baking | aka: baking ingredients
 - Olive oil | cid: olive-oil
-- Cooking oil | aka: sunflower oil, rapeseed oil, vegetable oil
-- Vinegar
+- Cooking oil | cid: cooking-oil | aka: sunflower oil, rapeseed oil, vegetable oil
+- Vinegar | cid: vinegar
 - Spices and seasonings | cid: spices-seasoning
-- Stock and bouillon | aka: stock cubes, broth
-- Sugar and sweeteners
-- Salt
+- Stock and bouillon | cid: stock-and-bouillon | aka: stock cubes, broth
+- Sugar and sweeteners | cid: sugar-and-sweeteners
+- Salt | cid: salt
 - Dried and instant meals | aka: instant noodles, couscous
 
 ### Jars, cans and sauces
@@ -70,7 +70,7 @@ edge: Everything eaten or drunk, where it is bought, and where it is eaten. Food
 - Cooking sauces and pastes | aka: curry paste, stir fry sauce
 - Soups | cid: soups
 - Pickles | cid: pickles | aka: pickled vegetables
-- Olives and antipasti
+- Olives and antipasti | cid: olives-and-antipasti
 
 ### Spreads and condiments
 - Nut butter | cid: nut-butter | aka: peanut butter
@@ -79,52 +79,52 @@ edge: Everything eaten or drunk, where it is bought, and where it is eaten. Food
 - Chocolate spread | cid: chocolate-spread
 - Ketchup | cid: ketchup
 - Mayonnaise | cid: mayonnaise
-- Mustard
-- Hot sauce
+- Mustard | cid: mustard
+- Hot sauce | cid: hot-sauce
 - Salad dressing | cid: salad-dressing
-- Syrups and toppings
+- Syrups and toppings | cid: syrups-and-toppings
 
 ### Prepared and frozen meals
 - Ready meals | cid: ready-meals | aka: microwave meals
 - Frozen pizza | cid: frozen-pizza
-- Chilled pizza and dough
+- Chilled pizza and dough | cid: chilled-pizza-and-dough
 - Hummus and dips | cid: hummus
-- Fresh soup and salad pots
+- Fresh soup and salad pots | cid: fresh-soup-and-salad-pots
 - Meal kits | mode: subscribe | aka: recipe boxes, meal kit subscriptions
 
 ### Snacks and confectionery
 - Dark chocolate | cid: dark-chocolate
-- Chocolate bars | aka: confectionery, candy bars
-- Sweets and candy | aka: gummies, jellies
+- Chocolate bars | cid: chocolate-bars | aka: confectionery, candy bars
+- Sweets and candy | cid: sweets-and-candy | aka: gummies, jellies
 - Biscuits and cookies | cid: biscuits
 - Crisps and chips | cid: crisps
 - Crackers | cid: crackers
-- Popcorn and savoury snacks
+- Popcorn and savoury snacks | cid: popcorn-and-savoury-snacks
 - Nuts | cid: nuts
 - Dried fruit | cid: dried-fruit
 - Cereal and granola bars | cid: cereal-bars
 - Ice cream | cid: ice-cream
-- Frozen desserts and lollies
+- Frozen desserts and lollies | cid: frozen-desserts-and-lollies
 
 ## Drinks | cadence: weekly
 
 ### Hot drinks
 - Coffee | cid: coffee | aka: ground coffee, coffee beans
-- Coffee pods and capsules | aka: nespresso pods
-- Instant coffee
+- Coffee pods and capsules | cid: coffee-pods-and-capsules | aka: nespresso pods
+- Instant coffee | cid: instant-coffee
 - Tea | cid: tea | aka: black tea, tea bags
-- Herbal and fruit tea
-- Hot chocolate and malt drinks
+- Herbal and fruit tea | cid: herbal-and-fruit-tea
+- Hot chocolate and malt drinks | cid: hot-chocolate-and-malt-drinks
 
 ### Cold drinks
 - Soda | cid: soda | aka: soft drinks, fizzy drinks, cola
 - Fruit juice | cid: fruit-juice
-- Smoothies
+- Smoothies | cid: smoothies
 - Energy drinks | cid: energy-drinks
 - Sports and electrolyte drinks
-- Squash and cordial
-- Iced tea and coffee
-- Kombucha and fermented drinks
+- Squash and cordial | cid: squash-and-cordial
+- Iced tea and coffee | cid: iced-tea-and-coffee
+- Kombucha and fermented drinks | cid: kombucha-and-fermented-drinks
 
 ### Water
 - Bottled water | aka: still water

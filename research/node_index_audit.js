@@ -217,10 +217,11 @@ function checkAskIndex(index, refs) {
   expect(index.version === '0.1', 'app/data/nodes/ask-index.json: wrong version');
   expect(index.loadHint === 'lazy-product-search', 'app/data/nodes/ask-index.json: loadHint should be lazy-product-search');
   const indexBytes = Buffer.byteLength(formatJson(index), 'utf8');
-  expect(index.budget?.maxBytes === 6000000, 'app/data/nodes/ask-index.json: max byte budget should be 6,000,000');
+  // 12,000,000 since 2026-10-23 (6,000,000 before): see ASK_INDEX_MAX_BYTES in pipeline/build_nodes.js.
+  expect(index.budget?.maxBytes === 12000000, 'app/data/nodes/ask-index.json: max byte budget should be 12,000,000');
   expect(index.budget?.currentBytes === indexBytes, 'app/data/nodes/ask-index.json: budget currentBytes must match serialized file size');
   expect(index.budget?.withinBudget === (indexBytes <= index.budget?.maxBytes), 'app/data/nodes/ask-index.json: withinBudget mismatch');
-  expect(indexBytes <= 6000000, `app/data/nodes/ask-index.json: lazy index exceeded 6 MB budget (${indexBytes} bytes)`);
+  expect(indexBytes <= 12000000, `app/data/nodes/ask-index.json: lazy index exceeded 12 MB budget (${indexBytes} bytes)`);
   expect(index.shards?.count === 1, 'app/data/nodes/ask-index.json: single-file shard count should be 1 while under budget');
   expect((index.shards?.files || []).includes('ask-index.json'), 'app/data/nodes/ask-index.json: shard files should include ask-index.json');
   expect(index.shards?.status === 'not-needed', 'app/data/nodes/ask-index.json: shards should not be required while under budget');

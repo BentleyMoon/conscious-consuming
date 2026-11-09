@@ -42,13 +42,13 @@ For households, check allergens. Wheat is a major allergen, and legume or chickp
 - **Legume pasta for protein** can be useful, but texture and price decide whether it becomes a real default.
 - **Plain boxes beat meal kits** when you want control over sodium, sauce, oil, and cost.
 - **Organic labels** can matter for production standards, but USDA organic labels have defined categories and certifier review ([USDA organic labeling](https://www.ams.usda.gov/rules-regulations/organic/labeling)).
-- **Larger packages are lower-waste only when you use them.** EPA's reduce-and-reuse guidance is a good reminder that waste prevention beats disposal ([EPA reducing and reusing](https://www.epa.gov/recycle/reducing-and-reusing-basics)).
+- **Larger packages are lower-waste only when you use them.** EPA's reduce-and-reuse guidance is a good reminder that waste prevention beats disposal ([EPA waste management hierarchy](https://www.epa.gov/smm/sustainable-materials-management-non-hazardous-materials-and-waste-management-hierarchy)).
 
-## Set the box floor
+## What to check first
 
 A practical default fits the household, cooks reliably, and keeps sauce packets or unrealistic serving sizes out of the comparison.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | ingredient list matches the job | plain pasta, whole wheat, legume, gluten-free, and stuffed pasta are different decisions |
 | fiber or protein solves a real need | upgraded pasta should improve the meal, not just the shelf image |

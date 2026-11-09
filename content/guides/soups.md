@@ -37,11 +37,11 @@ Soup should be one of the simplest convenience foods: vegetables, beans, grains,
 4. **Check saturated fat for creamy styles.** Creamy, cheesy, and coconut-based soups can be richer than they look.
 5. **Decide side or meal.** A light soup may need bread, salad, beans, or another protein to become dinner.
 
-## Set the soup floor
+## What to check first
 
 Soup is useful when it is warm food, not just warm salt. The floor is a container whose real-bowl sodium, substance, packaging, and role are visible before it becomes lunch.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | whole-container math is checked | many people eat the can, carton, or cup, not half of it |
 | sodium is the first comparison | soup can spend a large share of the day in one bowl |

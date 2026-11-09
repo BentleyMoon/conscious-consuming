@@ -27,16 +27,16 @@ const EXPECTED = {
   categories: 18,
   // 40 on 2026-09-29: the later-life care subcategory joined under Health and wellbeing.
   subcategories: 40,
-  rows: 225,  // 2026-10-13: a Hybrid and plug-in hybrid cars row under Cars; 224 on 2026-09-29, six new rows in the ten-cid promotion
-  livePaths: 144,  // 2026-10-13: new-cars and hybrids from the same adapter; 142 on 2026-10-12, electric-vehicles from the fueleconomy.gov adapter; 141 on 2026-09-29, the ten-cid promotion
+  rows: 259,  // 2026-10-23: 34 rows for the Open Food Facts and Open Beauty Facts decisions; 225 on 2026-10-13: a Hybrid and plug-in hybrid cars row under Cars; 224 on 2026-09-29, six new rows in the ten-cid promotion
+  livePaths: 179,  // 2026-10-23: 33 food and 2 personal-care decisions from Open Food Facts and Open Beauty Facts; 144 on 2026-10-13: new-cars and hybrids from the same adapter; 142 on 2026-10-12, electric-vehicles from the fueleconomy.gov adapter; 141 on 2026-09-29, the ten-cid promotion
   // 124 on 2026-08-26: messaging and browsers flipped from digital-services facets to their
   // own datasets, the first two of the nine-way split. Rows stay 217, live paths stay 130.
   // 126 on 2026-09-23: email and search flipped the same way, the next two of the split.
   // Moved 2026-09-29: cloud storage and notes flipped from digital-services facets to their
   // own datasets, wave two of the nine-way split; video calls, maps and social networks remain.
-  liveDatasets: 144,  // 2026-10-13: new-cars and hybrids; 142 on 2026-10-12, electric-vehicles; 141 on 2026-09-29, the final digital-services splits landed and the parent dataset retired
+  liveDatasets: 179,  // 2026-10-23: 33 food and 2 personal-care decisions from Open Food Facts and Open Beauty Facts; 144 on 2026-10-13: new-cars and hybrids; 142 on 2026-10-12, electric-vehicles; 141 on 2026-09-29, the final digital-services splits landed and the parent dataset retired
   // 83 on 2026-09-29: four old gap rows gained datasets in the ten-cid promotion.
-  gaps: 81,  // 2026-10-13: the Cars gap row became New cars; 82 on 2026-10-12, electric-vehicles moved from gap to live
+  gaps: 80,  // 2026-10-23: the waiting Meat & poultry row gained its dataset; 81 on 2026-10-13: the Cars gap row became New cars; 82 on 2026-10-12, electric-vehicles moved from gap to live
 };
 
 function readJson(rel) {

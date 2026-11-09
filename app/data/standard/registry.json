@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "standard": "open-values-standard",
   "standardVersion": "1.0.0-draft.1",
-  "updated": "2026-10-13",
+  "updated": "2026-10-26",
   "entries": [
     {
       "id": "open-values-format-registry",
@@ -2727,8 +2727,8 @@
     },
     {
       "id": "open-values-position",
-      "version": "0.1.0",
-      "declaredVersion": "0.1",
+      "version": "0.2.0",
+      "declaredVersion": "0.2",
       "status": "draft",
       "kind": "source",
       "purpose": "A position a person could be talked out of: where they stand, how firmly, the strongest case against it in its holder's own terms, and what would change their mind.",
@@ -2758,7 +2758,7 @@
       ],
       "compatibility": {
         "acceptsBareVersion": true,
-        "notes": "Shipped for one day as hearth-position; a reader treats that name as an alias. Built in the Futurism Institute websites repository; registered here on 2026-10-12 so this registry is the single list, and websites formats.json is generated from it."
+        "notes": "Shipped for one day as hearth-position; a reader treats that name as an alias. Built in the Futurism Institute websites repository; registered here on 2026-10-12 so this registry is the single list, and websites formats.json is generated from it. Version 0.2 (2026-10-26) adds four optional fields: answering, their_case_for_you and how_you_would_put_it for a card written in answer to another, and reasons. A reader of 0.2 also reads 0.1 files."
       }
     },
     {
@@ -2795,6 +2795,39 @@
       "compatibility": {
         "acceptsBareVersion": true,
         "notes": "Read back by its own writer for revision; a second, independent reader is still missing. Built in the Futurism Institute websites repository; registered here on 2026-10-12 so this registry is the single list, and websites formats.json is generated from it."
+      }
+    },
+    {
+      "id": "open-values-learning-work",
+      "version": "0.1.0",
+      "declaredVersion": "0.1",
+      "status": "draft",
+      "kind": "source",
+      "purpose": "Editable work a learner saves from a Kosplora activity and opens again in the same activity, on any device. It claims no assessment, identity or credential.",
+      "marker": {
+        "mode": "explicit-format",
+        "format": "open-values-learning-work"
+      },
+      "schema": "app/data/standard/schemas/learning-work.schema.json",
+      "sourceOfTruth": [
+        "websites:sites/futurism-institute/public/js/kosplora-work-file.mjs",
+        "app/data/standard/schemas/learning-work.schema.json"
+      ],
+      "generatedOutputs": [],
+      "builders": [
+        "websites:sites/futurism-institute/public/js/kosplora-work-file.mjs"
+      ],
+      "audits": [
+        "websites: node sites/futurism-institute/tests/curation.test.mjs",
+        "node research/schema_ids_audit.js"
+      ],
+      "ownerLane": "external",
+      "runtimeConsumers": [
+        "websites:sites/futurism-institute/public/js/kosplora-work-file.mjs"
+      ],
+      "compatibility": {
+        "acceptsBareVersion": true,
+        "notes": "Files are written with bare version 0.1; the registry normalizes it as 0.1.0. Built in the Futurism Institute websites repository on 2026-10-14 (d881ed3) and registered here on 2026-10-26. The reader also refuses files over 128 KiB, which a schema cannot express. The two activities that write it are in Kosplora's review queue, not on the public site; if they are dropped, the format is withdrawn."
       }
     },
     {

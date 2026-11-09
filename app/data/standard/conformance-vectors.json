@@ -8037,6 +8037,131 @@
           }
         ]
       }
+    },
+    {
+      "id": "position-0-2-reasons-pass",
+      "formatUnderTest": "open-values-position",
+      "expect": "pass",
+      "reason": "A 0.2 position may list the reasons its writer knew, each marked for, against or unsure.",
+      "value": {
+        "format": "open-values-position",
+        "version": "0.2",
+        "recorded": "2026-10-26",
+        "question": "Should the town library open on Sundays?",
+        "position": "Yes, for four hours in the afternoon.",
+        "confidence": 0.7,
+        "reasons": [
+          {
+            "text": "Students have nowhere quiet to work on weekends.",
+            "side": "for"
+          },
+          {
+            "text": "Sunday staffing costs time and a half.",
+            "side": "against"
+          }
+        ]
+      }
+    },
+    {
+      "id": "position-0-2-reason-side-fail",
+      "formatUnderTest": "open-values-position",
+      "expect": "fail",
+      "reason": "A reason's side must be for, against or unsure.",
+      "value": {
+        "format": "open-values-position",
+        "version": "0.2",
+        "recorded": "2026-10-26",
+        "question": "Should the town library open on Sundays?",
+        "position": "Yes, for four hours in the afternoon.",
+        "confidence": 0.7,
+        "reasons": [
+          {
+            "text": "It depends on the budget.",
+            "side": "maybe"
+          }
+        ]
+      }
+    },
+    {
+      "id": "learning-work-place-rhythm-pass",
+      "formatUnderTest": "open-values-learning-work",
+      "expect": "pass",
+      "reason": "A place and rhythm draft with every field the activity writes.",
+      "value": {
+        "format": "open-values-learning-work",
+        "version": "0.1",
+        "activity": "place-rhythm",
+        "activityVersion": 1,
+        "data": {
+          "name": "Low tide meeting",
+          "setting": "coast",
+          "gathering": "Neighbours meet on the sea wall at low tide.",
+          "reason": "",
+          "next": "",
+          "tempo": 72,
+          "low": [
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false
+          ],
+          "high": [
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "learning-work-unknown-field-and-tempo-fail",
+      "formatUnderTest": "open-values-learning-work",
+      "expect": "fail",
+      "reason": "A learning-work file has exactly five top-level fields, and a tempo from 48 to 144; this one adds a score and sets the tempo to 200.",
+      "value": {
+        "format": "open-values-learning-work",
+        "version": "0.1",
+        "activity": "place-rhythm",
+        "activityVersion": 1,
+        "data": {
+          "name": "Low tide meeting",
+          "setting": "coast",
+          "gathering": "",
+          "reason": "",
+          "next": "",
+          "tempo": 200,
+          "low": [
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false
+          ],
+          "high": [
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            false
+          ]
+        },
+        "score": 9
+      }
     }
   ]
 }

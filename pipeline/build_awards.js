@@ -29,6 +29,9 @@ function host(u) {
 
 const cats = [];
 const withheld = [];
+// Categories where every measure's source is "curated", which this page calls hand-checked. Counted over every
+// dataset, with or without a top mark, by the same rule pipeline/build_front_figures.js uses for llms.txt.
+let handAll = 0;
 for (const f of fs.readdirSync(DATA).sort()) {
   if (!f.endsWith('.json') || SKIP.has(f)) continue;
   let j;
@@ -36,7 +39,9 @@ for (const f of fs.readdirSync(DATA).sort()) {
   if (!j || !j.meta || !Array.isArray(j.criteria)) continue;
   const prods = j.products || [];
   if (!prods.length) continue;
-  const cat = { id: j.meta.id || f.replace('.json', ''), label: j.meta.label || j.meta.id, type: j.meta.type || 'Products', n: prods.length, awards: [] };
+  const hand = j.criteria.length > 0 && j.criteria.every(c => c && c.source === 'curated');
+  if (hand) handAll++;
+  const cat = { id: j.meta.id || f.replace('.json', ''), label: j.meta.label || j.meta.id, type: j.meta.type || 'Products', n: prods.length, hand, awards: [] };
   for (const cr of j.criteria) {
     if (!cr || !cr.key) continue;
     const scored = prods.filter(p => p.scores && typeof p.scores[cr.key] === 'number');
@@ -86,6 +91,7 @@ const totalCats = cats.length + onlyWithheld.length;
 const totalMeasures = awarded + withheld.length;
 const handCats = TYPE_ORDER.filter(t => t !== 'Products' && byType[t]).reduce((s, t) => s + byType[t].length, 0);
 const productCats = byType.Products ? byType.Products.length : 0;
+const productHand = byType.Products ? byType.Products.filter(c => c.hand).length : 0;
 const allAwards = [];
 for (const c of cats) for (const a of c.awards) allAwards.push({ a, c });
 const crowd = allAwards.filter(x => x.a.holders.length >= 10).length;
@@ -370,8 +376,8 @@ const html = `<!DOCTYPE html>
       </div>
       <ul class="toc" aria-label="On this page">
         <li><a href="#read">How to read it</a></li>
-        <li><a href="#hand-checked">Checked by hand, ${handCats}</a></li>
-        <li><a href="#products">From open data, ${productCats}</a></li>
+        <li><a href="#hand-checked">Services, media and causes, ${handCats}</a></li>
+        <li><a href="#products">Products, ${productCats}</a></li>
         ${onlyWithheld.length ? `<li><a href="#withheld">Nothing awarded yet, ${onlyWithheld.length}</a></li>` : ''}
       </ul>
     </div>
@@ -398,7 +404,7 @@ const html = `<!DOCTYPE html>
     <div class="wrap">
       ${plate(2, 'Categories checked by hand, one table each')}
       <h2>Services, media, organizations and causes, checked by hand</h2>
-      <p class="lead">${handCats} categories where every measure is hand-checked. Each top mark shows its source note and link.</p>
+      <p class="lead">${handAll} categories are hand-checked on every measure. These ${handCats} are the services, media, organizations and causes among them that hold a top mark. Each top mark shows its source note and link.</p>
       ${TYPE_ORDER.filter(t => t !== 'Products' && byType[t]).map(t => handSection(byType[t])).join('\n')}
     </div>
   </section>
@@ -407,7 +413,7 @@ const html = `<!DOCTYPE html>
     <div class="wrap">
       ${plate(3, 'Product categories scored from open data')}
       <h2>Products, from the open food and care datasets</h2>
-      <p class="lead">${productCats} bigger categories scored from open data such as Green-Score, NOVA, Nutri-Score and certification labels. Open one for its table. Each solid square beside a name is a measure with a top mark, and each hatched square is a measure withheld.</p>
+      <p class="lead">${productCats} product categories hold a top mark. ${productCats - productHand} are scored from open data such as Green-Score, NOVA, Nutri-Score and certification labels, and ${productHand} are hand-checked on every measure. Open one for its table. Each solid square beside a name is a measure with a top mark, and each hatched square is a measure withheld.</p>
       ${byType.Products ? productDetails(byType.Products) : ''}
     </div>
   </section>

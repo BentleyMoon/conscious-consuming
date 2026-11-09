@@ -107,6 +107,9 @@ function inspect(map, taxonomy, navigable, live) {
   return errors;
 }
 
+/* The consumer is the map on Home (app/homelens.js). Version thirteen (2026-10-29) replaced the
+   canvas that took the mouse wheel with need cards and a list of names, at Bentley's word ("give the
+   wheel back to the page"). The checks follow what the map must still do, not how the canvas did it. */
 function inspectConsumer(source) {
   const errors = [];
   const say = (m) => errors.push(m);
@@ -114,40 +117,19 @@ function inspectConsumer(source) {
   const mountAt = source.indexOf('function mount(');
   if (fetchAt < 0) say('consumer code: the whole map is never fetched');
   else if (mountAt < 0 || fetchAt < mountAt) say('consumer code: map.json entered the boot path');
-  if (!/FISH_DEPTHS\s*=\s*\['domains', 'needs', 'fields', 'families', 'decisions', 'evidence'\]/.test(source)) {
-    say('consumer code: fisheye categorical rungs drifted');
-  }
-  if (!/fishDepth\s*>=\s*5/.test(source) || !/clamp\(v, 0, 5\)/.test(source)) {
-    say('consumer code: the wheel cannot traverse all six rungs');
-  }
   for (const state of ['open', 'held', 'refused']) {
-    if (!source.includes(`cell.state === '${state}'`)) say(`consumer code: ${state} ground has no visual state`);
+    const ordered = new RegExp(`STATE_ORDER = \\{[^}]*\\b${state}: \\d`).test(source);
+    const worded = new RegExp(`STATE_WORD = \\{[^}]*\\b${state}: '`).test(source);
+    if (!ordered || !worded) say(`consumer code: ${state} ground has no visual state`);
   }
-  if (!/if \(hit\.cell\.route\)/.test(source)) {
+  if (!source.includes("route: live ? '#decide/' + encodeURIComponent(decision.cid) : null")) {
     say('consumer code: clicks are not gated by whether a decision has a route');
   }
-  if (!/request: decision\.state === 'open' \? '#contribute\/want\/'/.test(source) || !/if \(hit\.cell\.request\)/.test(source)) {
-    say('consumer code: open ground is a dead end; an open cell must offer the request route');
+  if (/addEventListener\(\s*'wheel'|onwheel/.test(source)) {
+    say('consumer code: the map takes the mouse wheel from the page again');
   }
-  // EXPLORE-PLATE 3.4 and 3.7, built 2026-09-23: the wide rungs name every domain on a rail, and a
-  // plate too narrow for a rail stacks them into bands wide enough for whole names.
-  if (!source.includes('if (railW && fishWide()) drawRail(ctx);') || !/function drawRail\(/.test(source)) {
-    say('consumer code: the wide rungs lost their rail');
-  }
-  if (!/cells = RB\.row\.cells/.test(source)) {
-    say('consumer code: the rail names only the domains it could lay out, not every domain');
-  }
-  if (!source.includes("narrowPlate() && ((mode === 'fisheye' && fishWide()) || (mode === 'spatial' && level === 1))")) {
-    say('consumer code: a narrow plate no longer stacks its wide rungs into named bands');
-  }
-  // 2026-09-27: below the wide rungs a narrow plate opens one pane at a time, every item a named band.
-  if (!source.includes("mode === 'fisheye' ? (!!wide && wideStatus === 'ready' && fishDepth >= 2) : level >= 2") ||
-      !source.includes('else if (accordionNow()) layoutAccordion(activeRows(), 0, W, false);')) {
-    say('consumer code: a narrow plate no longer opens its deeper rungs one pane at a time');
-  }
-  // 2026-09-28: on a wider plate the same pane docks at the right, beside the overview.
-  if (!source.includes('if (sidePaneNow()) layoutAccordion(activeRows(), W - railW, railW, true);')) {
-    say('consumer code: the deeper rungs on a wide plate lost their docked pane of named items');
+  if (!/rest = field\.cells\.filter\(function \(c\) \{ return c\.state !== 'built'; \}\)/.test(source)) {
+    say('consumer code: the open ground is no longer listed by name under its field');
   }
   return errors;
 }
@@ -185,24 +167,14 @@ const BITES = [
 const CONSUMER_BITES = [
   { what: 'loaded no whole-map source', pattern: /whole map is never fetched/,
     break: (s) => s.replace("global.fetch('./data/map.json')", "global.fetch('./data/missing.json')") },
-  { what: 'collapsed the categorical rungs back to presentation detail', pattern: /categorical rungs drifted/,
-    break: (s) => s.replace("['domains', 'needs', 'fields', 'families', 'decisions', 'evidence']", "['names', 'evidence']") },
   { what: 'made refused decisions visually indistinguishable', pattern: /refused ground has no visual state/,
-    break: (s) => s.replaceAll("cell.state === 'refused'", "cell.state === 'out-of-scope'") },
+    break: (s) => s.replace("held: 2, refused: 3", "held: 2").replace("refused: 'out of scope'", "") },
   { what: 'let unbuilt decisions pretend to be links', pattern: /clicks are not gated/,
-    break: (s) => s.replace('if (hit.cell.route)', 'if (true)') },
-  { what: 'left open ground as a dead end', pattern: /open ground is a dead end/,
-    break: (s) => s.replace('if (hit.cell.request)', 'if (false)') },
-  { what: 'dropped the rail from the wide rungs', pattern: /wide rungs lost their rail/,
-    break: (s) => s.replace('if (railW && fishWide()) drawRail(ctx);', '') },
-  { what: 'let the rail skip a domain it could not lay out', pattern: /names only the domains it could lay out/,
-    break: (s) => s.replace('cells = RB.row.cells', 'cells = laid') },
-  { what: 'unstacked the wide rungs on a narrow plate', pattern: /no longer stacks its wide rungs/,
-    break: (s) => s.replace("(mode === 'spatial' && level === 1)", 'false') },
-  { what: 'squeezed the deeper rungs back into cells on a narrow plate', pattern: /one pane at a time/,
-    break: (s) => s.replace('else if (accordionNow()) layoutAccordion(activeRows(), 0, W, false);', '') },
-  { what: 'undocked the pane from the deeper rungs on a wide plate', pattern: /lost their docked pane/,
-    break: (s) => s.replace('if (sidePaneNow()) layoutAccordion(activeRows(), W - railW, railW, true);', '') }
+    break: (s) => s.replace("route: live ? '#decide/' + encodeURIComponent(decision.cid) : null", "route: '#decide/' + encodeURIComponent(decision.cid)") },
+  { what: 'took the wheel from the page', pattern: /takes the mouse wheel/,
+    break: (s) => s.replace('function mount(', "box.addEventListener('wheel', function () {});\n  function mount(") },
+  { what: 'hid the open ground from the names', pattern: /no longer listed by name/,
+    break: (s) => s.replace("return c.state !== 'built'; })", "return false; })") }
 ];
 
 function main() {

@@ -74,7 +74,7 @@ Many households can lower impact without turning milk into a purity contest. Kee
 
 The compromise is successful when both cartons get finished. Impact falls fastest when the new routine survives Tuesday morning.
 
-## Set the safety and nutrition floor first
+## Check safety and nutrition first
 
 Milk choices can get ideological quickly, so set a floor before optimizing labels. The floor is not fancy: safe handling, nutrition fit, and a carton the household will finish.
 

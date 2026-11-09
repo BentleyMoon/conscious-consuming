@@ -37,11 +37,11 @@ That makes it useful for practical comparisons: all-purpose flour versus whole-w
 
 It is weaker at questions that are not on the package. It should not pretend to know wheat-growing practices, worker conditions, milling energy, mycotoxin testing, or actual baking performance when the data source does not provide those facts.
 
-## Set the baking-product floor
+## What to check first
 
 Baking products need a different floor depending on whether they are staple ingredients or convenience mixes. A bag of flour should be flexible and fresh enough to use. A mix should earn its sugar, sodium, additives, and price by saving real time or reducing waste.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | plain flour has a real job | all-purpose, bread, cake, whole-wheat, rye, oat, and gluten-free blends behave differently |
 | mix ingredients are counted as part of the product | sugar, sodium, oils, starches, leavening, and flavors are part of the purchase |

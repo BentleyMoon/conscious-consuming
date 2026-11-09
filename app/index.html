@@ -21,7 +21,7 @@
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="./icon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<link rel="stylesheet" href="./styles.css?v=cbbb366e">
+<link rel="stylesheet" href="./styles.css?v=e74e099a">
 <style>
   /* Development state, disclosed above the fold. The stage alone would be a hedge;
      the sentence after it is the checkable part. */
@@ -47,11 +47,11 @@
       <a href="#guides" data-nav="guides">Guides</a>
       <a href="#scan" data-nav="scan">Scan</a>
     </span>
-    <span class="navutil"><a href="#you/advanced" id="navvalues" class="navvalues" aria-label="Advanced: close-call priorities" title="Advanced: close-call priorities"></a><button id="themebtn" class="navbtn themebtn" aria-label="Theme" title="Theme"><svg class="ic ic-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM12 3.5v17"/></svg></button><a href="#you" class="navyou" data-nav="you" title="You: my rules and data" aria-label="You: my rules and data"><span class="navyou-av" aria-hidden="true"></span>You</a><!-- Language switcher removed until a locale reaches real coverage (ES was chrome-only). The i18n framework + es seed stay in i18n.js for the future contribution surface. --></span>
+    <span class="navutil"><a href="#values" id="navvalues" class="navvalues" aria-label="Your values" title="Your values"></a><button id="themebtn" class="navbtn themebtn" aria-label="Theme" title="Theme"><svg class="ic ic-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM12 3.5v17"/></svg></button><a href="#you" class="navyou" data-nav="you" title="You: my rules and data" aria-label="You: my rules and data"><span class="navyou-av" aria-hidden="true"></span>You</a><!-- Language switcher removed until a locale reaches real coverage (ES was chrome-only). The i18n framework + es seed stay in i18n.js for the future contribution surface. --></span>
   </nav>
   <aside class="devnotice" aria-label="Version status">
     <span class="stage">Draft</span>
-    <span class="note">This app is a working draft.</span>
+    <span class="note">Figures change as sources are added.</span>
   </aside>
   <button id="totop" class="totop" aria-label="Back to top" title="Back to top"><svg class="ic ic-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>
 
@@ -84,8 +84,8 @@
     <h2 id="explore-title" class="sectionh"></h2>
     <div id="exptoggle" class="exptoggle"></div>
     <div id="cats" class="cats"></div>
-    <div class="panel">
-      <h2>Tune this category</h2>
+    <details class="panel" id="tune">
+      <summary>Adjust the ranking</summary>
       <p class="hint" style="color:var(--ink);font-size:.95rem;margin:.15rem 0 .7rem">The list reorders as you tune.</p>
       <div id="errandbar"></div>
       <div class="presets" id="presets"></div>
@@ -105,7 +105,7 @@
       <div class="profnote"><span id="profstatus"></span><button type="button" id="profreset" class="linkbtn">reset to balanced</button></div>
       <details class="explain"><summary>How are these scores made?</summary><p>Each entry carries <b>sourced</b> facts. Food uses measures such as Nutri-Score, NOVA, Green-Score, and declared labels from Open Food Facts. Researched categories cite their assessments. Your controls set the trade-offs. The score combines the facts with those choices and moves toward a neutral 50 when evidence is missing. Missing facts are never guessed. A high total can still hide one weak point, so we show it. Nobody can pay to rank.</p><p class="explainmore"><a href="#guide/how-scores-work">Read the full method in plain language →</a></p></details>
       <p id="filternote" class="filternote"></p>
-    </div>
+    </details>
     <div class="facets facetbar" id="facetbar"></div>
     <p class="count" id="count"></p>
     <p class="evcovline" id="evcov"></p>
@@ -116,9 +116,9 @@
 
   <footer>
     <nav class="footlinks"><a href="#map">Explore</a><a href="#contribute">Contribute</a><a href="#you">You</a><a href="./community.html">Community</a></nav>
-    <a href="https://valuescommons.org/">Part of Values Commons</a> · Conscious Consuming is the first working instance · <a href="https://valuescommons.org/standard/">Built on the Open Values Standard</a> · weighted to your values, not ours · no brand pays us<br>
-    Facts from <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener">Open Food Facts</a> (ODbL) ·
-    always confirm allergens on the physical label
+    <a href="https://valuescommons.org/">Part of Values Commons</a> · <a href="https://valuescommons.org/standard/">Built on the Open Values Standard</a> · No brand pays to be ranked.<br>
+    Food facts from <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener">Open Food Facts</a> (ODbL). On food, always confirm allergens on the label.
+    <div class="footnotes" data-visit-notes></div>
   </footer>
   <nav class="tabbar" aria-label="Primary navigation">
     <a href="#home" data-nav="home" class="tab"><span class="tab-i" aria-hidden="true"><svg class="ic ic-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.2 12 4l8.5 7.2M6 9.6V20h4.2v-5.2h3.6V20H18V9.6"/></svg></span><span class="tab-l">Home</span></a>
@@ -131,16 +131,16 @@
 <!-- data.js (the full ~5MB bundle) is NOT loaded here — served mode lazy-loads ./data/index.json + per-category JSON.
      boot() injects data.js only as a file:// fallback (where fetch is blocked). -->
 <script src="./icons.js?v=b594fe01"></script>
-<script src="./homelens.js?v=10b99ae4"></script>
+<script src="./homelens.js?v=97a079af"></script>
 <script src="./needsrose.js?v=40423732"></script>
 <script src="./i18n.js?v=91dfb44b"></script>
-<script defer src="./guides.js?v=5a7fd2e3"></script>
+<script defer src="./guides.js?v=5b121d00"></script>
 <script src="./engine.js?v=a3133551"></script>
 <script src="./decision.js?v=134be91d"></script>
 <script src="./sigil.js?v=d35540c5"></script>
 <script src="./lines.js?v=e530aff1"></script>
-<script src="./presentation.js?v=cdaad06c"></script>
-<script src="./app.js?v=140e4129"></script>
-<script src="./visitnotes.js?v=8dab068e"></script>
+<script src="./presentation.js?v=e1435306"></script>
+<script src="./app.js?v=1e8458d9"></script>
+<script src="./visitnotes.js?v=7ab44509"></script>
 </body>
 </html>

@@ -201,9 +201,11 @@ function checkVoice(designFiles, designTexts, walkText) {
   // architecture string. Every candidate still passes the voice patterns below.
   // 379 as of 2026-09-23: the email/search split's amendment paragraph in
   // docs/design/INFORMATION-ARCHITECTURE.md added one bold "Amended ..." heading string.
+  // 380 as of 2026-10-23: the same document's amendment for the Open Food Facts and Open Beauty
+  // Facts promotion added one more.
   // The strings are drawn from the design documents, so without them the count says nothing.
   if (!designFiles.some(publicCopy.isAbsentPrivateDoc)) {
-    expect(candidates.length === 379, `D1-D3: expected 379 proposed interface strings, found ${candidates.length}`);
+    expect(candidates.length === 380, `D1-D3: expected 380 proposed interface strings, found ${candidates.length}`);
   }
 
   for (const candidate of candidates) {

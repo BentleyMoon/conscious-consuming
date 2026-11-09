@@ -37,7 +37,8 @@ const OCHRE_HEX = ['#8a5514', '#cc9c5e', '#7a5f18', '#c9a227'];
 
 // var(--ochre) uses per file on 2026-09-23: 36 in 14 files.
 const PINS = new Map([
-  ['index.html', 3],
+  // 2026-10-26: the old front page, with its source colour on the coffee sample, moved to /about/.
+  ['about/index.html', 3],
   ['kosplora/shelf/index.html', 4],
   ['funders/index.html', 3],
   ['instances/new/index.html', 3],
@@ -51,8 +52,6 @@ const PINS = new Map([
   ['awards/index.html', 1],
   ['kosplora/curriculum.js', 1],
   ['pipeline/build_awards.js', 1],
-  // 2026-10-23: the proposed front page shows each ranked option's source link in ochre, which is provenance.
-  ['preview/front/index.html', 1]
 ]);
 
 function countUses(text) {
@@ -108,8 +107,8 @@ function withText(found, file, text) {
 
 const BITES = [
   { what: 'a pinned page adds an ochre use',
-    pattern: /^grew: index\.html /,
-    make: (found, read) => withText(found, 'index.html', read('index.html') + '\n<b style="color:var(--ochre)">x</b>') },
+    pattern: /^grew: about\/index\.html /,
+    make: (found, read) => withText(found, 'about/index.html', read('about/index.html') + '\n<b style="color:var(--ochre)">x</b>') },
   { what: 'a page with no pin starts using ochre',
     pattern: /^new file: app\/styles\.css /,
     make: (found, read) => withText(found, 'app/styles.css', read('app/styles.css') + '\n.x{color:var(--ochre)}') },

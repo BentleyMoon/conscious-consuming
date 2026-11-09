@@ -53,11 +53,11 @@ Dairy ice cream inherits dairy's climate and animal-welfare questions. Our World
 
 Ice cream waste is often emotional: buying a compromise pint, eating around it, then buying the thing you wanted anyway. If the values move makes the treat feel fake, choose a smaller amount of the real treat or a different dessert instead.
 
-## Set the ice-cream floor
+## What to check first
 
 A workable default has a realistic serving, clear allergens, an ingredient list you accept, and a flavor you enjoy. Wellness language does not change the fact that this is dessert.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | serving is chosen before scooping | the pint should not become the bowl |
 | added sugar and saturated fat are read together | low sugar, rich dairy, and plant-based claims can each hide tradeoffs |

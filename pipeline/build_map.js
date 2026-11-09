@@ -83,7 +83,7 @@ function main() {
     version: '1.0.0',
     built: taxonomy.built || sourceDate(),
     purpose: 'The whole map, for the spatial view: every decision the catalogue names, built or not.',
-    consumer: 'app/homelens.js wide rungs; lazily fetched, never part of the boot payload.',
+    consumer: 'app/homelens.js, the map on Home, and the Explore portals; lazily fetched, never part of the boot payload.',
     source: 'content/taxonomy.json',
     states: {
       built: 'A dataset exists and the decision is answerable today.',

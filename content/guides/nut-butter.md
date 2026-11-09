@@ -45,11 +45,11 @@ For palm oil, ask what problem the ingredient solves. Stabilizing oils reduce se
 - **Jar size** should match turnover. A huge jar that goes rancid is not the bargain it appeared to be.
 - **Organic labels** can matter for production standards, but USDA organic labels have defined categories and certifier review ([USDA organic labeling](https://www.ams.usda.gov/rules-regulations/organic/labeling)).
 
-## Set the nut-butter floor
+## What to check first
 
 A simple default is a jar whose main ingredient is the nut, whose sweeteners and stabilizers are visible, and whose format people can use before it spoils.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | nuts or peanuts come first | the jar should not be mostly sugar, oil, or flavor system |
 | added sugar is absent or intentional | honey, molasses, chocolate, and syrups turn it toward dessert spread |

@@ -24,16 +24,16 @@
         "synonyms.json"
       ],
       "loadHint": "eager",
-      "bytes": 90156,
+      "bytes": 95441,
       "purpose": "Small node helpers for tag, errand, and everyday-phrase routing; sample.json stays out of runtime evidence."
     },
     {
       "step": 3,
       "file": "ask-core.json",
       "loadHint": "eager-search",
-      "bytes": 655521,
+      "bytes": 681764,
       "budgetBytes": 780000,
-      "headroomBytes": 124479,
+      "headroomBytes": 98236,
       "purpose": "Startup search over categories, brands, companies, tags, guides, errands, and lines."
     },
     {
@@ -43,14 +43,14 @@
         "companies.json"
       ],
       "loadHint": "defer-page-nodes",
-      "bytes": 1510847,
+      "bytes": 2482872,
       "purpose": "Full brand/company node pages and ownership context."
     },
     {
       "step": 5,
       "file": "ask-index.json",
       "loadHint": "lazy-product-search",
-      "bytes": 5822286,
+      "bytes": 10033040,
       "purpose": "Lazy product-name and barcode lookup."
     }
   ],
@@ -129,23 +129,23 @@
     "node": "#n/<type>/<slug>"
   },
   "counts": {
-    "brands": 2036,
-    "brandLongTail": 4981,
+    "brands": 3309,
+    "brandLongTail": 7013,
     "companies": 29,
-    "askCoreTokens": 3021,
-    "askCoreTargets": 2507,
-    "askTokens": 65046,
-    "askAliases": 2750,
+    "askCoreTokens": 3167,
+    "askCoreTargets": 2641,
+    "askTokens": 109095,
+    "askAliases": 4059,
     "goldenQueries": 13
   },
   "budgets": {
-    "askCoreBytes": 655521,
+    "askCoreBytes": 681764,
     "startupBudgetBytes": 780000,
     "minimumHeadroomBytes": 50000,
-    "askCoreHeadroomBytes": 124479,
+    "askCoreHeadroomBytes": 98236,
     "askCoreWithinBudget": true,
     "askCoreHasHeadroom": true,
-    "fullAskBytes": 5822286,
+    "fullAskBytes": 10033040,
     "nodeLoadPlanStages": 6,
     "nodeRuntimeStateCases": 15,
     "nodePreviewScenarios": 21
@@ -343,7 +343,7 @@
           "Do not turn item counts into importance claims.",
           "Do not imply every brand product is covered."
         ],
-        "generatedCount": 2036
+        "generatedCount": 3309
       },
       {
         "id": "company-pages",
@@ -1202,7 +1202,7 @@
         },
         {
           "id": "ovs:brand/coles",
-          "label": "coles",
+          "label": "Coles",
           "type": "brand",
           "hash": "#n/brand/coles",
           "reason": "fuzzy-1"
@@ -1231,10 +1231,10 @@
           "reason": "fuzzy-1"
         },
         {
-          "id": "ovs:brand/nestle",
-          "label": "Nestlé",
+          "id": "ovs:brand/nestea",
+          "label": "Nestea",
           "type": "brand",
-          "hash": "#n/brand/nestle",
+          "hash": "#n/brand/nestea",
           "reason": "fuzzy-1"
         }
       ]

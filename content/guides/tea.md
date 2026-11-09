@@ -26,11 +26,11 @@ Next, check packaging. Tea is light, so elaborate wrappers can dominate the foot
 
 Finally, separate everyday tea from wellness claims. The FTC has brought enforcement against detox-tea marketing that used deceptive health claims and undisclosed influencer promotion ([FTC Teami case](https://www.ftc.gov/news-events/news/press-releases/2020/03/tea-marketer-misled-consumers-didnt-adequately-disclose-payments-well-known-influencers-ftc-alleges)). FDA also maintains a health-fraud product database for products marketed with disease or treatment claims ([FDA health fraud database](https://www.fda.gov/consumers/health-fraud-scams/health-fraud-product-database)). Treat tea as a drink unless a specific health claim has adequate evidence.
 
-## Set the tea floor
+## What to check first
 
 Tea is a daily comfort for many people, so the floor is not the fanciest tin. It is tea you will actually brew, with caffeine, origin or sourcing, packaging, and health claims kept visible.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | origin, estate, cooperative, or sourcing programme is named | specificity is stronger than "finest" or "ethical" copy |
 | one credible standard or transparent sourcing policy exists | Fairtrade, Rainforest Alliance, organic, or a public sourcing policy gives you something to evaluate |

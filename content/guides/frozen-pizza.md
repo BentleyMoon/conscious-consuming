@@ -36,11 +36,11 @@ Frozen pizza is convenience food, and sometimes convenience is the point. The us
 4. **Check the topping density.** A vegetable photo on the box is not the same as a vegetable-heavy dinner.
 5. **Decide the role.** Backup meal, family split, snack, or centerpiece? The right choice changes when pizza is one part of dinner instead of all of it.
 
-## Set the frozen-pizza floor
+## What to check first
 
 Frozen pizza works best when it is treated as backup dinner, not nutritional camouflage. The floor is a pizza whose real portion, sodium, toppings, and household role are clear before it goes in the oven.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | portion math is done for the real eater count | one-third pizza labels can hide half-pizza nights |
 | sodium is checked per real plate | crust, sauce, cheese, and cured meat each add sodium |

@@ -16,7 +16,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_DIST = os.path.join(ROOT, 'dist')
-PUBLIC_DIRS = ['app', 'kosplora', 'instances', 'assembly', 'workshop', 'slate', 'tour', 'funders', 'standard', 'passport', 'contribute', 'weave', 'awards', 'sky', 'preview']
+PUBLIC_DIRS = ['app', 'kosplora', 'instances', 'assembly', 'workshop', 'slate', 'tour', 'funders', 'standard', 'passport', 'contribute', 'weave', 'awards', 'sky', 'about']
 # favicon.ico is here because every site page names /favicon.ico as the ICO fallback for
 # browsers that will not take the SVG. It was generated at the repo root and never copied,
 # so the fallback answered 404 on the live site.
@@ -70,6 +70,7 @@ SITE_ORIGIN = _origin(SITE_BASE)
 
 ROUTE_META = {
     'index.html': {'path': '/', 'title': 'Values Commons', 'image': '/og-standard.png'},
+    'about/index.html': {'path': '/about/', 'title': 'How Values Commons works', 'image': '/og-standard.png'},
     'app/index.html': {'url': SITE_BASE + '/', 'title': 'Conscious Consuming', 'image': SITE_BASE + '/og-home.png'},
     'standard/index.html': {'path': '/standard/', 'title': 'Open Values Standard', 'image': '/og-ovs.png'},
     'passport/index.html': {'path': '/passport/', 'title': 'Your values file'},

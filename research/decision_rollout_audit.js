@@ -17,7 +17,7 @@ const PAGE_PILOTS = new Set(['coffee', 'banking']);
 const CATEGORY_ASSIGNMENT_GUARDS = {
   'spices-seasoning': {
     minimumEntries: 50,
-    name: /\b(?:spices?|seasonings?|assaisonn\w*|herbs?|herbes?|salt|sel|salz|sale|sal|pepper|poivre|pfeffer|pimienta|garlic|ail|ajo|knoblauch|paprika|curry|cumin|coriand\w*|oregano|origan|thyme|thym|rosemary|romarin|basil\w*|parsley|persil|cinnamon|cannelle|canela|zimt|turmeric|curcuma|ginger|gingembre|nutmeg|muscade|cloves?|girofle|vanilla|vanille|chilli?|piment|cayenne|saffron|safran|tarragon|estragon|anise?|anis|cardamom\w*|fenugreek|fennel|fenouil|dill|aneth|herbamare)\b/i,
+    name: /\b(?:spices?|seasonings?|assaisonn\w*|herbs?|herbes?|salt|sel|salz|sale|sal|pepper|poivre|pfeffer|pimienta|garlic|ail|ajo|knoblauch|paprika|curry|cumin|coriand\w*|oregano|origan|thyme|thym|rosemary|romarin|basil\w*|parsley|persil|cinnamon|cannelle|canela|zimt|turmeric|curcuma|ginger|gingembre|nutmeg|muscade|cloves?|girofle|vanilla|vanille|chilli?|chill?ies|chiles?|thymian|piment|cayenne|saffron|safran|tarragon|estragon|anise?|anis|cardamom\w*|fenugreek|fennel|fenouil|dill|aneth|herbamare)\b/i,
   },
   'fruit-jam': {
     minimumEntries: 200,
@@ -48,10 +48,13 @@ const CATEGORY_ASSIGNMENT_GUARDS = {
     reject: /^(?!.*\b(?:dates?|fruits?|raisins?|cranberr\w*|goji|coco)\b).*\b(?:peanuts?|arachid\w*|amendoim|erdnuss\w*)\b/i,
   },
 };
+// 2026-10-28: coffee 291 -> 224 and tea 344 -> 329. Protein and sugar no longer count toward the two
+// facts a product needs to be listed, since neither applies to coffee or tea; the products that were
+// listed on those two facts alone left the lists, and some carried certification labels.
 const CERTIFICATION_PILOTS = {
-  coffee: { entries: 291, known: 225, organic: 41, fair_trade: 27, rainforest_alliance: 39 },
+  coffee: { entries: 224, known: 207, organic: 38, fair_trade: 26, rainforest_alliance: 39 },
   'dark-chocolate': { entries: 391, known: 364, organic: 140, fair_trade: 129, rainforest_alliance: 47 },
-  tea: { entries: 344, known: 271, organic: 101, fair_trade: 37, rainforest_alliance: 59 },
+  tea: { entries: 329, known: 266, organic: 99, fair_trade: 37, rainforest_alliance: 57 },
 };
 const CERTIFICATION_KEYS = ['organic', 'fair_trade', 'rainforest_alliance'];
 const CERTIFICATION_TAGS = {
@@ -286,18 +289,22 @@ function appChecks() {
     'decision.page.primaryRoute',
     "if(cid&&decisionPrimaryCategory(cid)){hopTo(decideHref(cid,facet));return;}",
     "else if(view==='rank')",
-    'listHref=rankingHref(cid,query)',
+    // 2026-10-28: the decision page links to the full ranking from its rules fold.
+    'listHref=rankingHref(contract.category,query)',
     'return renderContractDecision(cid,facet,contract)',
   ]) expect(app.includes(cue), `app/app.js: missing category-wide route cue ${cue}`);
 
   expect(surface.length > 0, 'app/app.js: shared decision surface marker is missing');
   expect(!/how much (?:do )?you care|care about ethics|value slider/i.test(surface), 'app/app.js: shared decision surface asks for identity performance');
-  expect(surface.includes('contract.axes') && app.includes('CC.decisionPage.dialHTML(axis,value'), 'app/app.js: practical ranges must come only from signed contract axes through the shared component');
+  // 2026-10-28: the decision page has one control, "What matters here", which weighs the measures the
+  // lens declares. The contract's axes still drive the shared component in the instances.
+  expect(surface.includes('contract.axes') && surface.includes('function decisionMattersHTML') && surface.includes('data-emph='), 'app/app.js: the decision page must weigh only declared measures through What matters here');
   expect(shared.includes('data-decision-axis') && shared.includes("if(Number(value)===50)return 'Balanced'"), 'app/decision.js: dial output must explain position instead of showing an orphan number');
-  expect(surface.includes('function decisionBudgetNote') && surface.includes('entries.'), 'app/app.js: budget counts must name what they count');
-  expect(surface.includes('No price evidence here yet. This ranking uses the other measures available.'), 'app/app.js: categories without price evidence need the plain S4 message');
+  // 2026-10-28: the coverage line under the title names the count and says plainly when price is absent.
+  expect(surface.includes('function decisionCoverage') && surface.includes("' compared on '"), 'app/app.js: the coverage line must name what it counts');
+  expect(surface.includes('Comparable prices are not available here, so price did not affect this answer.'), 'app/app.js: categories without price evidence need the plain price message');
   expect(shared.includes('value} &times; ${weight}') && shared.includes('Weighted result: <b>${recipe.score.score}/100</b>'), 'app/decision.js: math numbers must name score, weight, and scale');
-  expect(app.includes('CC.decisionPage.recipes') && app.includes('CC.decisionPage.answerCardHTML'), 'app/app.js: category pages must consume the shared recipe and answer renderers');
+  expect(app.includes('CC.decisionPage.recipes'), 'app/app.js: category pages must consume the shared recipe ranking');
   expect(!surface.includes('DATA.meta.n'), 'app/app.js: decision header must not expose a warehouse count');
 
   const foldStart = surface.indexOf('function decisionPopulateFloorFold');
@@ -337,7 +344,8 @@ function main() {
   // split, the next two of the nine-way division.
   // Moved 2026-09-29: cloud storage and notes flipped from digital-services facets to their
   // own datasets, wave two of the nine-way split; video calls, maps and social networks remain.
-  expect(live.length === 144, `app/data/index.json: expected 144 live categories, found ${live.length}`);
+  // 179 on 2026-10-23: 33 food and 2 personal-care decisions from Open Food Facts and Open Beauty Facts.
+  expect(live.length === 179, `app/data/index.json: expected 179 live categories, found ${live.length}`);
   const contractCategories = contracts.map((contract) => contract.category);
   const contractCategorySet = new Set(contractCategories);
   expect(contractCategorySet.size === contractCategories.length, 'content/decisions.json: rollout categories must be unique');
@@ -427,7 +435,7 @@ function main() {
     }
   }
 
-  expect(receipt.categories === 144, `rollout: tested ${receipt.categories}/144 generated categories`);
+  expect(receipt.categories === 179, `rollout: tested ${receipt.categories}/179 generated categories`);
   expect(receipt.pilotRoutes === 2, `rollout: expected 2 founder-approved pilot routes, found ${receipt.pilotRoutes}`);
   // 122 on 2026-08-26: messaging and browsers joined the approved batch with their own
   // contracts when the digital-services split gave them datasets.
@@ -438,7 +446,8 @@ function main() {
   // 140 on 2026-10-12: electric-vehicles joined with its own contract, built from the
   // fueleconomy.gov register by pipeline/sources. 142 on 2026-10-13: new-cars and
   // hybrid-and-plug-in-hybrid-cars from the same adapter.
-  expect(receipt.batchRoutes === 142, `rollout: expected 142 approved batch routes, found ${receipt.batchRoutes}`);
+  // 177 on 2026-10-23: 33 food and 2 personal-care decisions from Open Food Facts and Open Beauty Facts.
+  expect(receipt.batchRoutes === 177, `rollout: expected 177 approved batch routes, found ${receipt.batchRoutes}`);
   expect(receipt.certificationPilots === 3, `rollout: expected 3 S8 certification pilots, found ${receipt.certificationPilots}`);
   expect(receipt.categoryAssignmentPaths === 24, `rollout: expected 24 category-assignment ranking paths, found ${receipt.categoryAssignmentPaths}`);
   // 30 on 2026-09-29: the two default floor lines scoped to digital services now cover the nine split

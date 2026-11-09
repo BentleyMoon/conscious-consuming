@@ -26,11 +26,11 @@ Then look at total sugar, added sugar, and serving size together. FDA explains t
 
 For children, be stricter. The American Academy of Pediatrics' consumer guidance says juice is not recommended before age 1 and gives small daily limits for older children ([AAP HealthyChildren fruit juice](https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Where-We-Stand-Fruit-Juice.aspx)). For adults, the simpler rule still works: whole fruit first, juice as a small drink or ingredient.
 
-## Set the juice floor
+## What to check first
 
 Juice is not a fruit replacement. The floor is a drink whose role is named: a small pleasure, ingredient, transition drink, or occasional convenience, with sugar and serving size read against the real glass.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | 100% juice if juice is the job | fruit imagery can hide sweetened water and low-juice drinks |
 | added sugar line is checked | "fruit drink" and pouch products can behave more like soda |

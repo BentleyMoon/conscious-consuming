@@ -39,11 +39,11 @@ Cereal bars are portable snacks for lunchboxes, commutes, and gaps between meals
 | Desk drawer emergency | satiety, shelf stability, price | wrappers accumulating around a non-filling snack |
 | Dessert | taste and satisfaction | wellness language that makes dessert feel medicinal |
 
-## Set the bar floor
+## What to check first
 
 A routine cereal bar has to earn its wrapper. The floor is not a perfect snack; it is a portable food that solves a real moment without hiding dessert math.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | the job is named before buying | breakfast backup, lunchbox, fuel, and dessert need different bars |
 | added sugar is checked per bar | one small wrapper can still carry a large share of the sweetener budget |

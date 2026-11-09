@@ -42,14 +42,14 @@ Finally, check what "no added sugar" actually means. Some jars use concentrated 
 - **A short ingredient list** makes jam easier to compare: fruit, sugar, pectin, lemon juice or citric acid.
 - **Lower sugar that still tastes good** can be a practical default if it does not make you use twice as much.
 - **Organic certification** can matter for production standards; USDA organic labels have defined categories and certifier review ([USDA organic labeling](https://www.ams.usda.gov/rules-regulations/organic/labeling)).
-- **Jar size matters.** EPA's reduce-and-reuse guidance is a reminder that waste prevention beats dealing with waste later, so a smaller jar you finish can be the better buy ([EPA reducing and reusing](https://www.epa.gov/recycle/reducing-and-reusing-basics)).
+- **Jar size matters.** EPA's reduce-and-reuse guidance is a reminder that waste prevention beats dealing with waste later, so a smaller jar you finish can be the better buy ([EPA waste management hierarchy](https://www.epa.gov/smm/sustainable-materials-management-non-hazardous-materials-and-waste-management-hierarchy)).
 - **Glass reuse is only useful if it happens.** A cupboard full of empty jars is still clutter with a moral alibi.
 
-## Set the jam floor
+## What to check first
 
 A workable jar tastes good in small amounts, states its fruit and sugar content clearly, and is small enough to finish before it molds.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | fruit and sugar roles are clear | fruit-first is stronger than label art, but jam is still sweetened preserve |
 | serving size matches the spoon | a thick daily layer changes the sugar math |

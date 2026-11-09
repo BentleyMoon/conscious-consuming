@@ -2241,7 +2241,7 @@ function main() {
   // 126 on 2026-09-23: the same split gave email and search their own datasets.
   // Moved 2026-09-29: cloud storage and notes flipped from digital-services facets to their
   // own datasets, wave two of the nine-way split; video calls, maps and social networks remain.
-  expect(categories.length === 144, `app/data/index.json: expected 144 categories, found ${categories.length}`);
+  expect(categories.length === 179, `app/data/index.json: expected 179 categories, found ${categories.length}`);
   expect(entries > 20000, `app/data: expected broad entry coverage, found ${entries}`);
   expect(singleSource > 10000, `app/data: expected visible single-source population, found ${singleSource}`);
   expect(multiSource > 100, `app/data: expected visible multi-source population, found ${multiSource}`);

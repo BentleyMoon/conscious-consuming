@@ -57,7 +57,7 @@ There is also a sober health caveat: cocoa can contain environmental contaminant
 
 Treat dark chocolate as a small high-risk category. You do not have to become a cocoa auditor, but you can set a floor: no anonymous bargain bars as the household default when credible certified or traceable options are available.
 
-## Set a household cocoa floor
+## What to check first
 
 Chocolate is a good place for a simple rule because the worst outcomes hide upstream. Decide what the everyday floor is before the craving or gift shelf starts talking.
 
@@ -73,7 +73,7 @@ The floor does not need to be purist. It just needs to stop the default purchase
 
 Make the rule concrete enough to survive the store:
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | cocoa sourcing is named | anonymous cocoa is the weakest default in a high-risk supply chain |
 | certification or direct sourcing is visible | public standards and traceability are imperfect but inspectable |

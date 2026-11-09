@@ -29,7 +29,7 @@ Sunscreen is different from most beauty products: it is regulated as an over-the
 | Vegan and cruelty-free | Credible certification where relevant | Animal values can be sorted after protection needs |
 | Packaging | Tubes, sticks, pumps, refills, and sizes that reduce waste without underuse | Tiny premium tubes can encourage using too little |
 
-## Set the protection floor first
+## Check the protection first
 
 Before comparing values claims, make sure the sunscreen can do the basic job in your actual day. The floor is not glamorous, but it is the part that makes the rest of the choice meaningful.
 
@@ -155,7 +155,7 @@ Use sunscreen you can afford to apply generously and reapply. For daily face use
 
 Sunscreen is one category where underuse can erase the whole purchase. Keep it visible, use enough for the body area, reapply after swimming or sweating, and combine it with shade and clothing. A large affordable tube used properly can be a better values choice than a tiny premium tube treated like perfume.
 
-Useful anchors: FDA [sunscreen facts](https://www.fda.gov/drugs/understanding-over-counter-medicines/sunscreen-how-help-protect-your-skin-sun), FDA [sun-safety tips](https://www.fda.gov/consumers/consumer-updates/tips-stay-safe-sun-sunscreen-sunglasses), FDA on [sunscreen active ingredients](https://www.fda.gov/news-events/press-announcements/fda-proposes-expanding-sunscreen-active-ingredient-list), AAD [sunscreen FAQs](https://www.aad.org/media/stats-sunscreen), EPA [UV Index information](https://www.epa.gov/sunsafety/uv-index-1), EPA [reducing and reusing basics](https://www.epa.gov/recycle/reducing-and-reusing-basics), and the [Leaping Bunny shopping guide](https://www.leapingbunny.org/shopping-guide).
+Useful anchors: FDA [sunscreen facts](https://www.fda.gov/drugs/understanding-over-counter-medicines/sunscreen-how-help-protect-your-skin-sun), FDA [sun-safety tips](https://www.fda.gov/consumers/consumer-updates/tips-stay-safe-sun-sunscreen-sunglasses), FDA on [sunscreen active ingredients](https://www.fda.gov/news-events/press-announcements/fda-proposes-expanding-sunscreen-active-ingredient-list), AAD [sunscreen FAQs](https://www.aad.org/media/stats-sunscreen), EPA [UV Index information](https://www.epa.gov/sunsafety/uv-index-1), and the [Leaping Bunny shopping guide](https://www.leapingbunny.org/shopping-guide).
 
 ---
 

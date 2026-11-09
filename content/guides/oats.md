@@ -42,7 +42,7 @@ If gluten is medically important, do not rely on "oats are naturally gluten-free
 - **Quick oats** are a legitimate convenience when the ingredient list stays simple.
 - **Larger bags** usually reduce cost and packaging if your household uses them.
 - **Organic labels** can matter for production standards, but USDA organic labels have defined categories and certifier review ([USDA organic labeling](https://www.ams.usda.gov/rules-regulations/organic/labeling)).
-- **Reusable jars or bulk buying** help only when turnover is steady. EPA's reduce-and-reuse guidance is the right packaging frame: avoid waste before managing it ([EPA reducing and reusing](https://www.epa.gov/recycle/reducing-and-reusing-basics)).
+- **Reusable jars or bulk buying** help only when turnover is steady. EPA's reduce-and-reuse guidance is the right packaging frame: avoid waste before managing it ([EPA waste management hierarchy](https://www.epa.gov/smm/sustainable-materials-management-non-hazardous-materials-and-waste-management-hierarchy)).
 
 ## Match the oat to the morning
 
@@ -54,11 +54,11 @@ If gluten is medically important, do not rely on "oats are naturally gluten-free
 | lunchbox or desk drawer | plain instant cups or homemade packets | paying for sugar, air, and packaging |
 | higher-protein bowl | oats plus yogurt, milk, nuts, seeds, or nut butter | expensive protein oats with little extra food value |
 
-## Set the oat floor
+## What to check first
 
 Oats are strongest when the base stays boring and the toppings do the personality work. That keeps one staple flexible for different mornings.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | oats are first or only ingredient | flavored systems are where sugar, salt, and price usually enter |
 | sweetness is visible | added sugar on the label is easier to miss than jam or fruit you add yourself |

@@ -3,28 +3,28 @@
   "version": "1.0.0",
   "generatedFrom": {
     "taxonomy": "content/taxonomy.json",
-    "taxonomySha256": "fa09dcd81acfef3716fb6fd6bfca189badc1139a661294abfa0be018346a2dd2",
+    "taxonomySha256": "5c7e1d4f754bf3344b6ab112ff98afe7c35dbabab776d270740294edea3f63ac",
     "registerShelf": "content/registers.json",
-    "registerShelfSha256": "de6d52ec2e223f64fea1950883cfd38924a634266a2cc98587e1df80c0711b92",
+    "registerShelfSha256": "1df23a0f10ed5fbc038100275d42ef7cc5db2d1dca90e318c855b24ea279d83f",
     "coverageRules": "content/register-coverage-rules.json",
-    "coverageRulesSha256": "50aae90344027248c223c58cdc10fbe941948d5f32cc35be5a5206f351fa7b1a",
+    "coverageRulesSha256": "49fa43e0a41b09c09a59297a1375a748e9c9c881aa55e09123b56c9c0115e2fc",
     "entityInventory": "pipeline/registers/entity-inventory.json",
-    "entityInventorySha256": "8eb85fb6e9679608b6b329e28cf02d9894b10b8dfbfe00c43c556781b23e34f1"
+    "entityInventorySha256": "e5a573002d8b1721951a570db5b88357bd9a8671f2091a2d999a73a8ed675381"
   },
   "counts": {
     "taxonomyDecisions": 1069,
     "targetDecisions": 1044,
-    "coveredDecisions": 144,
-    "openDecisions": 900,
-    "builtTargetDecisions": 144,
+    "coveredDecisions": 179,
+    "openDecisions": 865,
+    "builtTargetDecisions": 179,
     "excludedHoldDecisions": 22,
     "excludedOutDecisions": 3,
     "registers": 25,
     "relationships": 26100,
     "statuses": {
-      "applicable": 776,
+      "applicable": 770,
       "not-applicable": 0,
-      "blocked": 0,
+      "blocked": 6,
       "unmapped": 25324
     }
   },
@@ -243,9 +243,9 @@
       "registerId": "openfda-recalls",
       "criterion": "health",
       "counts": {
-        "applicable": 163,
+        "applicable": 157,
         "not-applicable": 0,
-        "blocked": 0,
+        "blocked": 6,
         "unmapped": 881
       }
     },
@@ -3139,11 +3139,11 @@
     },
     {
       "id": "bakery-and-pastries",
-      "cid": null,
+      "cid": "bakery-and-pastries",
       "label": "Bakery and pastries",
       "path": "food-and-drink/groceries/breakfast-and-bread/bakery-and-pastries",
-      "scope": "open",
-      "built": false,
+      "scope": "covered",
+      "built": true,
       "realm": "food-and-drink",
       "field": "groceries",
       "family": "breakfast-and-bread",
@@ -4672,11 +4672,11 @@
     },
     {
       "id": "body-lotion-and-moisturiser",
-      "cid": null,
+      "cid": "body-lotion-and-moisturiser",
       "label": "Body lotion and moisturiser",
       "path": "personal-care/body-and-bath/skin-on-the-body/body-lotion-and-moisturiser",
-      "scope": "open",
-      "built": false,
+      "scope": "covered",
+      "built": true,
       "realm": "personal-care",
       "field": "body-and-bath",
       "family": "skin-on-the-body",
@@ -6878,11 +6878,11 @@
     },
     {
       "id": "canned-fruit",
-      "cid": null,
+      "cid": "canned-fruit",
       "label": "Canned fruit",
       "path": "food-and-drink/groceries/fruit-and-vegetables/canned-fruit",
-      "scope": "open",
-      "built": false,
+      "scope": "covered",
+      "built": true,
       "realm": "food-and-drink",
       "field": "groceries",
       "family": "fruit-and-vegetables",
@@ -7975,18 +7975,19 @@
       "type": "Products",
       "mode": "buy",
       "coverage": {
-        "applicable": [
+        "applicable": [],
+        "notApplicable": [],
+        "blocked": [
           {
             "registerId": "openfda-recalls",
             "criterion": "health",
-            "reason": "The register shelf records a hand-verified citation for this decision.",
+            "reason": "openFDA food enforcement lacks FDA's pet-food recalls: recalls by Hill's Pet Nutrition (2019), Midwestern Pet Foods (2020-21) and Diamond Pet Foods (2012) return no records (checked 2026-11-08). This endpoint cannot support any absence statement for pet food; FDA's recall list on fda.gov can.",
             "basis": {
-              "kind": "shelf-proven"
+              "kind": "selector",
+              "id": "pet-food-products"
             }
           }
         ],
-        "notApplicable": [],
-        "blocked": [],
         "unmapped": [
           "ace-national-guide",
           "blab-directory",
@@ -9271,11 +9272,11 @@
     },
     {
       "id": "chilled-pizza-and-dough",
-      "cid": null,
+      "cid": "chilled-pizza-and-dough",
       "label": "Chilled pizza and dough",
       "path": "food-and-drink/groceries/prepared-and-frozen-meals/chilled-pizza-and-dough",
-      "scope": "open",
-      "built": false,
+      "scope": "covered",
+      "built": true,
       "realm": "food-and-drink",
       "field": "groceries",
       "family": "prepared-and-frozen-meals",
@@ -9370,11 +9371,11 @@
     },
     {
       "id": "chocolate-bars",
-      "cid": null,
+      "cid": "chocolate-bars",
       "label": "Chocolate bars",
       "path": "food-and-drink/groceries/snacks-and-confectionery/chocolate-bars",
-      "scope": "open",
-      "built": false,
+      "scope": "covered",
+      "built": true,
       "realm": "food-and-drink",
       "field": "groceries",
       "family": "snacks-and-confectionery",
@@ -10346,11 +10347,11 @@
     },
     {
       "id": "coffee-pods-and-capsules",
-      "cid": null,
+      "cid": "coffee-pods-and-capsules",
       "label": "Coffee pods and capsules",
       "path": "food-and-drink/drinks/hot-drinks/coffee-pods-and-capsules",
-      "scope": "open",
-      "built": false,
+      "scope": "covered",
+      "built": true,
       "realm": "food-and-drink",
       "field": "drinks",
       "family": "hot-drinks",
@@ -12226,11 +12227,11 @@
     },
     {
       "id": "cooking-oil",
-      "cid": null,
+      "cid": "cooking-oil",
       "label": "Cooking oil",
       "path": "food-and-drink/groceries/store-cupboard/cooking-oil",
-      "scope": "open",
-      "built": false,
+      "scope": "covered",
+      "built": true,
       "realm": "food-and-drink",
       "field": "groceries",
       "family": "store-cupboard",
@@ -12622,11 +12623,11 @@
     },
     {
       "id": "cream-and-creamers",
-      "cid": null,
+      "cid": "cream-and-creamers",
       "label": "Cream and creamers",
       "path": "food-and-drink/groceries/dairy-and-alternatives/cream-and-creamers",
-      "scope": "open",
-      "built": false,
+      "scope": "covered",
+      "built": true,
       "realm": "food-and-drink",
       "field": "groceries",
       "family": "dairy-and-alternatives",
@@ -14246,11 +14247,11 @@
     },
     {
       "id": "deli-and-cured-meat",
-      "cid": null,
+      "cid": "deli-and-cured-meat",
       "label": "Deli and cured meat",
       "path": "food-and-drink/groceries/meat-fish-and-protein/deli-and-cured-meat",
-      "scope": "open",
-      "built": false,
+      "scope": "covered",
+      "built": true,
       "realm": "food-and-drink",
       "field": "groceries",
       "family": "meat-fish-and-protein",
@@ -15534,18 +15535,19 @@
       "type": "Products",
       "mode": "buy",
       "coverage": {
-        "applicable": [
+        "applicable": [],
+        "notApplicable": [],
+        "blocked": [
           {
             "registerId": "openfda-recalls",
             "criterion": "health",
-            "reason": "The register shelf records a hand-verified citation for this decision.",
+            "reason": "openFDA food enforcement lacks FDA's pet-food recalls: recalls by Hill's Pet Nutrition (2019), Midwestern Pet Foods (2020-21) and Diamond Pet Foods (2012) return no records (checked 2026-11-08). This endpoint cannot support any absence statement for pet food; FDA's recall list on fda.gov can.",
             "basis": {
-              "kind": "shelf-proven"
+              "kind": "selector",
+              "id": "pet-food-products"
             }
           }
         ],
-        "notApplicable": [],
-        "blocked": [],
         "unmapped": [
           "ace-national-guide",
           "blab-directory",
@@ -18288,11 +18290,11 @@
     },
     {
       "id": "face-masks",
-      "cid": null,
+      "cid": "face-masks",
       "label": "Face masks",
       "path": "personal-care/skin-and-face/treating-and-moisturising/face-masks",
-      "scope": "open",
-      "built": false,
+      "scope": "covered",
+      "built": true,
       "realm": "personal-care",
       "field": "skin-and-face",
       "family": "treating-and-moisturising",
@@ -19512,19 +19514,19 @@
       "type": "Products",
       "mode": "buy",
       "coverage": {
-        "applicable": [
+        "applicable": [],
+        "notApplicable": [],
+        "blocked": [
           {
             "registerId": "openfda-recalls",
             "criterion": "health",
-            "reason": "FDA enforcement records cover animal food products.",
+            "reason": "openFDA food enforcement lacks FDA's pet-food recalls: recalls by Hill's Pet Nutrition (2019), Midwestern Pet Foods (2020-21) and Diamond Pet Foods (2012) return no records (checked 2026-11-08). This endpoint cannot support any absence statement for pet food; FDA's recall list on fda.gov can.",
             "basis": {
               "kind": "selector",
               "id": "pet-food-products"
             }
           }
         ],
-        "notApplicable": [],
-        "blocked": [],
         "unmapped": [
           "ace-national-guide",
           "blab-directory",
@@ -19897,11 +19899,11 @@
     },
     {
       "id": "flatbreads-and-tortillas",
-      "cid": null,
+      "cid": "flatbreads-and-tortillas",
       "label": "Flatbreads and tortillas",
       "path": "food-and-drink/groceries/breakfast-and-bread/flatbreads-and-tortillas",
-      "scope": "open",
-      "built": false,
+      "scope": "covered",
+      "built": true,
       "realm": "food-and-drink",
       "field": "groceries",
       "family": "breakfast-and-bread",
@@ -20956,11 +20958,11 @@
     },
     {
       "id": "fresh-soup-and-salad-pots",
-      "cid": null,
+      "cid": "fresh-soup-and-salad-pots",
       "label": "Fresh soup and salad pots",
       "path": "food-and-drink/groceries/prepared-and-frozen-meals/fresh-soup-and-salad-pots",
-      "scope": "open",
-      "built": false,
+      "scope": "covered",
+      "built": true,
       "realm": "food-and-drink",
       "field": "groceries",
       "family": "prepared-and-frozen-meals",
@@ -21179,11 +21181,11 @@
     },
     {
       "id": "frozen-desserts-and-lollies",
-      "cid": null,
+      "cid": "frozen-desserts-and-lollies",
       "label": "Frozen desserts and lollies",
       "path": "food-and-drink/groceries/snacks-and-confectionery/frozen-desserts-and-lollies",
-      "scope": "open",
-      "built": false,
+      "scope": "covered",
+      "built": true,
       "realm": "food-and-drink",
       "field": "groceries",
       "family": "snacks-and-confectionery",
@@ -21233,11 +21235,11 @@
     },
     {
       "id": "frozen-fruit",
-      "cid": null,
+      "cid": "frozen-fruit",
       "label": "Frozen fruit",
       "path": "food-and-drink/groceries/fruit-and-vegetables/frozen-fruit",
-      "scope": "open",
-      "built": false,
+      "scope": "covered",
+      "built": true,
       "realm": "food-and-drink",
       "field": "groceries",
       "family": "fruit-and-vegetables",
@@ -24000,11 +24002,11 @@
     },
     {
       "id": "herbal-and-fruit-tea",
-      "cid": null,
+      "cid": "herbal-and-fruit-tea",
       "label": "Herbal and fruit tea",
       "path": "food-and-drink/drinks/hot-drinks/herbal-and-fruit-tea",
-      "scope": "open",
-      "built": false,
+      "scope": "covered",
+      "built": true,
       "realm": "food-and-drink",
       "field": "drinks",
       "family": "hot-drinks",
@@ -25115,11 +25117,11 @@
     },
     {
       "id": "hot-chocolate-and-malt-drinks",
-      "cid": null,
+      "cid": "hot-chocolate-and-malt-drinks",
       "label": "Hot chocolate and malt drinks",
       "path": "food-and-drink/drinks/hot-drinks/hot-chocolate-and-malt-drinks",
-      "scope": "open",
-      "built": false,
+      "scope": "covered",
+      "built": true,
       "realm": "food-and-drink",
       "field": "drinks",
       "family": "hot-drinks",
@@ -25169,11 +25171,11 @@
     },
     {
       "id": "hot-sauce",
-      "cid": null,
+      "cid": "hot-sauce",
       "label": "Hot sauce",
       "path": "food-and-drink/groceries/spreads-and-condiments/hot-sauce",
-      "scope": "open",
-      "built": false,
+      "scope": "covered",
+      "built": true,
       "realm": "food-and-drink",
       "field": "groceries",
       "family": "spreads-and-condiments",
@@ -25490,11 +25492,11 @@
     },
     {
       "id": "iced-tea-and-coffee",
-      "cid": null,
+      "cid": "iced-tea-and-coffee",
       "label": "Iced tea and coffee",
       "path": "food-and-drink/drinks/cold-drinks/iced-tea-and-coffee",
-      "scope": "open",
-      "built": false,
+      "scope": "covered",
+      "built": true,
       "realm": "food-and-drink",
       "field": "drinks",
       "family": "cold-drinks",
@@ -25919,11 +25921,11 @@
     },
     {
       "id": "instant-coffee",
-      "cid": null,
+      "cid": "instant-coffee",
       "label": "Instant coffee",
       "path": "food-and-drink/drinks/hot-drinks/instant-coffee",
-      "scope": "open",
-      "built": false,
+      "scope": "covered",
+      "built": true,
       "realm": "food-and-drink",
       "field": "drinks",
       "family": "hot-drinks",
@@ -26992,11 +26994,11 @@
     },
     {
       "id": "kombucha-and-fermented-drinks",
-      "cid": null,
+      "cid": "kombucha-and-fermented-drinks",
       "label": "Kombucha and fermented drinks",
       "path": "food-and-drink/drinks/cold-drinks/kombucha-and-fermented-drinks",
-      "scope": "open",
-      "built": false,
+      "scope": "covered",
+      "built": true,
       "realm": "food-and-drink",
       "field": "drinks",
       "family": "cold-drinks",
@@ -29423,11 +29425,11 @@
     },
     {
       "id": "meat-and-poultry",
-      "cid": null,
+      "cid": "meat-and-poultry",
       "label": "Meat and poultry",
       "path": "food-and-drink/groceries/meat-fish-and-protein/meat-and-poultry",
-      "scope": "open",
-      "built": false,
+      "scope": "covered",
+      "built": true,
       "realm": "food-and-drink",
       "field": "groceries",
       "family": "meat-fish-and-protein",
@@ -31115,11 +31117,11 @@
     },
     {
       "id": "mustard",
-      "cid": null,
+      "cid": "mustard",
       "label": "Mustard",
       "path": "food-and-drink/groceries/spreads-and-condiments/mustard",
-      "scope": "open",
-      "built": false,
+      "scope": "covered",
+      "built": true,
       "realm": "food-and-drink",
       "field": "groceries",
       "family": "spreads-and-condiments",
@@ -32071,11 +32073,11 @@
     },
     {
       "id": "noodles",
-      "cid": null,
+      "cid": "noodles",
       "label": "Noodles",
       "path": "food-and-drink/groceries/store-cupboard/noodles",
-      "scope": "open",
-      "built": false,
+      "scope": "covered",
+      "built": true,
       "realm": "food-and-drink",
       "field": "groceries",
       "family": "store-cupboard",
@@ -32700,11 +32702,11 @@
     },
     {
       "id": "olives-and-antipasti",
-      "cid": null,
+      "cid": "olives-and-antipasti",
       "label": "Olives and antipasti",
       "path": "food-and-drink/groceries/jars-cans-and-sauces/olives-and-antipasti",
-      "scope": "open",
-      "built": false,
+      "scope": "covered",
+      "built": true,
       "realm": "food-and-drink",
       "field": "groceries",
       "family": "jars-cans-and-sauces",
@@ -35960,19 +35962,19 @@
       "type": "Products",
       "mode": "buy",
       "coverage": {
-        "applicable": [
+        "applicable": [],
+        "notApplicable": [],
+        "blocked": [
           {
             "registerId": "openfda-recalls",
             "criterion": "health",
-            "reason": "FDA enforcement records cover animal food products.",
+            "reason": "openFDA food enforcement lacks FDA's pet-food recalls: recalls by Hill's Pet Nutrition (2019), Midwestern Pet Foods (2020-21) and Diamond Pet Foods (2012) return no records (checked 2026-11-08). This endpoint cannot support any absence statement for pet food; FDA's recall list on fda.gov can.",
             "basis": {
               "kind": "selector",
               "id": "pet-food-products"
             }
           }
         ],
-        "notApplicable": [],
-        "blocked": [],
         "unmapped": [
           "ace-national-guide",
           "blab-directory",
@@ -36374,19 +36376,19 @@
       "type": "Products",
       "mode": "buy",
       "coverage": {
-        "applicable": [
+        "applicable": [],
+        "notApplicable": [],
+        "blocked": [
           {
             "registerId": "openfda-recalls",
             "criterion": "health",
-            "reason": "FDA enforcement records cover animal food products.",
+            "reason": "openFDA food enforcement lacks FDA's pet-food recalls: recalls by Hill's Pet Nutrition (2019), Midwestern Pet Foods (2020-21) and Diamond Pet Foods (2012) return no records (checked 2026-11-08). This endpoint cannot support any absence statement for pet food; FDA's recall list on fda.gov can.",
             "basis": {
               "kind": "selector",
               "id": "pet-food-products"
             }
           }
         ],
-        "notApplicable": [],
-        "blocked": [],
         "unmapped": [
           "ace-national-guide",
           "blab-directory",
@@ -36945,11 +36947,11 @@
     },
     {
       "id": "plant-based-cheese",
-      "cid": null,
+      "cid": "plant-based-cheese",
       "label": "Plant-based cheese",
       "path": "food-and-drink/groceries/dairy-and-alternatives/plant-based-cheese",
-      "scope": "open",
-      "built": false,
+      "scope": "covered",
+      "built": true,
       "realm": "food-and-drink",
       "field": "groceries",
       "family": "dairy-and-alternatives",
@@ -37341,11 +37343,11 @@
     },
     {
       "id": "popcorn-and-savoury-snacks",
-      "cid": null,
+      "cid": "popcorn-and-savoury-snacks",
       "label": "Popcorn and savoury snacks",
       "path": "food-and-drink/groceries/snacks-and-confectionery/popcorn-and-savoury-snacks",
-      "scope": "open",
-      "built": false,
+      "scope": "covered",
+      "built": true,
       "realm": "food-and-drink",
       "field": "groceries",
       "family": "snacks-and-confectionery",
@@ -39530,19 +39532,19 @@
       "type": "Products",
       "mode": "buy",
       "coverage": {
-        "applicable": [
+        "applicable": [],
+        "notApplicable": [],
+        "blocked": [
           {
             "registerId": "openfda-recalls",
             "criterion": "health",
-            "reason": "FDA enforcement records cover animal food products.",
+            "reason": "openFDA food enforcement lacks FDA's pet-food recalls: recalls by Hill's Pet Nutrition (2019), Midwestern Pet Foods (2020-21) and Diamond Pet Foods (2012) return no records (checked 2026-11-08). This endpoint cannot support any absence statement for pet food; FDA's recall list on fda.gov can.",
             "basis": {
               "kind": "selector",
               "id": "pet-food-products"
             }
           }
         ],
-        "notApplicable": [],
-        "blocked": [],
         "unmapped": [
           "ace-national-guide",
           "blab-directory",
@@ -41564,11 +41566,11 @@
     },
     {
       "id": "salt",
-      "cid": null,
+      "cid": "salt",
       "label": "Salt",
       "path": "food-and-drink/groceries/store-cupboard/salt",
-      "scope": "open",
-      "built": false,
+      "scope": "covered",
+      "built": true,
       "realm": "food-and-drink",
       "field": "groceries",
       "family": "store-cupboard",
@@ -45252,11 +45254,11 @@
     },
     {
       "id": "smoothies",
-      "cid": null,
+      "cid": "smoothies",
       "label": "Smoothies",
       "path": "food-and-drink/drinks/cold-drinks/smoothies",
-      "scope": "open",
-      "built": false,
+      "scope": "covered",
+      "built": true,
       "realm": "food-and-drink",
       "field": "drinks",
       "family": "cold-drinks",
@@ -46570,11 +46572,11 @@
     },
     {
       "id": "squash-and-cordial",
-      "cid": null,
+      "cid": "squash-and-cordial",
       "label": "Squash and cordial",
       "path": "food-and-drink/drinks/cold-drinks/squash-and-cordial",
-      "scope": "open",
-      "built": false,
+      "scope": "covered",
+      "built": true,
       "realm": "food-and-drink",
       "field": "drinks",
       "family": "cold-drinks",
@@ -46776,11 +46778,11 @@
     },
     {
       "id": "stock-and-bouillon",
-      "cid": null,
+      "cid": "stock-and-bouillon",
       "label": "Stock and bouillon",
       "path": "food-and-drink/groceries/store-cupboard/stock-and-bouillon",
-      "scope": "open",
-      "built": false,
+      "scope": "covered",
+      "built": true,
       "realm": "food-and-drink",
       "field": "groceries",
       "family": "store-cupboard",
@@ -47135,11 +47137,11 @@
     },
     {
       "id": "sugar-and-sweeteners",
-      "cid": null,
+      "cid": "sugar-and-sweeteners",
       "label": "Sugar and sweeteners",
       "path": "food-and-drink/groceries/store-cupboard/sugar-and-sweeteners",
-      "scope": "open",
-      "built": false,
+      "scope": "covered",
+      "built": true,
       "realm": "food-and-drink",
       "field": "groceries",
       "family": "store-cupboard",
@@ -47510,11 +47512,11 @@
     },
     {
       "id": "sweets-and-candy",
-      "cid": null,
+      "cid": "sweets-and-candy",
       "label": "Sweets and candy",
       "path": "food-and-drink/groceries/snacks-and-confectionery/sweets-and-candy",
-      "scope": "open",
-      "built": false,
+      "scope": "covered",
+      "built": true,
       "realm": "food-and-drink",
       "field": "groceries",
       "family": "snacks-and-confectionery",
@@ -47671,11 +47673,11 @@
     },
     {
       "id": "syrups-and-toppings",
-      "cid": null,
+      "cid": "syrups-and-toppings",
       "label": "Syrups and toppings",
       "path": "food-and-drink/groceries/spreads-and-condiments/syrups-and-toppings",
-      "scope": "open",
-      "built": false,
+      "scope": "covered",
+      "built": true,
       "realm": "food-and-drink",
       "field": "groceries",
       "family": "spreads-and-condiments",
@@ -48451,11 +48453,11 @@
     },
     {
       "id": "tempeh-and-seitan",
-      "cid": null,
+      "cid": "tempeh-and-seitan",
       "label": "Tempeh and seitan",
       "path": "food-and-drink/groceries/meat-fish-and-protein/tempeh-and-seitan",
-      "scope": "open",
-      "built": false,
+      "scope": "covered",
+      "built": true,
       "realm": "food-and-drink",
       "field": "groceries",
       "family": "meat-fish-and-protein",
@@ -51311,11 +51313,11 @@
     },
     {
       "id": "vinegar",
-      "cid": null,
+      "cid": "vinegar",
       "label": "Vinegar",
       "path": "food-and-drink/groceries/store-cupboard/vinegar",
-      "scope": "open",
-      "built": false,
+      "scope": "covered",
+      "built": true,
       "realm": "food-and-drink",
       "field": "groceries",
       "family": "store-cupboard",

@@ -26,11 +26,11 @@ Then check sugar and serving size. FDA's serving-size page says serving sizes ar
 
 For young people, the default should be no. CDC's school-nutrition page says the American Academy of Pediatrics states that caffeine and other stimulants in energy drinks have no place in children's and adolescents' diets ([CDC energy drinks](https://www.cdc.gov/school-nutrition/energy-drinks/index.html)). NIH's NCCIH also flags particular concern for children, teenagers, and young adults ([NCCIH energy drinks](https://www.nccih.nih.gov/health/energy-drinks)).
 
-## Set the energy-drink floor
+## What to check first
 
 Energy drinks should be occasional adult stimulant tools, not a sleep-replacement plan. The floor is a visible dose, a clear time-of-day boundary, and a willingness to skip the can when the context is wrong.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | caffeine is visible in milligrams for the whole container | serving math should not hide the stimulant dose |
 | other caffeine is counted | coffee, tea, cola, pre-workout, and supplements stack |

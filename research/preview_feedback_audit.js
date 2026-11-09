@@ -42,6 +42,7 @@ const EXPECTED_DOCS = [
 ];
 const ROUTE_PAGES = [
   'index.html',
+  'about/index.html',
   'app/index.html',
   'standard/index.html',
   'passport/index.html',

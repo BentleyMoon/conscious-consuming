@@ -45,11 +45,11 @@ If eggs are relevant in your household, treat allergen labeling as core informat
 - **Jar size is part of the ethics.** EPA's waste hierarchy prioritizes reducing and reusing before recycling, so a jar you finish cleanly can beat a bigger "value" tub that spoils in the fridge ([EPA recycling basics](https://www.epa.gov/recycle/recycling-basics-and-benefits)).
 - **Condiment stacking counts.** Mayo often appears with salty bread, pickles, cheese, deli slices, crisps, or sauces; sodium can add up across the meal.
 
-## Set the mayo floor
+## What to check first
 
 Mayo is mostly oil doing texture work. The floor is not "healthy mayonnaise"; it is a jar whose oil, egg or vegan route, serving, and fridge turnover are all visible.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | first oil is acceptable for the job | oil type is the product's backbone |
 | egg or vegan route is intentional | animal welfare, allergens, taste, and texture differ |

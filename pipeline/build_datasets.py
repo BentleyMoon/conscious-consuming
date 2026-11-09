@@ -52,7 +52,7 @@ LABELS = {'plant-based-milk': 'Plant-based milk', 'milk': 'Milk', 'plant-based-y
           'flour-baking': 'Flour & baking',
           'canned-fish': 'Canned tuna & fish', 'fish-seafood': 'Fish & seafood',
           'frozen-pizza': 'Frozen pizza', 'ready-meals': 'Ready meals', 'dried-fruit': 'Dried fruit',
-          'spices-seasoning': 'Spices & seasonings'}
+          'spices-seasoning': 'Spices & seasonings', 'plant-based-cheese': 'Plant-based cheese'}
 ATTR = 'Data © Open Food Facts contributors (ODbL)'
 FOOD_PRESETS = {
     "Balanced": {"w": {"environment": 3, "processing": 3, "nutrition_grade": 3, "protein": 3, "low_sugar": 3, "ethics": 2}, "x": []},
@@ -310,7 +310,87 @@ FOOD_PRIMARY_AXIS = {
     "energy-drinks": "low_sugar",
     "ketchup": "low_sugar",
     "chocolate-spread": "low_sugar",
+    # 2026-10-23: chosen for each decision added from the search service by the share of scored
+    # products holding the measure and how far it varies across them. Nutri-Score is the default
+    # and is left in place where it held for most products and varied.
+    "plant-based-cheese": "protein",
+    "cream-and-creamers": "processing",
+    "bakery-and-pastries": "low_sugar",
+    "frozen-fruit": "environment",
+    "canned-fruit": "low_sugar",
+    "meat-and-poultry": "ethics",
+    # Nearly all tempeh and seitan is high in protein; organic labels are what separate them.
+    "tempeh-and-seitan": "ethics",
+    "cooking-oil": "environment",
+    # Nutri-Score does not apply to vinegar or salt.
+    "vinegar": "processing",
+    "salt": "processing",
+    "stock-and-bouillon": "processing",
+    "sugar-and-sweeteners": "ethics",
+    "hot-sauce": "low_sugar",
+    "syrups-and-toppings": "processing",
+    "chilled-pizza-and-dough": "processing",
+    "chocolate-bars": "ethics",
+    "sweets-and-candy": "low_sugar",
+    "frozen-desserts-and-lollies": "low_sugar",
+    "coffee-pods-and-capsules": "ethics",
+    "instant-coffee": "ethics",
+    "herbal-and-fruit-tea": "ethics",
+    "hot-chocolate-and-malt-drinks": "low_sugar",
+    "squash-and-cordial": "low_sugar",
+    "iced-tea-and-coffee": "low_sugar",
+    "kombucha-and-fermented-drinks": "environment",
 }
+# The measures a food is chosen on. Until 2026-10-28 every food carried the same six, so coffee was
+# ranked on protein and sugar, its presets offered "Most protein" and "Nut-free family", and a coffee
+# could enter the list on its protein and sugar alone. Protein is now scored only where people choose
+# a food partly for it, and sugar is left out where it cannot vary or does not bear on the choice.
+# Nutri-Score is left out where Open Food Facts has it for fewer than a quarter of a category's
+# products (salt, vinegar, instant coffee, hot chocolate and spices, where it rarely applies). Environment, processing and
+# the labels stay everywhere.
+FOOD_PROTEIN_MATTERS = {
+    'milk', 'plant-based-milk', 'yogurt', 'plant-based-yogurt', 'cheese', 'plant-based-cheese', 'eggs',
+    'breakfast-cereal', 'granola', 'oats', 'bread', 'flatbreads-and-tortillas', 'flour-baking', 'crackers',
+    'pasta', 'noodles', 'rice', 'legumes', 'tofu', 'tempeh-and-seitan', 'plant-based-meat',
+    'meat-and-poultry', 'deli-and-cured-meat', 'fish-seafood', 'canned-fish', 'nuts', 'nut-butter',
+    'hummus', 'cereal-bars', 'ready-meals', 'frozen-pizza', 'chilled-pizza-and-dough', 'soups',
+    'fresh-soup-and-salad-pots',
+}
+FOOD_SUGAR_DOES_NOT_APPLY = {
+    'salt', 'vinegar', 'olive-oil', 'cooking-oil', 'spices-seasoning', 'eggs', 'meat-and-poultry',
+    'deli-and-cured-meat', 'fish-seafood', 'canned-fish', 'coffee', 'tea', 'herbal-and-fruit-tea', 'rice',
+    'pasta', 'noodles', 'legumes', 'flour-baking', 'tofu', 'tempeh-and-seitan', 'butter', 'cheese',
+    'plant-based-cheese', 'cream-and-creamers', 'olives-and-antipasti', 'stock-and-bouillon',
+    'sugar-and-sweeteners', 'honey', 'syrups-and-toppings',
+}
+FOOD_NUT_PRESET_SHARE = 0.03   # "Nut-free family" only where at least 3% of products declare nuts
+
+
+def food_skip(cid, admitted_raw, split_certifications):
+    skip = set()
+    if cid not in FOOD_PROTEIN_MATTERS:
+        skip.add('protein')
+    if cid in FOOD_SUGAR_DOES_NOT_APPLY:
+        skip.add('low_sugar')
+    first = scoring.score_category(admitted_raw, split_certifications=split_certifications, skip=frozenset(skip))
+    graded = sum(1 for p in first if p['scores'].get('nutrition_grade') is not None)
+    if first and graded * 4 < len(first):
+        skip.add('nutrition_grade')
+    return frozenset(skip)
+
+
+def food_presets_for(split_certifications, skip, products):
+    presets = food_presets(split_certifications)
+    nutty = sum(1 for p in products if any(a in ('nuts', 'peanut', 'peanuts') for a in (p.get('allergens') or [])))
+    if 'protein' in skip:
+        presets.pop('Most protein', None)
+    if nutty < FOOD_NUT_PRESET_SHARE * max(1, len(products)):
+        presets.pop('Nut-free family', None)
+    for preset in presets.values():
+        preset['w'] = {k: v for k, v in preset.get('w', {}).items() if k not in skip}
+    return presets
+
+
 FOOD_TRADEOFF_LABEL = {
     "environment": "lowest-impact",
     "ethics": "best sourced",
@@ -3472,15 +3552,18 @@ for fn in sorted(os.listdir(RAW)):
     raw = [json.loads(l) for l in open(os.path.join(RAW, fn), encoding='utf-8') if l.strip()]
     split_certifications = cid in CERTIFICATION_SPLIT_CATEGORIES
     admitted_raw = [product for product in raw if scoring.product_belongs_to_category(product, cid)]
-    products = scoring.score_category(admitted_raw, split_certifications=split_certifications)
+    skip = food_skip(cid, admitted_raw, split_certifications)
+    products = scoring.score_category(admitted_raw, split_certifications=split_certifications, skip=skip)
     label = LABELS.get(cid, cid.replace('-', ' ').capitalize())
     primary_axis = FOOD_PRIMARY_AXIS.get(cid, "nutrition_grade")
+    if primary_axis in skip:
+        primary_axis = 'processing'
     ds = {'meta': {'id': cid, 'label': label, 'type': 'Products', 'primaryAxis': primary_axis,
                    'source': 'Open Food Facts',
                    'license': 'ODbL 1.0', 'attribution': ATTR, 'allergens': True,
                    'productBase': 'https://world.openfoodfacts.org/product/',
-                   'presets': food_presets(split_certifications), 'n': len(products)},
-          'criteria': list(scoring.CERTIFICATION_CRITERIA if split_certifications else scoring.CRITERIA),
+                   'presets': food_presets_for(split_certifications, skip, products), 'n': len(products)},
+          'criteria': [c for c in (scoring.CERTIFICATION_CRITERIA if split_certifications else scoring.CRITERIA) if c['key'] not in skip],
           'products': products}
     if split_certifications:
         ds['key2theme'] = dict(S8_CERTIFICATION_THEMES)
@@ -3502,7 +3585,7 @@ for fn in sorted(os.listdir(RAW)):
                     'asof': '2026'
                 }
             ds['criteria'].append({'key': 'economical', 'label': 'Economical', 'source': 'Open Prices', 'tier': 'measured'})
-            ds['meta']['presets']['Most affordable'] = {'w': {'economical': 5, 'nutrition_grade': 2, 'environment': 2, 'processing': 1, 'protein': 1, 'low_sugar': 1}, 'x': []}
+            ds['meta']['presets']['Most affordable'] = {'w': {k: v for k, v in {'economical': 5, 'nutrition_grade': 2, 'environment': 2, 'processing': 1, 'protein': 1, 'low_sugar': 1}.items() if k not in skip}, 'x': []}
             ds['meta']['tradeoff'] = ['economical', primary_axis]
             ds['meta']['tradeoffLabels'] = ['cheapest', FOOD_TRADEOFF_LABEL.get(primary_axis, 'best overall')]
             ds['meta']['priced'] = len(priced)

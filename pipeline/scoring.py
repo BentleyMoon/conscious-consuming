@@ -163,18 +163,22 @@ ASOF = '2026'
 CATEGORY_MEMBERSHIP = {
     'spices-seasoning': {
         'tags': {'en:spices', 'en:seasonings', 'en:herbs-and-spices'},
+        # 2026-10-28, refetched from the search service: crisps, dips, tea bags, oils, salt (its own
+        # decision) and flavoured sugar also carry the spices tag there.
+        'rejectTags': {'en:snacks', 'en:crisps', 'en:dips', 'en:teas', 'en:herbal-teas', 'en:vegetable-oils',
+                       'en:fats', 'en:salts', 'en:sugars', 'en:sweeteners', 'en:beverages'},
         'name': re.compile(
             r'\b(?:spices?|seasonings?|assaisonn\w*|herbs?|herbes?|salt|sel|salz|sale|sal|'
             r'pepper|poivre|pfeffer|pimienta|garlic|ail|ajo|knoblauch|paprika|curry|cumin|'
             r'coriand\w*|oregano|origan|thyme|thym|rosemary|romarin|basil\w*|parsley|persil|'
             r'cinnamon|cannelle|canela|zimt|turmeric|curcuma|ginger|gingembre|nutmeg|muscade|'
-            r'cloves?|girofle|vanilla|vanille|chilli?|piment|cayenne|saffron|safran|tarragon|'
+            r'cloves?|girofle|vanilla|vanille|chilli?|chill?ies|chiles?|thymian|piment|cayenne|saffron|safran|tarragon|'
             r'estragon|anise?|anis|cardamom\w*|fenugreek|fennel|fenouil|dill|aneth|herbamare)\b'
         ),
         'reject': re.compile(
             r'\b(?:houmous|hummus|pesto|mayonnaise|ketchup|mustard|moutard\w*|vinaigre|'
             r'vinegar|passata|tomat\w*|coulis|pizza|pasta(?:saus|sauce)|bouillon|levure|'
-            r'yeast|sauce|soja|soy|chickpeas?|chips?)\b|\bpois\s+chiches\b|'
+            r'yeast|sauce|soja|soy|chickpeas?|chips?|crisps?|pringles|guacamole)\b|\bpois\s+chiches\b|'
             r'\bzero\s+sel\b|\bsel\s+ajout\w*\b'
         ),
     },
@@ -219,6 +223,66 @@ CATEGORY_MEMBERSHIP = {
             r'\b(?:peanuts?|arachid\w*|amendoim|erdnuss\w*)\b'
         ),
     },
+    # 2026-10-23, the decisions added from the search service. Each rule drops products whose
+    # other Open Food Facts tags say they belong to a different aisle, as the samples showed:
+    # milk, cheese, juice and smoked salmon tagged as frozen fruit; ham slices and ready meals
+    # among fresh meat; instant noodle pots among plain noodles; filled wraps among flatbreads.
+    'frozen-fruit': {
+        'strictPlacement': False,
+        'rejectTags': {'en:dairies', 'en:cheeses', 'en:milks', 'en:creams', 'en:fishes', 'en:seafood',
+                       'en:meats', 'en:juices-and-nectars', 'en:ice-creams'},
+    },
+    'meat-and-poultry': {
+        'strictPlacement': False,
+        'rejectTags': {'en:prepared-meats', 'fr:charcuteries-cuites', 'en:hams', 'en:poultry-hams', 'en:bacon',
+                       'en:cooked-chicken-breast-slices', 'en:dried-meats', 'en:sausages', 'en:meals',
+                       'en:meals-with-meat', 'en:poultry-meals', 'en:sandwiches', 'en:salads',
+                       'en:soups', 'en:broths', 'en:sauces', 'en:pizzas-pies-and-quiches'},
+    },
+    'noodles': {
+        'strictPlacement': False,
+        # Italian egg pasta carries the egg-noodles tag; pasta has its own decision.
+        'reject': re.compile(r'\b(?:tagliatell\w*|fettuccin\w*|pappardell\w*|spaghetti|sobaos?)\b'),
+        'rejectTags': {'en:instant-noodles', 'en:instant-noodle-soups', 'en:dried-meals', 'en:meals',
+                       'en:soups', 'en:dehydrated-soups', 'en:pasta-dishes', 'en:microwave-meals',
+                       'en:tagliatelle', 'en:egg-tagliatelle', 'en:spaghetti'},
+    },
+    'flatbreads-and-tortillas': {
+        'strictPlacement': False,
+        'rejectTags': {'en:sandwiches', 'en:meals', 'en:pizzas-pies-and-quiches', 'en:snacks'},
+    },
+    # Black and green teas carry the herbal-teas tag on many records; tea has its own decision.
+    'herbal-and-fruit-tea': {
+        'strictPlacement': False,
+        'reject': re.compile(r'\b(?:earl\s+grey|yellow\s+label|the\s+(?:noir|vert)|black\s+tea|green\s+tea|'
+                             r'schwarzer\s+tee|gruner\s+tee|te\s+(?:negro|verde))\b'),
+        'rejectTags': {'en:black-teas', 'en:green-teas', 'en:flavored-black-teas', 'en:teas-with-bergamot'},
+    },
+    'coffee-pods-and-capsules': {
+        'strictPlacement': False,
+        'reject': re.compile(r'\b(?:soluble|lyophilis\w*|instant\w*|loslich\w*)\b'),
+        'rejectTags': {'en:instant-coffees', 'en:instant-beverages'},
+    },
+    # Date syrup and Dutch apple syrup are sweeteners for food, not drinks to dilute.
+    'squash-and-cordial': {
+        'strictPlacement': False,
+        'reject': re.compile(r'\b(?:dattes?|dates?|dattel\w*|appelstroop|silan|melasse|molasses)\b'),
+        'rejectTags': {'en:date-syrups', 'en:thick-syrups', 'en:molasses', 'en:sweet-spreads'},
+    },
+    'sugar-and-sweeteners': {
+        'strictPlacement': False,
+        'rejectTags': {'en:cocoa-and-its-products', 'en:cocoa-powders', 'en:dairies', 'en:thickeners',
+                       'en:biscuits-and-cakes'},
+    },
+    'syrups-and-toppings': {
+        'strictPlacement': False,
+        'rejectTags': {'en:bars', 'en:energy-bars'},
+    },
+    # Dark chocolate has its own decision.
+    'chocolate-bars': {
+        'strictPlacement': False,
+        'rejectTags': {'en:dark-chocolates'},
+    },
 }
 
 
@@ -234,11 +298,13 @@ def product_belongs_to_category(product, category):
     if not contract:
         return True
     name = _category_text(product.get('product_name'))
-    if contract['reject'].search(name):
+    if contract.get('reject') and contract['reject'].search(name):
+        return False
+    tags = {_category_text(tag) for tag in (product.get('categories_tags') or [])}
+    if tags.intersection(contract.get('rejectTags', ())):
         return False
     if contract.get('strictPlacement') is False:
         return True
-    tags = {_category_text(tag) for tag in (product.get('categories_tags') or [])}
     return bool(tags.intersection(contract['tags']) or contract['name'].search(name))
 
 
@@ -313,8 +379,12 @@ def _low_sugar_score(g):
     return None if g is None else max(0, min(100, round(100 - g * 4)))
 
 
-def score_category(raw, split_certifications=False):
-    """raw: list of OFF product dicts → list of scored product records."""
+def score_category(raw, split_certifications=False, skip=frozenset()):
+    """raw: list of OFF product dicts → list of scored product records.
+
+    skip names measures that do not apply to this category (build_datasets.food_skip): they are
+    left unscored, carry no provenance, and do not count toward the two facts a product needs to
+    be admitted, so a coffee cannot enter the list on its protein and sugar alone."""
     out = []
     for p in raw:
         name = (p.get('product_name') or '').strip()
@@ -339,6 +409,9 @@ def score_category(raw, split_certifications=False):
             scores.update(certification_scores(labels))
         else:
             scores['ethics'] = min(100, n_eth * 50) if labels else None
+        for key in skip:
+            if key in scores:
+                scores[key] = None
         # The three split certification facts all come from one OFF labels field.
         # Count that field once for roster admission so splitting it cannot pad a
         # category with label-only records that the collapsed scorer rejected.
@@ -390,7 +463,7 @@ def score_category(raw, split_certifications=False):
         rec = {'code': p.get('code'), 'name': name[:60],
                'brand': brand,
                'description': entry_description(name, brand),
-               'scores': scores, 'allergens': allergens, 'allergensDeclared': declared,
+               'scores': {k: v for k, v in scores.items() if k not in skip}, 'allergens': allergens, 'allergensDeclared': declared,
                'allergenEvidence': evidence,
                'provenance': prov,
                'links': [{'label': 'Open Food Facts', 'url': source}],

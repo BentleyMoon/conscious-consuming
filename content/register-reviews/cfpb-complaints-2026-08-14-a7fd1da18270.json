@@ -4,16 +4,22 @@
   "registerId": "cfpb-complaints",
   "snapshotId": "2026-08-14-a7fd1da18270",
   "evidence": "pipeline/registers/evidence/cfpb-complaints-2026-08-14-a7fd1da18270.evidence.json",
-  "evidenceSha256": "14ff1d34bf7abe6ac311913706704e543fd8b50f0e4e98fa69edcd4b2d9e6b9c",
+  "evidenceSha256": "c057953057df4065b787a90a853db1342b2fbef8dee1d257d779e6545441a3fa",
   "status": "approved",
-  "reviewedBy": "Phase 7 source review",
-  "reviewedOn": "2026-08-14",
+  "reviewedBy": "Phase 7 source review, with one entry added on 2026-10-24 after the reviewer labels were renamed",
+  "reviewedOn": "2026-10-24",
   "samples": [
     {
       "entryId": "credit-cards/american-express-gold",
       "mappingChecked": true,
       "sourceChecked": true,
       "note": "Exact issuer bucket, 8,664 complaints, 165,968 category total, product, window, and raw aggregation pointer agree."
+    },
+    {
+      "entryId": "credit-cards/bank-of-america-cash-rewards-secured",
+      "mappingChecked": true,
+      "sourceChecked": true,
+      "note": "Exact issuer bucket, 7,523 complaints, 165,968 category total, product, window, and raw aggregation pointer agree."
     },
     {
       "entryId": "credit-cards/capital-one-quicksilver",
@@ -28,10 +34,10 @@
       "note": "The issuer-level bucket is correctly reused; CFPB does not separate these Capital One card products."
     },
     {
-      "entryId": "credit-cards/bank-of-america-cash-rewards-secured",
+      "entryId": "credit-cards/citi-double-cash",
       "mappingChecked": true,
       "sourceChecked": true,
-      "note": "Exact issuer bucket, 7,523 complaints, 165,968 category total, product, window, and raw aggregation pointer agree."
+      "note": "Maps to the exact company bucket CITIBANK, N.A. in credit-card complaints: 15,305 of the 165,968 category total. Product, window and raw aggregation pointer agree."
     },
     {
       "entryId": "credit-cards/discover-it-cash-back",
@@ -56,12 +62,6 @@
       "mappingChecked": true,
       "sourceChecked": true,
       "note": "The issuer-level bucket is correctly reused; CFPB does not separate Navy Federal card products."
-    },
-    {
-      "entryId": "credit-cards/retail-store-card",
-      "mappingChecked": true,
-      "sourceChecked": true,
-      "note": "Exact issuer bucket, 11,871 complaints, 165,968 category total, product, window, and raw aggregation pointer agree."
     },
     {
       "entryId": "credit-cards/wells-fargo-active-cash",

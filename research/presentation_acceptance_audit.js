@@ -135,10 +135,9 @@ function entrySliceFailures(value) {
     for (const phrase of fixture.expected.mustNotClaim) if (text.includes(phrase)) failures.push(`${fixture.id}: forbidden claim rendered: ${phrase}`);
     for (const pattern of BANNED) if (pattern.test(text)) failures.push(`${fixture.id}: rendered copy contains a banned voice pattern`);
   }
-  const app = fs.readFileSync(path.join(ROOT, 'app', 'app.js'), 'utf8');
-  if (!app.includes('CC.presentation.entryFrame')) failures.push('entry slice: live app does not call the shared entry renderer');
-  if (!app.includes('missing:sourced')) failures.push('entry slice: live facts do not preserve missing-source state');
-  if (!app.includes("res.querySelector('#entry-save-choice')")) failures.push('entry slice: Save this choice is not connected to device-local saved choices');
+  // 2026-10-28: every product renders through the one product page (renderDetail in app/app.js). Three
+  // products used to render through this frame because their test fixtures named them, so they read
+  // differently from every other product. The frame is still checked here against its fixtures.
   return failures;
 }
 

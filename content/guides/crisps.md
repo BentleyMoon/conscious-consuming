@@ -44,11 +44,11 @@ Then scan the ingredient list. A plain crisp can be potatoes, oil, and salt. A f
 - **Bigger bags are not always worse.** EPA prioritizes source reduction before recycling, so one bag you share and finish can beat many tiny bags if portioning is not a problem ([EPA recycling basics](https://www.epa.gov/recycle/recycling-basics-and-benefits)).
 - **Oil choice matters mainly through saturated fat, palm sourcing, and taste.** The most values-aligned oil is still being used in a snack.
 
-## Set the crisp floor
+## What to check first
 
 A clear choice is a bag you like, a portion you choose, sodium you have checked, and packaging that fits the habit it creates.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | the portion is decided before the bag is open | serving-size math fails once the bag becomes the bowl |
 | sodium is checked per real portion | salty snacks are one of the clearest places %DV helps |

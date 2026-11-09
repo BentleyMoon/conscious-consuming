@@ -87,7 +87,7 @@ The best plant milk for coffee may not be the best one for cereal, smoothies, ba
 
 This job-first approach keeps the guide grounded. A low-protein milk can be a perfectly good coffee ingredient and a weak nutritional substitute. A higher-protein milk can be a better staple and still taste wrong in tea. The label does not know your use case.
 
-## Set the substitution floor
+## What to check first
 
 Plant milk is easiest to choose when you decide whether it is a beverage, an ingredient, or a dairy replacement. A carton can be excellent for coffee and weak as a nutrition substitute. That is not failure; it is a job mismatch.
 

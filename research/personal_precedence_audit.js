@@ -71,10 +71,11 @@ function appChecks() {
     'function decisionPersonalFoldHTML(pool)',
     'function decisionPopulatePersonalFold(contract,pool,values)',
     'Filtered by your rules:',
-    'function decisionPrecedenceHTML(pool,result)',
-    'Advanced: Close-call priorities',
-    'Rules decide eligibility. Your choices decide order.',
-    'data-decision-leaning',
+    // 2026-10-29: close-call priorities retired from the app (Bentley: "figure that out"). The eight
+    // values now set where every decision starts, and the page says when they changed the lead.
+    'function decisionFreshState()',
+    "decisionValueKeys('out')",
+    'function decisionValuesMovedHTML(cid,pool,lead)',
     'function personalLineSelection()',
     'function applyPersonalLineSelection(selection)',
     'p.lines=personalLineSelection()',
@@ -101,9 +102,10 @@ function appChecks() {
   expect(boot.includes('return start?loadCategory(start):Promise.resolve();'), 'app/app.js: Home and You must boot without a product dataset');
 
   const renderYou = app.slice(app.indexOf('function renderYou()'), app.indexOf('function renderSaved()', app.indexOf('function renderYou()')));
-  expect(renderYou.indexOf('My rules') < renderYou.indexOf('Advanced: Close-call priorities'), 'app/app.js: You page must lead with rules before Advanced');
+  expect(renderYou.indexOf('id="you-values"') >= 0 && renderYou.indexOf('id="you-values"') < renderYou.indexOf('My rules'), 'app/app.js: You page must lead with the values every ranking starts from, then the rules');
+  expect(!renderYou.includes('Close-call priorities'), 'app/app.js: close-call priorities were retired from the You page on 2026-10-29');
   expect(renderYou.includes('Older compatible files still upload safely.'), 'app/app.js: file backward compatibility must be explained');
-  expect(index.includes('aria-label="Advanced: close-call priorities"'), 'app/index.html: values utility must point to Advanced');
+  expect(index.includes('href="#values" id="navvalues"'), 'app/index.html: the values utility must open the values the reader set');
   expect(index.includes('You: my rules and data'), 'app/index.html: You utility must name rules, not a value identity');
 
   for (const cue of [
@@ -132,4 +134,4 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log('personal_precedence_audit PASS — banking partitions 5 baseline + 16 personal + 4 choice-eligible; rules travel; close-call priorities break ties last');
+console.log('personal_precedence_audit PASS — banking partitions 5 baseline + 16 personal + 4 choice-eligible; rules travel; the values a reader sets decide where each decision starts');

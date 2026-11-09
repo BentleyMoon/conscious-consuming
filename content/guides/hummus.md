@@ -38,11 +38,11 @@ Hummus can be a simple mix of chickpeas, tahini, lemon, garlic, oil, and salt, o
 4. **Check sesame clearly.** Tahini is sesame, and sesame is a major allergen in U.S. labeling.
 5. **Choose the tub size by use.** A larger tub is economical only if it becomes meals, not mold.
 
-## Set the hummus floor
+## What to check first
 
 Hummus works best when it stays recognizably chickpea-based food, not a salty dip with a plant-based halo. The floor is a tub whose ingredients, sodium, sesame, carrier, and use-up plan are all clear.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | chickpeas or legumes do the main work | the useful part should not be buried under oil, starch, or flavor system |
 | sesame/tahini is clearly labeled | sesame is a major allergen in U.S. packaged-food labeling |

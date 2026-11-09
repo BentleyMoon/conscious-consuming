@@ -18,7 +18,7 @@ Coffee is grown through supply chains exposed to price volatility, climate press
 
 ## The data, at a glance
 
-The fair-trade certification spread in the live coffee data, from Open Food Facts labels:
+The fair-trade certification spread in the coffee data, from Open Food Facts labels. A coffee scores 0 when no fair-trade label was found on its Open Food Facts listing, and 100 when one was:
 
 {{chart:coffee:fair_trade}}
 
@@ -30,11 +30,11 @@ Then check freshness. A roast date is more useful than a distant best-before dat
 
 Finally, remember the body side of the cup. FDA's caffeine explainer says it has cited 400 mg caffeine per day as an amount not generally associated with negative effects for most adults, while sensitivity varies ([FDA caffeine](https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much)). Decaf, half-caf, and smaller cups are values choices too if sleep, anxiety, pregnancy, medication, or blood pressure makes caffeine less simple for you.
 
-## Set the coffee floor
+## What to check first
 
 Coffee should solve a real routine, not become a supply-chain costume. The floor is a coffee you will finish while it tastes alive, with enough sourcing, caffeine, and packaging visibility to make the daily habit legible.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | at least one credible sourcing signal | certification, named co-op, farm, importer, or transparent roaster policy beats mood language |
 | roast date or freshness plan is visible | stale ethical coffee is still waste |
@@ -74,7 +74,7 @@ This order keeps the choice grounded. You do not need the most expensive coffee;
 - **Named cooperative or farm** improves traceability even without a certification.
 - **Organic certification** can matter for production standards; USDA organic labels have defined categories and certifier review ([USDA organic labeling](https://www.ams.usda.gov/rules-regulations/organic/labeling)).
 - **A roast date** is a practical quality signal that marketing copy cannot replace.
-- **Less pod waste** can matter a lot for daily drinkers. EPA's reducing-and-reusing guidance favors avoiding packaging waste before recycling it ([EPA reducing and reusing](https://www.epa.gov/recycle/reducing-and-reusing-basics)).
+- **Less pod waste** can matter a lot for daily drinkers. EPA's reducing-and-reusing guidance favors avoiding packaging waste before recycling it ([EPA waste management hierarchy](https://www.epa.gov/smm/sustainable-materials-management-non-hazardous-materials-and-waste-management-hierarchy)).
 
 ## Choose the coffee system
 

@@ -468,7 +468,8 @@ function checkPublicHome() {
   ]) {
     expectMatch('index.html', re, `public-home promise: ${label}`);
   }
-  expectMatch('index.html', /See other apps|Try live apps|Three tools, one engine/i, 'public-home reference: app catalogue');
+  // 2026-10-26: the redrawn front page lists the apps under "What reads your values".
+  expectMatch('index.html', /What reads your values|See other apps|Try live apps|Three tools, one engine/i, 'public-home reference: app catalogue');
   for (const phrase of ['Conscious Consuming']) {
     expectIncludes('index.html', phrase, `public-home reference: ${phrase}`);
   }
@@ -482,9 +483,10 @@ function checkAppShell(app) {
   for (const route of ['#home', '#map', '#guides', '#scan', '#you']) {
     expectIncludes('app/index.html', route, `primary navigation route ${route}`);
   }
+  // 2026-10-28: the footer says "No brand pays to be ranked." once, in place of "weighted to your values,
+  // not ours" and "no brand pays us", and drops "the first working instance".
   for (const phrase of [
-    'weighted to your values, not ours',
-    'no brand pays us',
+    'No brand pays to be ranked.',
     'Open Food Facts',
     'Read the full method'
   ]) {
@@ -788,7 +790,10 @@ function checkPlainWordsBatch(app) {
     if (!review.includes(phrase)) failures.push(`${rel}: missing S2 gate language (${phrase})`);
   }
 
-  for (const required of ['The baseline', 'My rules', 'Tasks', 'Download your file', 'Advanced: Close-call priorities', 'What matters here']) {
+  // 2026-10-29: "Advanced: Close-call priorities" retired from the app at Bentley's word ("figure that
+  // out"); the eight values now set where every decision starts, under "Your values". The shell and the
+  // Kosplora shelf below keep their own wording until their owners move them.
+  for (const required of ['The baseline', 'My rules', 'Tasks', 'Download your file', 'Your values', 'What matters here']) {
     if (!app.includes(required)) failures.push(`app/app.js: signed S2 wording missing (${required})`);
   }
   for (const retired of ['The shared floor', 'Practical dials', 'Your lines', 'Set a line', 'Export my passport', 'Import a passport', 'Your leanings', 'Download the leanings card']) {
@@ -807,7 +812,8 @@ function checkPlainWordsBatch(app) {
     ['app/decision.js', decision, ['The baseline and your rules', 'with these choices']],
     ['app/shell.js', shell, ['The baseline is on', 'My rules', 'Advanced: Close-call priorities', 'What matters here']],
     // 2026-10-23: "Advanced" opens its own section on the You page instead of the top of it.
-    ['app/index.html', appHTML, ['href="#you/advanced" id="navvalues"', 'Advanced: close-call priorities']],
+    // 2026-10-29: the top bar reads the reader's values again, as the ambient lens first did.
+    ['app/index.html', appHTML, ['href="#values" id="navvalues"', 'aria-label="Your values"']],
     ['kosplora/shelf/index.html', kosplora, ['Close-call priorities stay optional', 'The baseline and my rules']],
     ['passport/index.html', filePage, ['Your file is small, nameless, and yours to keep', 'technical format is called an Open Values Passport']]
   ]) {

@@ -82,6 +82,21 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
     const host = url.hostname.replace(/^www\./, '');
+    // SEARCH ENGINE OWNERSHIP AND CHANGE NOTICES (2026-10-31). The Google file is the one the Search
+    // Console account futurisminstitute@gmail.com already proves the family's other domains with; Google
+    // re-checks it, so it must stay. The IndexNow key lets the websites repo's scripts/indexnow.mjs tell
+    // Bing and the other IndexNow engines about this site's sitemap after a release. Both answer here
+    // rather than from dist/, where the page audits would read them as pages.
+    if (url.pathname === '/google1ce67f6be0692c0f.html') {
+      return new Response('google-site-verification: google1ce67f6be0692c0f.html', {
+        headers: { 'Content-Type': 'text/html; charset=utf-8' },
+      });
+    }
+    if (url.pathname === '/5566cf4e6831de8aea884286a314d2b7.txt') {
+      return new Response('5566cf4e6831de8aea884286a314d2b7', {
+        headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+      });
+    }
     if (url.pathname === '/mcp' || url.pathname === '/mcp/') {
       const loadJson = async (path) => {
         try {
@@ -133,6 +148,12 @@ export default {
     // (outside review, 2026-10-12). Send it on to where the schema is published.
     if (url.pathname.startsWith('/standard/schema/')) {
       return Response.redirect('https://valuescommons.org' + url.pathname.slice('/standard'.length) + url.search, 301);
+    }
+    // A schema id that a newer, backward-compatible version replaced: every file the old schema accepted, the
+    // new one accepts, so the old address sends a validator on to it (position 0.1 to 0.2, 2026-10-26).
+    const SUPERSEDED_SCHEMAS = { '/schema/position-v0.1.schema.json': '/schema/position-v0.2.schema.json' };
+    if (SUPERSEDED_SCHEMAS[url.pathname]) {
+      return Response.redirect(url.origin + SUPERSEDED_SCHEMAS[url.pathname] + url.search, 301);
     }
     if (url.pathname.startsWith('/schema/')) {
       const response = await env.ASSETS.fetch(new Request(url.origin + url.pathname));

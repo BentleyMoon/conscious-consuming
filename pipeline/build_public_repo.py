@@ -35,6 +35,7 @@ PUBLIC_DIRS = [
     'kosplora',     # instance #2, the proof the engine generalizes
     'instances',    # the instance press and instance #3
     'standard',     # the Open Values Standard surface
+    'about',        # how it works, what it promises, and how to check (the old front page, from 2026-10-26)
     'passport', 'weave', 'assembly', 'workshop', 'slate', 'tour', 'contribute', 'awards', 'funders',
     'research',     # 75 audit scripts: the trust-as-architecture claim, in executable form
     'pipeline',     # how the site is built, so a fork can rebuild it

@@ -80,8 +80,9 @@
       "required": ["maxBytes", "currentBytes", "withinBudget", "measurement", "actionWhenExceeded"],
       "properties": {
         "maxBytes": {
-          "description": "The largest this file may be, in bytes.",
-          "const": 6000000
+          "description": "The largest this file may be, in bytes, as set by the program that builds it. Until 2026-10-23 the schema required 6,000,000.",
+          "type": "integer",
+          "minimum": 1
         },
         "currentBytes": {
           "description": "This file's size in bytes.",

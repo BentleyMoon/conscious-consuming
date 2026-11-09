@@ -36,11 +36,11 @@ Frozen vegetables are not a compromise you should apologize for. They are washed
 4. **Use clear storage logic.** Close bags tightly, label leftovers, and keep the oldest bag in front.
 5. **Treat freezer space as a budget.** A crowded freezer hides food until it is no longer appealing.
 
-## Set the frozen-vegetable floor
+## What to check first
 
 The floor is wonderfully boring: vegetables you will actually cook, in a form you can find, close, portion, and finish. Frozen vegetables are a values win only when they become meals instead of icy intentions.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | plain vegetables or simple blends come first | they stay flexible across meals and leave seasoning under your control |
 | seasoned bags get a sodium and saturated-fat check | sauce can turn vegetables into prepared food |

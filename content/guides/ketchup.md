@@ -37,11 +37,11 @@ Ketchup is a condiment, which means the serving is small and the marketing drama
 4. **Choose the package for your pace.** A giant bottle is economical only if it is finished before quality and interest fade.
 5. **Decide whether organic matters here.** Organic tomatoes can be a values choice, but they do not automatically change sugar, sodium, or serving size.
 
-## Set the ketchup floor
+## What to check first
 
 Ketchup works best when it stays a condiment. The floor is a bottle people like, with sugar and sodium visible, in a size the household will actually finish.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | tomatoes lead and sweeteners are named | "no high-fructose corn syrup" is not the same as low sugar |
 | sodium is read with the meal in mind | fries, burgers, nuggets, pickles, and sauces can stack quickly |

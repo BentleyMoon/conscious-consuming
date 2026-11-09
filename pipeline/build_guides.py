@@ -57,6 +57,34 @@ def _xesc(s):
     return str(s).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
 
 
+def spread_svg(d, crit, rows):
+    """When the top of a list ties (eight coffees all at 100 for fair trade), eight equal bars say
+    nothing. Show how the whole category spreads across the score range instead."""
+    label = crit.get('label', crit.get('key', ''))
+    catlabel = (d.get('meta') or {}).get('label', '')
+    bands = [('80 to 100', 80, 101), ('60 to 79', 60, 80), ('40 to 59', 40, 60), ('20 to 39', 20, 40), ('0 to 19', 0, 20)]
+    counts = [(name, sum(1 for _, v in rows if lo <= v < hi)) for name, lo, hi in bands]
+    most = max(c for _, c in counts) or 1
+    W, BAR, GAP, LW, TOP = 560, 22, 10, 190, 34
+    H = TOP + len(counts) * (BAR + GAP) + 38
+    out = [f'<svg class="gchart" viewBox="0 0 {W} {H}" role="img" '
+           f'aria-label="{_xesc(label)} across {_xesc(catlabel.lower())}, {len(rows)} rated, from the published data" '
+           f'xmlns="http://www.w3.org/2000/svg">',
+           f'<title>{_xesc(label)} across {_xesc(catlabel.lower())}, {len(rows)} rated, scored 0 to 100</title>',
+           f'<text x="0" y="16" class="gc-t">{_xesc(label)} across {_xesc(catlabel.lower())} · {len(rows)} rated</text>']
+    for idx, (name, c) in enumerate(counts):
+        y = TOP + idx * (BAR + GAP)
+        w = max(2, int((W - LW - 52) * c / most)) if c else 2
+        out.append(f'<text x="{LW - 8}" y="{y + BAR - 7}" text-anchor="end" class="gc-n">scored {name}</text>')
+        out.append(f'<rect x="{LW}" y="{y}" width="{w}" height="{BAR}" rx="4" class="gc-bar"/>')
+        out.append(f'<text x="{LW + w + 6}" y="{y + BAR - 7}" class="gc-v">{c}</text>')
+    out.append(f'<text x="0" y="{H - 20}" class="gc-src">drawn from the {_xesc(catlabel.lower())} data · '
+               f'{len(rows)} entries carry this fact</text>')
+    out.append(f'<text x="0" y="{H - 6}" class="gc-src">your own weighting may rank them differently</text>')
+    out.append('</svg>')
+    return ''.join(out)
+
+
 def chart_svg(cid, key, n=8):
     d = _chart_cat(cid)
     if not d:
@@ -70,6 +98,8 @@ def chart_svg(cid, key, n=8):
         return ''
     carrying = len(rows)
     rows.sort(key=lambda r: -r[1])
+    if rows[0][1] == rows[min(n, len(rows)) - 1][1]:
+        return spread_svg(d, crit, rows)
     rows = rows[:n]
     label = crit.get('label', key)
     catlabel = (d.get('meta') or {}).get('label', cid)
@@ -169,7 +199,7 @@ def parse_front(md):
         if end != -1:
             for ln in md[3:end].strip().split('\n'):
                 if ':' in ln:
-                    k, v = ln.split(':', 1); meta[k.strip()] = v.strip()
+                    k, v = ln.split(':', 1); v = v.strip(); meta[k.strip()] = v[1:-1] if len(v) > 1 and v[0] == v[-1] and v[0] in ('"', "'") else v  # YAML quotes are not part of the title
             md = md[end + 4:].lstrip('\n')
     return meta, md
 
@@ -373,7 +403,9 @@ def page_shell(title, desc, canon, body, ver, json_ld=None, image=None):
 
 def guide_page(g, ver, related):
     cat = f'<div class="gcat">{attr(g["category"])}</div>' if g.get('category') else ''
-    disc = f'<p class="gdisc">{attr(g["disclosure"])}</p>' if g.get('disclosure') else ''
+    # The disclosure used to open every guide, above its title, in three sentences ending "not by who
+    # pays". It is one plain line at the end now, where a review publication puts it.
+    disc = '<p class="gdisc gdisc-end">No brand pays to appear in this guide.</p>' if g.get('disclosure') else ''
     html = g['html'].replace('href="#', 'href="../#')  # in-guide SPA links open the app
     cta = ('<a class="featured" href="../#guide/' + g['slug'] + '">'
            '<span class="flabel">Interactive</span><div class="ft">Open this guide in the app</div>'
@@ -386,8 +418,8 @@ def guide_page(g, ver, related):
             '</div><p class="gs">' + attr(r['summary']) + '</p></a>' for r in related)
         rel = '<div class="gsec">Read next</div>' + cards
     body = ('<a class="back" href="./">← all guides</a>'
-            '<div class="guidehead">' + cat + disc + '</div>'
-            '<article class="guide-body">' + html + '</article>'
+            '<div class="guidehead">' + cat + '</div>'
+            '<article class="guide-body">' + html + '</article>' + disc +
             '<div class="gd-cta">' + cta + '</div>' + rel)
     url = SITE_BASE + '/g/' + g['slug']
     image = SITE_BASE + '/g/' + g['slug'] + '.png'

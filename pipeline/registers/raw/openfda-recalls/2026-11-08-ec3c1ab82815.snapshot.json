@@ -1,0 +1,43 @@
+{
+  "format": "open-values-register-snapshot",
+  "version": "1.0.0",
+  "snapshotId": "2026-11-08-ec3c1ab82815",
+  "registerId": "openfda-recalls",
+  "access": "api",
+  "capturedAt": "2026-11-08T23:51:47Z",
+  "request": {
+    "method": "GET",
+    "url": "https://api.fda.gov/food/enforcement.json",
+    "query": {
+      "limit": [
+        "1000"
+      ],
+      "search": [
+        "product_description:(dog cat pet) AND product_description:(food treat treats kibble diet)"
+      ]
+    },
+    "scope": "openFDA food enforcement, pet food subset (product description names dog, cat or pet and food, treat, kibble or diet), all report dates, one request; serves dog-food and cat-food",
+    "headers": {
+      "Accept": "application/json, application/*+json;q=0.9, */*;q=0.1",
+      "User-Agent": "consciousconsuming-register-capture"
+    },
+    "secretHeaderNames": []
+  },
+  "response": {
+    "status": 200,
+    "finalUrl": "https://api.fda.gov/food/enforcement.json?limit=1000&search=product_description%3A%28dog+cat+pet%29+AND+product_description%3A%28food+treat+treats+kibble+diet%29",
+    "mediaType": "application/json",
+    "bytes": 25502,
+    "sha256": "4fe2bb6cde9214a4be08c52ca2631b37980d16850d9895944dfefb519d34084a",
+    "payload": "2026-11-08-ec3c1ab82815.payload.json",
+    "fetchMode": "network"
+  },
+  "license": {
+    "url": "https://open.fda.gov/license/",
+    "note": "openFDA data is public domain, CC0 1.0 Universal (open.fda.gov/license, checked 2026-11-08); openFDA says results are unvalidated and not for medical decisions"
+  },
+  "parser": {
+    "id": "openfda-enforcement-parser",
+    "version": "0.1.0"
+  }
+}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('cc.theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Open Values Position v0.1 - Open Values Standard</title>
+<title>Open Values Position v0.2 - Open Values Standard</title>
 <meta name="description" content="A position a person could be talked out of: where they stand, how firmly, the strongest case against it in its holder's own terms, and what would change their mind.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#1d7a5a">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://valuescommons.org/standard/spec/open-values-position/">
 <meta property="og:site_name" content="Open Values Standard">
-<meta property="og:title" content="Open Values Position v0.1 - Open Values Standard">
+<meta property="og:title" content="Open Values Position v0.2 - Open Values Standard">
 <meta property="og:description" content="A position a person could be talked out of: where they stand, how firmly, the strongest case against it in its holder's own terms, and what would change their mind.">
 <meta property="og:image" content="https://valuescommons.org/og-ovs.png">
 <meta property="og:image:width" content="1200">
@@ -265,6 +265,8 @@
       <a href="../../engine/index.html">Engine</a>
       <a href="../../data/index.html">Data</a>
       <a href="../../conformance/index.html">Conformance</a>
+      <a href="../../build/index.html">Build with it</a>
+      <a href="../../changes/index.html">Changes</a>
       <a href="../../ns/index.html">Namespace</a>
       <a href="https://valuescommons.org/schema/index.json">Schemas</a>
       <a class="home" href="https://valuescommons.org/">Values Commons &rarr;</a>
@@ -274,12 +276,12 @@
 <main id="main" class="kit-main" tabindex="-1">
   <div class="wrap">
     <p class="crumbs"><a href="../index.html">Spec</a> / <code>open-values-position</code></p>
-    <h1>Open Values Position v0.1</h1>
+    <h1>Open Values Position v0.2</h1>
     <p class="lede">One person's position on a question: where they stand, how sure they are, the strongest case against it in its holders' own words, and what would change their mind. The Socratic Hearth page makes it in the browser and the person keeps it; the Work Party can read it.</p>
     <ul class="facts">
       <li><b>Files people or tools write</b></li>
       <li>Status: <b>draft</b></li>
-      <li>Version: <b>0.1</b></li>
+      <li>Version: <b>0.2</b></li>
       <li>Format name in the file: <code>open-values-position</code></li>
     </ul>
     <p>Draft. It may still change before it is called stable. A file someone writes by hand or with a tool, and keeps.</p>
@@ -290,7 +292,7 @@
       <thead><tr><th scope="col">Field</th><th scope="col">What it means</th><th scope="col">Type</th></tr></thead>
       <tbody>
 <tr><td><code>format</code> <span class="req">required</span></td><td>Always &quot;open-values-position&quot;. Tells a reader that this file is one person's position on a question.</td><td class="t">always &quot;open-values-position&quot;</td></tr>
-<tr><td><code>version</code> <span class="req">required</span></td><td>The version of the position format this file follows, 0.1.</td><td class="t">string</td></tr>
+<tr><td><code>version</code> <span class="req">required</span></td><td>The version of the position format this file follows: 0.2, or 0.1 for files written before 26 Oct 2026. A reader of 0.2 also reads 0.1 files, which lack only optional fields.</td><td class="t">string</td></tr>
 <tr><td><code>recorded</code> <span class="req">required</span></td><td>The date the browser saved the file, YYYY-MM-DD.</td><td class="t">string</td></tr>
 <tr><td><code>question</code></td><td>The question the position answers, as the person wrote it.</td><td class="t">string</td></tr>
 <tr><td><code>position</code> <span class="req">required</span></td><td>Where the person stands, in one or two sentences: the claim, not the argument for it.</td><td class="t">string</td></tr>
@@ -306,13 +308,48 @@
 <tr><td><code>answering</code></td><td>Present only on a card written in answer to one that arrived by link: the question, position and recorded date of the card it answers.</td><td class="t">object</td></tr>
 <tr><td><code>their_case_for_you</code></td><td>On an answering card: whether the other card's version of this writer's side was fair to them. Present only when answered.</td><td class="t">one of &quot;fair&quot;, &quot;not fair&quot;</td></tr>
 <tr><td><code>how_you_would_put_it</code></td><td>On an answering card: how this writer would put their own side, when the other card's version misses it. Present only when filled in.</td><td class="t">string</td></tr>
+<tr><td><code>reasons</code></td><td>What the writer knew about the question, listed before choosing a side, each sorted for, against or unsure. Present only when filled in. Added in 0.2.</td><td class="t">list of object</td></tr>
       </tbody>
     </table></div>
     <p>A reader MUST ignore fields it does not know, so a file can carry more than this list and still be read. A writer MUST NOT change what a listed field means.</p>
-    
-    
+    <h2>A file that passes</h2>
+    <p class="why">A 0.2 position may list the reasons its writer knew, each marked for, against or unsure.</p>
+    <pre class="ex"><code>{
+  &quot;format&quot;: &quot;open-values-position&quot;,
+  &quot;version&quot;: &quot;0.2&quot;,
+  &quot;recorded&quot;: &quot;2026-10-26&quot;,
+  &quot;question&quot;: &quot;Should the town library open on Sundays?&quot;,
+  &quot;position&quot;: &quot;Yes, for four hours in the afternoon.&quot;,
+  &quot;confidence&quot;: 0.7,
+  &quot;reasons&quot;: [
+    {
+      &quot;text&quot;: &quot;Students have nowhere quiet to work on weekends.&quot;,
+      &quot;side&quot;: &quot;for&quot;
+    },
+    {
+      &quot;text&quot;: &quot;Sunday staffing costs time and a half.&quot;,
+      &quot;side&quot;: &quot;against&quot;
+    }
+  ]
+}</code></pre>
+    <h2>A file that must be rejected</h2>
+    <p class="why">A reason's side must be for, against or unsure.</p>
+    <pre class="ex"><code>{
+  &quot;format&quot;: &quot;open-values-position&quot;,
+  &quot;version&quot;: &quot;0.2&quot;,
+  &quot;recorded&quot;: &quot;2026-10-26&quot;,
+  &quot;question&quot;: &quot;Should the town library open on Sundays?&quot;,
+  &quot;position&quot;: &quot;Yes, for four hours in the afternoon.&quot;,
+  &quot;confidence&quot;: 0.7,
+  &quot;reasons&quot;: [
+    {
+      &quot;text&quot;: &quot;It depends on the budget.&quot;,
+      &quot;side&quot;: &quot;maybe&quot;
+    }
+  ]
+}</code></pre>
     <h2>The schema</h2>
-    <p>Its address is <a href="/schema/position-v0.1.schema.json"><code>https://openvaluesstandard.org/schema/position-v0.1.schema.json</code></a>. Validators can fetch it there; the file is also in the repository at <code>app/data/standard/schemas/position.schema.json</code>.</p>
+    <p>Its address is <a href="/schema/position-v0.2.schema.json"><code>https://openvaluesstandard.org/schema/position-v0.2.schema.json</code></a>. Validators can fetch it there; the file is also in the repository at <code>app/data/standard/schemas/position.schema.json</code>.</p>
     <p class="why">The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as described in <a href="https://www.rfc-editor.org/rfc/rfc2119">RFC 2119</a> and <a href="https://www.rfc-editor.org/rfc/rfc8174">RFC 8174</a> when, and only when, they appear in capitals.</p>
     <p class="yours"><b>Whether this format fits your app is your call.</b> The spec says what a file MUST hold. Which formats you read and write, and what your app does with them, is yours to decide.</p>
   </div>

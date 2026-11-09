@@ -469,6 +469,64 @@ function validatePassport(value, label = 'passport') {
   return errors;
 }
 
+// A position from the Socratic Hearth (written in the websites repository). 0.2 (2026-10-26) adds optional
+// fields for an answering card and the writer's sorted reasons; a 0.1 file stays valid.
+function validatePosition(value, label = 'position') {
+  const errors = [];
+  if (!isObject(value)) return [`${label}: must be an object`];
+  push(errors, value.format === 'open-values-position', `${label}: wrong format`);
+  push(errors, /^0\.[12](?:\.0)?(?:[-+].*)?$/.test(String(value.version || '')), `${label}: version must be 0.1 or 0.2`);
+  push(errors, typeof value.recorded === 'string' && value.recorded.length > 0, `${label}.recorded: missing date`);
+  push(errors, typeof value.position === 'string' && value.position.trim().length > 0, `${label}.position: missing`);
+  if (value.their_case_for_you !== undefined) push(errors, ['fair', 'not fair'].includes(value.their_case_for_you), `${label}.their_case_for_you: must be fair or not fair`);
+  if (value.reasons !== undefined) {
+    if (!Array.isArray(value.reasons)) errors.push(`${label}.reasons: must be an array`);
+    else value.reasons.forEach((r, i) => {
+      push(errors, isObject(r) && typeof r.text === 'string', `${label}.reasons[${i}].text: missing`);
+      push(errors, isObject(r) && ['for', 'against', 'unsure'].includes(r.side), `${label}.reasons[${i}].side: must be for, against or unsure`);
+    });
+  }
+  return errors;
+}
+
+// A learner's saved work from a Kosplora activity (registered 2026-10-26). The rules follow validateWork in the
+// websites repository's kosplora-work-file.mjs, apart from its 128 KiB size limit, which applies to the file's bytes.
+function validateLearningWork(value, label = 'learning-work') {
+  const errors = [];
+  if (!isObject(value)) return [`${label}: must be an object`];
+  const exact = (obj, keys, where) => {
+    for (const k of Object.keys(obj)) push(errors, keys.includes(k), `${where}.${k}: unknown field`);
+    for (const k of keys) push(errors, k in obj, `${where}.${k}: missing`);
+  };
+  exact(value, ['format', 'version', 'activity', 'activityVersion', 'data'], label);
+  push(errors, value.format === 'open-values-learning-work', `${label}: wrong format`);
+  push(errors, value.version === '0.1', `${label}.version: must be "0.1"`);
+  push(errors, value.activityVersion === 1, `${label}.activityVersion: must be 1`);
+  const note = (v) => typeof v === 'string' && v.length <= 4000;
+  const pulse = (v) => Array.isArray(v) && v.length === 8 && v.every((b) => typeof b === 'boolean');
+  const d = value.data;
+  if (!isObject(d)) { errors.push(`${label}.data: must be an object`); return errors; }
+  if (value.activity === 'place-rhythm') {
+    exact(d, ['name', 'setting', 'gathering', 'reason', 'next', 'tempo', 'low', 'high'], `${label}.data`);
+    push(errors, typeof d.name === 'string' && d.name.length <= 100, `${label}.data.name: text up to 100 characters`);
+    push(errors, ['river', 'coast', 'woodland'].includes(d.setting), `${label}.data.setting: river, coast or woodland`);
+    for (const k of ['gathering', 'reason', 'next']) push(errors, note(d[k]), `${label}.data.${k}: text up to 4,000 characters`);
+    push(errors, Number.isInteger(d.tempo) && d.tempo >= 48 && d.tempo <= 144, `${label}.data.tempo: whole number from 48 to 144`);
+    for (const k of ['low', 'high']) push(errors, pulse(d[k]), `${label}.data.${k}: eight true or false steps`);
+  } else if (value.activity === 'message-practice') {
+    exact(d, ['format', 'caseId', 'caseVersion', 'choice', 'reasoning', 'next', 'opened', 'hintViewed', 'explanationViewed'], `${label}.data`);
+    push(errors, d.format === 'kosplora-message-practice/1', `${label}.data.format: must be "kosplora-message-practice/1"`);
+    push(errors, d.caseId === 'repair-session' && d.caseVersion === 1, `${label}.data: unsupported case`);
+    push(errors, ['', 'send', 'verify', 'dismiss', 'unsure'].includes(d.choice), `${label}.data.choice: unknown choice`);
+    for (const k of ['reasoning', 'next']) push(errors, note(d[k]), `${label}.data.${k}: text up to 4,000 characters`);
+    push(errors, Array.isArray(d.opened) && new Set(d.opened).size === d.opened.length && d.opened.every((x) => ['sender', 'notice', 'organizer'].includes(x)), `${label}.data.opened: sender, notice or organizer, each once`);
+    for (const k of ['hintViewed', 'explanationViewed']) push(errors, typeof d[k] === 'boolean', `${label}.data.${k}: true or false`);
+  } else {
+    errors.push(`${label}.activity: must be place-rhythm or message-practice`);
+  }
+  return errors;
+}
+
 function validateOntology(value, label = 'ontology') {
   const errors = [];
   if (!isObject(value)) return [`${label}: must be an object`];
@@ -1284,7 +1342,7 @@ function validateAskIndex(value, label = 'ask-index') {
   if (!isObject(value.budget)) {
     errors.push(`${label}.budget: missing object`);
   } else {
-    push(errors, value.budget.maxBytes === 6000000, `${label}.budget.maxBytes: must be 6000000`);
+    push(errors, Number.isInteger(value.budget.maxBytes) && value.budget.maxBytes > 0, `${label}.budget.maxBytes: must be a positive integer`);
     push(errors, Number.isInteger(value.budget.currentBytes) && value.budget.currentBytes > 0, `${label}.budget.currentBytes: must be positive integer`);
     push(errors, typeof value.budget.withinBudget === 'boolean', `${label}.budget.withinBudget: must be boolean`);
     push(errors, value.budget.withinBudget === (value.budget.currentBytes <= value.budget.maxBytes), `${label}.budget.withinBudget: mismatch`);
@@ -4075,6 +4133,8 @@ const validators = {
   'open-values-lens': validateLens,
   'open-values-category-dataset': validateLens,
   'open-values-passport': validatePassport,
+  'open-values-position': validatePosition,
+  'open-values-learning-work': validateLearningWork,
   'open-values-ontology': validateOntology,
   'open-values-category-index': validateCategoryIndex,
   'open-values-lines': validateLines,

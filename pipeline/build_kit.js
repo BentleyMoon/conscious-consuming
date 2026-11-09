@@ -99,6 +99,8 @@ function nav(depth) {
       <a href="${up}engine/index.html">Engine</a>
       <a href="${up}data/index.html">Data</a>
       <a href="${up}conformance/index.html">Conformance</a>
+      <a href="${up}build/index.html">Build with it</a>
+      <a href="${up}changes/index.html">Changes</a>
       <a href="${up}ns/index.html">Namespace</a>
       <a href="${SCHEMA_INDEX}">Schemas</a>
       <a class="home" href="https://valuescommons.org/">Values Commons &rarr;</a>
@@ -474,6 +476,196 @@ ${critRows}
   }));
 }
 
+// Build with it (2026-10-23). Short programs in standard/build/examples, run here against this repository's
+// files, so the output on the page is what they printed. The JavaScript and Python versions of each example
+// must print the same lines, and the Python scoring rules must agree with the engine on every option in every
+// comparison; either difference stops the build.
+{
+  const os = require('os');
+  const cp = require('child_process');
+  const EXDIR = 'standard/build/examples';
+  const exFiles = fs.readdirSync(path.join(ROOT, EXDIR)).filter((f) => !f.startsWith('.')).sort();
+  const source = (f) => fs.readFileSync(path.join(ROOT, EXDIR, f), 'utf8').replace(/\r\n/g, '\n').trimEnd();
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ovs-build-'));
+  for (const f of exFiles) fs.copyFileSync(path.join(ROOT, EXDIR, f), path.join(tmp, f));
+  fs.copyFileSync(path.join(ROOT, 'app/data/banking.json'), path.join(tmp, 'banking.json'));
+  fs.writeFileSync(path.join(tmp, 'open-values-engine.mjs'), engineModule);
+  const PY = (process.platform === 'win32' ? [['py', ['-3']], ['python', []], ['python3', []]] : [['python3', []], ['python', []]])
+    .find(([cmd, pre]) => cp.spawnSync(cmd, [...pre, '--version'], { encoding: 'utf8' }).status === 0);
+  if (!PY) { console.error('build_kit: the Build with it page runs its Python examples, and no Python 3 was found'); process.exit(1); }
+  const runIn = (cmd, args) => {
+    const r = cp.spawnSync(cmd, args, { cwd: tmp, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+    if (r.status !== 0) { console.error(`build_kit: ${[cmd, ...args].join(' ').slice(0, 200)} failed\n${r.stdout}${r.stderr}`); process.exit(1); }
+    return r.stdout.replace(/\r\n/g, '\n').trimEnd();
+  };
+  const node = (...a) => runIn(process.execPath, a);
+  const py = (...a) => runIn(PY[0], [...PY[1], ...a]);
+  const same = (what, a, b) => {
+    if (a !== b) { console.error(`build_kit: the JavaScript and Python ${what} examples print different lines\n--- JavaScript\n${a}\n--- Python\n${b}`); process.exit(1); }
+    return a;
+  };
+  const readOut = same('read', node('read-values.mjs', 'my-values.json'), py('read_values.py', 'my-values.json'));
+  const scoreOut = same('score', node('score.mjs', 'banking.json', 'my-values.json'), py('score.py', 'banking.json', 'my-values.json'));
+  const groupOut = node('group.mjs', 'my-values.json', 'friend-values.json');
+  const groupFile = fs.readFileSync(path.join(tmp, 'group-values.json'), 'utf8').replace(/\r\n/g, '\n').trimEnd();
+
+  // The Python rules against the engine, on every option in every comparison, under three sets of weights.
+  const idx = json('app/data/index.json');
+  const cats = Array.isArray(idx.categories) ? idx.categories : Object.values(idx.categories || {});
+  const cases = [], jsLines = [];
+  for (const c of cats) {
+    const rel = 'app/data/' + (c.file || `${c.id}.json`);
+    if (!fs.existsSync(path.join(ROOT, rel))) continue;
+    const d = json(rel);
+    for (let t = 0; t < 3; t++) {
+      const weights = {};
+      (d.criteria || []).forEach((cr, i) => { weights[cr.key] = (i * 7 + t * 3) % 6; });
+      cases.push({ file: path.join(ROOT, rel), weights });
+      for (const p of d.products || d.resources || []) {
+        const s = engine.score(p, { criteria: d.criteria, weights });
+        jsLines.push(s ? `${s.score} ${Math.round(s.coverage * 1000)}` : 'none');
+      }
+    }
+  }
+  fs.writeFileSync(path.join(tmp, 'cases.json'), JSON.stringify(cases));
+  const pyLines = py('-c', `import json, math
+from score import score
+for case in json.load(open("cases.json", encoding="utf-8")):
+    d = json.load(open(case["file"], encoding="utf-8"))
+    for p in d.get("products") or d.get("resources") or []:
+        s = score(p, d["criteria"], case["weights"])
+        print(f"{s['score']} {math.floor(s['coverage'] * 1000 + 0.5)}" if s else "none")`).split('\n');
+  const differ = jsLines.filter((l, i) => l !== pyLines[i]).length + Math.abs(jsLines.length - pyLines.length);
+  if (differ) { console.error(`build_kit: score.py disagrees with the engine on ${differ} of ${jsLines.length} scorings`); process.exit(1); }
+  const scored = jsLines.filter((l) => l !== 'none').length;
+  fs.rmSync(tmp, { recursive: true, force: true });
+
+  const fmt = (n) => n.toLocaleString('en-US');
+  const dl = (f, label) => `<a href="examples/${esc(f)}"><code>${esc(label || f)}</code></a>`;
+  const out = (s) => `<p class="why">What it printed when this page was built:</p>\n${code(s)}`;
+  pages.set('standard/build/index.html', page({
+    depth: 1, title: 'Build with it - Open Values Standard', canonicalPath: 'build/',
+    description: 'Short programs in JavaScript and Python that read a values file, rank a real comparison by it and add up a group\'s values, each run when the page was built, with what it printed.',
+    body: `    <h1>Build with it</h1>
+    <p class="lede">Short programs that read and use Open Values files. Each one was run when this page was built, against the files on this site, and what it printed is shown under it.</p>
+    <ul class="facts">
+      <li>JavaScript: <b>Node 18 or later</b></li>
+      <li>Python: <b>3</b>, standard library only</li>
+      <li>Nothing to install</li>
+    </ul>
+    <h2>The files</h2>
+    <p>Put these in one folder: ${exFiles.map((f) => dl(f)).join(', ')}, the engine ${`<a href="../engine/open-values-engine.mjs"><code>open-values-engine.mjs</code></a>`}, and one comparison, <a href="../../app/data/banking.json"><code>banking.json</code></a>. Every comparison is listed on <a href="../data/index.html">the data page</a>.</p>
+    <h2>Read a values file</h2>
+    <p>A values file says how much each of ten shared values matters to one person, from 0 to 5, and carries no name. Its fields are on <a href="../spec/open-values-passport/index.html">its spec page</a>. A reader checks the format and the version, then reads the weights.</p>
+${code(source('read-values.mjs'))}
+    <p>The same in Python:</p>
+${code(source('read_values.py'))}
+    ${out(readOut)}
+    <h2>Rank a comparison by it</h2>
+    <p>A values file speaks in the ten shared values, and each comparison has its own criteria. You write which criterion each value stands for. A value the comparison has no criterion for is reported, and never turned into a score.</p>
+${code(source('score.mjs'))}
+    ${out(scoreOut)}
+    <p>The same in Python, with the engine's rules written out instead of imported. It leaves out hard rules such as allergens, which the engine also applies.</p>
+${code(source('score.py'))}
+    <p>The build runs both on the same files and stops if they print different lines. It also checks the Python rules against the engine on every option in every comparison under three sets of weights: <b>${fmt(jsLines.length)}</b> scorings when this page was built, ${fmt(scored)} of them scored and ${fmt(jsLines.length - scored)} with too few facts, and all of them the same.</p>
+    <h2>Add up a group's values</h2>
+    <p>Several values files add up to one group file. The engine keeps how far apart people are on each value instead of hiding it in the average; the values the group agrees on least come first.</p>
+${code(source('group.mjs'))}
+    ${out(groupOut)}
+    <p>The file it wrote is itself a values file, so any app that reads one can rank by the group's values:</p>
+${code(groupFile)}
+    <p>The full group record, with each value's spread, is <a href="../spec/open-values-collective/index.html">the collective format</a>. A group's list of options to use and to move away from is <a href="../spec/open-values-slate/index.html">the slate format</a>. One person's view on a question, written to be answered, is <a href="../spec/open-values-position/index.html">the position format</a>, and what a group agreed is <a href="../spec/open-values-agreement/index.html">the agreement format</a>.</p>
+    <h2>Build an app</h2>
+    <p>Three apps run on this engine. <a href="https://valuescommons.org/instances/">The apps page</a> shows what they share and what each one changes. <a href="https://valuescommons.org/instances/new/">The starter builder</a> makes a first draft of a new one in the browser and downloads two files: a facts file in <a href="../spec/open-values-lens/index.html">the lens format</a> and a page that ranks it.</p>`,
+  }));
+}
+
+// Changes (2026-10-23): the versioning rule, how a format is listed, every dated change, and every format's
+// version. Dates come from content/standard-history.json, which must name every format the registry lists.
+{
+  const hist = json('content/standard-history.json');
+  const ids = new Set(entries.map((e) => e.id));
+  const unlisted = entries.filter((e) => !hist.listed[e.id]).map((e) => e.id);
+  const strays = Object.keys(hist.listed).filter((id) => !ids.has(id));
+  const badSubjects = hist.changes.filter((c) => !['engine', 'registry', 'schemas'].includes(c.subject) && !ids.has(c.subject)).map((c) => c.subject);
+  if (unlisted.length || strays.length || badSubjects.length) {
+    console.error('build_kit: content/standard-history.json and the registry disagree');
+    for (const id of unlisted) console.error(`  ${id} is in the registry with no listed date; add the day it entered the registry`);
+    for (const id of strays) console.error(`  ${id} has a listed date but is not in the registry`);
+    for (const id of badSubjects) console.error(`  a change names ${id}, which is not in the registry`);
+    process.exit(1);
+  }
+  const DAY = (d) => { const [y, m, dd] = d.split('-').map(Number); return `${dd} ${['Jan', 'Feb', 'March', 'April', 'May', 'June', 'July', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec'][m - 1]} ${y}`; };
+  const subj = (s) => (ids.has(s) ? `<a href="../spec/${esc(s)}/index.html"><code>${esc(s)}</code></a>` : s === 'engine' ? '<a href="../engine/index.html">The engine</a>' : s === 'registry' ? '<a href="../registry/index.html">The registry</a>' : 'Every schema');
+  const changeRows = hist.changes.slice().sort((a, b) => b.date.localeCompare(a.date)).map((c) =>
+    `        <tr><td class="t">${DAY(c.date)}</td><td>${subj(c.subject)}${c.version ? ` ${esc(c.version)}` : ''}</td><td>${esc(c.change)}</td></tr>`).join('\n');
+  const first = new Set(hist.firstPublished.formats);
+  const older = (e) => {
+    const parts = [];
+    const cmp = e.compatibility || {};
+    if (cmp.acceptsBareVersion) parts.push(`files may write <code>${esc(e.declaredVersion)}</code>`);
+    if (cmp.acceptsLegacyVersion) parts.push('files with no version');
+    for (const n of e.formerNames || []) parts.push(`the old name <code>${esc(n)}</code>`);
+    return parts.join('; ');
+  };
+  const fmtRows = entries.slice().sort((a, b) => a.id.localeCompare(b.id)).map((e) =>
+    `        <tr><td><a href="../spec/${esc(e.id)}/index.html"><code>${esc(e.id)}</code></a></td><td class="t">${esc(e.version)}</td><td class="t">${esc(e.status)}</td><td class="t">${first.has(e.id) ? `${DAY(hist.firstPublished.date)}*` : DAY(hist.listed[e.id])}</td><td>${older(e)}</td></tr>`).join('\n');
+  const NEIGHBOURS = [
+    ['JSON Schema 2020-12', 'https://json-schema.org/draft/2020-12', 'Every schema is written in it.'],
+    ['JSON-LD 1.1', 'https://www.w3.org/TR/json-ld11/', 'The linked data on the comparison pages.'],
+    ['schema.org', 'https://schema.org/', 'Used wherever one of its terms fits; the rest are defined in <a href="../ns/index.html">the ovs: namespace</a>.'],
+    ['Semantic Versioning 2.0.0', 'https://semver.org/spec/v2.0.0.html', 'The form of every version.'],
+    ['RFC 2119 and RFC 8174', 'https://www.rfc-editor.org/rfc/rfc8174', 'What MUST, SHOULD and MAY mean in the spec.'],
+    ['The Murmurations Protocol', 'https://murmurations.network/', 'If the standard ever describes organisations, such as makers, co-ops or repair shops, it will use Murmurations profiles rather than a format of its own. A person is never asked for one.'],
+  ];
+  pages.set('standard/changes/index.html', page({
+    depth: 1, title: 'Changes - Open Values Standard', canonicalPath: 'changes/',
+    description: `How Open Values formats are versioned and listed, every dated change to the formats and the engine, and the version of each of the ${entries.length} formats.`,
+    body: `    <h1>Changes</h1>
+    <p class="lede">How the formats change, how a new one is listed, and every change so far with its date.</p>
+    ${CONV}
+    <h2>The versioning rule</h2>
+    <p>Every format has a version of the form major.minor.patch, as in <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>. The standard as a whole is at <b>${esc(registry.standardVersion)}</b>.</p>
+    <ol>
+      <li>A change that makes existing files invalid, or changes what a field means, MUST raise the major version.</li>
+      <li>A new optional field raises the minor version. Files without it stay valid.</li>
+      <li>A check made stricter in the audits, without changing what a file may contain, is a patch.</li>
+      <li>A format built from other files MUST name the files it is built from and the program that builds it.</li>
+      <li>A format people write SHOULD have a schema, or a written reason it has none. Today every listed format has one.</li>
+    </ol>
+    <p>A <b>draft</b> format may still change before it is called stable. A <b>stable</b> one changes only by these rules. Older files stay readable: where a format once wrote a short version such as <code>0.1</code>, no version at all, or another name, the table below says so, and a reader MUST accept those files.</p>
+    <h2>How a format is listed</h2>
+    <p>A format enters <a href="../registry/index.html">the registry</a> when all of these exist:</p>
+    <ol>
+      <li>a written description of what the format is for and who writes and reads it;</li>
+      <li>a schema, with every field described;</li>
+      <li>conformance examples: at least one file that MUST pass and one that MUST fail, with the reason;</li>
+      <li>a program that writes the format and a program that reads it, both in code that runs;</li>
+      <li>its date in the history this page is built from.</li>
+    </ol>
+    <p>The standard's audit fails when any file names an <code>open-values-</code> or <code>ovs-</code> format that the registry does not list, so a format cannot be used before it is listed.</p>
+    <h2>What changed</h2>
+    <div class="tablewrap"><table class="fields">
+      <thead><tr><th scope="col">Date</th><th scope="col">What</th><th scope="col">Change</th></tr></thead>
+      <tbody>
+${changeRows}
+      </tbody>
+    </table></div>
+    <h2>Every format's version</h2>
+    <p>${entries.length} formats. "Listed" is the day the format entered the registry; * marks the five first published in version 0 of the standard, before the registry began.</p>
+    <div class="tablewrap"><table class="regtable">
+      <thead><tr><th scope="col">Format</th><th scope="col">Version</th><th scope="col">Status</th><th scope="col">Listed</th><th scope="col">Older files a reader accepts</th></tr></thead>
+      <tbody>
+${fmtRows}
+      </tbody>
+    </table></div>
+    <h2>Standards it builds on</h2>
+    <ul>
+${NEIGHBOURS.map(([name, url, what]) => `      <li><a href="${url}">${name}</a>. ${what}</li>`).join('\n')}
+    </ul>`,
+  }));
+}
+
 // ---- writing, keeping whatever the family footer step put between its markers
 const FAM = /<!-- family:start -->[\s\S]*?<!-- family:end -->/;
 let drift = 0;
@@ -501,6 +693,6 @@ if (fs.existsSync(specDir)) for (const d of fs.readdirSync(specDir)) {
 }
 if (CHECK) {
   if (drift) { console.error('KIT CHECK FAIL'); process.exit(1); }
-  console.log(`KIT CHECK PASS (${entries.length} spec pages, the spec index and the registry page)`);
-} else console.log(`build_kit: ${entries.length} spec pages, the spec index and the registry page${drift ? `; ${drift} written` : '; all current'}`);
+  console.log(`KIT CHECK PASS (${entries.length} spec pages and ${expected.size - entries.length} other kit files)`);
+} else console.log(`build_kit: ${entries.length} spec pages and ${expected.size - entries.length} other kit files${drift ? `; ${drift} written` : '; all current'}`);
 module.exports = { kitPages: () => [...expected] };

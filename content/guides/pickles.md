@@ -36,11 +36,11 @@ Pickles add acid, salt, crunch, and sometimes sugar to a meal. Small labeled ser
 4. **Look at the color and crunch story.** Dyes, firming agents, and extra sweeteners are not always a problem, but they should be visible.
 5. **Buy the jar you will finish.** Pickles last a while, but a giant jar that nobody wants is still waste.
 
-## Set the pickle floor
+## What to check first
 
 Pickles are seasoning with crunch. The floor is a jar that makes food better without the brine's salt taking over the meal.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | sodium is checked per real portion | chips, spears, relish, and whole pickles are not the same serving |
 | sweet varieties get a sugar check | bread-and-butter pickles and relish can carry both salt and sugar |

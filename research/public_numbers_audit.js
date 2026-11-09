@@ -28,9 +28,12 @@ const CLAIM_FILES = ['llms.txt', PUBLIC_README, 'docs/GRANT-ONE-PAGER.md', 'docs
 function derive() {
   const index = JSON.parse(read('app/data/index.json'));
   const cats = index.categories || [];
-  let entries = 0, multi = 0, single = 0;
+  let entries = 0, multi = 0, single = 0, handChecked = 0, proxyFood = 0;
   for (const c of cats) {
     const data = JSON.parse(read(path.join('app/data', c.file)));
+    const crit = data.criteria || [];
+    if (crit.length && crit.every(x => x.source === 'curated')) handChecked++;
+    if (crit.some(x => x.source === 'Green-Score')) proxyFood++;
     for (const p of data.products || []) {
       entries++;
       const n = p.provenanceSummary && p.provenanceSummary.sourceDomainCount;
@@ -51,12 +54,17 @@ function derive() {
       if (d.isDirectory()) pages += fs.readdirSync(path.join(ROOT, 'app/c', d.name)).filter(f => f.endsWith('.html')).length;
     }
   }
-  return { categories: cats.length, entries: [entries, multi, single], guides, withheld, awarded, pages };
+  return { categories: cats.length, entries: [entries, multi, single], multi, total: entries, handChecked, proxyFood, guides, withheld, awarded, pages };
 }
 
 const facts = derive();
 const RULES = [
-  { what: 'categories', re: /(\d[\d,]*)(\+?)\s+(?:decision\s+)?categories/g, actual: () => [facts.categories] },
+  { what: 'categories', re: /(\d[\d,]*)(\+?)\s+(?:decision\s+)?categories(?!\s+are\s+hand-checked)/g, actual: () => [facts.categories] },
+  { what: 'hand-checked categories', re: /(\d[\d,]*)(\+?)\s+categories\s+are\s+hand-checked/g, actual: () => [facts.handChecked] },
+  { what: 'open-data proxy categories', re: /(\d[\d,]*)(\+?)\s+food and drink categories are scored from open-data proxies/g, actual: () => [facts.proxyFood] },
+  // Multi-source entries. Until 2026-11-08 /funders/ said "about a quarter" under a 31 Oct count stamp while the data
+  // said one in six; a fraction in words matched no rule. The sentence check below covers that case.
+  { what: 'multi-source entries', re: /(\d[\d,]*)(\+?)\s+(?:of\s+(?:the\s+|those\s+)?(?:[\d,]+\s+)?)?entries[^.]{0,40}?(?:backed by|rests? on)\s+more than one independent source/g, actual: () => [facts.multi] },
   { what: 'entries', re: /(\d[\d,]*)(\+?)\s+entries/g, actual: () => facts.entries },
   { what: 'guides', re: /(\d[\d,]*)(\+?)\s+(?:published\s+)?guides/g, actual: () => [facts.guides] },
   { what: 'withheld measures', re: /(\d[\d,]*)(\+?)\s+measures\s+(?:are\s+)?(?:published\s+as\s+)?withheld/gi, actual: () => [facts.withheld] },
@@ -91,9 +99,41 @@ for (const rel of CLAIM_FILES) {
   }
 }
 
+// Any sentence about entries with more than one independent source must state a figure this audit can check: a count
+// ("6,554 of 41,846 entries", "6,554 entries rest on"), checked by the rule above, or "one in N", checked here against
+// the rounded ratio. A share in other words ("about a quarter", "most") fails, because nothing can check it.
+const WORDS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+const ratio = Math.round(facts.total / facts.multi);
+const ratioWord = WORDS[ratio - 1] || String(ratio);
+let sentences = 0;
+for (const rel of CLAIM_FILES) {
+  const text = read(rel).replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/\s+/g, ' ');
+  for (const sentence of text.split(/(?<=[.!?])\s+/)) {
+    if (!/more than one independent source/i.test(sentence)) continue;
+    sentences++;
+    const oneIn = sentence.match(/\bone in (\w+)/i);
+    const count = /\d[\d,]*\s+(?:of\s+(?:the\s+|those\s+)?(?:[\d,]+\s+)?)?entries/.test(sentence);
+    // A Markdown table row: "| Entries resting on more than one independent source domain | 6,554 |".
+    const cell = sentence.match(/more than one independent source(?: domain)?\s*\|\s*([\d,]+)\s*\|/i);
+    if (cell) {
+      checked++;
+      if (Number(cell[1].replace(/,/g, '')) !== facts.multi) failures.push(`${rel}: a table row says ${cell[1]} entries rest on more than one independent source; the data says ${facts.multi}`);
+    }
+    if (cell) {
+      // checked above
+    } else if (oneIn) {
+      const n = WORDS.indexOf(oneIn[1].toLowerCase()) + 1 || Number(oneIn[1]);
+      checked++;
+      if (n !== ratio) failures.push(`${rel}: says one in ${oneIn[1]} entries rest on more than one independent source; the data says one in ${ratioWord} (${facts.multi} of ${facts.total})`);
+    } else if (!count) {
+      failures.push(`${rel}: "${sentence.trim().slice(0, 120)}" gives the multi-source share without a figure this audit can check; write the count (${facts.multi} of ${facts.total}) or one in ${ratioWord}`);
+    }
+  }
+}
+
 console.log('Public numbers audit');
-console.log(`  derived: ${facts.categories} categories, ${facts.entries[0]} entries (${facts.entries[1]} multi-source), ${facts.guides} guides, ${facts.withheld} withheld, ${facts.awarded} awarded, ${facts.pages == null ? 'pages not built' : facts.pages + ' pages'}`);
-console.log(`  claims checked: ${checked} in ${CLAIM_FILES.length} public files${skipped ? `; ${skipped} page count(s) not checked because the verdict pages are not built` : ''}`);
+console.log(`  derived: ${facts.categories} categories (${facts.handChecked} hand-checked on every measure, ${facts.proxyFood} on open-data proxies), ${facts.entries[0]} entries (${facts.entries[1]} multi-source, one in ${ratio}), ${facts.guides} guides, ${facts.withheld} withheld, ${facts.awarded} awarded, ${facts.pages == null ? 'pages not built' : facts.pages + ' pages'}`);
+console.log(`  claims checked: ${checked} in ${CLAIM_FILES.length} public files, ${sentences} multi-source sentence(s) read${skipped ? `; ${skipped} page count(s) not checked because the verdict pages are not built` : ''}`);
 if (failures.length) {
   console.log(`  failures: ${failures.length}`);
   for (const f of failures) console.log(`  FAIL ${f}`);

@@ -66,7 +66,40 @@
         },
         "x": []
       }
-    }
+    },
+    "kinds": [
+      {
+        "id": "chat",
+        "label": "Chat assistants",
+        "reads": "Ask questions, write and search in a chat window or on your phone."
+      },
+      {
+        "id": "local",
+        "label": "On your own computer",
+        "reads": "Run open models on your own machine, or host the chat yourself."
+      },
+      {
+        "id": "coding",
+        "label": "Coding",
+        "reads": "Write, review and run code: editors, terminal agents and app builders."
+      },
+      {
+        "id": "work",
+        "label": "Writing, research and meetings",
+        "reads": "Help inside the tools you work in: documents, papers, slides and calls."
+      },
+      {
+        "id": "creative",
+        "label": "Images, video and sound",
+        "reads": "Make pictures, video, voices and music."
+      },
+      {
+        "id": "build",
+        "label": "Build your own",
+        "reads": "Platforms and model access for people building their own AI apps."
+      }
+    ],
+    "defaultKind": "chat"
   },
   "criteria": [
     {
@@ -159,7 +192,8 @@
         "Self-hostable",
         "Open weights",
         "Offline"
-      ]
+      ],
+      "kind": "local"
     },
     {
       "code": "jan-ai",
@@ -219,7 +253,8 @@
         "Open source",
         "Self-hostable",
         "Offline"
-      ]
+      ],
+      "kind": "local"
     },
     {
       "code": "lm-studio",
@@ -279,7 +314,8 @@
         "Self-hostable",
         "Offline",
         "Open weights"
-      ]
+      ],
+      "kind": "local"
     },
     {
       "code": "open-webui",
@@ -339,7 +375,8 @@
         "Self-hostable",
         "Open source",
         "Offline"
-      ]
+      ],
+      "kind": "local"
     },
     {
       "code": "proton-lumo",
@@ -399,7 +436,8 @@
         "No default chat training",
         "Free tier",
         "No ads"
-      ]
+      ],
+      "kind": "chat"
     },
     {
       "code": "apple-intelligence",
@@ -459,7 +497,8 @@
         "No default chat training",
         "Mainstream",
         "Closed source"
-      ]
+      ],
+      "kind": "chat"
     },
     {
       "code": "samsung-galaxy-ai",
@@ -519,7 +558,8 @@
         "Mainstream",
         "Training controls",
         "Closed source"
-      ]
+      ],
+      "kind": "chat"
     },
     {
       "code": "amazon-q-developer",
@@ -579,7 +619,8 @@
         "Coding",
         "Training controls",
         "Mainstream"
-      ]
+      ],
+      "kind": "coding"
     },
     {
       "code": "replit-agent",
@@ -639,7 +680,8 @@
         "Coding",
         "Free tier",
         "Closed source"
-      ]
+      ],
+      "kind": "coding"
     },
     {
       "code": "jetbrains-ai-assistant",
@@ -699,7 +741,8 @@
         "Coding",
         "Training controls",
         "Closed source"
-      ]
+      ],
+      "kind": "coding"
     },
     {
       "code": "tabnine",
@@ -759,7 +802,8 @@
         "Coding",
         "Training controls",
         "Closed source"
-      ]
+      ],
+      "kind": "coding"
     },
     {
       "code": "sourcegraph-amp",
@@ -819,7 +863,8 @@
         "Coding",
         "Training controls",
         "Closed source"
-      ]
+      ],
+      "kind": "coding"
     },
     {
       "code": "devin",
@@ -879,7 +924,8 @@
         "Coding",
         "Training controls",
         "Closed source"
-      ]
+      ],
+      "kind": "coding"
     },
     {
       "code": "devin-desktop",
@@ -943,7 +989,8 @@
         "Coding",
         "Closed source",
         "Security"
-      ]
+      ],
+      "kind": "coding"
     },
     {
       "code": "librechat",
@@ -1003,7 +1050,8 @@
         "Open source",
         "Self-hostable",
         "Training controls"
-      ]
+      ],
+      "kind": "local"
     },
     {
       "code": "anythingllm",
@@ -1063,7 +1111,8 @@
         "Open source",
         "Self-hostable",
         "Offline"
-      ]
+      ],
+      "kind": "local"
     },
     {
       "code": "gpt4all",
@@ -1123,7 +1172,8 @@
         "Open source",
         "Offline",
         "No default chat training"
-      ]
+      ],
+      "kind": "local"
     },
     {
       "code": "duck-ai",
@@ -1182,7 +1232,8 @@
       "focuses": [
         "No default chat training",
         "Free tier"
-      ]
+      ],
+      "kind": "chat"
     },
     {
       "code": "brave-leo",
@@ -1241,7 +1292,8 @@
       "focuses": [
         "No default chat training",
         "Free tier"
-      ]
+      ],
+      "kind": "chat"
     },
     {
       "code": "claude",
@@ -1301,7 +1353,8 @@
       ],
       "focuses": [
         "Training controls"
-      ]
+      ],
+      "kind": "chat"
     },
     {
       "code": "chatgpt",
@@ -1374,7 +1427,8 @@
       "focuses": [
         "Free tier",
         "Training controls"
-      ]
+      ],
+      "kind": "chat"
     },
     {
       "code": "gemini",
@@ -1438,7 +1492,8 @@
       ],
       "focuses": [
         "Free tier"
-      ]
+      ],
+      "kind": "chat"
     },
     {
       "code": "copilot",
@@ -1497,7 +1552,8 @@
       "focuses": [
         "Free tier",
         "Training controls"
-      ]
+      ],
+      "kind": "chat"
     },
     {
       "code": "llama",
@@ -1552,7 +1608,8 @@
       "focuses": [
         "Open weights",
         "Self-hostable"
-      ]
+      ],
+      "kind": "local"
     },
     {
       "code": "mistral",
@@ -1617,7 +1674,8 @@
         "Open weights",
         "EU-based",
         "Self-hostable"
-      ]
+      ],
+      "kind": "chat"
     },
     {
       "code": "gemma",
@@ -1678,7 +1736,8 @@
       "focuses": [
         "Open weights",
         "Self-hostable"
-      ]
+      ],
+      "kind": "local"
     },
     {
       "code": "deepseek",
@@ -1747,7 +1806,8 @@
       "focuses": [
         "Open weights",
         "Self-hostable"
-      ]
+      ],
+      "kind": "chat"
     },
     {
       "code": "qwen",
@@ -1808,7 +1868,8 @@
       "focuses": [
         "Open weights",
         "Self-hostable"
-      ]
+      ],
+      "kind": "chat"
     },
     {
       "code": "notebooklm",
@@ -1863,7 +1924,8 @@
       "focuses": [
         "Source-grounded",
         "No default chat training"
-      ]
+      ],
+      "kind": "chat"
     },
     {
       "code": "github-copilot",
@@ -1918,7 +1980,8 @@
       "focuses": [
         "Training controls",
         "Mainstream"
-      ]
+      ],
+      "kind": "coding"
     },
     {
       "code": "cursor",
@@ -1978,7 +2041,8 @@
         "Coding",
         "Training controls",
         "Mainstream"
-      ]
+      ],
+      "kind": "coding"
     },
     {
       "code": "meta-ai",
@@ -2041,7 +2105,8 @@
       "focuses": [
         "Free tier",
         "Mainstream"
-      ]
+      ],
+      "kind": "chat"
     },
     {
       "code": "poe",
@@ -2096,7 +2161,8 @@
       "focuses": [
         "Free tier",
         "Mainstream"
-      ]
+      ],
+      "kind": "chat"
     },
     {
       "code": "character-ai",
@@ -2159,7 +2225,8 @@
       "focuses": [
         "Companion AI",
         "Free tier"
-      ]
+      ],
+      "kind": "chat"
     },
     {
       "code": "replika",
@@ -2229,7 +2296,8 @@
       ],
       "focuses": [
         "Companion AI"
-      ]
+      ],
+      "kind": "chat"
     },
     {
       "code": "perplexity",
@@ -2284,7 +2352,8 @@
       "focuses": [
         "Source-grounded",
         "Free tier"
-      ]
+      ],
+      "kind": "chat"
     },
     {
       "code": "you-com",
@@ -2344,7 +2413,8 @@
         "Source-grounded",
         "Free tier",
         "Mainstream"
-      ]
+      ],
+      "kind": "chat"
     },
     {
       "code": "huggingchat",
@@ -2399,7 +2469,8 @@
       "focuses": [
         "Open weights",
         "Free tier"
-      ]
+      ],
+      "kind": "chat"
     },
     {
       "code": "kagi-assistant",
@@ -2458,7 +2529,8 @@
       "focuses": [
         "No default chat training",
         "No ads"
-      ]
+      ],
+      "kind": "chat"
     },
     {
       "code": "claude-code",
@@ -2518,7 +2590,8 @@
         "Coding",
         "Training controls",
         "Closed source"
-      ]
+      ],
+      "kind": "coding"
     },
     {
       "code": "openai-codex",
@@ -2578,7 +2651,8 @@
         "Coding",
         "Open source",
         "Training controls"
-      ]
+      ],
+      "kind": "coding"
     },
     {
       "code": "gemini-cli",
@@ -2638,7 +2712,8 @@
         "Coding",
         "Open source",
         "Training controls"
-      ]
+      ],
+      "kind": "coding"
     },
     {
       "code": "trae-ide",
@@ -2698,7 +2773,8 @@
         "Coding",
         "Closed source",
         "Free tier"
-      ]
+      ],
+      "kind": "coding"
     },
     {
       "code": "opencode",
@@ -2758,7 +2834,8 @@
         "Open source",
         "Self-hostable",
         "Coding"
-      ]
+      ],
+      "kind": "coding"
     },
     {
       "code": "aider",
@@ -2818,7 +2895,8 @@
         "Open source",
         "Self-hostable",
         "Coding"
-      ]
+      ],
+      "kind": "coding"
     },
     {
       "code": "continue-dev",
@@ -2878,7 +2956,8 @@
         "Open source",
         "Self-hostable",
         "Coding"
-      ]
+      ],
+      "kind": "coding"
     },
     {
       "code": "cline",
@@ -2938,7 +3017,8 @@
         "Open source",
         "Self-hostable",
         "Coding"
-      ]
+      ],
+      "kind": "coding"
     },
     {
       "code": "tabby-ml",
@@ -2998,7 +3078,8 @@
         "Open source",
         "Self-hostable",
         "Coding"
-      ]
+      ],
+      "kind": "coding"
     },
     {
       "code": "kilo-code",
@@ -3058,7 +3139,8 @@
         "Open source",
         "Self-hostable",
         "Coding"
-      ]
+      ],
+      "kind": "coding"
     },
     {
       "code": "coderabbit",
@@ -3126,7 +3208,8 @@
         "Coding",
         "Closed source",
         "Security"
-      ]
+      ],
+      "kind": "coding"
     },
     {
       "code": "zed-ai",
@@ -3186,7 +3269,8 @@
         "Open source",
         "Coding",
         "Training controls"
-      ]
+      ],
+      "kind": "coding"
     },
     {
       "code": "msty",
@@ -3246,7 +3330,8 @@
         "Offline",
         "No default chat training",
         "Self-hostable"
-      ]
+      ],
+      "kind": "local"
     },
     {
       "code": "openrouter",
@@ -3306,7 +3391,8 @@
         "Coding",
         "Training controls",
         "Free tier"
-      ]
+      ],
+      "kind": "build"
     },
     {
       "code": "vercel-v0",
@@ -3366,7 +3452,8 @@
         "Coding",
         "Free tier",
         "Closed source"
-      ]
+      ],
+      "kind": "coding"
     },
     {
       "code": "bolt-new",
@@ -3426,7 +3513,8 @@
         "Coding",
         "Free tier",
         "Closed source"
-      ]
+      ],
+      "kind": "coding"
     },
     {
       "code": "lovable",
@@ -3486,7 +3574,8 @@
         "Coding",
         "Free tier",
         "Closed source"
-      ]
+      ],
+      "kind": "coding"
     },
     {
       "code": "notion-ai",
@@ -3546,7 +3635,8 @@
         "Workspace",
         "Training controls",
         "Closed source"
-      ]
+      ],
+      "kind": "work"
     },
     {
       "code": "grammarly-ai",
@@ -3606,7 +3696,8 @@
         "Writing",
         "Free tier",
         "Training controls"
-      ]
+      ],
+      "kind": "work"
     },
     {
       "code": "slack-ai",
@@ -3666,7 +3757,8 @@
         "Workspace",
         "No default chat training",
         "Closed source"
-      ]
+      ],
+      "kind": "work"
     },
     {
       "code": "zoom-ai-companion",
@@ -3726,7 +3818,8 @@
         "Workspace",
         "No default chat training",
         "Meeting notes"
-      ]
+      ],
+      "kind": "work"
     },
     {
       "code": "elicit",
@@ -3786,7 +3879,8 @@
         "Research",
         "Citation-first",
         "Closed source"
-      ]
+      ],
+      "kind": "work"
     },
     {
       "code": "consensus",
@@ -3846,7 +3940,8 @@
         "Research",
         "Citation-first",
         "Closed source"
-      ]
+      ],
+      "kind": "work"
     },
     {
       "code": "jasper-ai",
@@ -3906,7 +4001,8 @@
         "Marketing",
         "Training controls",
         "Closed source"
-      ]
+      ],
+      "kind": "work"
     },
     {
       "code": "writer-palmyra",
@@ -3966,7 +4062,8 @@
         "Enterprise",
         "Training controls",
         "Governance"
-      ]
+      ],
+      "kind": "work"
     },
     {
       "code": "phi",
@@ -4021,7 +4118,8 @@
       "focuses": [
         "Open weights",
         "Self-hostable"
-      ]
+      ],
+      "kind": "local"
     },
     {
       "code": "grok",
@@ -4090,7 +4188,8 @@
       "focuses": [
         "Free tier",
         "Training controls"
-      ]
+      ],
+      "kind": "chat"
     },
     {
       "code": "cohere",
@@ -4149,7 +4248,8 @@
       "focuses": [
         "Training controls",
         "Closed source"
-      ]
+      ],
+      "kind": "build"
     },
     {
       "code": "canva-ai",
@@ -4209,7 +4309,8 @@
         "Design",
         "Free tier",
         "Closed source"
-      ]
+      ],
+      "kind": "creative"
     },
     {
       "code": "adobe-firefly",
@@ -4269,7 +4370,8 @@
         "Design",
         "Content provenance",
         "Closed source"
-      ]
+      ],
+      "kind": "creative"
     },
     {
       "code": "midjourney",
@@ -4329,7 +4431,8 @@
         "Design",
         "Closed source",
         "Paid"
-      ]
+      ],
+      "kind": "creative"
     },
     {
       "code": "runway-ai",
@@ -4389,7 +4492,8 @@
         "Video",
         "Training controls",
         "Closed source"
-      ]
+      ],
+      "kind": "creative"
     },
     {
       "code": "elevenlabs",
@@ -4449,7 +4553,8 @@
         "Voice",
         "Safety",
         "Closed source"
-      ]
+      ],
+      "kind": "creative"
     },
     {
       "code": "descript-underlord",
@@ -4509,7 +4614,8 @@
         "Video",
         "Training controls",
         "Closed source"
-      ]
+      ],
+      "kind": "creative"
     },
     {
       "code": "otter-ai",
@@ -4569,7 +4675,8 @@
         "Meetings",
         "Training controls",
         "Closed source"
-      ]
+      ],
+      "kind": "work"
     },
     {
       "code": "fathom-ai",
@@ -4633,7 +4740,8 @@
         "Meetings",
         "Free tier",
         "Training controls"
-      ]
+      ],
+      "kind": "work"
     },
     {
       "code": "fireflies-ai",
@@ -4693,7 +4801,8 @@
         "Meetings",
         "No default chat training",
         "Closed source"
-      ]
+      ],
+      "kind": "work"
     },
     {
       "code": "granola-ai",
@@ -4753,7 +4862,8 @@
         "Meetings",
         "Training controls",
         "Closed source"
-      ]
+      ],
+      "kind": "work"
     },
     {
       "code": "synthesia",
@@ -4817,7 +4927,8 @@
         "Video",
         "Governance",
         "Closed source"
-      ]
+      ],
+      "kind": "creative"
     },
     {
       "code": "heygen",
@@ -4877,7 +4988,8 @@
         "Video",
         "Training controls",
         "Closed source"
-      ]
+      ],
+      "kind": "creative"
     },
     {
       "code": "roo-code",
@@ -4938,7 +5050,8 @@
         "Open source",
         "Self-hostable",
         "Agentic"
-      ]
+      ],
+      "kind": "coding"
     },
     {
       "code": "openhands",
@@ -4999,7 +5112,8 @@
         "Open source",
         "Self-hostable",
         "Agentic"
-      ]
+      ],
+      "kind": "coding"
     },
     {
       "code": "mini-swe-agent",
@@ -5060,7 +5174,8 @@
         "Open source",
         "Self-hostable",
         "Agentic"
-      ]
+      ],
+      "kind": "coding"
     },
     {
       "code": "goose-agent",
@@ -5121,7 +5236,8 @@
         "Self-hostable",
         "Agentic",
         "Offline"
-      ]
+      ],
+      "kind": "coding"
     },
     {
       "code": "open-interpreter",
@@ -5178,7 +5294,8 @@
         "Open source",
         "Self-hostable",
         "Agentic"
-      ]
+      ],
+      "kind": "coding"
     },
     {
       "code": "dify",
@@ -5239,7 +5356,8 @@
         "Self-hostable",
         "Agentic",
         "Workflow builder"
-      ]
+      ],
+      "kind": "build"
     },
     {
       "code": "flowise",
@@ -5300,7 +5418,8 @@
         "Self-hostable",
         "Agentic",
         "Workflow builder"
-      ]
+      ],
+      "kind": "build"
     },
     {
       "code": "langflow",
@@ -5361,7 +5480,8 @@
         "Self-hostable",
         "Agentic",
         "Workflow builder"
-      ]
+      ],
+      "kind": "build"
     },
     {
       "code": "open-swe",
@@ -5422,7 +5542,8 @@
         "Open source",
         "Agentic",
         "Self-hostable"
-      ]
+      ],
+      "kind": "coding"
     },
     {
       "code": "qodo",
@@ -5483,7 +5604,8 @@
         "Closed source",
         "Code review",
         "Governance"
-      ]
+      ],
+      "kind": "coding"
     },
     {
       "code": "gamma-ai",
@@ -5544,7 +5666,8 @@
         "Closed source",
         "Free tier",
         "Design"
-      ]
+      ],
+      "kind": "work"
     },
     {
       "code": "napkin-ai",
@@ -5605,7 +5728,8 @@
         "Presentation",
         "Closed source",
         "Free tier"
-      ]
+      ],
+      "kind": "work"
     },
     {
       "code": "ideogram",
@@ -5666,7 +5790,8 @@
         "Image",
         "Free tier",
         "Closed source"
-      ]
+      ],
+      "kind": "creative"
     },
     {
       "code": "leonardo-ai",
@@ -5727,7 +5852,8 @@
         "Image",
         "Video",
         "Closed source"
-      ]
+      ],
+      "kind": "creative"
     },
     {
       "code": "krea-ai",
@@ -5788,7 +5914,8 @@
         "Image",
         "Video",
         "Closed source"
-      ]
+      ],
+      "kind": "creative"
     },
     {
       "code": "luma-dream-machine",
@@ -5849,7 +5976,8 @@
         "Design",
         "Closed source",
         "Free tier"
-      ]
+      ],
+      "kind": "creative"
     },
     {
       "code": "pika",
@@ -5910,7 +6038,8 @@
         "Design",
         "Closed source",
         "Free tier"
-      ]
+      ],
+      "kind": "creative"
     },
     {
       "code": "suno",
@@ -5971,7 +6100,8 @@
         "Closed source",
         "Free tier",
         "Creator rights"
-      ]
+      ],
+      "kind": "creative"
     },
     {
       "code": "soundraw",
@@ -6032,7 +6162,8 @@
         "Creator rights",
         "Closed source",
         "Paid"
-      ]
+      ],
+      "kind": "creative"
     }
   ]
 }

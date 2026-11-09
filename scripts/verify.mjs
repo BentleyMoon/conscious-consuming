@@ -341,7 +341,6 @@ const coreAudits = [
   ["research/theme_coverage_audit.js"],
   ["research/contrast_audit.js"],
   ["research/ochre_ratchet_audit.js"],
-  ["research/release_observability_audit.mjs"],
   ["research/contribution_handoff_audit.js"],
   ["pipeline/build_decisions.js", "--check"],
 ];
@@ -380,6 +379,10 @@ if (full) {
   run("node", ["research/preview_feedback_audit.js"]);
   run("node", ["research/evidence_audit.js"]);
 }
+
+// Last, because it reads the release receipts: run before a preflight, it fails and would hide every audit
+// after it, which is how the full-only audits went unrun on 2026-10-23.
+run("node", ["research/release_observability_audit.mjs"]);
 
 checkLocalLinks(linkCheckFiles);
 

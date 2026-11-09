@@ -46,11 +46,11 @@ Finally, match format to cooking. Whole peeled tomatoes are flexible for sauce; 
 - **Bulk cans are only economical if you have a plan.** Freeze leftovers in useful portions, or buy smaller cans and waste less.
 - **BPA-free or liner claims** can be relevant to some shoppers, but they are not a substitute for sodium, sugar, and sourcing checks.
 
-## Set the canned-tomato floor
+## What to check first
 
 The floor is a tomato product that behaves like a cooking base, not a hidden sauce. It should make pantry cooking easier while keeping salt, sugar, format, and leftover use visible.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | tomatoes lead the ingredient list | the can should be a base food, not mostly flavor system |
 | sodium is low or planned into the dish | tomato bases can stack with cheese, broth, beans, or cured meat |

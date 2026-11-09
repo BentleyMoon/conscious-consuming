@@ -18,11 +18,11 @@ Pasta sauce looks simple: tomatoes, herbs, maybe olive oil. The shelf makes it c
 
 {{chart:pasta-sauce:low_sugar}}
 
-## Set the pasta-sauce floor
+## What to check first
 
 Pasta sauce should help dinner happen without hiding salt, sugar, oil, or waste. The floor is a tomato-forward jar or base that you can finish, stretch, or freeze without letting the front-label romance make the decision.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | tomatoes or vegetables lead the ingredient list | the jar should be sauce, not mostly sweetened flavor system |
 | sodium is read per real portion | label servings can be smaller than the amount poured on a plate |

@@ -168,7 +168,8 @@ function appContractChecks() {
     "function hopTo(hash)",
     "location.replace(location.pathname+location.search+to)",
     "else if(view==='rank')",
-    'listHref=rankingHref(cid,query)',
+    // 2026-10-28: the decision page links to the full ranking from its rules fold.
+    'listHref=rankingHref(contract.category,query)',
     'function decisionNextHTML',
     'decision-review-links',
   ]) expect(app.includes(cue), `app/app.js: missing Round 5 cue ${cue}`);

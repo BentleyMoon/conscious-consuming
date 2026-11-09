@@ -28,7 +28,7 @@ Period care is one of the categories where values advice can become obnoxious fa
 | Ethics | B Corp, period-access giving, transparent maker, inclusive sizing | This category sits close to dignity and access |
 | Accessibility | Fit, comfort, bathrooms, washing, disability needs, local availability | A values-perfect product you cannot use is not a good product |
 
-## Set a comfort floor first
+## What to check first
 
 Before optimizing waste, price, or materials, decide what the product must not make harder. Period care is intimate infrastructure, not a purity test.
 
@@ -134,7 +134,7 @@ If you want the lowest-fuss values move, buy fragrance-free products and reduce 
 
 Check sizing, return policy, cleaning instructions, bathroom access, drying time, storage bag, replacement horizon, and whether the product can be used with your contraception, anatomy, or health situation. Reusable products can save money over time, but only if the first purchase is realistic. A small trial beats a full drawer of expensive guilt.
 
-Useful anchors: FDA [tampon safety guidance](https://www.fda.gov/consumers/consumer-updates/facts-tampons-and-how-use-them-safely), FDA [menstrual products draft guidance](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/menstrual-products-performance-testing-and-labeling-recommendations), FDA [tampons and pads premarket guidance](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/menstrual-tampons-and-pads-information-premarket-notification-submissions-510ks-guidance-industry), ACOG [Your First Period](https://www.acog.org/womens-health/faqs/your-first-period), NHS [toxic shock syndrome](https://www.nhs.uk/conditions/toxic-shock-syndrome/), ACS [PFAS period-products indicator](https://www.acs.org/pressroom/newsreleases/2023/august/indicator-of-pfas-found-in-some-but-not-all-period-products.html), EPA [reducing and reusing basics](https://www.epa.gov/recycle/reducing-and-reusing-basics), and EPA [sustainable materials management](https://www.epa.gov/smm).
+Useful anchors: FDA [tampon safety guidance](https://www.fda.gov/consumers/consumer-updates/facts-tampons-and-how-use-them-safely), FDA [menstrual products draft guidance](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/menstrual-products-performance-testing-and-labeling-recommendations), FDA [tampons and pads premarket guidance](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/menstrual-tampons-and-pads-information-premarket-notification-submissions-510ks-guidance-industry), ACOG [Your First Period](https://www.acog.org/womens-health/faqs/your-first-period), NHS [toxic shock syndrome](https://www.nhs.uk/conditions/toxic-shock-syndrome/), ACS [PFAS period-products indicator](https://www.acs.org/pressroom/newsreleases/2023/august/indicator-of-pfas-found-in-some-but-not-all-period-products.html), and EPA [sustainable materials management](https://www.epa.gov/smm).
 
 ---
 

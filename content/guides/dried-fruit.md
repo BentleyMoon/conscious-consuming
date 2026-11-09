@@ -43,13 +43,13 @@ Finally, separate dried fruit from fruit-flavored candy. USDA MyPlate includes f
 - **Banana chips need an oil check** because many are fried.
 - **Sulfur dioxide disclosure** matters for people sensitive to sulfites; FDA treats sulfiting agents as label-relevant when present at significant levels ([FDA sulfites guidance](https://www.fda.gov/food/food-additives-petitions/food-additive-status-list)).
 - **Fair trade or transparent tropical sourcing** can matter for mango, banana, coconut, and cacao-adjacent snacks.
-- **Bigger bags reduce packaging only if you finish them.** EPA's reduce-and-reuse basics are a useful waste frame ([EPA reducing and reusing](https://www.epa.gov/recycle/reducing-and-reusing-basics)).
+- **Bigger bags reduce packaging only if you finish them.** EPA's reduce-and-reuse basics are a useful waste frame ([EPA waste management hierarchy](https://www.epa.gov/smm/sustainable-materials-management-non-hazardous-materials-and-waste-management-hierarchy)).
 
-## Set the dried-fruit floor
+## What to check first
 
 The floor is fruit first, added sweetness visible, and portion treated deliberately. Dried fruit is useful because it is dense and shelf-stable; it becomes confusing when that density is marketed as unlimited fruit.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | fruit is the first ingredient | sweetened fruit pieces belong with treats, not plain dried fruit |
 | added sugar, syrup, juice concentrate, coatings, and oil are checked | sweetened cranberries, mango, pineapple, banana chips, coconut chips, and coated fruit can drift quickly |

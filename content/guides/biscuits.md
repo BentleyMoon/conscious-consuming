@@ -47,11 +47,11 @@ For households, check allergens every time. FDA identifies milk, eggs, tree nuts
 | Allergy-aware household | clear allergen and cross-contact labels | assuming familiar biscuits are safe everywhere |
 | Values pick | fair-trade cocoa, palm sourcing, recyclable packaging | one claim hiding the rest of the product |
 
-## Set the biscuit floor
+## What to check first
 
 The floor for biscuits is not "make them healthy." It is: treat them as treats, choose the ones worth eating, and make the sourcing and serving tradeoffs visible.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | realistic serving is counted | the panel may say two biscuits while the ritual says more |
 | added sugar and saturated fat are visible | fillings, coatings, and cream layers change the product quickly |
@@ -100,7 +100,7 @@ This avoids the weird middle ground where a product is not satisfying enough to 
 - **Palm oil silence.** Many biscuits rely on palm oil or palm derivatives; check the ingredients and sourcing claims.
 - **Individually wrapped convenience.** Useful for portion control, but it can multiply packaging fast.
 - **"No artificial colors" as distraction.** It says little about sugar, saturated fat, palm oil, or cocoa sourcing.
-- **Gift tin amnesia.** Packaging can be part of the appeal, but EPA's reduce-and-reuse guidance still puts waste prevention ahead of recycling ([EPA reducing and reusing](https://www.epa.gov/recycle/reducing-and-reusing-basics)).
+- **Gift tin amnesia.** Packaging can be part of the appeal, but EPA's reduce-and-reuse guidance still puts waste prevention ahead of recycling ([EPA waste management hierarchy](https://www.epa.gov/smm/sustainable-materials-management-non-hazardous-materials-and-waste-management-hierarchy)).
 
 ## A practical default
 

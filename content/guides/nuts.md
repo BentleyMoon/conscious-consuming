@@ -45,11 +45,11 @@ Finally, treat allergy information as core product data. FDA lists peanuts and t
 - **Organic certification** can matter for production standards; USDA organic labels have defined categories and certifier review ([USDA organic labeling](https://www.ams.usda.gov/rules-regulations/organic/labeling)).
 - **Freezing extra nuts** can protect flavor and reduce waste when you buy larger bags.
 
-## Set the nut floor
+## What to check first
 
 Nuts are strongest when they stay recognizably nuts. The floor is a package that fits the household's allergy reality, portion habits, storage, and actual snack or meal use.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | nuts or peanuts are the main ingredient | coatings and candy pieces change the category |
 | salt and sugar are visible | flavored nuts can become snack food theater quickly |

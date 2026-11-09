@@ -217,6 +217,7 @@ function checkGeneratedSeoContract() {
 
 const routeFiles = [
   "index.html",
+  "about/index.html",
   "standard/index.html",
   "passport/index.html",
   "instances/index.html",
@@ -251,14 +252,24 @@ for (const route of [
 }
 
 expectIncludes("standard/index.html", "Open Values Standard", "standard page title/copy");
+// 2026-10-26. Bentley approved the redrawn front page ("that front page will do"): what the site is for,
+// what reads the values file, and where to go next. The old front page's sections moved whole to /about/
+// ("How it works"), so the pins on those sections follow them there, and the front page links to it.
+const HOW = "about/index.html";
+expectIncludes("index.html", "about/index.html", "homepage link to How it works");
+expectIncludes("index.html", "What reads your values", "homepage names what reads the values file");
+for (const tool of ["app/index.html", "kosplora/index.html", "instances/messages/index.html", "assembly/index.html", "slate/index.html"]) {
+  expectIncludes("index.html", `<a href="${tool}">`, `homepage values-file reader ${tool}`);
+}
 // 2026-10-12. Bentley asked for top-bar links a visitor needs and outside reading at the bottom of the front page.
 expectIncludes("index.html", "<a href=\"tour/index.html\">Two-minute tour</a>", "homepage top bar names the tour");
 expectIncludes("index.html", ">Report a problem</a>", "homepage draft strip has a way to report a problem");
-expectIncludes("index.html", "<h2 class=\"sh\">Further reading</h2>", "homepage outside reading");
+expectIncludes(HOW, "<h2 class=\"sh\">Further reading</h2>", "How it works: outside reading");
 // 2026-10-08. Bentley asked for cybersecurity to be part of why the project matters; the front page says how
 // to check each protection, including the Content-Security-Policy that limits where a page can connect.
-expectIncludes("index.html", "Why it matters for security", "homepage security section");
-expectIncludes("index.html", "connect-src", "homepage security section names the policy line a reader can check");
+expectIncludes(HOW, "Why it matters for security", "How it works: security section");
+expectIncludes(HOW, "connect-src", "How it works: security section names the policy line a reader can check");
+expectIncludes("index.html", "about/index.html#security", "homepage links the security section");
 // 2026-09-29. Bentley asked for his own statement of what the site is back at the top of the front page,
 // word for word as he wrote it on 16 Aug 2026 (3dfddd9ee). The 09-28 redesign had moved it to the bottom.
 expectIncludes("index.html", "<p class=\"maker\">Values Commons is an evolving backend for decentralized personalization and customization of digital, civic tools like other nodes of the", "homepage maker statement at the top");
@@ -272,20 +283,20 @@ expectIncludes("index.html", "<h3>Pages</h3>", "homepage door index");
 // their jobs: the apps are shown as one family, the promises are stated with a way to check them,
 // and each civic tool is placed at the step it belongs to.
 // 2026-09-29. Bentley called "Where each part lives" slop; the heading now says what the section is.
-expectIncludes("index.html", "The apps and what they share", "homepage app-first path");
-expectIncludes("index.html", "What it will not do, and how to check", "homepage honesty section");
-expectIncludes("index.html", "How a ranking is made", "homepage civic-tools framing");
+expectIncludes(HOW, "The apps and what they share", "How it works: app-first path");
+expectIncludes(HOW, "What it will not do, and how to check", "How it works: honesty section");
+expectIncludes(HOW, "How a ranking is made", "How it works: civic-tools framing");
 for (const tool of ["assembly/index.html", "workshop/index.html", "slate/index.html"]) {
   expectIncludes("index.html", tool, `homepage link to ${tool}`);
 }
 // 2026-08-13. The phrase moved when the front page was rewritten to state its claim directly.
 // What the check is for is the promise, not the wording: the values file carries no identity and
 // needs no account. Testing the promise rather than a sentence that copy edits will keep breaking.
-expectIncludes("index.html", "No identity, no account", "homepage passport contract");
-expectIncludes("index.html", "Send a correction with its source", "homepage workshop contract");
-expectIncludes("index.html", "keeps the reason for each step, and who disagreed", "homepage slate contract");
-expectIncludes("index.html", "Who owns a brand is a fact with a receipt", "homepage relationship-map contract");
-expectIncludes("index.html", "Read the adoption guide", "homepage adoption-guide CTA");
+expectIncludes(HOW, "No identity, no account", "How it works: passport contract");
+expectIncludes(HOW, "Send a correction with its source", "How it works: workshop contract");
+expectIncludes(HOW, "keeps the reason for each step, and who disagreed", "How it works: slate contract");
+expectIncludes(HOW, "Who owns a brand is a fact with a receipt", "How it works: relationship-map contract");
+expectIncludes(HOW, "Read the adoption guide", "How it works: adoption-guide CTA");
 // 2026-10-13. Bentley: nobody is asked to use a site, test it or recruit testers until he says it is ready.
 // The front page no longer asks readers to share what happened or to help out; it keeps a way to report a problem.
 expectNotIncludes("index.html", "Share what happened", "homepage asks nobody to test it");

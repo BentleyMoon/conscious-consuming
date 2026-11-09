@@ -41,11 +41,11 @@ For adults without special mercury concerns, seafood can be a useful protein sou
 
 That means a product can score well on protein and still be the wrong default for a particular household. The app can rank products by your values, but it should not outrank medical or public-health advice.
 
-## Set the seafood floor
+## What to check first
 
 Seafood should pass a person-and-source check before the brand story matters. The floor is not "fish is healthy" or "wild is good"; it is enough specificity to judge mercury, method, processing, and fit.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | the person eating it is considered first | pregnancy, breastfeeding, children, allergies, and frequency change the decision |
 | exact species is visible | common names can hide different mercury and sustainability profiles |

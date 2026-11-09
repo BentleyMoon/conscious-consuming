@@ -49,8 +49,8 @@ const EXPECTED_DOMAINS = [
    2 -> 3 (airlines), PROTECT 5 -> 7 (mortgages, credit cards). NOURISH is untouched at 50, which
    is the point: the catalogue stopped being a grocery list tonight. */
 const EXPECTED_LIVE_BY_NEED = {
-  nourish: 50,
-  care: 36,  // 2026-09-29: ten rows in the promotion live under care, including Baby food & formula, whose row sits with Kids & family while the taxonomy decision feeds
+  nourish: 83,  // 2026-10-23: 33 food decisions from Open Food Facts
+  care: 38,  // 2026-10-23: two personal-care decisions from Open Beauty Facts; 36 on 2026-09-29: ten rows in the promotion live under care, including Baby food & formula, whose row sits with Kids & family while the taxonomy decision feeds
   'keep-a-home': 10,
   // 12 on 2026-09-23: email and search left the shared digital-services dataset in the split,
   // the same kind of move as messaging and browsers on 2026-08-26.
@@ -137,7 +137,11 @@ const EXPECTED_LIVE_BY_NEED = {
 // Re-pinned 2026-10-13: the same adapter built new-cars and hybrid-and-plug-in-hybrid-cars. The
 // waiting "Cars" row under Cars was relabelled "New cars" (the map's label) and gained its cid, and a
 // "Hybrid and plug-in hybrid cars" row was added beside Electric vehicles. MOVE 7 -> 9, rows 224 -> 225.
-const ROUND9_DOMAIN_SIGNATURE = '5363e28ae734b38a2085916abe182e6abfac84b19e9259575ad1f14e1e6d5793';
+// Re-pinned 2026-10-23: 33 food and 2 personal-care decisions built from Open Food Facts and Open
+// Beauty Facts. The waiting "Meat & poultry" row gained its cid and took the map's label, "Meat and
+// poultry". 34 rows were added, each after the last row of its group. NOURISH 50 -> 83, CARE 36 -> 38,
+// rows 225 -> 259.
+const ROUND9_DOMAIN_SIGNATURE = 'a6bc26fc821df5c1e11fe92ef5c6e8020909843eb1016b5ee70db77f2a352d0f';
 
 function read(rel) {
   try {
@@ -216,8 +220,8 @@ function main() {
     }
   }
 
-  expect(rows === 225, `content/ontology.json: expected 225 category rows, found ${rows}`);
-  expect(liveRows === 144, `content/ontology.json: expected 144 live rows including facets, found ${liveRows}`);
+  expect(rows === 259, `content/ontology.json: expected 259 category rows, found ${rows}`);
+  expect(liveRows === 179, `content/ontology.json: expected 179 live rows including facets, found ${liveRows}`);
   // Moved 2026-08-26: messaging and browsers flipped from digital-services facets to their own
   // datasets, the first two of the nine-way split in docs/ONTOLOGY-RESEARCH.md 4.1.
   // Moved again 2026-09-23: email and search flipped the same way, the next two of the nine-way
@@ -231,7 +235,7 @@ function main() {
   // split, the next two of the nine-way division.
   // Moved 2026-09-29: cloud storage and notes flipped from digital-services facets to their
   // own datasets, wave two of the nine-way split; video calls, maps and social networks remain.
-  expect(cidRecords.size === 144, `content/ontology.json: expected 144 unique live categories, found ${cidRecords.size}`);
+  expect(cidRecords.size === 179, `content/ontology.json: expected 179 unique live categories, found ${cidRecords.size}`);
   for (const id of validNeeds) {
     expect(rowCounts[id] > 0, `content/ontology.json: ${id} is an orphan need`);
     expect(liveSets[id].size === EXPECTED_LIVE_BY_NEED[id], `content/ontology.json: ${id} expected ${EXPECTED_LIVE_BY_NEED[id]} live categories, found ${liveSets[id].size}`);
@@ -248,7 +252,7 @@ function main() {
 
   // 126 on 2026-09-23: email and search left the shared digital-services dataset in the split,
   // 2026-09-23.
-  expect(Array.isArray(index.categories) && index.categories.length === 144, `app/data/index.json: expected 144 live categories, found ${(index.categories || []).length}`);
+  expect(Array.isArray(index.categories) && index.categories.length === 179, `app/data/index.json: expected 179 live categories, found ${(index.categories || []).length}`);
   expect(JSON.stringify(index.ontology) === JSON.stringify(ontology), 'app/data/index.json: embedded ontology differs from content/ontology.json');
   const generatedIds = new Set();
   for (const category of index.categories || []) {

@@ -54,11 +54,11 @@ Practical signals help. Look for one ingredient, clear country or regional origi
 
 **Grade A** is a quality grade, not an ethics grade. USDA's extracted honey grades set score thresholds for quality; they do not tell you whether the honey is local, raw, high-welfare, fair-priced, or low-impact ([USDA extracted honey grades](https://www.ams.usda.gov/grades-standards/extracted-honey-grades-and-standards)).
 
-## Set the honey floor
+## What to check first
 
 Honey needs a floor because the label can make sugar, origin, and authenticity feel softer than they are. A good jar is not magic. It is legible, flavorful, safe for the household, and used where honey actually matters.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | one ingredient: honey | honey-flavored syrup is a different product |
 | origin is specific enough to trust | "packed in" and vague blends are weaker than producer or regional detail |

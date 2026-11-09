@@ -37,11 +37,11 @@ Salad dressing can make vegetables happen, which is good. It can also turn the s
 4. **Check creamy dressings for saturated fat.** Rich texture can be worth it, but it should be visible.
 5. **Buy for actual salads.** A bottle that expires half full is not the sustainable option.
 
-## Set the dressing floor
+## What to check first
 
 A dressing should help vegetables get eaten, not hide them. The floor is a bottle or homemade ratio that makes the meal easier while keeping sodium, sugar, oil, and portion visible.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | serving size is calibrated once | two tablespoons may be less than the real pour |
 | sodium and added sugar are read together | a sweet-salty dressing can supply most of the bowl's sugar and sodium |

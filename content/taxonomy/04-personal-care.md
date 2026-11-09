@@ -29,7 +29,7 @@ edge: What goes on a body to keep it clean, comfortable and presentable. Medicin
 - Shower and bath accessories | aka: loofah, washcloths
 
 ### Skin on the body
-- Body lotion and moisturiser
+- Body lotion and moisturiser | cid: body-lotion-and-moisturiser
 - Body oils and butters
 - Foot care
 - Talc and body powders
@@ -71,7 +71,7 @@ edge: What goes on a body to keep it clean, comfortable and presentable. Medicin
 - Face cream | cid: face-cream | aka: moisturiser
 - Serums and treatments
 - Eye cream
-- Face masks
+- Face masks | cid: face-masks
 - Acne and blemish treatments
 - Anti-ageing products
 

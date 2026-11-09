@@ -17,13 +17,13 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const CHECK = process.argv.includes('--check');
 const PAGES = [
-  'index.html', 'standard/index.html', 'tour/index.html', 'passport/index.html', 'weave/index.html',
+  'index.html', 'about/index.html', 'standard/index.html', 'tour/index.html', 'passport/index.html', 'weave/index.html',
   'assembly/index.html', 'slate/index.html', 'workshop/index.html', 'contribute/index.html',
   'instances/index.html', 'instances/messages/index.html', 'instances/new/index.html',
   'funders/index.html', 'awards/index.html', 'kosplora/shelf/index.html',
 ];
 // The builders' kit pages (pipeline/build_kit.js, run before this step) carry the markers too.
-for (const dir of ['standard/spec', 'standard/registry', 'standard/engine', 'standard/data', 'standard/conformance', 'standard/ns']) {
+for (const dir of ['standard/spec', 'standard/registry', 'standard/engine', 'standard/data', 'standard/conformance', 'standard/ns', 'standard/build', 'standard/changes']) {
   const abs = path.join(__dirname, '..', dir);
   if (!fs.existsSync(abs)) continue;
   if (fs.existsSync(path.join(abs, 'index.html'))) PAGES.push(`${dir}/index.html`);

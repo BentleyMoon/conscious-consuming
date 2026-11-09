@@ -40,7 +40,7 @@ Finally, check allergens and household fit. Wheat and sesame are major U.S. alle
 
 - **Whole grain first** beats brown color, rustic dusting, and seed decoration.
 - **Lower sodium that people will still eat** is a quiet daily win because bread repeats.
-- **Freezing bread** can be the most practical anti-waste move. EPA's reduce-and-reuse guidance reminds us that not creating waste beats dealing with waste later ([EPA reducing and reusing](https://www.epa.gov/recycle/reducing-and-reusing-basics)).
+- **Freezing bread** can be the most practical anti-waste move. EPA's reduce-and-reuse guidance reminds us that not creating waste beats dealing with waste later ([EPA waste management hierarchy](https://www.epa.gov/smm/sustainable-materials-management-non-hazardous-materials-and-waste-management-hierarchy)).
 - **Organic certification** can matter for production standards, but USDA organic labels have defined categories and certifier review ([USDA organic labeling](https://www.ams.usda.gov/rules-regulations/organic/labeling)).
 - **A bakery loaf is not automatically simpler.** Ask the same questions: grain, salt, sweetener, ingredient list, and whether it gets finished.
 
@@ -54,11 +54,11 @@ Finally, check allergens and household fit. Wheat and sesame are major U.S. alle
 | soup or dinner side | simple bakery or frozen slices | buying large fresh loaves that stale fast |
 | gluten-free need | clearly labeled gluten-free bread | high price, low fiber, and texture waste |
 
-## Set the daily-loaf floor
+## What to check first
 
 Bread repeats, so the floor matters more than the perfect loaf. A daily loaf should be understandable, usable, and unlikely to mold before it becomes food.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | whole grain or whole wheat leads when nutrition is the goal | front-label grain language can be softer than the ingredient list |
 | fiber is visible for the serving you actually eat | a sandwich may be two slices, not one |

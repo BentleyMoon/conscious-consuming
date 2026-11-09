@@ -48,11 +48,11 @@ The strongest canned-fish label is usually boring: fish, water or oil, salt, may
 
 Oil is not automatically bad. Olive oil sardines or tuna can be delicious and satisfying. Just compare the role: are you buying fish as a protein staple, a ready snack, or a richer meal ingredient? Water-packed fish can be cheaper and leaner; oil-packed fish may taste better and reduce waste if it makes you actually eat it.
 
-## Set the canned-fish floor
+## What to check first
 
 Canned fish needs a stricter floor than many pantry foods because the same shelf mixes nutrition, mercury, ocean impact, labor questions, and sodium. The minimum is a can whose species, person, method, and meal role are clear.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | species is named clearly | skipjack, albacore, sardines, salmon, anchovies, and mackerel are not interchangeable |
 | FDA/EPA mercury category fits the eater | pregnancy, breastfeeding, children, and frequent tuna use change the gate |

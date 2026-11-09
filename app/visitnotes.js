@@ -5,6 +5,11 @@
    emailing it. Approved by Bentley on 2026-09-28 (the rework brief of that date,
    section 6); the design and its three passes are in docs/design/VISIT-NOTES.md.
 
+   Where it sits. Until 2026-10-29 the link rode in the draft banner at the top of every page. A
+   recorder offered on every screen reads as an invitation to test the app, which no page makes
+   since 13 October, so the link now sits in the footer ([data-visit-notes]) and in the Private
+   panel on Home, one step away for a reader who wants it.
+
    Rules this file keeps, checked by research/visit_notes_audit.js:
    - Off unless the reader starts it. Nothing is stored before they do, and clearing everything
      removes the one storage key (cc.visitnotes.v1, registered in CC_KEYS in app.js).

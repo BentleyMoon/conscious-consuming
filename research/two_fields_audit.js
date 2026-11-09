@@ -344,7 +344,7 @@ function checkDecisionRegistry(index) {
   // split, authoring their own contracts.
   // Moved 2026-09-29: cloud storage and notes flipped from digital-services facets to their
   // own datasets, wave two of the nine-way split; video calls, maps and social networks remain.
-  expect(contracts.length === 144, `content/decisions.json: expected 144 category contracts, found ${contracts.length}`);
+  expect(contracts.length === 179, `content/decisions.json: expected 179 category contracts, found ${contracts.length}`);
   const categorySet = new Set(categories);
   expect(
     liveCategories.every((category) => categorySet.has(category)) && categories.every((category) => liveCategories.includes(category)),

@@ -45,11 +45,11 @@ Finally, read fat labels like labels, not fear. Olive oil is fat, so calories ar
 - **Bottle size is a freshness decision.** Buy the size you will use before it tastes flat.
 - **A reliable mid-priced oil** often beats a precious bottle that sits open for a year.
 
-## Set the olive-oil floor
+## What to check first
 
 Olive oil is a freshness purchase, not a pantry trophy. The floor is a protected bottle with a clear grade, useful origin detail, and a size you will finish while it still tastes alive.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | extra virgin is used when flavor matters | it is the clearest everyday grade signal |
 | harvest date or strong freshness clue is present | best-by dates alone can hide old stock |

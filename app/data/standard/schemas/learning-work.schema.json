@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openvaluesstandard.org/schema/learning-work-v0.1.schema.json",
+  "title": "Open Values learning work, version 0.1",
+  "description": "Editable creative work and practice notes saved by a learner, which reopen the same activity. It claims no assessment, identity or credential. Writer and reader: sites/futurism-institute/public/js/kosplora-work-file.mjs in the websites repository. Readers also reject files over 128 KiB (UTF-8, optional leading byte order mark).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "version",
+    "activity",
+    "activityVersion",
+    "data"
+  ],
+  "properties": {
+    "format": {
+      "const": "open-values-learning-work",
+      "description": "Always \"open-values-learning-work\". Tells a reader which Open Values format this is."
+    },
+    "version": {
+      "const": "0.1",
+      "description": "The version of the format this file follows, \"0.1\"."
+    },
+    "activity": {
+      "enum": [
+        "place-rhythm",
+        "message-practice"
+      ],
+      "description": "Which Kosplora activity wrote the file and can reopen it: place-rhythm, the place and rhythm workshop, or message-practice, the message exercise."
+    },
+    "activityVersion": {
+      "const": 1,
+      "description": "The version of that activity's draft, 1."
+    },
+    "data": {
+      "type": "object",
+      "description": "The learner's whole draft for that activity. Its fields depend on the activity."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "activity": {
+            "const": "place-rhythm"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/placeRhythm"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "activity": {
+            "const": "message-practice"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/messagePractice"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "note": {
+      "type": "string",
+      "maxLength": 4000,
+      "description": "Text the learner wrote, up to 4,000 characters."
+    },
+    "pulse": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {
+        "type": "boolean"
+      },
+      "description": "One bar of eight steps; true where the drum sounds."
+    },
+    "placeRhythm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "setting",
+        "gathering",
+        "reason",
+        "next",
+        "tempo",
+        "low",
+        "high"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "The name the learner gave the place, up to 100 characters."
+        },
+        "setting": {
+          "enum": [
+            "river",
+            "coast",
+            "woodland"
+          ],
+          "description": "The kind of place: river, coast or woodland."
+        },
+        "gathering": {
+          "$ref": "#/$defs/note",
+          "description": "The learner's answer to \"What brings people together?\"."
+        },
+        "reason": {
+          "$ref": "#/$defs/note",
+          "description": "The learner's answer to \"Why does this rhythm belong here?\"."
+        },
+        "next": {
+          "$ref": "#/$defs/note",
+          "description": "The learner's answer to \"What would you try or learn next?\"."
+        },
+        "tempo": {
+          "type": "integer",
+          "minimum": 48,
+          "maximum": 144,
+          "description": "The rhythm's speed in beats per minute, 48 to 144."
+        },
+        "low": {
+          "$ref": "#/$defs/pulse",
+          "description": "The low drum's eight steps."
+        },
+        "high": {
+          "$ref": "#/$defs/pulse",
+          "description": "The high drum's eight steps."
+        }
+      },
+      "description": "A draft from the place and rhythm workshop: an invented place where people gather, and the rhythm that belongs to it."
+    },
+    "messagePractice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "caseId",
+        "caseVersion",
+        "choice",
+        "reasoning",
+        "next",
+        "opened",
+        "hintViewed",
+        "explanationViewed"
+      ],
+      "properties": {
+        "format": {
+          "const": "kosplora-message-practice/1",
+          "description": "The draft's own shape, always \"kosplora-message-practice/1\"."
+        },
+        "caseId": {
+          "const": "repair-session",
+          "description": "The case the exercise uses, always \"repair-session\"."
+        },
+        "caseVersion": {
+          "const": 1,
+          "description": "The version of that case, 1."
+        },
+        "choice": {
+          "enum": [
+            "",
+            "send",
+            "verify",
+            "dismiss",
+            "unsure"
+          ],
+          "description": "The action the learner chose: send, verify, dismiss or unsure, or empty before choosing."
+        },
+        "reasoning": {
+          "$ref": "#/$defs/note",
+          "description": "The learner's answer to \"What supports your decision? What remains uncertain?\"."
+        },
+        "next": {
+          "$ref": "#/$defs/note",
+          "description": "The learner's answer to \"What would you check in another situation?\"."
+        },
+        "opened": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "sender",
+              "notice",
+              "organizer"
+            ]
+          },
+          "description": "Which sources the learner opened to check the message: sender, notice or organizer, each at most once."
+        },
+        "hintViewed": {
+          "type": "boolean",
+          "description": "Whether the learner opened the hint."
+        },
+        "explanationViewed": {
+          "type": "boolean",
+          "description": "Whether the learner opened the explanation."
+        }
+      },
+      "description": "A draft from the message exercise, in which a learner decides what to do about a message asking for a login code."
+    }
+  }
+}

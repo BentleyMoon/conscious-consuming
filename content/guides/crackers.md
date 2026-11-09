@@ -45,11 +45,11 @@ For allergies and households, check the allergen statement every time. Wheat and
 - **Legume crackers can be worthwhile** if they bring more fiber or protein, but they are not automatically a meal. Let the nutrition panel prove the upgrade.
 - **A smaller box can be the lower-waste choice** if it prevents half a sleeve from going stale.
 
-## Set the cracker floor
+## What to check first
 
 A useful cracker is usually a vehicle, not the whole snack. The floor is a box that carries food well, keeps sodium in view, and gets finished before it turns stale.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | whole grain, legume, or seed base is near the front | "multigrain" and brown color do not prove much |
 | sodium is checked against the topping | salty crackers plus salty cheese or dip can stack quickly |

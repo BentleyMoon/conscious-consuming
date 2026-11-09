@@ -36,9 +36,17 @@ const NODE_RUNTIME_STATES_OUT = path.join(OUT_DIR, 'node-runtime-states.json');
 const NODE_PREVIEW_MATRIX_OUT = path.join(OUT_DIR, 'node-preview-matrix.json');
 const READINESS_OUT = path.join(OUT_DIR, 'readiness.json');
 const MANIFEST_OUT = path.join(OUT_DIR, 'manifest.json');
-const ASK_INDEX_MAX_BYTES = 6000000;
+// Raised 2026-10-23 from 6,000,000: the 35 decisions added that day took the lazy index from 5.8 MB
+// to 10.1 MB (1.1 MB to 1.9 MB gzipped). It loads only when a product name or barcode misses the
+// startup index. If it passes 12 MB, shard it as actionWhenExceeded says rather than raise this again.
+const ASK_INDEX_MAX_BYTES = 12000000;
 const ASK_CORE_MAX_BYTES = 780000; // raised 2026-08-13 with the catalogue; see node_index_audit.js
 const ASK_CORE_MIN_HEADROOM_BYTES = 50000;
+// 2026-10-23: the startup index keeps brands with three or more products. A brand with two is
+// still found: when the startup index has no match, Ask loads the full index (resolveAsk in
+// app/app.js). The 35 decisions added that day took brand pages from about 2,200 to 3,366 and
+// the startup index from 655 KB to 959 KB; brands with three or more number 2,168.
+const ASK_CORE_MIN_BRAND_ITEMS = 3;
 
 const ASK_STOP = new Set([
   'is', 'are', 'the', 'a', 'an', 'best', 'good', 'bad', 'cheapest', 'most',
@@ -950,16 +958,20 @@ function buildAskCoreIndex(askIndex, categories, brandIndex, companyIndex, lines
   const tokens = {};
   const aliases = {};
   const wanted = new Set();
+  const thinBrands = new Set((brandIndex.nodes || [])
+    .filter((node) => (node.items || 0) < ASK_CORE_MIN_BRAND_ITEMS)
+    .map((node) => node.id));
+  const inCore = (id) => coreAskTarget(id) && !thinBrands.has(id);
 
   for (const [key, ids] of Object.entries(askIndex.tokens || {})) {
-    const filtered = (ids || []).filter(coreAskTarget);
+    const filtered = (ids || []).filter(inCore);
     if (!filtered.length) continue;
     tokens[key] = filtered;
     for (const id of filtered) wanted.add(id);
   }
 
   for (const [key, id] of Object.entries(askIndex.aliases || {})) {
-    if (!coreAskTarget(id)) continue;
+    if (!inCore(id)) continue;
     aliases[key] = id;
     wanted.add(id);
   }

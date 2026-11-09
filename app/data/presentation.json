@@ -47,10 +47,10 @@
       "needs": 8,
       "categories": 18,
       "subcategories": 40,
-      "decisions": 225,
-      "livePaths": 144,
-      "liveDatasets": 144,
-      "notYetCovered": 81
+      "decisions": 259,
+      "livePaths": 179,
+      "liveDatasets": 179,
+      "notYetCovered": 80
     },
     "needs": [
       {
@@ -70,7 +70,9 @@
                   "breakfast-cereal",
                   "granola",
                   "oats",
-                  "bread"
+                  "bread",
+                  "bakery-and-pastries",
+                  "flatbreads-and-tortillas"
                 ]
               },
               {
@@ -83,7 +85,9 @@
                   "eggs",
                   "yogurt",
                   "cheese",
-                  "butter"
+                  "butter",
+                  "plant-based-cheese",
+                  "cream-and-creamers"
                 ]
               },
               {
@@ -96,7 +100,11 @@
                   "frozen-pizza",
                   "ready-meals",
                   "meat-and-poultry",
-                  "fish-seafood"
+                  "fish-seafood",
+                  "deli-and-cured-meat",
+                  "tempeh-and-seitan",
+                  "chilled-pizza-and-dough",
+                  "fresh-soup-and-salad-pots"
                 ]
               },
               {
@@ -115,7 +123,15 @@
                   "frozen-vegetables",
                   "pantry-staples",
                   "flour-baking",
-                  "spices-seasoning"
+                  "spices-seasoning",
+                  "frozen-fruit",
+                  "canned-fruit",
+                  "noodles",
+                  "cooking-oil",
+                  "vinegar",
+                  "stock-and-bouillon",
+                  "sugar-and-sweeteners",
+                  "salt"
                 ]
               }
             ]
@@ -135,6 +151,14 @@
                   "soda",
                   "energy-drinks",
                   "bottled-water",
+                  "coffee-pods-and-capsules",
+                  "instant-coffee",
+                  "herbal-and-fruit-tea",
+                  "hot-chocolate-and-malt-drinks",
+                  "smoothies",
+                  "squash-and-cordial",
+                  "iced-tea-and-coffee",
+                  "kombucha-and-fermented-drinks",
                   "wine",
                   "beer",
                   "spirits"
@@ -158,7 +182,11 @@
                   "biscuits",
                   "dried-fruit",
                   "cereal-bars",
-                  "crackers"
+                  "crackers",
+                  "chocolate-bars",
+                  "sweets-and-candy",
+                  "popcorn-and-savoury-snacks",
+                  "frozen-desserts-and-lollies"
                 ]
               },
               {
@@ -172,7 +200,11 @@
                   "ketchup",
                   "mayonnaise",
                   "salad-dressing",
-                  "pickles"
+                  "pickles",
+                  "olives-and-antipasti",
+                  "mustard",
+                  "hot-sauce",
+                  "syrups-and-toppings"
                 ]
               }
             ]
@@ -195,7 +227,8 @@
                 "decisionIds": [
                   "soap",
                   "body-wash",
-                  "deodorant"
+                  "deodorant",
+                  "body-lotion-and-moisturiser"
                 ]
               },
               {
@@ -208,6 +241,7 @@
                   "hand-cream",
                   "lip-balm",
                   "skincare",
+                  "face-masks",
                   "make-up-and-cosmetics",
                   "nail-care",
                   "fragrance-and-perfume"
@@ -755,6 +789,32 @@
         "cid": "bread"
       },
       {
+        "id": "bakery-and-pastries",
+        "label": "Bakery and pastries",
+        "state": "live",
+        "route": "#decide/bakery-and-pastries",
+        "need": "nourish",
+        "category": "everyday-food",
+        "subcategory": "breakfast-and-bread",
+        "type": "Products",
+        "sourceDomain": "Food & drink",
+        "sourceGroup": "Breakfast and bread",
+        "cid": "bakery-and-pastries"
+      },
+      {
+        "id": "flatbreads-and-tortillas",
+        "label": "Flatbreads and tortillas",
+        "state": "live",
+        "route": "#decide/flatbreads-and-tortillas",
+        "need": "nourish",
+        "category": "everyday-food",
+        "subcategory": "breakfast-and-bread",
+        "type": "Products",
+        "sourceDomain": "Food & drink",
+        "sourceGroup": "Breakfast and bread",
+        "cid": "flatbreads-and-tortillas"
+      },
+      {
         "id": "plant-based-milk",
         "label": "Plant-based milk",
         "state": "live",
@@ -846,6 +906,32 @@
         "cid": "butter"
       },
       {
+        "id": "plant-based-cheese",
+        "label": "Plant-based cheese",
+        "state": "live",
+        "route": "#decide/plant-based-cheese",
+        "need": "nourish",
+        "category": "everyday-food",
+        "subcategory": "dairy-and-alternatives",
+        "type": "Products",
+        "sourceDomain": "Food & drink",
+        "sourceGroup": "Dairy and alternatives",
+        "cid": "plant-based-cheese"
+      },
+      {
+        "id": "cream-and-creamers",
+        "label": "Cream and creamers",
+        "state": "live",
+        "route": "#decide/cream-and-creamers",
+        "need": "nourish",
+        "category": "everyday-food",
+        "subcategory": "dairy-and-alternatives",
+        "type": "Products",
+        "sourceDomain": "Food & drink",
+        "sourceGroup": "Dairy and alternatives",
+        "cid": "cream-and-creamers"
+      },
+      {
         "id": "plant-based-meat",
         "label": "Plant-based meat",
         "state": "live",
@@ -912,15 +998,16 @@
       },
       {
         "id": "meat-and-poultry",
-        "label": "Meat & poultry",
-        "state": "not-yet-covered",
-        "route": "#not-yet-covered/meat-and-poultry",
+        "label": "Meat and poultry",
+        "state": "live",
+        "route": "#decide/meat-and-poultry",
         "need": "nourish",
         "category": "everyday-food",
         "subcategory": "protein-and-meals",
         "type": "Products",
         "sourceDomain": "Food & drink",
-        "sourceGroup": "Meat, fish and protein"
+        "sourceGroup": "Meat, fish and protein",
+        "cid": "meat-and-poultry"
       },
       {
         "id": "fish-seafood",
@@ -934,6 +1021,58 @@
         "sourceDomain": "Food & drink",
         "sourceGroup": "Meat, fish and protein",
         "cid": "fish-seafood"
+      },
+      {
+        "id": "deli-and-cured-meat",
+        "label": "Deli and cured meat",
+        "state": "live",
+        "route": "#decide/deli-and-cured-meat",
+        "need": "nourish",
+        "category": "everyday-food",
+        "subcategory": "protein-and-meals",
+        "type": "Products",
+        "sourceDomain": "Food & drink",
+        "sourceGroup": "Meat, fish and protein",
+        "cid": "deli-and-cured-meat"
+      },
+      {
+        "id": "tempeh-and-seitan",
+        "label": "Tempeh and seitan",
+        "state": "live",
+        "route": "#decide/tempeh-and-seitan",
+        "need": "nourish",
+        "category": "everyday-food",
+        "subcategory": "protein-and-meals",
+        "type": "Products",
+        "sourceDomain": "Food & drink",
+        "sourceGroup": "Meat, fish and protein",
+        "cid": "tempeh-and-seitan"
+      },
+      {
+        "id": "chilled-pizza-and-dough",
+        "label": "Chilled pizza and dough",
+        "state": "live",
+        "route": "#decide/chilled-pizza-and-dough",
+        "need": "nourish",
+        "category": "everyday-food",
+        "subcategory": "protein-and-meals",
+        "type": "Products",
+        "sourceDomain": "Food & drink",
+        "sourceGroup": "Meat, fish and protein",
+        "cid": "chilled-pizza-and-dough"
+      },
+      {
+        "id": "fresh-soup-and-salad-pots",
+        "label": "Fresh soup and salad pots",
+        "state": "live",
+        "route": "#decide/fresh-soup-and-salad-pots",
+        "need": "nourish",
+        "category": "everyday-food",
+        "subcategory": "protein-and-meals",
+        "type": "Products",
+        "sourceDomain": "Food & drink",
+        "sourceGroup": "Meat, fish and protein",
+        "cid": "fresh-soup-and-salad-pots"
       },
       {
         "id": "olive-oil",
@@ -1104,6 +1243,110 @@
         "cid": "spices-seasoning"
       },
       {
+        "id": "frozen-fruit",
+        "label": "Frozen fruit",
+        "state": "live",
+        "route": "#decide/frozen-fruit",
+        "need": "nourish",
+        "category": "everyday-food",
+        "subcategory": "pantry-and-cooking",
+        "type": "Products",
+        "sourceDomain": "Food & drink",
+        "sourceGroup": "Store cupboard",
+        "cid": "frozen-fruit"
+      },
+      {
+        "id": "canned-fruit",
+        "label": "Canned fruit",
+        "state": "live",
+        "route": "#decide/canned-fruit",
+        "need": "nourish",
+        "category": "everyday-food",
+        "subcategory": "pantry-and-cooking",
+        "type": "Products",
+        "sourceDomain": "Food & drink",
+        "sourceGroup": "Store cupboard",
+        "cid": "canned-fruit"
+      },
+      {
+        "id": "noodles",
+        "label": "Noodles",
+        "state": "live",
+        "route": "#decide/noodles",
+        "need": "nourish",
+        "category": "everyday-food",
+        "subcategory": "pantry-and-cooking",
+        "type": "Products",
+        "sourceDomain": "Food & drink",
+        "sourceGroup": "Store cupboard",
+        "cid": "noodles"
+      },
+      {
+        "id": "cooking-oil",
+        "label": "Cooking oil",
+        "state": "live",
+        "route": "#decide/cooking-oil",
+        "need": "nourish",
+        "category": "everyday-food",
+        "subcategory": "pantry-and-cooking",
+        "type": "Products",
+        "sourceDomain": "Food & drink",
+        "sourceGroup": "Store cupboard",
+        "cid": "cooking-oil"
+      },
+      {
+        "id": "vinegar",
+        "label": "Vinegar",
+        "state": "live",
+        "route": "#decide/vinegar",
+        "need": "nourish",
+        "category": "everyday-food",
+        "subcategory": "pantry-and-cooking",
+        "type": "Products",
+        "sourceDomain": "Food & drink",
+        "sourceGroup": "Store cupboard",
+        "cid": "vinegar"
+      },
+      {
+        "id": "stock-and-bouillon",
+        "label": "Stock and bouillon",
+        "state": "live",
+        "route": "#decide/stock-and-bouillon",
+        "need": "nourish",
+        "category": "everyday-food",
+        "subcategory": "pantry-and-cooking",
+        "type": "Products",
+        "sourceDomain": "Food & drink",
+        "sourceGroup": "Store cupboard",
+        "cid": "stock-and-bouillon"
+      },
+      {
+        "id": "sugar-and-sweeteners",
+        "label": "Sugar and sweeteners",
+        "state": "live",
+        "route": "#decide/sugar-and-sweeteners",
+        "need": "nourish",
+        "category": "everyday-food",
+        "subcategory": "pantry-and-cooking",
+        "type": "Products",
+        "sourceDomain": "Food & drink",
+        "sourceGroup": "Store cupboard",
+        "cid": "sugar-and-sweeteners"
+      },
+      {
+        "id": "salt",
+        "label": "Salt",
+        "state": "live",
+        "route": "#decide/salt",
+        "need": "nourish",
+        "category": "everyday-food",
+        "subcategory": "pantry-and-cooking",
+        "type": "Products",
+        "sourceDomain": "Food & drink",
+        "sourceGroup": "Store cupboard",
+        "cid": "salt"
+      },
+      {
         "id": "coffee",
         "label": "Coffee",
         "state": "live",
@@ -1179,6 +1422,110 @@
         "type": "Products",
         "sourceDomain": "Food & drink",
         "sourceGroup": "Drinks"
+      },
+      {
+        "id": "coffee-pods-and-capsules",
+        "label": "Coffee pods and capsules",
+        "state": "live",
+        "route": "#decide/coffee-pods-and-capsules",
+        "need": "nourish",
+        "category": "drinks",
+        "subcategory": "drinks-all",
+        "type": "Products",
+        "sourceDomain": "Food & drink",
+        "sourceGroup": "Drinks",
+        "cid": "coffee-pods-and-capsules"
+      },
+      {
+        "id": "instant-coffee",
+        "label": "Instant coffee",
+        "state": "live",
+        "route": "#decide/instant-coffee",
+        "need": "nourish",
+        "category": "drinks",
+        "subcategory": "drinks-all",
+        "type": "Products",
+        "sourceDomain": "Food & drink",
+        "sourceGroup": "Drinks",
+        "cid": "instant-coffee"
+      },
+      {
+        "id": "herbal-and-fruit-tea",
+        "label": "Herbal and fruit tea",
+        "state": "live",
+        "route": "#decide/herbal-and-fruit-tea",
+        "need": "nourish",
+        "category": "drinks",
+        "subcategory": "drinks-all",
+        "type": "Products",
+        "sourceDomain": "Food & drink",
+        "sourceGroup": "Drinks",
+        "cid": "herbal-and-fruit-tea"
+      },
+      {
+        "id": "hot-chocolate-and-malt-drinks",
+        "label": "Hot chocolate and malt drinks",
+        "state": "live",
+        "route": "#decide/hot-chocolate-and-malt-drinks",
+        "need": "nourish",
+        "category": "drinks",
+        "subcategory": "drinks-all",
+        "type": "Products",
+        "sourceDomain": "Food & drink",
+        "sourceGroup": "Drinks",
+        "cid": "hot-chocolate-and-malt-drinks"
+      },
+      {
+        "id": "smoothies",
+        "label": "Smoothies",
+        "state": "live",
+        "route": "#decide/smoothies",
+        "need": "nourish",
+        "category": "drinks",
+        "subcategory": "drinks-all",
+        "type": "Products",
+        "sourceDomain": "Food & drink",
+        "sourceGroup": "Drinks",
+        "cid": "smoothies"
+      },
+      {
+        "id": "squash-and-cordial",
+        "label": "Squash and cordial",
+        "state": "live",
+        "route": "#decide/squash-and-cordial",
+        "need": "nourish",
+        "category": "drinks",
+        "subcategory": "drinks-all",
+        "type": "Products",
+        "sourceDomain": "Food & drink",
+        "sourceGroup": "Drinks",
+        "cid": "squash-and-cordial"
+      },
+      {
+        "id": "iced-tea-and-coffee",
+        "label": "Iced tea and coffee",
+        "state": "live",
+        "route": "#decide/iced-tea-and-coffee",
+        "need": "nourish",
+        "category": "drinks",
+        "subcategory": "drinks-all",
+        "type": "Products",
+        "sourceDomain": "Food & drink",
+        "sourceGroup": "Drinks",
+        "cid": "iced-tea-and-coffee"
+      },
+      {
+        "id": "kombucha-and-fermented-drinks",
+        "label": "Kombucha and fermented drinks",
+        "state": "live",
+        "route": "#decide/kombucha-and-fermented-drinks",
+        "need": "nourish",
+        "category": "drinks",
+        "subcategory": "drinks-all",
+        "type": "Products",
+        "sourceDomain": "Food & drink",
+        "sourceGroup": "Drinks",
+        "cid": "kombucha-and-fermented-drinks"
       },
       {
         "id": "wine",
@@ -1321,6 +1668,58 @@
         "cid": "crackers"
       },
       {
+        "id": "chocolate-bars",
+        "label": "Chocolate bars",
+        "state": "live",
+        "route": "#decide/chocolate-bars",
+        "need": "nourish",
+        "category": "snacks-and-extras",
+        "subcategory": "snacks-and-sweets",
+        "type": "Products",
+        "sourceDomain": "Food & drink",
+        "sourceGroup": "Snacks and confectionery",
+        "cid": "chocolate-bars"
+      },
+      {
+        "id": "sweets-and-candy",
+        "label": "Sweets and candy",
+        "state": "live",
+        "route": "#decide/sweets-and-candy",
+        "need": "nourish",
+        "category": "snacks-and-extras",
+        "subcategory": "snacks-and-sweets",
+        "type": "Products",
+        "sourceDomain": "Food & drink",
+        "sourceGroup": "Snacks and confectionery",
+        "cid": "sweets-and-candy"
+      },
+      {
+        "id": "popcorn-and-savoury-snacks",
+        "label": "Popcorn and savoury snacks",
+        "state": "live",
+        "route": "#decide/popcorn-and-savoury-snacks",
+        "need": "nourish",
+        "category": "snacks-and-extras",
+        "subcategory": "snacks-and-sweets",
+        "type": "Products",
+        "sourceDomain": "Food & drink",
+        "sourceGroup": "Snacks and confectionery",
+        "cid": "popcorn-and-savoury-snacks"
+      },
+      {
+        "id": "frozen-desserts-and-lollies",
+        "label": "Frozen desserts and lollies",
+        "state": "live",
+        "route": "#decide/frozen-desserts-and-lollies",
+        "need": "nourish",
+        "category": "snacks-and-extras",
+        "subcategory": "snacks-and-sweets",
+        "type": "Products",
+        "sourceDomain": "Food & drink",
+        "sourceGroup": "Snacks and confectionery",
+        "cid": "frozen-desserts-and-lollies"
+      },
+      {
         "id": "nut-butter",
         "label": "Nut butter",
         "state": "live",
@@ -1425,6 +1824,58 @@
         "cid": "pickles"
       },
       {
+        "id": "olives-and-antipasti",
+        "label": "Olives and antipasti",
+        "state": "live",
+        "route": "#decide/olives-and-antipasti",
+        "need": "nourish",
+        "category": "snacks-and-extras",
+        "subcategory": "spreads-and-condiments",
+        "type": "Products",
+        "sourceDomain": "Food & drink",
+        "sourceGroup": "Spreads and condiments",
+        "cid": "olives-and-antipasti"
+      },
+      {
+        "id": "mustard",
+        "label": "Mustard",
+        "state": "live",
+        "route": "#decide/mustard",
+        "need": "nourish",
+        "category": "snacks-and-extras",
+        "subcategory": "spreads-and-condiments",
+        "type": "Products",
+        "sourceDomain": "Food & drink",
+        "sourceGroup": "Spreads and condiments",
+        "cid": "mustard"
+      },
+      {
+        "id": "hot-sauce",
+        "label": "Hot sauce",
+        "state": "live",
+        "route": "#decide/hot-sauce",
+        "need": "nourish",
+        "category": "snacks-and-extras",
+        "subcategory": "spreads-and-condiments",
+        "type": "Products",
+        "sourceDomain": "Food & drink",
+        "sourceGroup": "Spreads and condiments",
+        "cid": "hot-sauce"
+      },
+      {
+        "id": "syrups-and-toppings",
+        "label": "Syrups and toppings",
+        "state": "live",
+        "route": "#decide/syrups-and-toppings",
+        "need": "nourish",
+        "category": "snacks-and-extras",
+        "subcategory": "spreads-and-condiments",
+        "type": "Products",
+        "sourceDomain": "Food & drink",
+        "sourceGroup": "Spreads and condiments",
+        "cid": "syrups-and-toppings"
+      },
+      {
         "id": "soap",
         "label": "Soap",
         "state": "live",
@@ -1462,6 +1913,19 @@
         "sourceDomain": "Personal care",
         "sourceGroup": "Body and bath",
         "cid": "deodorant"
+      },
+      {
+        "id": "body-lotion-and-moisturiser",
+        "label": "Body lotion and moisturiser",
+        "state": "live",
+        "route": "#decide/body-lotion-and-moisturiser",
+        "need": "care",
+        "category": "body-care",
+        "subcategory": "bath-and-body",
+        "type": "Products",
+        "sourceDomain": "Personal care",
+        "sourceGroup": "Body and bath",
+        "cid": "body-lotion-and-moisturiser"
       },
       {
         "id": "sunscreen",
@@ -1539,6 +2003,19 @@
         "type": "Products",
         "sourceDomain": "Personal care",
         "sourceGroup": "Skin and face"
+      },
+      {
+        "id": "face-masks",
+        "label": "Face masks",
+        "state": "live",
+        "route": "#decide/face-masks",
+        "need": "care",
+        "category": "body-care",
+        "subcategory": "skin-and-cosmetics",
+        "type": "Products",
+        "sourceDomain": "Personal care",
+        "sourceGroup": "Skin and face",
+        "cid": "face-masks"
       },
       {
         "id": "make-up-and-cosmetics",
@@ -5497,5 +5974,5 @@
       }
     ]
   },
-  "checksum": "sha256:a879fca78f8dea18ae84b286c0fff29e2e99740d67bcacda0237400deecb48ff"
+  "checksum": "sha256:a93bb95b385d20834ea0258a3d0cadede1e1e1c11de2a52e21f6974a0d9aced3"
 }

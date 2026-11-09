@@ -69,27 +69,40 @@ function toggleCompare(p){
 function updateCompareFab(){
   let fab=document.getElementById('cmpfab');
   if(!fab){fab=el('a',{id:'cmpfab',class:'cmpfab',href:'#compare'});document.body.appendChild(fab);}
-  if(compareSet.length){fab.style.display='';fab.textContent=`⊕ Compare (${compareSet.length})`;}else fab.style.display='none';
+  if(compareSet.length){fab.style.display='';fab.innerHTML=CC.icon('scales')+` Compare (${compareSet.length})`;}else fab.style.display='none';
 }
 function renderCompare(){
   const v=document.getElementById('view-compare');
-  if(!compareSet.length){v.innerHTML='<h2 class="sectionh">Compare</h2><p class="sectionsub">Nothing pinned yet. Open any entry and tap <b>⊕ Compare</b> to pin it (up to 4), then come back here.</p>';return;}
+  if(!compareSet.length){v.innerHTML='<h2 class="sectionh">Compare</h2><p class="sectionsub">Nothing to compare yet. Open any product and choose Compare, up to four at a time.</p>';return;}
+  const names=compareSet.map(e=>e.product.name), list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
   const crit=[],seen={};
   for(const e of compareSet)for(const c of e.criteria)if(!seen[c.key]){seen[c.key]=1;crit.push(c);}
-  let html='<h2 class="sectionh">Compare</h2><p class="sectionsub">Side by side across every criterion, pinned on this device.</p><div class="cmp-wrap"><table class="cmp"><thead><tr><th></th>';
-  for(const e of compareSet)html+=`<th><div class="cmp-nm">${esc(e.product.name)}</div><div class="cmp-br">${esc(e.label)}</div><button class="cmp-x savebtn" data-code="${esc(e.code)}">remove</button></th>`;
+  const val=(e,c)=>e.product.scores?e.product.scores[c.key]:null;
+  const shown=crit.filter(c=>compareSet.some(e=>val(e,c)!=null)), none=crit.filter(c=>!shown.includes(c));
+  // Who is ahead on each measure that at least two of them carry.
+  const leads=compareSet.map(()=>0);let shared=0;
+  for(const c of shown){const vs=compareSet.map(e=>val(e,c));if(vs.filter(x=>x!=null).length<2)continue;shared++;const top=Math.max(...vs.filter(x=>x!=null));const w=vs.map((x,i)=>x===top?i:-1).filter(i=>i>=0);if(w.length===1)leads[w[0]]++;}
+  const flat=e=>{const w={};for(const c of e.criteria)w[c.key]=1;const r=CC.engine.score(e.product,{criteria:e.criteria,weights:w,excludes:new Set()});return r?r.score:null;};
+  const overall=compareSet.map(flat);
+  const ahead=compareSet.map((e,i)=>({n:names[i],k:leads[i]})).filter(x=>x.k).sort((a,b)=>b.k-a.k);
+  const summary=shared?(ahead.length?ahead.map((x,i)=>i?`${x.n} on ${x.k}`:`${x.n} is ahead on ${x.k} of the ${shared} measures they share`).join('; ')+'.':'They tie on every measure they share.'):'They share no measure, so nothing here compares them directly.';
+  let html=`<h2 class="sectionh">${esc(list(names))}</h2><p class="sectionsub">${esc(summary)}</p><div class="cmp-wrap"><table class="cmp"><thead><tr><th scope="col">Measure</th>`;
+  for(const e of compareSet)html+=`<th scope="col"><div class="cmp-nm">${esc(e.product.name)}</div><div class="cmp-br">${esc(e.label)}</div><button class="cmp-x savebtn" data-code="${esc(e.code)}" aria-label="Remove ${esc(e.product.name)}">Remove</button></th>`;
   html+='</tr></thead><tbody>';
-  for(const c of crit){html+=`<tr><td class="cmp-cl">${esc(c.label)}</td>`;
-    for(const e of compareSet){const sc=e.product.scores?e.product.scores[c.key]:null;
-      html+=`<td>${sc!=null?`<span class="cmp-bar"><span style="width:${sc}%"></span></span> <span class="cmp-v">${sc}</span>`:'<span class="cmp-na">not checked</span>'}</td>`;}
+  const best=Math.max(...overall.filter(x=>x!=null));
+  html+='<tr class="cmp-overall"><th scope="row" class="cmp-cl">Overall, every measure counting the same</th>'+overall.map(x=>`<td${x===best?' class="cmp-top"':''}>${x!=null?`<span class="cmp-v">${x}</span> <span class="cmp-of">of 100</span>`:'<span class="cmp-na">no score</span>'}</td>`).join('')+'</tr>';
+  for(const c of shown){const vs=compareSet.map(e=>val(e,c)),top=Math.max(...vs.filter(x=>x!=null));
+    html+=`<tr><th scope="row" class="cmp-cl">${esc(c.label)}</th>`;
+    for(const x of vs)html+=`<td${x!=null&&x===top&&vs.filter(y=>y!=null).length>1?' class="cmp-top"':''}>${x!=null?`<span class="cmp-bar"><span style="width:${x}%"></span></span> <span class="cmp-v">${x}</span>`:'<span class="cmp-na">no figure</span>'}</td>`;
     html+='</tr>';}
   html+='</tbody></table></div>';
+  if(none.length)html+=`<p class="alts-sub">Not compared, since none of them has a figure: ${esc(none.map(c=>String(c.label).toLowerCase()).join(', '))}.</p>`;
   v.innerHTML=html;
   v.querySelectorAll('.cmp-x').forEach(b=>b.onclick=()=>{compareSet=compareSet.filter(x=>x.code!==b.dataset.code);updateCompareFab();renderCompare();});
 }
 const STORAGE_KEY='cc.profile.v1', SAVED_KEY='cc.saved.v1', FEEDBACK_KEY='cc.feedback.v1', TRUST_LENS_KEY='cc.trustLens.v1';
 const MAP_STATE_KEY='cc.map-state.v1';
-let homeMapState=(function(){try{const v=JSON.parse(localStorage.getItem(MAP_STATE_KEY)||'null');return v&&v.version===1?v:null;}catch(e){return null;}})();
+let homeMapState=(function(){try{const v=JSON.parse(localStorage.getItem(MAP_STATE_KEY)||'null');return v&&v.version===2?v:null;}catch(e){return null;}})();
 function saveHomeMapState(value){homeMapState=value||null;try{if(homeMapState)localStorage.setItem(MAP_STATE_KEY,JSON.stringify(homeMapState));else localStorage.removeItem(MAP_STATE_KEY);}catch(e){}}
 let DATA=null,weights={},excludes=new Set(),selected=null,sortBy='score',regionFilter='everywhere',builtCriteria='',
     viewingSaved=false,viewingFeedback=false,feedbackContext=null,savedSet=new Set(),CATALOG=[];
@@ -313,6 +326,8 @@ function applyTheme(){
   if(theme==='system')root.removeAttribute('data-theme'); else root.setAttribute('data-theme',theme);
   const eff=theme==='system'?((window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light'):theme;
   const tc=document.querySelector('meta[name=theme-color]'); if(tc)tc.setAttribute('content',eff==='dark'?'#16170f':'#1d7a5a');
+  // The home map mixes its square colours from the theme's own background and ink.
+  if(window.CC&&CC.homeLens&&CC.homeLens.redraw&&document.getElementById('homelens'))CC.homeLens.redraw();
   const b=document.getElementById('themebtn'); if(b){b.innerHTML=CC.icon(THEME_ICON[theme]||'monitor');const lbl='Theme: '+(THEME_LABEL[theme]||theme);b.title=lbl+', click to change';b.setAttribute('aria-label',lbl);}
 }
 function cycleTheme(){
@@ -341,12 +356,34 @@ const THEMES_KEY='cc.themes.v1';
 const {THEMES,KEY2THEME,scoreTier,band,bandFill,provOf}=CC.engine;
 const themeWeights={};THEMES.forEach(t=>themeWeights[t.id]=3);
 (function(){try{const j=JSON.parse(localStorage.getItem(THEMES_KEY)||'null');if(j)Object.assign(themeWeights,j);}catch(e){}})();
+function normaliseThemes(){for(const t of THEMES){const x=themeWeights[t.id];themeWeights[t.id]=x==null?3:x>=4?5:x<=0?0:3;}}
+normaliseThemes();
 function themesSet(){try{return !!localStorage.getItem(THEMES_KEY);}catch(e){return false;}}
+/* WHAT THE EIGHT VALUES DO (2026-10-29). Until this date they meant three things on three pages: the
+   Values page said every verdict ran on them, the You page filed them under "Advanced: Close-call
+   priorities" and said they only broke exact ties, and the decision page, where most readers rank
+   anything, ignored them. They now do one thing everywhere: they set where every ranking starts.
+   A value that matters most weighs most from the first screen of every decision; a value left out
+   does not count; the rest count the same. On any decision the reader can change what matters for
+   that decision alone, because priorities are built in the moment of choosing (Payne, Bettman and
+   Johnson 1992; research notes in docs/design/DIRECTION-2026-10-29.md).
+   Three levels, not a 0 to 5 slider: six steps nobody can tell apart produced no ranking a reader
+   could predict, and the files written before keep working (4 and 5 read as matters most, 0 as left
+   out, anything else as counts). */
+const VALUE_LEVELS=[{id:'most',label:'Matters most',w:5},{id:'counts',label:'Counts',w:3},{id:'out',label:'Leave out',w:0}];
+function valueLevel(id){const x=themeWeights[id];return x==null?'counts':x>=4?'most':x<=0?'out':'counts';}
+function setValueLevel(id,level){const lv=VALUE_LEVELS.find(l=>l.id===level)||VALUE_LEVELS[1];themeWeights[id]=lv.w;saveThemes();
+  for(const k in decisionTableState)if(decisionTableState[k].fromValues)delete decisionTableState[k];}
+function valuesAt(level){return THEMES.filter(t=>valueLevel(t.id)===level);}
+function valuesSummary(){const most=valuesAt('most'),out=valuesAt('out');
+  if(!most.length&&!out.length)return 'Every value counts the same';
+  return (most.length?decisionList(most.map(t=>t.label))+' '+(most.length===1?'matters':'matter')+' most':'')
+    +(most.length&&out.length?'; ':'')+(out.length?decisionList(out.map(t=>t.label))+' left out':'');}
 // The value-colour language: every value reads in its own soft hue (CC.valueHue / the sigil palette) — colour
 // the *value*, never the *score*. hueDot() is a small inline dot; valHue() the raw hue for bars/segments.
 function valHue(id){ return (window.CC&&CC.valueHue)?CC.valueHue(id):210; }
 function hueDot(id){ return '<span class="vhue" aria-hidden="true" style="display:inline-block;width:.62em;height:.62em;border-radius:50%;background:hsl('+valHue(id)+',58%,55%);vertical-align:-.02em;margin-right:.4em"></span>'; }
-function saveThemes(){try{localStorage.setItem(THEMES_KEY,JSON.stringify(themeWeights));}catch(e){}if(typeof updateNavValues==='function')updateNavValues();}
+function saveThemes(){normaliseThemes();try{localStorage.setItem(THEMES_KEY,JSON.stringify(themeWeights));}catch(e){}if(typeof updateNavValues==='function')updateNavValues();}
 // --- The Open Values Passport (K0): portable rules first, optional leanings second. The shared engine still owns
 // the universal value vocabulary; Round 7 adds the optional line-selection extension without breaking v0.1 readers. ---
 const CC_THEME_UNIVERSAL={planet:'planet',people:'people',health:'wellbeing',honesty:'openness',privacy:'autonomy',animals:'animals',cost:'access',local:'community'};
@@ -384,7 +421,7 @@ function applyPersonalLineSelection(selection){
   return {applied:applied,dropped:dropped};
 }
 function valuesPassport(){const w={};for(const t of THEMES)w[t.id]=themeWeights[t.id]||3;const p=CC.engine.passportFrom(w,CC_THEME_UNIVERSAL,'conscious-consuming');p.exported=new Date().toISOString();p.lines=personalLineSelection();return p;} // unknown extension fields remain safe for v0.1 readers
-function exportValuesPassport(){const p=valuesPassport(),n=(p.lines.ids||[]).length+(p.lines.custom||[]).length,b=new Blob([JSON.stringify(p,null,2)],{type:'application/json'}),a=el('a',{href:URL.createObjectURL(b),download:'my-values-passport.json'});a.click();announce(`Your file was downloaded with ${n} rule${n===1?'':'s'} and any Advanced close-call priorities.`);}
+function exportValuesPassport(){const p=valuesPassport(),n=(p.lines.ids||[]).length+(p.lines.custom||[]).length,b=new Blob([JSON.stringify(p,null,2)],{type:'application/json'}),a=el('a',{href:URL.createObjectURL(b),download:'my-values-passport.json'});a.click();announce(`Your file was downloaded with your values and ${n} rule${n===1?'':'s'}.`);}
 // Receive a passport from ANY instance — or a whole assembly's collective passport (K4). universal → CC themes (inverse of CC_THEME_UNIVERSAL).
 const UNIVERSAL2CC={planet:'planet',people:'people',wellbeing:'health',openness:'honesty',autonomy:'privacy',animals:'animals',access:'cost',community:'local'};
 function applyValuesPassport(p){
@@ -398,7 +435,7 @@ function applyValuesPassport(p){
 function importValuesPassport(file){const r=new FileReader();
   r.onload=()=>{let res=null,badJSON=false;try{const j=JSON.parse(r.result);if(j&&(j.values||j.lines))res=applyValuesPassport(j);}catch(e){badJSON=true;}
     const m=document.getElementById('you-msg');
-    if(res){if(m){const ln=res.lines&&res.lines.applied?res.lines.applied.length:0,car=(res.applied&&res.applied.length)?` ${res.applied.join(', ')} will break close ties.`:'',drop=(res.lines&&res.lines.dropped&&res.lines.dropped.length)?` ${res.lines.dropped.length} unknown rule id${res.lines.dropped.length===1?' was':'s were'} reported but not applied.`:'';m.textContent=`Your file was uploaded. ${ln} new rule${ln===1?'':'s'} added.${car}${drop} Reloading…`;}setTimeout(()=>location.reload(),800);}
+    if(res){if(m){const ln=res.lines&&res.lines.applied?res.lines.applied.length:0,car=(res.applied&&res.applied.length)?` ${res.applied.join(', ')} now ${res.applied.length===1?'matters':'matter'} most.`:'',drop=(res.lines&&res.lines.dropped&&res.lines.dropped.length)?` ${res.lines.dropped.length} unknown rule id${res.lines.dropped.length===1?' was':'s were'} reported but not applied.`:'';m.textContent=`Your file was uploaded. ${ln} new rule${ln===1?'':'s'} added.${car}${drop} Reloading…`;}setTimeout(()=>location.reload(),800);}
     else if(m)m.textContent=badJSON?'That file isn’t readable as JSON, is it the right file?':'That file is valid JSON, but not a compatible values file.';};
   r.readAsText(file);}
 // Download a shareable Values Passport CARD (your sigil + what you value) — composed as SVG, rendered to PNG on a
@@ -406,15 +443,15 @@ function importValuesPassport(file){const r=new FileReader();
 function downloadValuesCard(){
   if(!(window.CC&&CC.passportCard&&CC.downloadCardPNG))return;
   CC.downloadCardPNG(CC.passportCard(valuesPassport().values,{size:1080}),'my-values-card.png',ok=>announce(ok?'Your values card was downloaded.':'Could not render the card.'));}
-function themeDefaults(criteria){return CC.engine.themeDefaults(criteria,themeWeights);}
+function themeDefaults(criteria){return CC.engine.themeDefaults(criteria,themeWeights,Object.assign({},CC.engine.KEY2THEME,(DATA&&DATA.key2theme)||{}));}
 function renderThemes(){
   const box=document.getElementById('themes');if(!box)return;
   const fresh=!themesSet();
   let chips='';
-  for(const t of THEMES){const on=(themeWeights[t.id]||3)>=4;
+  for(const t of THEMES){const on=valueLevel(t.id)==='most';
     chips+=`<button type="button" class="themechip${on?' on':''}" data-theme="${t.id}" title="${esc(t.blurb)}" aria-pressed="${on}"><span class="ti">${hueDot(t.id)}</span>${esc(t.label)}</button>`;}
   box.innerHTML=`<div class="themehd">Your values${fresh?`, <b>tap what matters most</b>; it shapes every category`:` · shapes every category`}</div><div class="themechips">${chips}</div>`;
-  box.querySelectorAll('.themechip').forEach(b=>b.onclick=()=>{const id=b.dataset.theme;themeWeights[id]=(themeWeights[id]||3)>=4?3:5;saveThemes();applyThemes();});
+  box.querySelectorAll('.themechip').forEach(b=>b.onclick=()=>{const id=b.dataset.theme;themeWeights[id]=valueLevel(id)==='most'?3:5;saveThemes();applyThemes();});
 }
 function applyThemes(){
   rerankPing=true;rankByValuesAgain();
@@ -437,7 +474,7 @@ const themeById=id=>THEMES.find(t=>t.id===id);
 function startValues(){quizPhase='intro';quizI=0;quizPts={};renderValues();}
 function pickValue(c){const q=VALUES_QUIZ[quizI];for(const th of q[c].th)quizPts[th]=(quizPts[th]||0)+1;quizI++;if(quizI>=VALUES_QUIZ.length)quizPhase='result';renderValues();}
 function topValueThemes(){return Object.keys(quizPts).sort((a,b)=>quizPts[b]-quizPts[a]).slice(0,3);}
-function useValues(){for(const t of THEMES){const p=quizPts[t.id]||0;themeWeights[t.id]=Math.min(5,3+Math.min(2,p));}saveThemes();try{localStorage.setItem(ONBOARD_KEY,'1');}catch(e){}onboarded=true;announce('Your values are set');location.hash='#map';} // graded seeding: more picks → higher weight (3→5)
+function useValues(){for(const t of THEMES){const p=quizPts[t.id]||0;themeWeights[t.id]=p>=2?5:3;}saveThemes();try{localStorage.setItem(ONBOARD_KEY,'1');}catch(e){}onboarded=true;announce('Your values are set');location.hash='#map';} // graded seeding: more picks → higher weight (3→5)
 function renderInstitute(){
   const v=document.getElementById('view-institute');
   v.innerHTML=`<article class="institute-page">
@@ -463,24 +500,25 @@ function renderInstitute(){
 function renderValues(){
   const v=document.getElementById('view-values');if(!v)return;
   if(quizPhase==='studio'){
-    const tw=id=>{const x=themeWeights[id];return (x==null)?3:x;};
-    const rows=THEMES.map(t=>`<div class="vrow"><span class="vlabel">${hueDot(t.id)}${esc(t.label)}<span class="vblurb">${esc(t.blurb)}</span></span><input class="vslider" type="range" min="0" max="5" step="1" value="${tw(t.id)}" data-theme="${t.id}" aria-label="${esc(t.label)} weight"><span class="vval" id="vv-${t.id}">${tw(t.id)}</span></div>`).join('');
+    const rows=THEMES.map(t=>{const lv=valueLevel(t.id);
+      return `<fieldset class="vrow3"><legend class="vlabel">${hueDot(t.id)}${esc(t.label)}<span class="vblurb">${esc(t.blurb)}</span></legend><div class="vlevels">`
+        +VALUE_LEVELS.map(l=>`<label class="vlevel${lv===l.id?' on':''}"><input type="radio" name="v-${t.id}" value="${l.id}"${lv===l.id?' checked':''}><span>${esc(l.label)}</span></label>`).join('')
+        +`</div></fieldset>`;}).join('');
     v.innerHTML=`<div class="quiz studio">
-      <div class="quiz-eyebrow">Your values</div>
-      <h2 class="quiz-h">Tune what matters to you</h2>
-      <p class="quiz-sub">Slide each value from <b>0</b> (ignore) to <b>5</b> (front of mind). Every verdict in every category runs on this mix. <a href="#values/quiz">Not sure where to start? Take the 30-second quiz →</a></p>
-      <div class="vbar" id="vbar"></div>
-      <p class="vmix" id="vmix"></p>
-      <div class="vstudio">${rows}</div>
-      <div class="quiz-actions"><a class="catbtn" href="#map">See the map for these values →</a><button class="quiz-skip" id="v-reset">Reset to balanced</button></div></div>`;
-    const refresh=()=>{
-      const bar=document.getElementById('vbar');
-      if(bar)bar.innerHTML=THEMES.filter(t=>tw(t.id)>0).map(t=>`<span class="vseg" style="flex:${tw(t.id)};background:hsl(${valHue(t.id)},55%,62%)" title="${esc(t.label)}, ${tw(t.id)}/5"></span>`).join('')||'<span class="vseg empty">all values off, nothing to rank by</span>';
-      const m=document.getElementById('vmix');
-      if(m){const pri=THEMES.filter(t=>tw(t.id)>=4).map(t=>hueDot(t.id)+esc(t.label));m.innerHTML=pri.length?`Emphasising <b>${pri.join(' · ')}</b> above the rest.`:`Balanced, nothing weighed above the rest yet.`;}
-    };
-    v.querySelectorAll('.vslider').forEach(s=>s.addEventListener('input',e=>{themeWeights[e.target.dataset.theme]=+e.target.value;document.getElementById('vv-'+e.target.dataset.theme).textContent=e.target.value;saveThemes();refresh();}));
-    const rb=document.getElementById('v-reset');if(rb)rb.onclick=()=>{THEMES.forEach(t=>themeWeights[t.id]=3);saveThemes();renderValues();};
+      <h1 class="quiz-h">Your values</h1>
+      <p class="quiz-sub">Your values set where every ranking starts. What matters most weighs most on every decision, what you leave out does not count, and the rest count the same. On any decision you can change what matters for that decision alone. Your values stay on this device, and you can <a href="#you">download them as a file</a>.</p>
+      <p class="vmix" id="vmix" role="status"></p>
+      <div class="vstudio3">${rows}</div>
+      <div class="quiz-actions"><a class="catbtn" href="#map">Browse decisions</a><button class="quiz-skip" id="v-reset">Count every value the same</button><a class="quiz-skip" href="#values/quiz">Not sure? Six quick questions</a></div></div>`;
+    // Weights set for many things at once flatten toward equal (Jacobi and Hobbs 2007), so the page
+    // says so when five or more values matter most, and leaves the choice with the reader.
+    const refresh=()=>{const m=document.getElementById('vmix');if(m)m.textContent=valuesSummary()+'.'+(valuesAt('most').length>=5?' With this many weighed most, rankings come out close to counting every value the same. A few work better.':'');};
+    v.querySelectorAll('.vrow3 input').forEach(r=>r.addEventListener('change',e=>{
+      const id=e.target.name.slice(2);setValueLevel(id,e.target.value);
+      e.target.closest('.vlevels').querySelectorAll('.vlevel').forEach(l=>l.classList.toggle('on',l.querySelector('input').checked));
+      refresh();announce(themeById(id).label+': '+VALUE_LEVELS.find(l=>l.id===e.target.value).label.toLowerCase()+'.');}));
+    const rb=document.getElementById('v-reset');if(rb)rb.onclick=()=>{THEMES.forEach(t=>themeWeights[t.id]=3);saveThemes();
+      for(const k in decisionTableState)if(decisionTableState[k].fromValues)delete decisionTableState[k];renderValues();announce('Every value counts the same.');};
     refresh();
     return;
   }
@@ -767,7 +805,10 @@ function regionRerender(){
   route();
 }
 const CATDIR_WIDE=window.matchMedia?window.matchMedia('(min-width:1100px)'):{matches:false};
-function syncCatDir(){const dir=document.querySelector('#cats details.catdir');if(dir)dir.open=!!CATDIR_WIDE.matches;}
+/* On a wide screen the ranking's controls are a column beside the list and start open; on a narrow
+   one they sit behind one closed "Adjust the ranking" control above it. The directory of every decision
+   is one closed control at every width, since the breadcrumb and Explore already lead to the rest. */
+function syncCatDir(){const tune=document.getElementById('tune');if(tune&&!tune.dataset.touched)tune.open=!!CATDIR_WIDE.matches;}
 function setActiveCat(id){
   document.querySelectorAll('#cats .tr-row').forEach(b=>b.classList.toggle('on',b.dataset.cid===id));
   const active=document.querySelector('#cats .tr-row.on'), d=active&&active.closest('details.tree');
@@ -996,6 +1037,10 @@ function barsHTML(p){
     h+=`<div class="bar${assessed?' assessed':''}"><span class="bl">${esc(cr.label)}${bd?` <span class="bandlbl ${bd[1]}">${bd[0]}</span>`:''}</span><span class="tr"><span class="fl" style="width:${fill}%"></span></span><span class="pv">${esc(pr.note||cr.source)} ${src}</span>${tierBadge(tier)}</div>`;}
   return h;
 }
+function missingFigures(p){
+  const w=weights||{}, miss=(DATA.criteria||[]).filter(c=>(w[c.key]||0)>0&&(!p.scores||p.scores[c.key]==null)).map(c=>String(c.label||c.key).toLowerCase());
+  return miss.length<=2?miss.join(' or '):miss.slice(0,2).join(', ')+' and '+(miss.length-2)+' more';
+}
 function allergenLine(p){
   const evidence=p.allergenEvidence||{declares:p.allergens||[],declaredFree:[]};
   const parts=[];
@@ -1003,7 +1048,8 @@ function allergenLine(p){
   if((evidence.declaredFree||[]).length)parts.push(`Declared ${(evidence.declaredFree||[]).map(a=>(ALLERGEN_LABELS[a]||a)+'-free').join(', ')}.`);
   return parts.length?parts.join(' '):`No allergen data. Check the label.`;
 }
-function algHTML(p){return DATA.meta.allergens?`<div class="alg"><span>•</span><span>${allergenLine(p)}</span></div>`:'';}
+// Shown on a row only when the reader has an allergen excluded; the product page always shows it.
+function algHTML(p){return DATA.meta.allergens&&(YOU.allergens||[]).length?`<div class="alg"><span>•</span><span>${allergenLine(p)}</span></div>`:'';}
 /* A redirect replaces the entry it came from. location.hash pushes, which leaves the redirecting
    route in history: back lands on it, it redirects again, and the reader never gets out. Every
    route that rewrites the address on arrival must come through here. */
@@ -1030,7 +1076,7 @@ function listCard(p,s,badge,onClick){
   const sc=own&&sortCriterion(), sv=sc?p.scores[sc.key]:null;
   const sortLine=sc?`<div class="sortfact">${esc(sc.label)}: ${sv==null?'no figure for this one, so it follows the ones that have it':`<b>${sv}</b> of 100`}</div>`:'';
   card.innerHTML=`<div class="top"><div>${nameHTML}${p.brand?` <span class="br">${esc(p.brand)}</span>`:''}${badge?`<span class="catbadge">${esc(badge)}</span>`:''}</div><div class="right" style="display:flex;align-items:center;gap:.6rem"><span class="sc${s&&s.coverage<0.7?' low':''}">${s?`${s.score}<small> /100</small>`:'<span aria-label="no score">&ndash;</span>'}</span></div></div>
-    <div class="why">${s?`<span class="stier ${t[1]}">${t[0]}</span> · strongest on ${s.why.join(' and ')}${s.facts<s.wanted?` · ${s.facts} of ${s.wanted} facts you value`:''}${s.cap?` · capped on ${esc(s.cap.label)}`:''}`:esc(noScoreReason(p))}</div>
+    <div class="why">${s?`<span class="stier ${t[1]}">${t[0]}</span> · strongest on ${s.why.join(' and ')}${s.facts<s.wanted?` · no figure for ${esc(missingFigures(p))}`:''}${s.cap?` · capped on ${esc(s.cap.label)}`:''}`:esc(noScoreReason(p))}</div>
     ${sortLine}
     <div class="provline">${provenanceChipHTML(p)}</div>
     ${algHTML(p)}`;
@@ -1116,7 +1162,7 @@ function challengeCaseHTML(c){
     ${steelLine?`<p><b>Limit of the first choice:</b> ${esc(steelLine)}</p>`:''}
     ${challengeReceiptLine('Source for the alternative',ov.receipt||ov.selectedTag)}
     ${challengeReceiptLine('Source for the limitation',steel.receipt||steel.selectedTag)}
-    ${itemHref?`<div class="challenge-actions"><a class="savebtn" href="${itemHref}">Open ${esc(top.name||'alternative')}</a> <span class="challenge-muted">Your sliders stay unchanged.</span></div>`:''}`;
+    ${itemHref?`<div class="challenge-actions"><a class="savebtn" href="${itemHref}">Open ${esc(top.name||'alternative')}</a> <span class="challenge-muted">Your own settings stay as they are.</span></div>`:''}`;
 }
 function challengeDetailHTML(c,p){
   const ov=c.oppositeView||{}, top=ov.top||{}, user=c.userView||{}, userTop=user.top||{}, steel=c.steelman||{};
@@ -1137,7 +1183,7 @@ function challengeDetailHTML(c,p){
     <div class="challenge-title">${esc(ov.label||'Different priorities')}</div>
     <p>This option ranks first when ${esc(ov.label||'a different set of priorities').toLowerCase()} receives more weight.</p>
     ${challengeReceiptLine('Source',ov.receipt||ov.selectedTag)}
-    ${userHref?`<div class="challenge-actions"><a class="savebtn" href="${userHref}">Open ${esc(userTop.name||'the current choice')}</a> <span class="challenge-muted">Your sliders stay unchanged.</span></div>`:''}`;
+    ${userHref?`<div class="challenge-actions"><a class="savebtn" href="${userHref}">Open ${esc(userTop.name||'the current choice')}</a> <span class="challenge-muted">Your own settings stay as they are.</span></div>`:''}`;
   return `<div class="challenge-k">Compare another priority</div>
     <div class="challenge-title">${esc(c.label||'Different priorities')}</div>
     <p>${esc(c.reads||'A different set of priorities produces another ranking.')}</p>
@@ -1268,18 +1314,12 @@ function renderList(){
   // The sourcing standard, said once at the top instead of stamped on every row below.
   const std=provenanceStandardHTML(displayArr.map(x=>x&&x.p||x));
   if(std)res.insertAdjacentHTML('beforeend',std);
-  if(!onboarded){
-    const ob=el('div',{class:'onboard'},`<b>Drag any slider and the list rearranges itself.</b> The facts stay put; your priorities do the sorting. Tap a preset if you'd rather start quick. Nothing you do here is tracked.`);
-    const b=el('button',{class:'catbtn',style:'margin-top:.7rem'},'Got it');
-    b.onclick=()=>{onboarded=true;try{localStorage.setItem(ONBOARD_KEY,'1');}catch(e){}render();};
-    ob.appendChild(b);res.appendChild(ob);
-  }
-  const gslug=CAT_GUIDE[DATA.meta.id], gg=gslug&&(window.CC_GUIDES||[]).find(g=>g.slug===gslug);
-  if(gg){const gl=el('a',{class:'guidelink',href:'#guide/'+gslug});gl.innerHTML=`${CC.icon('guides')} <b>Read the guide:</b> ${esc(gg.title)} →`;res.appendChild(gl);}
-  const aobox=el('div',{'data-cid':DATA.meta.id});res.appendChild(aobox);renderAsksOffersBoard(DATA.meta.id,aobox);
+  /* The list comes first. Until 2026-10-28 an onboarding tip, the guide link, the asks board, a
+     "Just want the answer?" link and the counter-case all sat between the heading and the first
+     option. The short answer now sits beside the heading; the rest follows the list. */
   const listScope=currentListQuery();
-  if(displayArr.length>1){const dc=el('a',{class:'guidelink',href:decideHref(DATA.meta.id,listScope),style:'border-left:3px solid var(--accent)'});dc.innerHTML='✦ <b>Just want the answer?</b> Help me decide →';res.appendChild(dc);}
-  const chbox=el('div',{class:'challengebox','data-cid':DATA.meta.id});res.appendChild(chbox);renderChallengeBox(DATA.meta.id,chbox);
+  const exp=document.getElementById('exptoggle');
+  if(exp){exp.innerHTML='';if(displayArr.length>1){const dc=el('a',{class:'exp-picks',href:decideHref(DATA.meta.id,listScope)});dc.textContent='See the picks for '+DATA.meta.label.toLowerCase();exp.appendChild(dc);}}
   let prevSc=null;
   const shown=Math.min(listLimit,displayArr.length);
   for(const [p,s] of displayArr.slice(0,shown)){const card=listCard(p,s);if(sortBy==='score'&&prevSc!=null&&s&&Math.abs(s.score-prevSc)<=2)card.classList.add('tied');if(s)prevSc=s.score;res.appendChild(card);}
@@ -1306,6 +1346,10 @@ function renderList(){
   if(allergenFold)res.appendChild(allergenFold);
   const folded=trustLensOn?trustFoldEl(foldedArr):null;
   if(folded)res.appendChild(folded);
+  const gslug=CAT_GUIDE[DATA.meta.id], gg=gslug&&(window.CC_GUIDES||[]).find(g=>g.slug===gslug);
+  if(gg){const gl=el('a',{class:'guidelink',href:'#guide/'+gslug});gl.innerHTML=`${CC.icon('guides')} <b>Read the guide:</b> ${esc(gg.title)} →`;res.appendChild(gl);}
+  const chbox=el('div',{class:'challengebox','data-cid':DATA.meta.id});res.appendChild(chbox);renderChallengeBox(DATA.meta.id,chbox);
+  const aobox=el('div',{'data-cid':DATA.meta.id});res.appendChild(aobox);renderAsksOffersBoard(DATA.meta.id,aobox);
   flipPlay(res,first);
   forceRecord(); // the force counter: once per category per session, honest arithmetic
   // T1 — a brief, calm confirmation that a weight change re-ranked the list (once per change, then gone)
@@ -1429,37 +1473,9 @@ function connectionsEl(p, ds){
   }
   return wrap;
 }
-function presentationEntryFactLabel(criterion){
-  return criterion.key==='fees'?'Fees':criterion.label||String(criterion.key||'Fact').replace(/_/g,' ');
-}
-function renderPresentationEntry(p){
-  const presentation=CC.presentation&&CC.presentation.current(), route='#item/'+DATA.meta.id+'/'+p.code;
-  const fixture=presentation&&CC.presentation.fixtureFor(presentation,'entry',route);if(!fixture)return false;
-  const s=score(p), reason=s&&headlineReason(p,DATA,s), type=String(DATA.meta.type||'Entry').replace(/s$/,''), seenSources=new Set(), sources=[];
-  const facts=(DATA.criteria||[]).map(criterion=>{
-    const value=p.scores&&p.scores[criterion.key], provenance=p.provenance&&p.provenance[criterion.key], sourced=provenance&&typeof provenance==='object'&&provenance.source;
-    const label=presentationEntryFactLabel(criterion);
-    if(sourced&&!seenSources.has(provenance.source)){seenSources.add(provenance.source);sources.push({label:label,url:provenance.source,asof:provenance.asof||''});}
-    return {label:label,band:Number.isFinite(value)?CC.engine.band(value)[0]:'Unknown',note:typeof provenance==='string'?provenance:(provenance&&provenance.note)||'',source:sourced?provenance.source:'',asof:sourced&&provenance.asof||'',missing:sourced?'':label+': source not supplied'};
-  });
-  const connections=[];
-  if(p.brand)connections.push('<p><b>Brand:</b> '+esc(p.brand)+'</p>');
-  for(const link of (p.links||[]))connections.push('<a href="'+esc(link.url)+'" target="_blank" rel="noopener">'+esc(link.label||'Website')+'</a>');
-  const guide=CAT_GUIDE[DATA.meta.id], hasGuide=!!(guide&&(window.CC_GUIDES||[]).some(item=>item.slug===guide));
-  document.getElementById('count').textContent='';
-  const res=document.getElementById('results');res.innerHTML=CC.presentation.entryFrame(presentation,{
-    fixture:fixture,route:route,category:DATA.meta.id,categoryLabel:DATA.meta.label,type:type,displayName:p.name,description:p.description||'',saved:isSaved(p.code),
-    answer:s?(scoreTier(s.score)[0]+' for your current choices'):'Cannot pass the active rules',why:reason?(reason.label+': '+reason.band[0]+'. '+(reason.note||'')):'The available facts do not support an answer.',
-    facts:facts,sources:sources,connectionsHtml:connections.join(''),allHref:'#decide/'+encodeURIComponent(DATA.meta.id),guideHref:hasGuide?'#guide/'+encodeURIComponent(guide):'',datasetHref:'./data/'+DATA.meta.id+'.json'
-  });
-  const search=res.querySelector('[data-presentation-search-form]');if(search)search.onsubmit=e=>{e.preventDefault();const input=search.querySelector('input[type="search"]'),term=input&&input.value.trim();if(term)location.hash='#search/'+encodeURIComponent(term);};
-  const save=res.querySelector('#entry-save-choice');if(save)save.onclick=()=>toggleSave(p);
-  return true;
-}
 function renderDetail(){
   const p=DATA.products.find(x=>x.code===selected);
   if(!p){selected=null;return renderList();}
-  if(renderPresentationEntry(p))return;
   const s=score(p);
   const t=s&&scoreTier(s.score), wk=s&&weakestAxis(p);
   const scored=DATA.products.map(x=>[x,score(x)]).filter(z=>z[1]).sort((a,b)=>b[1].score-a[1].score);
@@ -1481,7 +1497,7 @@ function renderDetail(){
     :(_hasGuide?{label:'Read the guide',href:'#guide/'+_gslug}:{label:'Compare all '+DATA.meta.label.toLowerCase(),href:'#explore/'+_cid});
   document.getElementById('count').textContent='';
   const res=document.getElementById('results');res.innerHTML='';
-  res.appendChild(makeClickable(el('div',{class:'back'},'← all'),()=>{location.hash='explore/'+DATA.meta.id;},'Back to all'));
+  res.appendChild(el('a',{class:'back',href:'#decide/'+encodeURIComponent(DATA.meta.id)},'← '+DATA.meta.label));
   const avHit=activeAvoidLines().find(a=>avoidHit(p,a));
   if(avHit){const bn=el('div',{class:'avoidbanner'});bn.innerHTML=`&#8856; You’re avoiding <b>${esc(avHit.label)}</b>, and this is one of its brands. It’s hidden from your rankings, you’re seeing it here only because you opened it directly. <a href="#you">My rules →</a>`;res.appendChild(bn);}
   if(overlayCount(DATA.meta.id)){const nn=overlayCount(DATA.meta.id);const ln=el('div',{style:'font-size:.82rem;color:var(--muted);margin:.1rem 0 .55rem'});ln.innerHTML='✎ You\'ve applied <b>'+nn+'</b> correction'+(nn>1?'s':'')+' here, on this device, reproducible, never uploaded. ';const clr=el('button',{type:'button',class:'linkbtn'},'clear & restore originals');clr.onclick=()=>{clearOverlay(DATA.meta.id);announce('Corrections cleared, original facts restored');render();};ln.appendChild(clr);res.appendChild(ln);}
@@ -1489,13 +1505,18 @@ function renderDetail(){
     ? `<a href="${DATA.meta.productBase}${encodeURIComponent(p.code||'')}" target="_blank" rel="noopener">see source &amp; suggest a correction ↗</a>`
     : `<a href="#contribute/problem/${encodeURIComponent(p.name||'')}">dispute or correct a rating ↗</a>`;
   // Phase C / C1 — richer record fields (all optional, backward-compatible)
-  const descHTML=p.description?`<p class="desc">${esc(p.description)}</p>`:'';
+  // Open-data rows carry a generated sentence ("X from Brand, scored from Open Food Facts ...") that
+  // repeats the name and brand set just above it; the page keeps a description only when it adds something.
+  const _desc=String(p.description||'').replace(/,?\s*scored from Open (?:Food|Beauty) Facts[^.]*\.?/i,'').trim();
+  const _plain=_desc.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(), _same=(String(p.name||'')+' from '+String(p.brand||'')).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const descHTML=_desc&&_plain!==_same?`<p class="desc">${esc(_desc)}</p>`:'';
   const focusHTML=(p.focuses&&p.focuses.length)?`<p class="focuses">${p.focuses.map(f=>esc(f)).join(' \u00b7 ')}</p>`:'';
   const linksHTML=(p.links&&p.links.length)?`<div class="links">${p.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label||'Website')} ↗</a>`).join('')}</div>`:'';
   const factRows=(DATA.criteria||[]).filter(cr=>cr.key!=='price').map(cr=>{
     const v=p.scores&&p.scores[cr.key];
     const lead=reason&&reason.label===cr.label;
     if(v==null)return `<li class="vf-row vf-none"><span class="vf-l">${esc(cr.label)}</span><span class="vf-b">not measured</span><span class="vf-n"></span></li>`;
+    if(cr.tier==='certified'&&v===0)return `<li class="vf-row vf-none"><span class="vf-l">${esc(cr.label)}</span><span class="vf-b">not certified</span><span class="vf-n"></span></li>`;
     const b=CC.engine.band(v);
     return `<li class="vf-row${lead?' vf-lead':''}"><span class="vf-l">${esc(cr.label)}</span><span class="vf-b">${esc(b[0])}</span><span class="vf-n">${v}</span></li>`;
   }).join('');
@@ -1508,7 +1529,7 @@ function renderDetail(){
     ${descHTML}${focusHTML}
     ${s?`<div class="vd-verdict"><div class="vd-score"><span class="vd-num">${s.score}</span><span class="vd-den">/ 100</span></div>
       <div class="vd-meta"><div class="vd-fit"><span class="stier ${t[1]}">${t[0]}</span> <span class="vd-for">for your values</span></div>
-        <div class="vd-conf">${covLevel?`<span class="ev ${covLevel[1]}">Evidence: ${covLevel[0]}</span>`:''}<span>weighted by what you care about${s.facts<s.wanted?` · ${s.facts} of ${s.wanted} facts`:''}</span></div></div></div>`
+        <div class="vd-conf">${covLevel?`<span class="ev ${covLevel[1]}">Evidence: ${covLevel[0]}</span>`:''}<span>weighted by what you care about${s.facts<s.wanted?` · no figure for ${esc(missingFigures(p))}`:''}</span></div></div></div>`
       :`<div class="vd-conf">${esc(noScoreReason(p))}.</div>`}
     ${s&&s.cap?`<div class="capnote">Capped at 49, you weight <b>${esc(s.cap.label)}</b> highly and it scores ${s.cap.v}/100, a dealbreaker for what you care about.</div>`:''}
     ${reasonHTML}
@@ -1519,28 +1540,28 @@ function renderDetail(){
   res.appendChild(detailChallenge);renderDetailChallengeBox(DATA.meta.id,p.code,detailChallenge);
   // The fold (interface system §1.3): one screen, one decision. Above: verdict · act row · who owns
   // it · the better picks. Below: two quiet disclosure groups holding everything else.
-  const fullpic=el('details',{class:'foldgrp'});fullpic.innerHTML='<summary>The full picture, every factor, the math, corrections</summary>';
+  const fullpic=el('details',{class:'foldgrp'});fullpic.innerHTML='<summary>How this score was worked out</summary>';
   const fpIn=el('div',{class:'fold-in'});fullpic.appendChild(fpIn);
-  const around=el('details',{class:'foldgrp'});around.innerHTML='<summary>Around it, what it resembles and who it connects to</summary>';
+  const around=el('details',{class:'foldgrp'});around.innerHTML='<summary>Who owns it and similar products</summary>';
   const arIn=el('div',{class:'fold-in'});around.appendChild(arIn);
   fpIn.appendChild(explainEl(p));
   fpIn.appendChild(postureEl(p));
   // flex-wrap: five actions did not fit a phone's width and pushed the whole page 173px sideways.
   const sb=el('div',{class:'vd-actions',style:'display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.1rem 0 .5rem'});
   sb.appendChild(saveToggleEl(p,true));
-  const note=el('button',{class:'savebtn'},CC.icon('edit')+' note on this');
+  const note=el('button',{class:'savebtn'},CC.icon('edit')+' Add a note');
   note.onclick=()=>{feedbackContext=p.name;viewingFeedback=true;selected=null;render();};
   sb.appendChild(note);
-  const share=el('button',{class:'savebtn'},'↗ Verdict card');
+  const share=el('button',{class:'savebtn'},CC.icon('external')+' Share');
   share.onclick=()=>{location.hash='card/'+DATA.meta.id+'/'+encodeURIComponent(p.code);};
   sb.appendChild(share);
   const _brand=((p.brand||p.name||'').trim());
-  if(_brand){const avon=avoidingBrand(p);const avb=el('button',{class:'savebtn'+(avon?' on':''),title:avon?('You’re avoiding '+_brand):('Hide '+_brand+' everywhere in your rankings')},avon?'⊘ Avoiding this brand':'⊘ Avoid this brand');avb.onclick=()=>{toggleAvoidBrand(p);render();};sb.appendChild(avb);}
-  const cmp=el('button',{class:'savebtn'+(inCompare(p.code)?' on':'')},inCompare(p.code)?'⊖ Comparing':'⊕ Compare');cmp.onclick=()=>{toggleCompare(p);render();};sb.appendChild(cmp);
+  if(_brand){const avon=avoidingBrand(p);const avb=el('button',{class:'savebtn'+(avon?' on':''),title:avon?('You’re avoiding '+_brand):('Hide '+_brand+' everywhere in your rankings')},CC.icon('close')+(avon?' Hiding this brand':' Hide this brand'));avb.onclick=()=>{toggleAvoidBrand(p);render();};sb.appendChild(avb);}
+  const cmp=el('button',{class:'savebtn'+(inCompare(p.code)?' on':'')},CC.icon('scales')+(inCompare(p.code)?' Comparing':' Compare'));cmp.onclick=()=>{toggleCompare(p);render();};sb.appendChild(cmp);
   res.appendChild(sb);
   res.appendChild(ownershipEl(p,DATA));      // who owns it, at the point of decision, above the fold
   if(!DATA.meta.productBase)fpIn.appendChild(correctionFormEl(p,DATA));
-  res.appendChild(el('div',{class:'alts-h'},'Better for your values'));
+  res.appendChild(el('div',{class:'alts-h'},better.length||!s?'Better for your values':'Next best'));
   if(better.length){
     res.appendChild(el('div',{class:'alts-sub'},'same category, ranked higher for what you care about'));
     for(const [a,as] of better){
@@ -1550,8 +1571,17 @@ function renderDetail(){
       makeClickable(c,()=>openProduct(a.code),`View ${a.name}`);
       res.appendChild(c);
     }
+  }else if(s){
+    res.appendChild(el('div',{class:'alts-sub'},'This ranks first here for what you care about.'));
+    for(const [a,as] of scored.filter(z=>z[0].code!==p.code).slice(0,3)){
+      const c=el('div',{class:'card click'});
+      c.innerHTML=`<div class="top"><div><span class="nm">${esc(a.name)}</span>${a.brand?` <span class="br">${esc(a.brand)}</span>`:''}</div><div class="sc">${as.score}<small> /100</small></div></div>
+        <div class="why">strongest on ${as.why.join(' and ')}</div>`;
+      makeClickable(c,()=>openProduct(a.code),`View ${a.name}`);
+      res.appendChild(c);
+    }
   }else{
-    res.appendChild(el('div',{class:'alts-sub'},s?'This is already your top pick here.':'Adjust your values or filters to see alternatives.'));
+    res.appendChild(el('div',{class:'alts-sub'},'Adjust your values or filters to see alternatives.'));
   }
   const act=el('a',{class:'vd-action',href:action.href}); act.innerHTML=`${esc(action.label)} →`; res.appendChild(act);
   const det=el('details',{class:'breakdown'});
@@ -1559,27 +1589,49 @@ function renderDetail(){
     <div class="bars">${barsHTML(p)}</div>
     <div class="tierkey">how we know, <span class="tier t-measured">measured</span> exact open data · <span class="tier t-certified">certified</span> third-party · <span class="tier t-assessed">assessed</span> our researched judgement, shown as a band, not a false number</div>
     ${algHTML(p)}${linksHTML}
-    <div class="mfoot"><span>weighted to your values, not ours · no brand pays us</span>${src}</div>`;
+    <div class="mfoot"><span>No brand pays to be ranked.</span>${src}</div>`;
   fpIn.appendChild(det);
   res.appendChild(fullpic);
   arIn.appendChild(connectionsEl(p,DATA));   // THE WEAVE (G3): resembles · connected · elsewhere
   res.appendChild(around);
 }
+/* One Saved page: lists saved from a decision page, then saved products grouped by decision. Until
+   2026-10-28 the lists were written to this device and shown nowhere. */
+function savedDecisionLists(){try{return (JSON.parse(localStorage.getItem(DECISION_LIST_KEY)||'[]')||[]).filter(x=>x&&x.category&&Array.isArray(x.choices));}catch(e){return [];}}
 function renderSaved(){
   document.getElementById('count').textContent='';
   const res=document.getElementById('results');res.innerHTML='';
-  res.appendChild(makeClickable(el('div',{class:'back'},'← back to browsing'),()=>{location.hash='explore';},'Back to browsing'));
-  res.appendChild(el('h2',{class:'alts-h'},`Your saved (${savedList.length})`));
-  if(!savedList.length){res.appendChild(el('div',{class:'alts-sub'},'Nothing saved yet, tap '+CC.icon('heart')+' on any entry to keep it here. Saved on this device only.'));return;}
-  res.appendChild(el('div',{class:'alts-sub'},'kept on this device · scored where it shares your current values'));
-  for(const entry of savedList){
-    const p=entry.product, sameType=(()=>{const d=(window.CC_BUNDLE&&window.CC_BUNDLE.data[entry.categoryId]);return d&&DATA&&d.meta.type===DATA.meta.type;})();
-    res.appendChild(listCard(p,sameType?score(p):null,entry.category,()=>{
-      viewingSaved=false;
-      const cat=CATALOG.find(c=>c.id===entry.categoryId);
-      if(cat&&DATA.meta.id!==entry.categoryId){setActiveCat(entry.categoryId);loadCategory(cat).then(()=>openProduct(entry.code));}
-      else openProduct(entry.code);
-    }));
+  res.appendChild(el('a',{class:'back',href:'#map'},'← Explore'));
+  const lists=savedDecisionLists();
+  res.appendChild(el('h2',{class:'alts-h'},'Saved'));
+  if(!savedList.length&&!lists.length){res.appendChild(el('div',{class:'alts-sub'},'Nothing saved yet. Save a product with '+CC.icon('heart')+' on its page, or a whole ranking with "Save this list" on a decision page. Saved things stay on this device.'));return;}
+  res.appendChild(el('div',{class:'alts-sub'},'Kept on this device only.'));
+  if(lists.length){
+    res.appendChild(el('h3',{class:'saved-h'},'Saved rankings'));
+    for(const l of lists){
+      const when=l.saved?new Date(l.saved).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'';
+      const card=el('div',{class:'card saved-list'});
+      card.innerHTML=`<div class="top"><div><a class="nm" href="${esc(l.route||('#decide/'+l.category))}">${esc(l.label||l.category)}</a>${when?` <span class="br">saved ${esc(when)}</span>`:''}</div></div>`
+        +((l.weighedMost||[]).length?`<div class="why">weighing ${esc(l.weighedMost.join(' and '))} most</div>`:'')
+        +`<ol class="saved-choices">${l.choices.slice(0,5).map(c=>`<li><a href="#item/${encodeURIComponent(l.category)}/${encodeURIComponent(c.code)}">${esc(c.name)}</a> <span>${Number(c.score)||0}</span></li>`).join('')}</ol>`;
+      res.appendChild(card);
+    }
+  }
+  if(savedList.length){
+    res.appendChild(el('h3',{class:'saved-h'},'Saved products and services'));
+    const groups=new Map();for(const entry of savedList){const k=entry.categoryId;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(entry);}
+    for(const [cid,entries] of groups){
+      res.appendChild(el('div',{class:'saved-group'},`<a href="#decide/${encodeURIComponent(cid)}">${esc(entries[0].category||cid)}</a>`));
+      for(const entry of entries){
+        const p=entry.product, sameType=(()=>{const d=(window.CC_BUNDLE&&window.CC_BUNDLE.data[entry.categoryId]);return d&&DATA&&d.meta.type===DATA.meta.type;})();
+        res.appendChild(listCard(p,sameType?score(p):null,entry.category,()=>{
+          viewingSaved=false;
+          const cat=CATALOG.find(c=>c.id===entry.categoryId);
+          if(cat&&DATA.meta.id!==entry.categoryId){setActiveCat(entry.categoryId);loadCategory(cat).then(()=>openProduct(entry.code));}
+          else openProduct(entry.code);
+        }));
+      }
+    }
   }
 }
 function renderFeedback(){
@@ -1587,7 +1639,7 @@ function renderFeedback(){
   const res=document.getElementById('results');res.innerHTML='';
   res.appendChild(makeClickable(el('div',{class:'back'},'← back to browsing'),()=>{feedbackContext=null;location.hash='explore';},'Back to browsing'));
   res.appendChild(el('h2',{class:'alts-h'},'Self-test field log'));
-  res.appendChild(el('div',{class:'alts-sub'},'Use this for real decisions for about two weeks. After each one, note whether it helped, what was missing, and whether you trusted it. The notes stay on this device until you export them.'));
+  res.appendChild(el('div',{class:'alts-sub'},'A private log of how a decision went: whether it helped, what was missing, and whether you trusted it. The notes stay on this device until you export them.'));
   const form=el('div',{class:'card'});
   form.innerHTML=`${feedbackContext?`<div class="why">about: <b>${esc(feedbackContext)}</b></div>`:''}
     <div class="rx">
@@ -1986,7 +2038,6 @@ function renderHome(){
      everywhere else on the site. A field to type into, the plate of every decision, and the
      measures that light it. Nothing else. */
   const total=(CATALOG||[]).length;
-  const savedMapMode=homeMapState&&homeMapState.mode==='fisheye'?'fisheye':'spatial';
   v.innerHTML=`
     <section class="home-nexus" aria-labelledby="home-title">
       <div class="nexus-titlebar">
@@ -2068,17 +2119,7 @@ function renderHome(){
         <label for="hq">What are you choosing?</label>
         <div class="home-search-row"><input type="search" id="hq" placeholder="${tr('home.search')}" autocomplete="off"><button type="submit" class="valuescta">${tr('home.searchBtn')}</button></div>
       </form>
-      <div class="homelens" id="homelens" style="width:100%;max-width:1040px;height:min(660px,66vh,120vw);margin:0 auto .6rem" aria-label="Map of the catalogue: every decision with an answer. Switch on the open ground to see the whole named map, including what is not built yet."></div>
-      <div class="homelens-line">
-        <nav class="homelens-trail-path" id="homelens-trail-path" aria-label="Where you are on the map"><span aria-current="location">All needs</span></nav>
-        <span class="homelens-receipt" id="homelens-cap">${total} decisions have answers.</span>
-        <label class="homelens-ground-switch"><input type="checkbox" id="homelens-ground"${savedMapMode==='fisheye'?' checked':''}> <span id="homelens-ground-label">${mapTotalsOf()?`Show the ${mapTotalsOf().open.toLocaleString('en-US')} still open`:'Show the open ground'}</span></label>
-      </div>
-      <p class="home-news" id="home-news" hidden></p>
-      <details class="homelens-about">
-        <summary>How this map decides what gets space</summary>
-        <p>Colour identifies the need. Cell size combines the stakes of a decision with the difference between its choices. With the open ground on, the whole named map loads: areas are sized by how many decisions they hold and shaded by how many have answers, and open, held, and refused decisions stay visible without pretending to have routes. Scroll moves deeper; the trail under the map climbs back out. The view and location stay on this device.</p>
-      </details>
+      <div class="homelens atlas" id="homelens"></div>
     </section>
     <article class="home-question" id="home-question">${spotlightHTML(sp)}</article>
     <p class="contribute"><a href="#map">Browse by need</a> &middot; <a href="#you">My rules</a> &middot; <a href="#guide/vote-with-your-money">The two-minute primer</a> &middot; <a href="./c/">All verdicts and sources</a> &middot; <a href="#contribute">Suggest a decision</a></p>`;
@@ -2086,76 +2127,10 @@ function renderHome(){
   renderHomeNews();
   document.getElementById('hsearch').onsubmit=(e)=>{e.preventDefault();goSearch((document.getElementById('hq').value||'').trim());};
   wireSuggest(document.getElementById('hq'));
-  if(CC.homeLens)CC.homeLens.mount('homelens',function(){return CATALOG;});
-  (function mapLine(){
-    const ground=document.getElementById('homelens-ground');
-    const path=document.getElementById('homelens-trail-path');
-    const cap=document.getElementById('homelens-cap');
-    const mapBox=document.getElementById('homelens');
-    if(CC.homeLens&&CC.homeLens.restore&&homeMapState)CC.homeLens.restore(homeMapState);
-    if(ground)ground.onchange=()=>{if(CC.homeLens&&CC.homeLens.setMode)CC.homeLens.setMode(ground.checked?'fisheye':'spatial');};
-    let crumbSignature='';
-    const renderCrumbs=detail=>{
-      if(!path)return;
-      const crumbs=(detail.crumbs||[]).filter(crumb=>crumb&&crumb.label)
-        .filter((crumb,index,all)=>!index||crumb.label!==all[index-1].label);
-      const signature=crumbs.map(crumb=>crumb.label+'|'+crumb.level+'|'+!!crumb.current).join('>');
-      if(signature===crumbSignature)return;
-      crumbSignature=signature;
-      path.innerHTML=crumbs.map((crumb,index)=>{
-        const last=crumb.current||index===crumbs.length-1;
-        const label=esc(crumb.label);
-        const part=last?`<span aria-current="location">${label}</span>`:`<button type="button" data-map-crumb="${Number(crumb.level)||0}">${label}</button>`;
-        return (index?'<span class="homelens-trail-sep" aria-hidden="true">/</span>':'')+part;
-      }).join('');
-      path.querySelectorAll('[data-map-crumb]').forEach(button=>button.onclick=()=>{
-        if(CC.homeLens&&CC.homeLens.showLevel)CC.homeLens.showLevel(Number(button.dataset.mapCrumb));
-      });
-    };
-    const applyContext=detail=>{
-      if(!detail)return;
-      if(ground)ground.checked=detail.mode==='fisheye';
-      renderCrumbs(detail);
-      if(cap){
-        /* A readout, not a caption. The claims that used to live here (sources attached, no paid
-           placement, settings local) are made by the Transparent and Private cards two inches
-           above, and saying them twice on one screen makes both weaker. */
-        const here=detail.here;
-        const place=(detail.crumbs||[]).filter(c=>c&&c.label).slice(-1)[0];
-        const atTop=!place||(detail.crumbs||[]).filter(c=>c&&c.label).length<=1;
-        const T=mapTotalsOf();
-        if(atTop&&T&&!(here&&here.state)){
-          cap.textContent=`${T.answered.toLocaleString('en-US')} of ${T.decisions.toLocaleString('en-US')} decisions have a sourced answer. ${T.open.toLocaleString('en-US')} are named and still open${T.held?`; ${T.held} are held back on purpose, each with its reason`:''}.`;
-        }else if(here&&here.state){
-          cap.textContent=(here.state==='built'?`Answered: ${here.options} option${here.options===1?'':'s'} compared on sourced facts.`
-            :here.state==='open'?'open, no answer yet. Choose it to ask for one.'
-            :here.state==='held'?'held back on purpose, with the reason in the map.'
-            :'outside this catalogue.');
-        }else if(here&&here.exact){
-          cap.textContent=`${here.built} of ${here.named} decision${here.named===1?'':'s'} here ${here.built===1?'has':'have'} a sourced answer.`;
-        }else if(here&&here.single){
-          cap.textContent=`${here.options} option${here.options===1?'':'s'} compared on sourced facts.`;
-        }else if(here){
-          cap.textContent=`${here.built} decision${here.built===1?'':'s'} here with sourced answers.`;
-        }else if(mapBox&&mapBox.dataset.mapDecisions){
-          cap.textContent=`${mapBox.dataset.mapDecisions} decisions named, ${mapBox.dataset.mapBuilt||0} with answers.`;
-        }else cap.textContent=`${total} decisions have answers.`;
-      }
-      if(window._ccHomeLensSaveTimer)clearTimeout(window._ccHomeLensSaveTimer);
-      window._ccHomeLensSaveTimer=setTimeout(()=>{
-        if(CC.homeLens&&CC.homeLens.state)saveHomeMapState(CC.homeLens.state());
-      },160);
-    };
-    if(window._ccHomeLensContext)window.removeEventListener('cc:homelens-context',window._ccHomeLensContext);
-    window._ccHomeLensContext=event=>applyContext(event.detail);
-    window.addEventListener('cc:homelens-context',window._ccHomeLensContext);
-    if(CC.homeLens&&CC.homeLens.context)applyContext(CC.homeLens.context());
-  })();
-  /* The lens measures its container at mount, and on the front page it mounts while the view is
-     still being laid out, so it sized itself to the canvas default of 300 by 150 and stayed there.
-     One resize after layout settles it. Cheap, and the alternative is teaching the lens to observe
-     its own box, which is a bigger change than this page needs today. */
-  requestAnimationFrame(()=>setTimeout(()=>window.dispatchEvent(new Event('resize')),50));
+  // The map remembers which need and which measure the reader last chose, on this device only.
+  if(CC.homeLens)CC.homeLens.mount('homelens',function(){return CATALOG;},{
+    state:{need:homeMapState&&homeMapState.need||null,lens:homeMapState&&homeMapState.lens||null},
+    save:st=>saveHomeMapState({version:2,need:st.need,lens:st.lens})});
 }
 // The starter lines on home — draw your first line in one tap, right at the front door (Move 1).
 const STARTERS=[{kind:'diet',label:'Vegetarian'},{kind:'diet',label:'Vegan'},{kind:'avoid',id:'avoid:nestle',label:'Avoid Nestlé'},{kind:'req',label:'Open source'}];
@@ -2294,7 +2269,7 @@ function renderGuidesList(){
   const used=new Set([PRIMER_SLUG,...FOUNDATION_SLUGS]);
   const category=G.filter(g=>!used.has(g.slug)).sort((a,b)=>a.title.localeCompare(b.title));
   const card=g=>`<a class="guidecard" href="#guide/${g.slug}"><div class="gt">${esc(g.title)}</div>${g.category?`<div class="gc">${esc(g.category)}</div>`:''}<p class="gs">${esc(g.summary)}</p></a>`;
-  let html=`<h2 class="sectionh">Guides, learn to vote with your money</h2><p class="sectionsub">Start with the basics and wander as deep as you like. Every guide shows its sources, and none of it is sponsored.</p>
+  let html=`<h2 class="sectionh">Guides</h2><p class="sectionsub">Short, sourced explainers to read before you choose.</p>
   <figure class="imgslot art" data-slot="3" aria-hidden="true"><svg viewBox="0 0 540 150" width="420" height="117" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
     <g style="stroke:var(--hint)"><path d="M150 110V44c30-10 56-10 78 0v66c-22-8-48-8-78 0z"/><path d="M306 110V44c-30-10-56-10-78 0v66c22-8 48-8 78 0z"/><path d="M170 62h38M170 76h30M170 90h34"/><path d="M366 96l28-34 6 5-28 34-8 3z"/></g>
     <g style="stroke:var(--accent)"><circle cx="262" cy="58" r="14" opacity=".8"/><path d="M246 66h34M246 80h26" /></g>
@@ -2302,7 +2277,6 @@ function renderGuidesList(){
   if(primer)html+=`<div class="gsec">Start here</div><a class="guidecard primer" href="#guide/${primer.slug}"><div class="gt">${esc(primer.title)}</div><p class="gs">${esc(primer.summary)}</p><span class="link">Begin →</span></a>`;
   if(foundation.length)html+=`<div class="gsec">Foundations</div>`+foundation.map(card).join('');
   if(category.length)html+=`<div class="gsec">By category</div>`+category.map(card).join('');
-  html+=`<div class="gsec">From the community</div><p class="alts-sub" style="margin-top:0">Soon, guides written and improved by people like you, the commons growing. <a href="#contribute">Suggest one →</a></p>`;
   document.getElementById('view-guides').innerHTML=html;
 }
 function renderGuide(slug){
@@ -2310,8 +2284,8 @@ function renderGuide(slug){
   const v=document.getElementById('view-guide');
   if(!g){v.innerHTML='<a class="back" href="#guides">← all guides</a><p>'+((window.CC_GUIDES||[]).length?'Guide not found.':'Loading the guide…')+'</p>';return;}
   v.innerHTML=`<a class="back" href="#guides">← all guides</a>
-    <div class="guidehead">${g.category?`<div class="gcat">${esc(g.category)}</div>`:''}${g.disclosure?`<p class="gdisc">${esc(g.disclosure)}</p>`:''}</div>
-    <article class="guide-body">${g.html}</article>`;
+    <div class="guidehead">${g.category?`<div class="gcat">${esc(g.category)}</div>`:''}</div>
+    <article class="guide-body">${g.html}</article>${g.disclosure?'<p class="gdisc gdisc-end">No brand pays to appear in this guide.</p>':''}`;
 }
 // Phase C / C2 — the fundamental-category ontology: simple surface, deep index.
 function ontologyHTML(){
@@ -2415,18 +2389,26 @@ function renderNeed(arg){
   const id=decodeURIComponent(arg||''), need=needById(id);
   if(!need){hopTo('#map');return;}
   const cats=(CATALOG||[]).filter(c=>c.need===id);
-  const cards=cats.map(c=>`<a class="need-cat" href="#explore/${encodeURIComponent(c.id)}"><span class="need-cat-name">${esc(c.label)}</span><span class="need-cat-matters">${esc(categoryMatterLine(c))}</span></a>`).join('');
+  /* Grouped by kind and A to Z, the way a review publication lists its categories. Until 2026-10-28
+     this was 84 cards in no order for food, each repeating "What matters: environment · processing ·
+     nutrition". A card now shows its line only where it differs from what its group shares. */
+  const groups=new Map();
+  for(const c of cats.slice().sort((a,b)=>String(a.label).localeCompare(String(b.label)))){const g=c.group||'Other';if(!groups.has(g))groups.set(g,[]);groups.get(g).push(c);}
+  const cards=[...groups.keys()].sort((a,b)=>a==='Other'?1:b==='Other'?-1:a.localeCompare(b)).map(g=>{
+    const list=groups.get(g), lines=list.map(c=>categoryMatterLine(c)), common=lines.find(l=>lines.filter(x=>x===l).length>list.length/2)||'';
+    return `<section class="need-group"><h3 class="need-group-h">${esc(g)} <span>${list.length}</span></h3><div class="need-cats">`+list.map((c,i)=>`<a class="need-cat" href="#decide/${encodeURIComponent(c.id)}"><span class="need-cat-name">${esc(c.label)}</span><span class="need-cat-matters">${Number(c.n)||0} compared${lines[i]&&lines[i]!==common?' · '+esc(lines[i]):''}</span></a>`).join('')+`</div>${common?`<p class="need-group-common">${esc(common)}</p>`:''}</section>`;
+  }).join('');
   const ont=window.CC_BUNDLE&&window.CC_BUNDLE.ontology, liveIds=new Set(cats.map(c=>c.id)), seen=new Set(), growing=[];
   for(const domain of ((ont&&ont.domains)||[]))for(const row of (domain.categories||[])){
     if(row.need!==id||(row.cid&&liveIds.has(row.cid)))continue;
     const key=(row.cid||'')+'|'+row.label;if(seen.has(key))continue;seen.add(key);growing.push(row);
   }
   let frontier='';
-  if(growing.length)frontier=`<details class="allcats need-frontier"><summary>Mapped next &middot; ask what should grow</summary>${growingGridHTML(growing)}</details>`;
+  if(growing.length)frontier=`<details class="allcats need-frontier"><summary>Not compared yet (${growing.length})</summary>${growingGridHTML(growing)}</details>`;
   v.innerHTML=`<a class="back" href="#map">&larr; all needs</a>
-    <header class="need-head"><div class="door-kicker">A human need</div><h2 class="sectionh">${esc(need.label)}</h2><p class="need-read">${esc(need.reads)}</p><p class="need-differences">${esc(domainDifferencesSentence(cats))}</p></header>
+    <header class="need-head"><h2 class="sectionh">${esc(displayNeed(need.label))}</h2><p class="need-read">${esc(need.reads)}</p><p class="need-differences">${esc(domainDifferencesSentence(cats))}</p></header>
     ${needExtensionHTML(need)}
-    <div class="need-section-label">Decisions ready now</div><div class="need-cats">${cards}</div>${frontier}`;
+    <div class="need-section-label">${cats.length} decisions compared</div>${cards}${frontier}`;
 }
 // ── THE DECISION COMPANION ── design backwards from the last screen: turn the live ranking into a decisive, sourced
 //    ANSWER — the pick · the one reason · an honest confidence read · the runner-up · what to avoid · your next step.
@@ -2438,7 +2420,6 @@ function decidingAxis(a,b){let best=null,bd=-1e9;for(const cr of DATA.criteria){
 const DECISION_DIAL_KEY='cc.decision.dials.v1', DECISION_FLOOR_KEY='cc.decision.floor.v1', DECISION_LIST_KEY='cc.decision.lists.v1';
 let decisionDialState=(function(){try{return JSON.parse(localStorage.getItem(DECISION_DIAL_KEY)||'{}')||{};}catch(e){return {};}})();
 let decisionFloorState=(function(){try{const value=JSON.parse(localStorage.getItem(DECISION_FLOOR_KEY)||'{}')||{};return {disabledRuleIds:Array.isArray(value.disabledRuleIds)?value.disabledRuleIds.filter(id=>typeof id==='string'):[]};}catch(e){return {disabledRuleIds:[]};}})();
-let _decisionRAF=0;
 function decisionContract(){return DATA&&DATA.meta&&DATA.meta.decision||null;}
 function decisionSaveDials(){try{localStorage.setItem(DECISION_DIAL_KEY,JSON.stringify(decisionDialState));}catch(e){}}
 function decisionSaveFloor(){try{localStorage.setItem(DECISION_FLOOR_KEY,JSON.stringify(decisionFloorState));}catch(e){}}
@@ -2453,7 +2434,7 @@ function decisionSaveList(contract,query){
   let choices=result.ranked.slice(0,12).map(row=>({code:row.product.code,name:row.product.name,score:Math.round(row.score.score)}));
   let weighedMost=[];
   if(st){
-    const rows=decisionTableRows(cid,contract,pool);
+    const rows=decisionTableRows(cid,contract,decisionKindPool(cid,pool));
     if(rows.length){
       choices=rows.slice(0,12).map(r=>({code:r.p.code,name:r.p.name,score:Math.round(r.s.score)}));
       weighedMost=(st.emph||[]).map(k=>decisionCriterionName(k));
@@ -2572,14 +2553,8 @@ function decisionRecipes(contract,pool,values){
   return CC.decisionPage.recipes({engine:CC.engine,dataset:DATA,contract:contract,pool:pool,values:values,tieWeights:themeDefaults(DATA.criteria)});
 }
 function decisionCriterionName(key){const cr=(DATA.criteria||[]).find(x=>x.key===key);return cr?decisionCriterionLabel(cr):String(key||'factor').replace(/_/g,' ');}
-function decisionWhy(recipe,contract){
-  return CC.decisionPage.why({engine:CC.engine,dataset:DATA,contract:contract,recipe:recipe,criterionLabel:decisionCriterionLabel});
-}
 function decisionMathHTML(recipe,contract,pool){
   return CC.decisionPage.mathHTML({dataset:DATA,contract:contract,recipe:recipe,pool:pool,escape:esc,criterionLabel:decisionCriterionLabel});
-}
-function decisionAnswerCardHTML(group,contract,pool){
-  return CC.decisionPage.answerCardHTML({engine:CC.engine,dataset:DATA,contract:contract,group:group,pool:pool,escape:esc,criterionLabel:decisionCriterionLabel,decor:p=>valueBloom(p,84),proof:provenanceChipHTML,href:p=>`#item/${encodeURIComponent(contract.category)}/${encodeURIComponent(p.code)}`});
 }
 function decisionNextHTML(contract){
   const guide=CAT_GUIDE[contract.category], hasGuide=!!(guide&&(window.CC_GUIDES||[]).some(item=>item.slug===guide));
@@ -2656,214 +2631,69 @@ function decisionPopulatePersonalFold(contract,pool,values){
     wrap.appendChild(listCard(row.product,row.score));list.appendChild(wrap);
   }
 }
-/* The precedence ladder and close-call priorities used to sit ABOVE the answer, asking to be
-   configured before the screen would commit to anything. They now live in the quiet doors below it,
-   under Advanced, in the founder-signed wording: the one slider is the priority a person actually
-   has, and everything here is consulted only after two results tie. Demoted, not deleted. */
-function decisionTieGroups(result){
-  const counts=new Map();for(const row of (result.ranked||[]))counts.set(row.score.score,(counts.get(row.score.score)||0)+1);
-  return [...counts.values()].filter(count=>count>1).length;
-}
-function decisionLeaningSummary(){
-  const active=THEMES.filter(theme=>(themeWeights[theme.id]||3)>=4).map(theme=>theme.label);
-  return active.length?active.join(' · '):'Balanced';
-}
-function decisionPrecedenceHTML(pool,result){
-  const tieGroups=decisionTieGroups(result), afterFloor=pool.base.length-pool.floorFolded.length, active=THEMES.filter(theme=>(themeWeights[theme.id]||3)>=4);
-  const chips=THEMES.map(theme=>{const on=active.includes(theme);return `<button type="button" class="themechip${on?' on':''}" data-decision-leaning="${esc(theme.id)}" aria-pressed="${on}">${hueDot(theme.id)}${esc(theme.label)}</button>`;}).join('');
-  return `<details class="decision-finetune" id="decision-finetune"><summary><span>Advanced: Close-call priorities</span><strong>${esc(decisionLeaningSummary())}</strong></summary><div class="decision-precedence"><div><div class="decision-kicker">The order, applied</div><h3>Rules decide eligibility. Your choices decide order.</h3><p>Close-call priorities cannot restore an option the baseline folded or one of your rules filtered. They are consulted only after two results tie.</p></div><ol><li><b>1 · The baseline</b><span>${pool.floorFolded.length} folded from ${pool.base.length} first</span></li><li><b>2 · My rules</b><span>${pool.personalHidden} filtered from the ${afterFloor} remaining</span></li><li><b>3 · Your choices</b><span>${result.ranked.length} eligible option${result.ranked.length===1?'':'s'} ranked</span></li><li><b>4 · Close-call priorities</b><span>${tieGroups?`${tieGroups} equal-score group${tieGroups===1?'':'s'} broken last`:'No equal-score group needs them now'}</span></li></ol><div class="decision-leanings"><p><b>Optional close-call priorities</b> · Tap only if you want a preference to break close calls.</p><div class="themechips">${chips}</div></div></div></details>`;
-}
-function decisionBudgetNote(contract){
-  const b=contract.budget||{};
-  if(!b.available)return 'No price evidence here yet. This ranking uses the other measures available.';
-  const kind=b.mode==='observed-price-rank'?'Observed prices':(b.mode==='assessed-fees-rank'?'Assessed fees':'Assessed affordability');
-  return `${kind} exist for ${b.knownEntries} entries. The first choice weighs that cost evidence against the other measures on this page. Missing cost is never guessed.`;
-}
-/* ---- The one-slider decision screen ---------------------------------------------------------
-   One control, one answer. The screen is also required to state its own limits: where the values
-   pole of the slider is mostly nutrition data (the auto-derived open-food lenses score Nutri-Score
-   axes, not sourcing), or where moving the slider cannot change the answer at all, it says so in
-   plain words rather than letting a number imply an overall judgment the evidence does not support. */
-
+/* Close-call priorities retired on 2026-10-29. The eight values used to sit here, under Advanced,
+   breaking exact ties after everything else had decided; the same values set every weight on the full
+   ranking and nothing at all on this page. They now set where this page starts (decisionFreshState),
+   so a fold that consulted them a second time, last, had no job left. */
 /* Criterion keys that measure nutrition rather than sourcing or conduct. Used only to describe
    honestly what the values pole of a slider actually weighs — never to score or filter. */
 const DECISION_NUTRITION_KEYS=new Set(['nutrition_grade','protein','low_sugar','processing']);
 
-function decisionPrimaryAxis(contract){
-  const axes=(contract&&contract.axes)||[];
-  return axes.find(axis=>axis.kind==='cost-values')||axes.find(axis=>axis.kind==='tradeoff')||null;
+// Topics a food category does not score. Outside the three certification pilots, organic and fair
+// trade labels count inside the ethics measure (pipeline/scoring.py ETHICAL), so they are scored there.
+function decisionUnscoredTopics(){
+  const keys=new Set((DATA.criteria||[]).map(c=>c.key));
+  return [['organic','organic certification'],['fair_trade','fair trade'],['packaging','packaging'],['labor','farmer pay']]
+    .filter(([k])=>!keys.has(k)&&!(keys.has('ethics')&&(k==='organic'||k==='fair_trade'))).map(([,w])=>w);
 }
-function decisionSecondaryAxes(contract){
-  const primary=decisionPrimaryAxis(contract);
-  return ((contract&&contract.axes)||[]).filter(axis=>axis!==primary);
-}
-/* A cost-values axis reads [cost, ...values]; a tradeoff axis reads [thisSide, thatSide]. */
-function decisionValuesSideRead(axis){
-  const keys=!axis?[]:axis.kind==='cost-values'?(axis.criteria||[]).slice(1):(axis.criteria||[]).slice(1,2);
-  const nutrition=keys.filter(key=>DECISION_NUTRITION_KEYS.has(key));
-  const values=keys.filter(key=>!DECISION_NUTRITION_KEYS.has(key));
-  return {keys:keys,nutrition:nutrition,values:values,nutritionLed:nutrition.length>0&&nutrition.length>=values.length};
-}
-/* The contract owns the question and both ends of every range. The app does not
-   invent a second vocabulary for the same choice. */
-const DECISION_PLAIN_VALUES_POLE='Stronger overall fit';
-function decisionPlainWords(text){
-  return String(text||'');
-}
-function decisionAxisPoles(axis){
-  if(!axis)return ['',''];
-  const poles=axis.poles||['',''];
-  if(axis.kind==='cost-values'){
-    const values=poles[1]||DECISION_PLAIN_VALUES_POLE;
-    return [poles[0]||'Lower price',values];
-  }
-  return poles;
-}
-function decisionAxisQuestion(axis){
-  return axis?decisionPlainWords(axis.question||axis.label||''):'';
-}
-/* The contract axis, wearing the words a person actually uses. Every range on this screen — the one
-   slider included — is rendered from a signed contract axis through the shared component; the app
-   supplies vocabulary, never a control of its own. */
-function decisionAxisView(raw){
-  return raw?Object.assign({},raw,{poles:decisionAxisPoles(raw),question:decisionAxisQuestion(raw)}):raw;
-}
-function decisionDialPosition(raw,value){
-  const axis=decisionAxisView(raw);
-  return CC.decisionPage.dialPosition(axis,value);
-}
-function decisionDialHTML(raw,value){
-  const axis=decisionAxisView(raw);
-  return CC.decisionPage.dialHTML(axis,value,{escape:esc});
-}
-/* Does this slider actually change the answer, from where the other controls currently stand?
-   Measured, not assumed. Sampled across the whole range rather than just the two ends: the weighting
-   is not monotonic, so an option can win the balanced middle without winning either extreme. Testing
-   only the ends once produced a screen that said "the answer never changes" directly above a
-   different answer. A slider is inert only if every sample returns the same option.
-   Cached because this is recomputed on every drag frame and the result cannot depend on where the
-   primary slider currently sits — only on the eligible pool and the secondary controls. */
-const DECISION_SLIDER_SAMPLES=[0,25,50,75,100];
-let _decisionEndsCache=null;
-function decisionSliderEnds(contract,pool,axis){
-  if(!axis||!pool.entries.length)return null;
-  const others={};
-  for(const item of decisionSecondaryAxes(contract))others[item.id]=decisionDialValues(contract)[item.id];
-  const key=[contract.category,pool.entries.length,JSON.stringify(others)].join('|');
-  if(_decisionEndsCache&&_decisionEndsCache.key===key)return _decisionEndsCache.value;
-  const at=t=>{
-    const values=decisionDialValues(contract); values[axis.id]=t;
-    const ranked=decisionScored(pool.entries,decisionWeights(contract,values));
-    return ranked[0]?ranked[0].product:null;
-  };
-  const samples=DECISION_SLIDER_SAMPLES.map(at);
-  let value=null;
-  if(samples.every(Boolean)){
-    const codes=new Set(samples.map(product=>product.code));
-    value={cheap:samples[0],best:samples[samples.length-1],moves:codes.size>1};
-  }
-  _decisionEndsCache={key:key,value:value};
-  return value;
-}
-function decisionNoAxisNote(contract){
-  return (contract.budget&&contract.budget.available)
-    ? 'This category has no single trade-off yet, so each measure is weighed on its own below.'
-    : 'No price data here yet, so there is no cost trade-off to offer. The ranking uses only the evidence available for this category.';
-}
-function decisionLimitHTML(contract,pool,axis){
-  if(!axis)return '';
-  const read=decisionValuesSideRead(axis), poles=decisionAxisPoles(axis), out=[];
-  if(read.nutritionLed){
-    const nutrition=read.nutrition.map(decisionCriterionName), values=read.values.map(decisionCriterionName);
-    out.push(`<details class="decision-limit"><summary><span>What &ldquo;${esc(poles[1])}&rdquo; measures here</span><strong>read before comparing</strong></summary>
-      <p>This comparison uses open food data. That side is driven mostly by nutrition (${esc(nutrition.join(', '))})${values.length?`, with ${esc(values.join(', '))} as the non-nutrition evidence`:''}.</p>
-      <p><b>Organic, fair trade, packaging, and farmer pay are not scored here yet.</b> Read this as a nutrition-led comparison, not a sourcing verdict.</p>
-      <p><a href="#contribute/problem/${encodeURIComponent(contract.category)}">Suggest a sourced correction &rarr;</a></p></details>`);
-  }
-  const ends=decisionSliderEnds(contract,pool,axis);
-  if(ends&&!ends.moves&&pool.entries.length>1){
-    out.push(`<p class="decision-limit-flat"><b>Moving this slider doesn&rsquo;t change the answer here.</b> ${esc(ends.cheap.name)} leads wherever you put it${read.nutritionLed?', and the values side is mostly nutrition data. See above.':'. It is both the cheaper option and the strongest on the values measured here.'}</p>`);
-  }
-  return out.join('');
-}
-function decisionCriterionBarsHTML(product,weights){
-  const rows=[], used=Object.values(weights||{}).filter(Number.isFinite);
-  /* "Lead" marks what the slider is actually favouring right now, so it must be relative: at the
-     balanced midpoint every weight is equal and nothing leads. A fixed threshold marked every bar. */
-  const top=used.length?Math.max(...used):0, low=used.length?Math.min(...used):0, spread=top>low;
-  for(const criterion of (DATA.criteria||[])){
-    const value=product.scores&&product.scores[criterion.key];
-    if(!Number.isFinite(value))continue;
-    const weight=(weights&&weights[criterion.key])||0;
-    rows.push(`<div class="da-bar${spread&&weight===top?' lead':''}"><span class="da-bar-name">${VALUE_PAGES[criterion.key]?`<a href="${valueHref(criterion.key)}">${esc(criterion.label||VALUE_PAGES[criterion.key].label)}</a>`:esc(criterion.label||String(criterion.key).replace(/_/g,' '))}</span><span class="da-bar-track"><span class="da-bar-fill" style="width:${Math.max(0,Math.min(100,value))}%"></span></span><span class="da-bar-val">${value}</span></div>`);
-  }
-  if(!rows.length)return '';
-  const note=spread?'Bars are the measured facts. Highlighted rows are the ones your slider is weighing most.':'Bars are the measured facts. Balanced, so every one counts the same.';
-  return `<div class="da-bars">${rows.join('')}</div><p class="da-bars-note">${note}</p>`;
-}
-function decisionOneAnswerHTML(group,contract,pool){
-  const product=group.product, primary=group.recipes[0];
-  const proof=provenanceChipHTML(product), bloom=valueBloom(product,72);
-  const href=`#item/${encodeURIComponent(contract.category)}/${encodeURIComponent(product.code)}`;
-  return `<article class="decision-answer da-one">
-    <div class="da-top"><div><div class="da-kicker">Your answer</div><h2>${esc(product.name)}</h2>${product.brand?`<p class="decision-brand">${esc(product.brand)}</p>`:''}</div>${bloom}</div>
-    <p class="da-why">${esc(decisionWhy(primary,contract))}</p>
-    ${proof?`<div class="decision-answer-proof">${proof}</div>`:''}
-    ${decisionCriterionBarsHTML(product,primary.weights)}
-    <a class="savebtn decision-verdict" href="${esc(href)}">See why, with sources &rarr;</a>
-  </article>`;
-}
-/* Everything that is not the answer lives below it, closed, and opens only when asked. */
+/* Which folds a reader has open, kept across the rebuilds every control on the page triggers. */
+let decisionOpenFolds={};
+function decisionFoldKey(d){return d.id||(d.className||'').split(' ')[0];}
+function decisionCaptureOpen(root){if(!root)return;root.querySelectorAll('details').forEach(d=>{const k=decisionFoldKey(d);if(k)decisionOpenFolds[k]=d.open;});}
+function decisionRestoreOpen(root){if(!root)return;root.querySelectorAll('details').forEach(d=>{const k=decisionFoldKey(d);if(k&&decisionOpenFolds[k]!=null)d.open=decisionOpenFolds[k];d.addEventListener('toggle',()=>{decisionOpenFolds[decisionFoldKey(d)]=d.open;});});}
+/* The rules that decide which options are on the list at all, in one closed fold under the table:
+   the baseline, My rules, and what each left out. Its summary line says
+   what is in force, so a reader who never opens it still knows. */
 function decisionQuietDoorsHTML(pool,contract,query,result){
-  const listHref=rankingHref(contract.category,query), count=(result&&result.ranked&&result.ranked.length)||0;
-  const left=Math.max(0,((pool&&pool.entries)||[]).length-count);
-  const seeAll=count>1?`<details class="decision-all" id="decision-all"><summary>Show the full ranking (${count})</summary><p>Ranked with the settings above, with the baseline and my rules applied.${left?` ${left} more ${left===1?'has':'have'} too few of the facts these settings weigh to be ranked, so ${left===1?'it is':'they are'} left out here; the table above still shows ${left===1?'it':'them'}.`:''} <a href="${esc(listHref)}">Open the full ranking with every control</a></p><div id="decision-ranked-list"></div></details>`:'';
-  const others=(result&&result.groups&&result.groups.length>1)
-    ? `<details class="decision-other" id="decision-other"><summary>Other answers, each by a different rule (${result.groups.length-1})</summary><div class="decision-answer-grid">${result.groups.slice(1).map(group=>decisionAnswerCardHTML(group,contract,pool)).join('')}</div></details>`
-    : '';
-  return `<div class="decision-quiet">${seeAll}${others}${decisionLineContextHTML(pool,listHref,contract)}${decisionPersonalFoldHTML(pool)}${decisionFloorFoldHTML(pool)}${decisionPrecedenceHTML(pool,result)}</div>`;
+  const listHref=rankingHref(contract.category,query);
+  const folded=(pool.floorFolded||[]).length, personal=(pool.personalReceipts||[]).length, filtered=pool.personalHidden||0;
+  const floorText=pool.floorRules&&pool.floorRules.length&&!pool.activeFloorRules.length?'The baseline is loosened here':folded?'The baseline leaves out '+folded:'The baseline is on';
+  const rulesText=personal?'My rules: '+personal+' on'+(filtered?', '+filtered+' filtered':''):'My rules: none set';
+  const zero=decisionDialsAreDefault(contract,decisionDialValues(contract))&&!decisionActiveLineLabels().length
+    ? 'A balanced view. Set a rule or change a choice to make it yours.'
+    : 'My rules and these choices stay on this device.';
+  return `<details class="decision-quiet dp-rules" id="decision-rules"><summary><span>Rules applied to this list</span><strong>${esc(floorText+' · '+rulesText)}</strong></summary>`
+    +`<p class="decision-zero">${esc(zero)}</p>${decisionLineContextHTML(pool,listHref,contract)}${decisionPersonalFoldHTML(pool)}${decisionFloorFoldHTML(pool)}`
+    +`<p class="dp-rules-more"><a href="${esc(listHref)}">Fine-tune every weight in the full ranking</a></p></details>`;
 }
 function renderDecisionAnswers(cid,query){
   const box=document.getElementById('decision-answers'); if(!box||!DATA||DATA.meta.id!==cid)return;
   const contract=decisionContract(); if(!contract)return;
   const values=decisionDialValues(contract), pool=decisionCandidatePool(contract,query), result=decisionRecipes(contract,pool,values);
-  const prior=document.getElementById('decision-all'), keepOpen=!!(prior&&prior.open);
-  const priorFloor=document.getElementById('decision-floor-fold'), keepFloorOpen=!!(priorFloor&&priorFloor.open);
-  const priorPersonal=document.getElementById('decision-personal-fold'), keepPersonalOpen=!!(priorPersonal&&priorPersonal.open);
-  const priorOther=document.getElementById('decision-other'), keepOtherOpen=!!(priorOther&&priorOther.open);
-  const priorFine=document.getElementById('decision-finetune'), keepFineOpen=!!(priorFine&&priorFine.open);
-  const axis=decisionPrimaryAxis(contract);
-  const restore=()=>{
-    const all=document.getElementById('decision-all');if(all)all.open=keepOpen;
-    const other=document.getElementById('decision-other');if(other)other.open=keepOtherOpen;
-    const personal=document.getElementById('decision-personal-fold');if(personal)personal.open=keepPersonalOpen;
-    const floor=document.getElementById('decision-floor-fold');if(floor)floor.open=keepFloorOpen;
-    const fine=document.getElementById('decision-finetune');if(fine)fine.open=keepFineOpen;
-    box.querySelectorAll('[data-decision-leaning]').forEach(button=>button.onclick=()=>{
-      const id=button.dataset.decisionLeaning;
-      themeWeights[id]=(themeWeights[id]||3)>=4?3:5;saveThemes();renderDecisionAnswers(cid,query);
-      announce(`${themeById(id).label} ${themeWeights[id]>=4?'will now break close calls':'returned to balanced'}; eligibility and scores did not change.`);
-    });
-    decisionPopulatePersonalFold(contract,pool,values);
-    decisionPopulateFloorFold(contract,pool,values);
-  };
-  if(!result.recipes.length){
-    box.innerHTML='<div class="onboard"><b>No answer clears the baseline and your rules.</b> Loosen a rule, widen the search, or open the folded options below. Nothing was guessed to fill the gap.</div>'+decisionQuietDoorsHTML(pool,contract,query,result);
-    restore();return;
-  }
-  /* The "Your answer" card is retired here. It was computed from the sliders while the table above
-     was computed from the reader's weights, so weighing low fees put Nationwide at the top of the
-     table and left a card underneath still calling Triodos your answer. Two answers on one page,
-     and the stale one wore the label. The table is the answer, every row of it opens its working,
-     and the phase brief already settled that. What stays is what the table does not do: the limit
-     on what the data can see, and the doors onward. The full ranked list stays too, folded, because
-     the shared shell's generality receipt pins it for the other instances. */
-  box.innerHTML=decisionLimitHTML(contract,pool,axis)+decisionQuietDoorsHTML(pool,contract,query,result);
-  const list=document.getElementById('decision-ranked-list');
-  if(list){for(const row of result.ranked.slice(0,40))list.appendChild(listCard(row.product,row.score));if(result.ranked.length>40)list.appendChild(el('p',{class:'decision-ranked-note'},`Showing the first 40 of ${result.ranked.length} ranked options.`));}
-  restore();
+  decisionCaptureOpen(box);
+  box.innerHTML=(result.recipes.length?'':'<p class="dp-empty">No option clears the baseline and your rules. Loosen a rule below, or widen the search. Nothing was guessed to fill the gap.</p>')
+    +decisionQuietDoorsHTML(pool,contract,query,result);
+  decisionRestoreOpen(box);
+  // The baseline's switches live in this fold, so they are wired here, after the fold exists.
+  const rerender=()=>{const c=decisionContract();if(c)renderContractDecision(cid,query,c);};
+  box.querySelectorAll('[data-floor-rule]').forEach(input=>input.addEventListener('change',e=>{
+    const rule=decisionFloorSet()&&(decisionFloorSet().rules||[]).find(item=>item.id===e.target.dataset.floorRule);if(!rule)return;
+    const applies=(rule.scope&&rule.scope.categories||[]).includes(cid);
+    decisionSetFloorRule(rule.id,!!e.target.checked);rerender();
+    const rules=document.getElementById('decision-rules');if(rules)rules.open=true;
+    const door=document.querySelector('.decision-floor');if(door)door.open=true;
+    const next=document.querySelector(`[data-floor-rule="${rule.id}"]`);if(next)next.focus();
+    announce(`${rule.label} ${e.target.checked?'restored':'loosened'} on this device. ${applies?'The list is updated.':`This applies to ${decisionFloorScopeLabel(rule)}.`}`);
+  }));
+  const floorRestore=box.querySelector('#decision-floor-restore');if(floorRestore)floorRestore.onclick=()=>{
+    decisionRestoreFloor();rerender();
+    const rules=document.getElementById('decision-rules');if(rules)rules.open=true;
+    const door=document.querySelector('.decision-floor');if(door)door.open=true;
+    const first=document.querySelector('[data-floor-rule]');if(first)first.focus();
+    announce('All published baseline rules restored on this device.');};
+  decisionPopulatePersonalFold(contract,pool,values);
+  decisionPopulateFloorFold(contract,pool,values);
 }
-function scheduleDecisionAnswers(cid,query){if(_decisionRAF)return;_decisionRAF=requestAnimationFrame(()=>{_decisionRAF=0;renderDecisionAnswers(cid,query);});}
 /* THE COMPARISON TABLE — the list is the page. Column headers carry the standpoint (a weight dot
    per criterion: tap to weigh it most), any header sorts, and pressing a score opens that row's
    working: each fact times its weight, with the source that backs it. Three registers stay
@@ -2873,8 +2703,19 @@ var decisionTableState={};
 function decisionTableCrits(contract){return (DATA.criteria||[]).slice(0,5);}
 function decisionTableWeights(cid){
   const st=decisionTableState[cid]||{emph:[]};const w={};
-  for(const c of (DATA.criteria||[]))w[c.key]=st.emph&&st.emph.indexOf(c.key)>=0?5:1;
+  const out=st.flat?new Set():decisionValueKeys('out');
+  for(const c of (DATA.criteria||[]))w[c.key]=st.emph&&st.emph.indexOf(c.key)>=0?5:out.has(c.key)?0:1;
+  // A reader who leaves out every value a decision measures still gets a ranking, on equal weights.
+  if(!Object.values(w).some(x=>x>0))for(const k in w)w[k]=1;
   return w;}
+/* The measures of this decision that belong to a value at a given level. */
+function decisionValueKeys(level){
+  // A dataset's key2theme adds to the shared map; it does not replace it (coffee names two keys).
+  const k2t=Object.assign({},CC.engine.KEY2THEME,(DATA&&DATA.key2theme)||{}), out=new Set();
+  if(!themesSet())return out;
+  for(const c of (DATA.criteria||[])){const th=k2t[c.key];if(th&&valueLevel(th)===level)out.add(c.key);}
+  return out;}
+function decisionFreshState(){return {emph:[...decisionValueKeys('most')],fromValues:true,sort:'score',dir:-1,open:null,show:'top',moved:[]};}
 function decisionEntryLine(p){
   let out=(p.description||'').trim();
   if(!out){const prov=p.provenance||{};
@@ -2911,22 +2752,159 @@ function decisionTableRows(cid,contract,pool){
     if(va==null&&vb==null)return 0;if(va==null)return 1;if(vb==null)return -1;
     return dir<0?(vb-va):(va-vb);});
   return rows;}
-function decisionTableSentence(cid,contract,pool){
-  const st=decisionTableState[cid]||{emph:[]};
-  // The resting sentence is the point of the whole page. Until 2026-07-31 this returned nothing
-  // until a weight had already been raised, so the one control that makes this list yours rather
-  // than ours explained itself only to readers who had already found it. Measured on the live
-  // site: the mark sat at y=457 and its only explanation at y=1912, below the whole table, with
-  // nothing but a title tooltip that no touch device fires.
-  if(!st.emph||!st.emph.length)return 'Every measure weighs the same here. Tap ○ on any column to weigh it most, and the list re-ranks.';
+/* THE DECISION PAGE, rebuilt 2026-10-28 after Bentley read the AI assistants page and called it
+   unintuitive. It opened on a test fixture's name as its title, a save button, an instruction about
+   a ○ mark, and a count of "the 32 ways you can weigh this table"; the slider below the table moved
+   only a folded list; and ten sections followed in the order they had been added. It now reads the
+   way a review publication's page does: what is compared and what the data lacks, one control for
+   what matters, the picks that follow from it, the full table, then how the ratings are made.
+   The 32-way count did a real job, showing whether the answer depends on the reader's priorities.
+   The picks do that job in the reader's terms: who comes first overall, and who comes first if a
+   given measure matters most. */
+function decisionShortLabel(c){
+  let s=String((c&&(c.label||c.key))||'').trim();
+  if(/^economical$/i.test(s))return 'Low price';
+  const cut=s.search(/[:(]/);if(cut>3)s=s.slice(0,cut).trim();
+  if(s.length>30){const comma=s.indexOf(',');if(comma>3&&comma<=30)s=s.slice(0,comma).trim();}
+  if(s.length>34){const sp=s.lastIndexOf(' ',30);s=s.slice(0,sp>12?sp:30).replace(/[,;]$/,'')+'…';}
+  return s.charAt(0).toUpperCase()+s.slice(1);
+}
+function decisionKinds(){return Array.isArray(DATA&&DATA.meta&&DATA.meta.kinds)?DATA.meta.kinds.filter(k=>k&&k.id):[];}
+function decisionKindOf(cid){
+  const kinds=decisionKinds();if(!kinds.length)return '';
+  const st=decisionTableState[cid]||{};if(st.kind!=null)return st.kind;
+  return kinds.some(k=>k.id===DATA.meta.defaultKind)?DATA.meta.defaultKind:'';
+}
+function decisionKindPool(cid,pool){
+  const kind=decisionKindOf(cid);if(!kind)return pool;
+  return Object.assign({},pool,{entries:(pool.entries||[]).filter(p=>p.kind===kind)});
+}
+function decisionRank(pool,weights){
+  const all=DATA.criteria||[];
+  return (pool.entries||[]).map(p=>({p:p,s:CC.engine.score(p,{criteria:all,weights:weights,excludes:new Set()})}))
+    .filter(r=>r.s).sort((a,b)=>b.s.score-a.s.score);
+}
+function decisionEmphLabels(cid){
+  const all=DATA.criteria||[], st=decisionTableState[cid]||{emph:[]};
+  return (st.emph||[]).map(k=>decisionShortLabel(all.find(c=>c.key===k)||{key:k}));
+}
+function decisionWeighedSentence(cid,pool){
+  const r=decisionRank(pool,decisionTableWeights(cid)), names=decisionEmphLabels(cid);
+  if(!r.length)return 'Nothing here can be ranked with these rules.';
+  const st=decisionTableState[cid]||{}, out=st.flat?new Set():decisionValueKeys('out');
+  const left=(DATA.criteria||[]).filter(c=>out.has(c.key)&&(st.emph||[]).indexOf(c.key)<0).map(c=>decisionShortLabel(c));
+  return (names.length?'Weighing '+decisionList(names)+' most':left.length?'Counting the rest the same':'Every measure counts the same')+(left.length?', without '+decisionList(left):'')+': '+r[0].p.name+' comes first at '+r[0].s.score+'.';
+}
+/* What is compared, and what the data cannot see, in one line under the title. It replaces a badge
+   that said "Some evidence is missing" and a sentence that named no evidence. */
+const DECISION_PRICE_KEYS=new Set(['economical','price','fees','cost','affordability']);
+function decisionCoverage(pool){
+  const crits=DATA.criteria||[], rows=pool.entries||[], n=rows.length;
+  const has=k=>rows.filter(p=>p.scores&&p.scores[k]!=null).length;
+  const priced=crits.some(c=>(DECISION_PRICE_KEYS.has(c.key)||/\b(price|cost|fees?|afford\w*|cheap\w*)\b/i.test(c.label||''))&&has(c.key)>0);
+  const thin=crits.filter(c=>n&&has(c.key)<n*0.6);
+  const open=/Open (Food|Beauty) Facts/.test(DATA.meta.source||'');
+  const how=open?'from '+DATA.meta.source+' product data':crits.length&&crits.every(c=>c.tier==='assessed')?'each rated by hand from published sources':'from published sources';
+  let text=n+' compared on '+crits.length+' measure'+(crits.length===1?'':'s')+', '+how+'.';
+  if(!priced)text+=' Comparable prices are not available here, so price did not affect this answer.';
+  if(thin.length)text+=' Fewer than six in ten have a rating for '+decisionList(thin.map(c=>decisionShortLabel(c)))+'.';
+  return {state:(!priced||thin.length)?'thin':'rich',text:text};
+}
+function decisionKindsHTML(cid,pool){
+  const kinds=decisionKinds();if(!kinds.length)return '';
+  const cur=decisionKindOf(cid), all=pool.entries||[];
+  const count=id=>id?all.filter(p=>p.kind===id).length:all.length;
+  const b=(id,label)=>'<button type="button" class="dp-kind'+(cur===id?' on':'')+'" data-kind="'+esc(id)+'" aria-pressed="'+(cur===id)+'">'+esc(label)+' <span>'+count(id)+'</span></button>';
+  const now=kinds.find(k=>k.id===cur);
+  return '<div class="dp-kinds"><p class="dp-kinds-q" id="dp-kinds-q">What do you need it for?</p><div class="dp-kind-row" role="group" aria-labelledby="dp-kinds-q">'
+    +kinds.map(k=>b(k.id,k.label)).join('')+b('','All')+'</div>'+(now&&now.reads?'<p class="dp-hint">'+esc(now.reads)+'</p>':'')+'</div>';
+}
+/* "What matters here" is the founder-signed name for this decision's control. It is now the only
+   weighting on the page, and the picks and the table both follow it. */
+/* When the reader's values chose the lead, say so, and name who leads without them: a default is
+   only fair if its effect can be seen (Jachimowicz et al. 2019; Kay and Kummerfeld 2012). */
+function decisionValuesMovedHTML(cid,pool,lead){
+  const st=decisionTableState[cid]||{};if(!st.fromValues||!themesSet())return '';
   const flat={};for(const c of (DATA.criteria||[]))flat[c.key]=1;
-  const balanced=pool.entries.map(p=>({p:p,s:CC.engine.score(p,{criteria:DATA.criteria,weights:flat,excludes:new Set()})})).filter(r=>r.s).sort((a,b)=>b.s.score-a.s.score);
-  const now=decisionTableRows(cid,contract,pool).slice().sort((a,b)=>b.s.score-a.s.score);
-  if(!now.length)return '';
-  const names=st.emph.map(k=>decisionCriterionName(k)).join(' and ');
-  const lead=now[0].p,was=balanced[0]&&balanced[0].p;
-  if(was&&was.code===lead.code)return 'Weighing '+names+' most: '+lead.name+' stays first at '+now[0].s.score+'.';
-  return 'Weighing '+names+' most: '+lead.name+' takes the lead at '+now[0].s.score+(was?', ahead of '+was.name:'')+'.';}
+  const neutral=decisionRank(pool,flat)[0];
+  if(!neutral||neutral.p.code===lead.p.code)return '';
+  return '<p class="dp-pick-note">The values you set put this first. Counting every measure the same, '+esc(neutral.p.name)+' would lead.</p>';
+}
+function decisionMattersHTML(cid){
+  const st=decisionTableState[cid], all=DATA.criteria||[], on=st.emph||[], names=decisionEmphLabels(cid);
+  const btns=all.map(c=>{const p=on.indexOf(c.key)>=0;
+    return '<button type="button" class="dp-matter'+(p?' on':'')+'" data-emph="'+esc(c.key)+'" aria-pressed="'+p+'"'+(decisionShortLabel(c)!==c.label?' title="'+esc(c.label)+'"':'')+'>'+esc(decisionShortLabel(c))+'</button>';}).join('');
+  const outKeys=st.flat?new Set():decisionValueKeys('out');
+  const left=all.filter(c=>outKeys.has(c.key)&&on.indexOf(c.key)<0).map(c=>decisionShortLabel(c));
+  const fromValues=st.fromValues&&themesSet()&&(on.length||left.length);
+  let hint=names.length?'Weighing '+decisionList(names)+' most.':'Every measure counts the same.';
+  if(left.length)hint+=' Not counting '+decisionList(left)+'.';
+  // A statement of where the page started, never an ask: the decision page does not ask a reader to
+  // declare values (first_use_audit), and most readers never set any (Spool 2011).
+  const hintHTML=esc(hint)+(fromValues?' Started from <a href="#values">the values you set</a>. Changes here count for this decision only.'
+    :esc(' Choose what you weigh most, and the picks and the table follow.'));
+  const changed=!st.fromValues&&themesSet()&&(decisionValueKeys('most').size||decisionValueKeys('out').size);
+  return '<section class="dp-matters" aria-labelledby="dp-matters-h"><h2 id="dp-matters-h">What matters here</h2><p class="dp-hint" id="dp-matters-hint">'+hintHTML+'</p>'
+    +'<div class="dp-matter-row" role="group" aria-labelledby="dp-matters-h" aria-describedby="dp-matters-hint">'+btns
+    +(on.length||left.length?'<button type="button" class="linkbtn dp-matter-reset" data-emph-reset>Count all the same</button>':'')
+    +(changed?'<button type="button" class="linkbtn dp-matter-reset" data-emph-values>Start from the values you set</button>':'')+'</div></section>';
+}
+function decisionPicksHTML(cid,pool){
+  const all=DATA.criteria||[];
+  const ranked=decisionRank(pool,decisionTableWeights(cid));
+  if(!ranked.length)return '<p class="dp-empty">Nothing here clears the baseline and your rules. Open the rules applied to this list, below the table, to see what was left out.</p>';
+  const href=p=>'#item/'+encodeURIComponent(cid)+'/'+encodeURIComponent(p.code);
+  const fact=(c,v)=>v==null?'':'<span>'+esc(decisionShortLabel(c))+' <b>'+v+'</b></span>';
+  const strongest=p=>all.map(c=>({c:c,v:p.scores?p.scores[c.key]:null})).filter(x=>x.v!=null).sort((a,b)=>b.v-a.v).slice(0,2).map(x=>fact(x.c,x.v)).join('');
+  const line=p=>{const l=decisionEntryLine(p);return l?'<p class="dp-pick-line">'+esc(l)+'</p>':'';};
+  const lead=ranked[0], tied=ranked.filter(r=>r.s.score===lead.s.score);
+  const weighed=decisionEmphLabels(cid), forLead=weighed.length?'Top with '+decisionList(weighed)+' weighed most':'Best balance';
+  // Who comes first when each measure is weighed most, one measure at a time.
+  const flat={};for(const c of all)flat[c.key]=1;
+  const leaders=new Map();
+  for(const c of all){const r=decisionRank(pool,Object.assign({},flat,{[c.key]:5}));
+    if(!r.length||(r[1]&&r[1].s.score===r[0].s.score))continue;
+    const code=r[0].p.code;if(!leaders.has(code))leaders.set(code,{p:r[0].p,crits:[]});leaders.get(code).crits.push(c);}
+  const leadCodes=new Set(tied.map(r=>r.p.code));
+  const others=[...leaders.values()].filter(g=>!leadCodes.has(g.p.code)).slice(0,3);
+  let h='<section class="dp-picks" aria-label="Picks">';
+  if(tied.length>1){
+    h+='<article class="dp-pick dp-pick-lead"><p class="dp-pick-for">'+esc(forLead)+': a tie</p><h3>'
+      +tied.slice(0,3).map(r=>'<a href="'+href(r.p)+'">'+esc(r.p.name)+'</a>').join(tied.length===2?' and ':', ')+(tied.length>3?' and '+(tied.length-3)+' more':'')
+      +'</h3><p class="dp-pick-score"><b>'+lead.s.score+'</b> of 100 each</p><p class="dp-pick-note">Choose what matters most to separate them.</p></article>';
+  }else{
+    const next=ranked[1], gap=next?lead.s.score-next.s.score:0;
+    const holds=leaders.size===1&&leaders.has(lead.p.code);
+    h+='<article class="dp-pick dp-pick-lead"><p class="dp-pick-for">'+esc(forLead)+'</p><h3><a href="'+href(lead.p)+'">'+esc(lead.p.name)+'</a></h3>'+line(lead.p)
+      +'<p class="dp-pick-facts">'+strongest(lead.p)+'</p>'
+      +'<p class="dp-pick-score"><b>'+lead.s.score+'</b> of 100'+(next?(gap<=2?'. Too close to call: '+esc(next.p.name)+' is '+gap+' point'+(gap===1?'':'s')+' behind.':'. '+esc(next.p.name)+' is next, '+gap+' point'+(gap===1?'':'s')+' behind.'):'.')+'</p>'
+      +(holds?'<p class="dp-pick-note">Comes first whichever measure you weigh most.</p>':'')
+      +decisionValuesMovedHTML(cid,pool,lead)
+      +'<a class="dp-pick-why" href="'+href(lead.p)+'">See why</a></article>';
+  }
+  for(const g of others){
+    const label=decisionList(g.crits.map(c=>decisionShortLabel(c)));
+    h+='<article class="dp-pick"><p class="dp-pick-for">Top for '+esc(label)+'</p><h3><a href="'+href(g.p)+'">'+esc(g.p.name)+'</a></h3>'+line(g.p)
+      +'<p class="dp-pick-facts">'+g.crits.map(c=>fact(c,g.p.scores?g.p.scores[c.key]:null)).join('')+'</p><a class="dp-pick-why" href="'+href(g.p)+'">See why</a></article>';
+  }
+  return h+'</section>';
+}
+/* How the ratings are made, per measure, computed from the data on the page: how many options carry
+   each fact, of what kind, and the sources cited most for it. */
+function decisionRatedHTML(pool){
+  const crits=DATA.criteria||[], rows=pool.entries||[], n=rows.length;
+  const kind={assessed:'rated by hand from published sources',measured:'measured',certified:'from certification labels'};
+  const items=crits.map(c=>{
+    const rated=rows.filter(p=>p.scores&&p.scores[c.key]!=null), doms={};
+    for(const p of rated){const s=p.provenance&&p.provenance[c.key]&&p.provenance[c.key].source;const d=s&&String(s).indexOf('://')>0?String(s).split('/')[2].replace(/^www\./,''):'';if(d)doms[d]=(doms[d]||0)+1;}
+    const top=Object.keys(doms).sort((a,b)=>doms[b]-doms[a]).slice(0,3);
+    return '<div class="dp-rated-row"><dt>'+esc(c.label)+'</dt><dd>'+rated.length+' of '+n+' rated'+(kind[c.tier]?', '+kind[c.tier]:'')+'.'+(top.length?' Cited most: '+top.map(esc).join(', ')+'.':'')+'</dd></div>';
+  }).join('');
+  return '<details class="dp-rated-fold"><summary>How these are rated</summary>'
+    +'<p>Each measure is scored from 0 to 100, and every score has a source: select a score in the table to see it. An option without a fact on a measure counts as 50 there, the middle, so a gap neither helps nor sinks it. If you weigh a measure most and an option scores 20 or less on it, its overall score stops at 49. Certification measures are the exception, because there a 0 only means no label was found.</p>'
+    +'<dl class="dp-rated-list">'+items+'</dl>'
+    +'<p><a href="#guide/how-scores-work">How the scores are worked out</a></p></details>';
+}
 function decisionDerivationHTML(p,weights){
   const rows=[];let sw=0,acc=0;
   for(const c of (DATA.criteria||[])){
@@ -2959,111 +2937,6 @@ function decisionDerivationHTML(p,weights){
     +'<div class="dtx-tot">Weighted result '+(eng?eng.score:(sw?Math.round(plain):0))+' / 100'
     +(ps.factCount?' \u00b7 '+ps.factCount+' sourced facts':'')
     +(ps.sourceDomainCount?' \u00b7 '+ps.sourceDomainCount+' independent source domain'+(ps.sourceDomainCount===1?'':'s'):'')+'</div></div>';}
-/* WHO CAN COME FIRST, COUNTED. The table offers two weights per column, even or "weigh this most"
-   (1 or 5), over the columns it shows, so there are 2^k ways to weigh it: 32 for five columns. Until
-   2026-09-28 this was a dominance test ("beaten on every measure") over those five columns, and it
-   was wrong both ways: the score also uses criteria the table does not show, and the engine pulls a
-   missing fact toward 50 where the test skipped it, so options it called beaten could win; and under
-   a weighted average most unbeaten options can never come first anyway. On coffee the page said 58
-   could come first when 7 can, and 5 of those 7 were among the "beaten". So now every row is scored
-   under every one of the ways, with the same engine call the table itself uses, and the page counts
-   who comes first. 291 rows x 32 ways is about 9,000 scores; the result is cached per list. Ties at
-   the top are counted apart and said. Decision analysis calls these acceptability indices (SMAA,
-   Lahdelma et al. 1998); here they are a sentence. */
-var _decisionWinnersCache={};
-function decisionTableWinners(cid,pool,crits){
-  const entries=pool.entries||[],all=DATA.criteria||[],keys=crits.map(c=>c.key);
-  const id=cid+'|'+keys.join(',')+'|'+entries.map(p=>p.code).join(',');
-  if(_decisionWinnersCache.id===id)return _decisionWinnersCache.w;
-  const n=1<<keys.length,solo={},tie={},how={},ways=[];let ties=0;
-  for(let m=0;m<n;m++){
-    const w={};for(const c of all)w[c.key]=1;keys.forEach((k,i)=>{if(m&(1<<i))w[k]=5;});
-    let top=-1,lead=[];
-    for(const p of entries){const r=CC.engine.score(p,{criteria:all,weights:w,excludes:new Set()});if(!r)continue;
-      if(r.score>top){top=r.score;lead=[p];}else if(r.score===top)lead.push(p);}
-    if(!lead.length)continue;
-    ways.push({emph:keys.filter((k,i)=>m&(1<<i)),lead:lead.map(p=>p.code),score:top});
-    if(lead.length===1){const c=lead[0].code;solo[c]=(solo[c]||0)+1;(how[c]=how[c]||[]).push(keys.filter((k,i)=>m&(1<<i)));}
-    else{ties++;for(const p of lead)tie[p.code]=(tie[p.code]||0)+1;}
-  }
-  ways.sort((a,b)=>a.emph.length-b.emph.length);
-  const w={n:n,solo:solo,tie:tie,how:how,ties:ties,ways:ways,codes:new Set(Object.keys(solo).concat(Object.keys(tie)))};
-  _decisionWinnersCache={id:id,w:w};
-  return w;}
-function decisionWinnersSentence(w,pool){
-  const byCode={};for(const p of pool.entries||[])byCode[p.code]=p;
-  const name=c=>byCode[c]?byCode[c].name:c;
-  const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
-  const order=Object.keys(w.solo).sort((a,b)=>w.solo[b]-w.solo[a]);
-  if(!order.length)return w.ties?'Every way you can weigh this table ends in a tie at the top.':'';
-  if(order.length===1&&!w.ties)return name(order[0])+' comes first in all '+w.n+' ways you can weigh this table.';
-  const out=[];
-  let head=name(order[0])+' comes first in '+w.solo[order[0]]+' of the '+w.n+' ways you can weigh this table';
-  let rest=order.slice(1);
-  if(rest.length&&w.solo[rest[0]]>2){head+=' and '+name(rest[0])+' in '+w.solo[rest[0]];rest=rest.slice(1);}
-  out.push(head+'.');
-  const named=rest.slice(0,3).map(c=>{const hw=w.how[c];
-    if(hw.length<=2){const e=hw[0];return name(c)+(e.length?' comes first if you weigh '+list(e.map(decisionCriterionName))+' most':' comes first when every measure weighs the same');}
-    return name(c)+' comes first in '+w.solo[c];});
-  if(named.length)out.push(named.join('; ')+'.');
-  const more=rest.length-3;
-  if(more>0)out.push(more+(more===1?' more comes':' more come')+' first in one or two ways.');
-  if(w.ties)out.push(w.ties===1?'One way ends in a tie at the top.':w.ties+' ways end in a tie at the top.');
-  return out.join(' ');}
-/* THE CLOSEST CALL. Nobody checks every source: about one Wikipedia reader in 300 opens a citation
-   (Piccardi et al. 2020), and a citation raises trust whether or not it is right (Ding et al. 2025).
-   So the page names the one fact its current answer hangs on: the single score, of the leader or of
-   a challenger, whose smallest change would put a different option first under the reader's own
-   weights. Scored with the engine itself on a changed copy, so the pull toward 50 and the cap are
-   included and the claim is exact. It carries its source, because a counterfactual persuades even
-   when it is wrong (van der Waa et al. 2021). The family's legibility study, pattern 2. */
-function decisionClosestCall(cid,pool){
-  const all=DATA.criteria||[],w=decisionTableWeights(cid);
-  const sc=p=>{const r=CC.engine.score(p,{criteria:all,weights:w,excludes:new Set()});return r?r.score:null;};
-  const ranked=(pool.entries||[]).map(p=>({p:p,s:sc(p)})).filter(r=>r.s!=null).sort((a,b)=>b.s-a.s);
-  if(ranked.length<2)return '';
-  const L=ranked[0];
-  if(ranked[1].s===L.s)return 'A tie at the top: '+ranked.filter(r=>r.s===L.s).slice(0,3).map(r=>r.p.name).join(' and ')+' both score '+L.s+'.';
-  const withFact=(p,k,v)=>Object.assign({},p,{scores:Object.assign({},p.scores,{[k]:v})});
-  let best=null;
-  for(const c of all){const v=L.p.scores?L.p.scores[c.key]:null;if(v==null)continue;
-    for(let d=1;d<=v&&(!best||d<best.d);d++){const ls=sc(withFact(L.p,c.key,v-d));
-      const over=ranked.slice(1).find(r=>r.s>ls);
-      if(over){best={d:d,who:L.p,k:c.key,v:v,to:v-d,lower:true,winner:over.p};break;}}}
-  for(const r of ranked.slice(1,6))for(const c of all){const v=r.p.scores?r.p.scores[c.key]:null;if(v==null)continue;
-    for(let d=1;d<=100-v&&(!best||d<best.d);d++){if(sc(withFact(r.p,c.key,v+d))>L.s){best={d:d,who:r.p,k:c.key,v:v,to:v+d,lower:false,winner:r.p};break;}}}
-  if(!best)return 'No single fact could change what comes first here.';
-  const pr=best.who.provenance&&best.who.provenance[best.k];
-  const src=pr&&pr.source&&String(pr.source).indexOf('://')>0?String(pr.source).split('/')[2].replace(/^www\./,''):'';
-  const when=pr&&pr.asof?String(pr.asof).slice(0,4):'';
-  const from=src?' ('+src+(when?', '+when:'')+')':'';
-  const crit=decisionCriterionName(best.k);
-  return best.lower
-    ?'Closest call: '+best.who.name+'\u2019s '+crit+' score is '+best.v+from+'. At '+best.to+' or lower, '+best.winner.name+' would come first.'
-    :'Closest call: '+best.who.name+'\u2019s '+crit+' score is '+best.v+from+'. At '+best.to+' or higher, it would come first.';}
-/* THE WAYS, SHOWN. The count above rests on a choice the site made: two weights per visible column,
-   so 2^k ways. A count whose grid is hidden reads like a probability ("a 62% chance Triodos suits
-   me") and names a winner before the reader has weighed anything, which is a nudge in a boost's
-   coat (the family's legibility study of 2026-09-28, pattern 1). So every way is
-   listed on request with who comes first, the reader's current weighting is marked, and any row can
-   be applied with one tap. */
-function decisionWaysHTML(w,pool,crits,st){
-  if(!w||!w.ways||!w.ways.length)return '';
-  const byCode={};for(const p of pool.entries||[])byCode[p.code]=p;
-  const cur=(st.emph||[]).slice().sort().join('|');
-  let h='<details class="dtable-ways"><summary>All '+w.n+' ways to weigh this table, and who comes first in each</summary>'
-    +'<p class="dtable-ways-note">These are the only weightings the table offers: each measure either counts the same as the others or is weighed most. They are not equally likely to be yours; the count above is a count of ways, not a chance.</p>'
-    +'<div class="dtable-scroll"><table class="dtable dways"><thead><tr><th>Weighed most</th><th>Comes first</th><th class="dway-go"><span class="sr-only">Use</span></th></tr></thead><tbody>';
-  for(const way of w.ways){
-    const key=way.emph.slice().sort().join('|');
-    const names=way.emph.length?way.emph.map(decisionCriterionName).join(', '):'Nothing: every measure counts the same';
-    const first=way.lead.length>1?'A tie at '+way.score+': '+way.lead.map(c=>byCode[c]?byCode[c].name:c).join(', ')
-      :(byCode[way.lead[0]]?byCode[way.lead[0]].name:way.lead[0])+' ('+way.score+')';
-    const on=key===cur;
-    h+='<tr'+(on?' class="dway-on"':'')+'><td>'+esc(names)+(on?' <b>(yours now)</b>':'')+'</td><td>'+esc(first)+'</td><td class="dway-go">'
-      +(on?'':'<button type="button" class="dt-way" data-way="'+esc(way.emph.join(','))+'" aria-label="'+esc('Weigh this way: '+names)+'">Weigh this way</button>')+'</td></tr>';
-  }
-  return h+'</tbody></table></div></details>';}
 /* WHAT MOVED. The sentence says who leads after a change; it cannot say what else moved, and a
    reader comparing the new order with a remembered one is comparing a screen with memory (Munzner's
    "eyes beat memory"). So after a weight changes, the options that changed place among the top eight
@@ -3090,38 +2963,18 @@ function decisionMovedHTML(st){
   return '<p class="dtable-moved"><span class="dmove-h">What moved:</span> '+items
     +(st.moved.length>8?' <span class="dmove-n">and '+(st.moved.length-8)+' more</span>':'')
     +' <button type="button" class="dt-moved-x">Got it</button></p>';}
-function decisionTableShapeSentence(total,front,shown){
-  if(total<=shown)return '';
-  const never=total-front;
-  let out='Showing '+shown+' of '+total+'. ';
-  out+=(front===1?'One of them comes':front+' of them come')+' first in at least one of the ways you can weigh this table';
-  if(never>0)out+='; the other '+never+' never do';
-  return out+'.';}
 function decisionTableHTML(cid,contract,pool){
-  const st=decisionTableState[cid]=decisionTableState[cid]||{emph:[],sort:'score',dir:-1,open:null,show:'top'};
+  const st=decisionTableState[cid]=decisionTableState[cid]||decisionFreshState();
   const crits=decisionTableCrits(contract);
   const allRows=decisionTableRows(cid,contract,pool);
-  // A list only needs cutting when it is a wall. Banking's 19 rows read fine whole; coffee's 276
-  // do not, and truncating both would be carrying a fix forward on the strength of it having
-  // worked somewhere else. Measured per category, which is the rule.
-  const TOP=12, WALL=26;
-  const winners=decisionTableWinners(cid,pool,crits),frontier=winners.codes;
-  const rows=allRows.length<WALL?allRows
-    :st.show==='all'?allRows
-    :st.show==='frontier'?allRows.filter(r=>frontier.has(r.p.code))
-    :allRows.slice(0,TOP);
+  // Ten rows, then the rest on request. A list only a few rows longer than that is shown whole.
+  const TOP=10, count=allRows.length;
+  const rows=count<=TOP+3||st.show==='all'?allRows:allRows.slice(0,TOP);
   const weights=decisionTableWeights(cid);
   const best={};for(const c of crits){let m=-1;for(const r of rows){const v=r.p.scores?r.p.scores[c.key]:null;if(v!=null&&v>m)m=v;}best[c.key]=m;}
-  const sent=decisionTableSentence(cid,contract,pool);
-  const arrow=k=>st.sort===k?(st.dir<0?' \u2193':' \u2191'):'';
-  let h='<div class="dtable-wrap">';
-  if(sent)h+='<p class="dtable-sent" aria-live="polite">'+esc(sent)+'</p>';
+  const arrow=k=>st.sort===k?(st.dir<0?' ↓':' ↑'):'';
+  let h='<section class="dtable-wrap" aria-labelledby="dp-table-h"><h2 id="dp-table-h" class="dp-table-h">Every option, ranked</h2>';
   h+=decisionMovedHTML(st);
-  const who=decisionWinnersSentence(winners,pool);
-  if(who)h+='<p class="dtable-who">'+esc(who)+'</p>';
-  const close=decisionClosestCall(cid,pool);
-  if(close)h+='<p class="dtable-close">'+esc(close)+'</p>';
-  h+=decisionWaysHTML(winners,pool,crits,st);
   /* The app has always known when a category's values side is really nutrition data. It said so
      inside a collapsed disclosure, which then ended up nested inside the collapsed controls when
      those moved below the table, so the caveat sat two clicks and a screen away from the ranking
@@ -3137,148 +2990,117 @@ function decisionTableHTML(cid,contract,pool){
     // line said organic and fair trade were "not scored yet" on coffee, which scores both.
     const and=xs=>xs.length<2?xs.join(''):xs.slice(0,-1).join(', ')+' and '+xs[xs.length-1];
     const offTable=(DATA.criteria||[]).filter(c=>!crits.some(x=>x.key===c.key)).map(c=>decisionCriterionLabel(c));
-    const absent=[['organic','organic certification'],['fair_trade','fair trade'],['packaging','packaging'],['labor','farmer pay']].filter(([k])=>!(DATA.criteria||[]).some(c=>c.key===k)).map(([,w])=>w);
+    const absent=decisionUnscoredTopics();
     h+='<p class="dtable-caveat">Scored from open food data, so most of the columns here are nutrition ('
       +esc(nut)+').'+(offTable.length?' '+esc(and(offTable)).replace(/^./,ch=>ch.toUpperCase())+(offTable.length===1?' also counts':' also count')+' in the score but '+(offTable.length===1?'has':'have')+' no column here.':'')
       +(absent.length?' '+esc(and(absent)).replace(/^./,ch=>ch.toUpperCase())+(absent.length===1?' is':' are')+' not scored.':'')
       +' Read this mostly as a nutrition comparison, not a sourcing verdict.</p>';
   }
-  h+='<div class="dtable-scroll"><table class="dtable"><thead><tr><th class="dt-name">'+allRows.length+' compared</th>';
+  h+='<div class="dtable-scroll"><table class="dtable"><thead><tr><th class="dt-name">'+count+' compared</th>';
   const ariaSort=k=>st.sort===k?' aria-sort="'+(st.dir<0?'descending':'ascending')+'"':'';
-  for(const c of crits){const on=st.emph.indexOf(c.key)>=0;
-    h+='<th class="dt-c"'+ariaSort(c.key)+'><button type="button" class="dt-sort" data-sort="'+esc(c.key)+'">'+esc(decisionCriterionLabel(c))+arrow(c.key)+'</button>'
-      +'<button type="button" class="dt-w'+(on?' on':'')+'" data-emph="'+esc(c.key)+'" aria-pressed="'+on+'" aria-label="Weigh '+esc(decisionCriterionLabel(c))+' most" title="Weigh '+esc(decisionCriterionLabel(c))+' most">'+(on?'\u25cf':'\u25cb')+'</button></th>';}
-  h+='<th class="dt-s"'+ariaSort('score')+'><button type="button" class="dt-sort" data-sort="score">For you'+arrow('score')+'</button></th></tr></thead><tbody>';
+  for(const c of crits){const on=st.emph.indexOf(c.key)>=0, short=decisionShortLabel(c);
+    h+='<th class="dt-c'+(on?' dt-emph-h':'')+'"'+ariaSort(c.key)+'><button type="button" class="dt-sort" data-sort="'+esc(c.key)+'"'+(short!==c.label?' title="'+esc(c.label)+'"':'')+'>'+esc(short)+arrow(c.key)+(on?'<span class="sr-only"> (weighed most)</span>':'')+'</button></th>';}
+  h+='<th class="dt-s"'+ariaSort('score')+'><button type="button" class="dt-sort" data-sort="score">Score'+arrow('score')+'</button></th></tr></thead><tbody>';
   for(const r of rows){
     const line=decisionEntryLine(r.p);
     h+='<tr class="dt-row"><td class="dt-name"><a href="#item/'+encodeURIComponent(cid)+'/'+encodeURIComponent(r.p.code)+'">'+esc(r.p.name)+'</a>'
       +(line?'<span class="dt-line">'+esc(line)+'</span>':'')+'</td>';
     for(const c of crits){const v=r.p.scores?r.p.scores[c.key]:null;
-      h+= v==null?'<td class="dt-c dt-null">&ndash;</td>'
+      h+= v==null?'<td class="dt-c dt-null" title="No published fact">&ndash;</td>'
         :'<td class="dt-c'+(v===best[c.key]?' dt-best':'')+(st.emph.indexOf(c.key)>=0?' dt-emph':'')+'" style="--w:'+v+'%">'+v+'</td>';}
-    h+='<td class="dt-s"><button type="button" class="dt-open" data-open="'+esc(r.p.code)+'" title="Show the working" aria-label="'+esc(r.s.score+' for you, '+r.p.name+': show the working')+'" aria-expanded="'+(st.open===r.p.code?'true':'false')+'">'+r.s.score+'</button></td></tr>';
+    h+='<td class="dt-s"><button type="button" class="dt-open" data-open="'+esc(r.p.code)+'" title="Show how it adds up" aria-label="'+esc('Score '+r.s.score+', '+r.p.name+': show how it adds up')+'" aria-expanded="'+(st.open===r.p.code?'true':'false')+'">'+r.s.score+'</button></td></tr>';
     if(st.open===r.p.code)h+='<tr class="dtx"><td colspan="'+(crits.length+2)+'">'+decisionDerivationHTML(r.p,weights)+'</td></tr>';
   }
-  // The weighting instruction moved up into the caption, where it is in the first screen. What is
-  // left below the table is the one thing a reader only needs once they are reading a row.
   h+='</tbody></table></div>';
-  const shape=decisionTableShapeSentence(allRows.length,frontier.size,rows.length);
-  if(shape){
-    h+='<p class="dtable-shape">'+esc(shape)+'</p><p class="dtable-more">';
-    // Offer the winners whenever one of them is not already on screen, not only when they outnumber the rows.
-    if(st.show!=='frontier'&&[...frontier].some(c=>!rows.some(r=>r.p.code===c)))
-      h+='<button type="button" class="dt-show" data-show="frontier">Show the '+frontier.size+' that come first in some way</button>';
-    if(st.show!=='all')
-      h+='<button type="button" class="dt-show" data-show="all">Show all '+allRows.length+'</button>';
-    if(st.show!=='top')
-      h+='<button type="button" class="dt-show" data-show="top">Back to the top '+TOP+'</button>';
-    h+='</p>';
-  }
-  h+='<p class="dtable-note">Tap any score to see its working.</p></div>';
+  if(count>rows.length)h+=`<p class="dtable-more"><button type="button" class="dt-show" data-show="all">Show the full ranking (${count})</button></p>`;
+  else if(st.show==='all'&&count>TOP+3)h+='<p class="dtable-more"><button type="button" class="dt-show" data-show="top">Show the top '+TOP+'</button></p>';
+  h+='<p class="dtable-note">Select a score to see how it adds up. A dash means no published fact.</p></section>';
   return h;}
 /* Every control in the decision table rebuilds the table, which used to drop keyboard focus to the
    page. The control's identity is noted on click and focus returns to its replacement. */
-let decisionRefocusSel=null, decisionControlsOpen=true;
+let decisionRefocusSel=null;
 function decisionNoteFocus(b){
-  const keys=['emph','sort','open','show','way'];
+  if(b.hasAttribute('data-emph-reset')||b.hasAttribute('data-emph-values')){decisionRefocusSel='.dp-matter';return;}
+  const keys=['emph','kind','sort','open','show'];
   for(const k of keys)if(b.dataset[k]!=null){decisionRefocusSel='.'+b.className.split(' ')[0]+'[data-'+k+'="'+CSS.escape(b.dataset[k])+'"]';return;}
   decisionRefocusSel=null;
 }
 function decisionRestoreFocus(){
   if(!decisionRefocusSel)return;
   const v=document.getElementById('view-decide');
-  const b=v&&(v.querySelector(decisionRefocusSel)||v.querySelector('.dtable-ways>summary'));
+  const b=v&&v.querySelector(decisionRefocusSel);
   decisionRefocusSel=null;
   if(b)b.focus({preventScroll:true});
 }
 function wireDecisionTable(cid,facet,contract){
-  document.querySelectorAll('#view-decide .dt-w,#view-decide .dt-way,#view-decide .dt-sort,#view-decide .dt-show,#view-decide .dt-open').forEach(b=>b.addEventListener('click',()=>decisionNoteFocus(b),{capture:true}));
   const v=document.getElementById('view-decide');if(!v)return;
-  v.querySelectorAll('.dt-w').forEach(function(b){b.onclick=function(){
-    const st=decisionTableState[cid];const k=b.dataset.emph;const i=st.emph.indexOf(k);
-    const pool=decisionCandidatePool(contract,String(facet||'').trim()),before=decisionRankCodes(cid,pool);
-    if(i>=0)st.emph.splice(i,1);else st.emph.push(k);
-    st.moved=decisionMoved(before,decisionRankCodes(cid,pool),pool);
+  const query=String(facet||'').trim();
+  v.querySelectorAll('.dp-matter,.dp-matter-reset,.dp-kind,.dt-sort,.dt-show,.dt-open').forEach(b=>b.addEventListener('click',()=>decisionNoteFocus(b),{capture:true}));
+  const reweigh=change=>{
+    const st=decisionTableState[cid], pool=decisionKindPool(cid,decisionCandidatePool(contract,query)), before=decisionRankCodes(cid,pool);
+    change(st);st.moved=decisionMoved(before,decisionRankCodes(cid,pool),pool);
+    renderContractDecision(cid,facet,contract);announce(decisionWeighedSentence(cid,pool));};
+  v.querySelectorAll('.dp-matter').forEach(b=>b.onclick=()=>reweigh(st=>{const k=b.dataset.emph,i=st.emph.indexOf(k);if(i>=0)st.emph.splice(i,1);else st.emph.push(k);st.fromValues=false;}));
+  v.querySelectorAll('[data-emph-reset]').forEach(b=>b.onclick=()=>reweigh(st=>{st.emph=[];st.flat=true;st.fromValues=false;}));
+  v.querySelectorAll('[data-emph-values]').forEach(b=>b.onclick=()=>reweigh(st=>{st.emph=[...decisionValueKeys('most')];st.flat=false;st.fromValues=true;}));
+  v.querySelectorAll('.dp-kind').forEach(b=>b.onclick=()=>{
+    const st=decisionTableState[cid];st.kind=b.dataset.kind;st.moved=[];st.show='top';st.open=null;
     renderContractDecision(cid,facet,contract);
-    const sent=decisionTableSentence(cid,contract,decisionCandidatePool(contract,String(facet||'').trim()));
-    announce(sent||'Every measure weighs the same again.');};});
-  v.querySelectorAll('.dt-moved-x').forEach(function(b){b.onclick=function(){
-    decisionTableState[cid].moved=[];renderContractDecision(cid,facet,contract);};});
-  v.querySelectorAll('.dt-way').forEach(function(b){b.onclick=function(){
-    const st=decisionTableState[cid];
-    const pool=decisionCandidatePool(contract,String(facet||'').trim()),before=decisionRankCodes(cid,pool);
-    st.emph=b.dataset.way?b.dataset.way.split(','):[];
-    st.moved=decisionMoved(before,decisionRankCodes(cid,pool),pool);
-    renderContractDecision(cid,facet,contract);
-    const sent=decisionTableSentence(cid,contract,decisionCandidatePool(contract,String(facet||'').trim()));
-    announce(sent||'Every measure weighs the same again.');};});
-  v.querySelectorAll('.dt-sort').forEach(function(b){b.onclick=function(){
+    const pool=decisionKindPool(cid,decisionCandidatePool(contract,query));
+    announce((pool.entries||[]).length+' shown. '+decisionWeighedSentence(cid,pool));});
+  v.querySelectorAll('.dt-moved-x').forEach(b=>b.onclick=()=>{decisionTableState[cid].moved=[];renderContractDecision(cid,facet,contract);});
+  v.querySelectorAll('.dt-sort').forEach(b=>b.onclick=()=>{
     const st=decisionTableState[cid];const k=b.dataset.sort;
     if(st.sort===k)st.dir=-st.dir;else{st.sort=k;st.dir=-1;}
-    renderContractDecision(cid,facet,contract);};});
-  v.querySelectorAll('.dt-show').forEach(function(b){b.onclick=function(){
+    renderContractDecision(cid,facet,contract);});
+  v.querySelectorAll('.dt-show').forEach(b=>b.onclick=()=>{
     const st=decisionTableState[cid];st.show=b.dataset.show;
     renderContractDecision(cid,facet,contract);
-    announce(b.textContent.trim());};});
-  v.querySelectorAll('.dt-open').forEach(function(b){b.onclick=function(){
+    announce(st.show==='all'?'Showing every option.':'Showing the top ten.');});
+  v.querySelectorAll('.dt-open').forEach(b=>b.onclick=()=>{
     const st=decisionTableState[cid];st.open=st.open===b.dataset.open?null:b.dataset.open;
-    renderContractDecision(cid,facet,contract);};});
+    renderContractDecision(cid,facet,contract);});
+}
+/* Where the decision sits, as links a reader can follow back up, from the same taxonomy the
+   Explore page draws. */
+function decisionPathFor(cid){
+  const pres=CC.presentation&&CC.presentation.current(), rec=pres&&((pres.taxonomy||{}).decisions||[]).find(d=>d.id===cid);
+  if(!rec)return [{label:DATA.meta.label}];
+  const need=((pres.taxonomy||{}).needs||[]).find(n=>n.id===rec.need), cat=need&&(need.categories||[]).find(c=>c.id===rec.category), sub=cat&&(cat.subcategories||[]).find(s=>s.id===rec.subcategory);
+  const sentence=s=>{s=String(s||'');return s.charAt(0).toUpperCase()+s.slice(1);};
+  // An area holding one kind of the same name (Drinks, Drinks) is said once.
+  return [need&&{label:need.label,href:'#need/'+encodeURIComponent(need.id)},cat&&{label:sentence(cat.label)},sub&&{label:sentence(sub.label)},{label:DATA.meta.label}].filter(Boolean)
+    .filter((item,i,all)=>!i||item.label.toLowerCase()!==all[i-1].label.toLowerCase());
 }
 function renderContractDecision(cid,facet,contract){
-  const v=document.getElementById('view-decide'), query=String(facet||'').trim(), listHref=rankingHref(cid,query), values=decisionDialValues(contract), pool=decisionCandidatePool(contract,query);
-  const axis=decisionPrimaryAxis(contract), secondary=decisionSecondaryAxes(contract);
-  const dirty=!decisionDialsAreDefault(contract,values);
-  const zero=decisionDialsAreDefault(contract,values)&&!decisionActiveLineLabels().length
-    ? 'A balanced view. Set a rule or change a choice to make it yours.'
-    : 'My rules and these choices stay on this device.';
-  const slider=axis
-    ? `<section class="decision-slider" aria-labelledby="decision-controls-title"><div class="ds-name"><div class="decision-kicker">For this decision</div><h2 id="decision-controls-title">What matters here</h2></div>${decisionDialHTML(axis,values[axis.id])}<p class="ds-note">${esc(decisionBudgetNote(contract))}</p><button class="ds-reset" id="decision-reset" type="button"${dirty?'':' hidden'}>Reset choices</button></section>`
-    : `<section class="decision-slider decision-noaxis" aria-labelledby="decision-controls-title"><div class="ds-name"><div class="decision-kicker">For this decision</div><h2 id="decision-controls-title">What matters here</h2></div><p class="ds-note">${esc(decisionNoAxisNote(contract))}</p></section>`;
-  const more=secondary.length
-    ? `<details class="decision-more" id="decision-more"><summary>More controls (${secondary.length})</summary><div class="decision-more-body">${secondary.map(item=>decisionDialHTML(item,values[item.id])).join('')}${!axis&&dirty?'<button class="savebtn" id="decision-reset" type="button">Reset choices</button>':''}</div></details>`
-    : '';
-  const tableHtml=decisionTableHTML(cid,contract,pool);
-  // The slider is the page's own control. It sat in a closed fold below the table, so most readers never
-  // met it; the fold now starts open and remembers if the reader closes it.
-  const controlsHtml=tableHtml+`<details class="decision-oldcontrols" id="decision-controls"${decisionControlsOpen?' open':''}><summary>What can change the answer</summary>`+slider+more+`<p class="decision-zero">${esc(zero)}</p></details>`;
-  const presentation=!query&&CC.presentation&&CC.presentation.current()&&CC.presentation.fixtureFor(CC.presentation.current(),'category','#decide/'+cid)?CC.presentation.current():null;
-  if(presentation){
-    const guide=CAT_GUIDE[cid], hasGuide=!!(guide&&(window.CC_GUIDES||[]).some(item=>item.slug===guide));
-    v.innerHTML=CC.presentation.categoryFrame(presentation,{
-      category:cid,
-      route:'#decide/'+cid,
-      read:contract.reads.text,
-      controlsHtml:controlsHtml,
-      connectionsHtml:decisionNextHTML(contract),
-      datasetHref:'./data/'+cid+'.json',
-      guideHref:hasGuide?'#guide/'+encodeURIComponent(guide):''
-    });
-    const search=v.querySelector('[data-presentation-search-form]');if(search)search.onsubmit=e=>{e.preventDefault();const input=search.querySelector('input[type="search"]'),term=input&&input.value.trim();if(term)location.hash='#search/'+encodeURIComponent(term);};
-    const saveList=document.getElementById('decision-save-list');if(saveList)saveList.onclick=()=>{const receipt=decisionSaveList(contract,query),status=document.getElementById('decision-save-status');saveList.textContent='List saved';saveList.classList.add('on');if(status)status.textContent=`Saved ${receipt.choices.length} ranked choices on this device. Your file will include them.`;announce(`${DATA.meta.label} list saved on this device.`);};
-  }else{
-    v.innerHTML=`<div class="decision-page decision-one${contract.page&&contract.page.primaryRoute?' decision-primary':''}"><a class="back" href="${esc(listHref)}">&larr; all ${esc(DATA.meta.label.toLowerCase())}</a><header class="decision-head"><div class="decision-kicker">Choosing</div><h1>${esc(DATA.meta.label)}</h1><p class="decision-read">${esc(contract.reads.text)}</p></header>${controlsHtml}<section id="decision-answers"></section>${decisionNextHTML(contract)}</div>`;
-  }
-  v.querySelectorAll('[data-decision-axis]').forEach(input=>{
-    sliderFill(input);
-    input.addEventListener('input',e=>{const axis=(contract.axes||[]).find(x=>x.id===e.target.dataset.decisionAxis);if(!axis)return;const value=+e.target.value;decisionDialState[cid]=Object.assign({},decisionDialState[cid]||{},{[axis.id]:value});decisionSaveDials();sliderFill(e.target);const out=document.getElementById('decision-dial-value-'+axis.id);if(out)out.textContent=decisionDialPosition(axis,value);const reset=document.getElementById('decision-reset');if(reset)reset.hidden=decisionDialsAreDefault(contract,decisionDialValues(contract));scheduleDecisionAnswers(cid,query);});
-    input.addEventListener('change',()=>{const latest=decisionRecipes(contract,decisionCandidatePool(contract,query),decisionDialValues(contract));if(latest.recipes[0])announce('Answer updated. '+latest.recipes[0].product.name+' now leads.');});
+  const v=document.getElementById('view-decide'), query=String(facet||'').trim();if(!v)return;
+  decisionTableState[cid]=decisionTableState[cid]||decisionFreshState();
+  const pool=decisionCandidatePool(contract,query), kindPool=decisionKindPool(cid,pool), cov=decisionCoverage(pool);
+  const guide=CAT_GUIDE[cid], hasGuide=!!(guide&&(window.CC_GUIDES||[]).some(item=>item.slug===guide));
+  const controlsHtml=decisionKindsHTML(cid,pool)+decisionMattersHTML(cid)+decisionPicksHTML(cid,kindPool)+decisionTableHTML(cid,contract,kindPool);
+  decisionCaptureOpen(v);
+  v.innerHTML=CC.presentation.categoryFrame((CC.presentation.current&&CC.presentation.current())||{},{
+    live:true,
+    category:cid,
+    route:'#decide/'+cid,
+    title:DATA.meta.label+(query?': '+query:''),
+    read:contract.reads&&contract.reads.text,
+    state:cov.state,
+    coverageText:cov.text,
+    path:decisionPathFor(cid),
+    controlsHtml:controlsHtml,
+    ratedHtml:decisionRatedHTML(pool),
+    connectionsHtml:'<div id="decision-challenge" class="challengebox decision-challenge" data-cid="'+esc(cid)+'" tabindex="-1"></div>',
+    datasetHref:'./data/'+cid+'.json',
+    guideHref:hasGuide?'#guide/'+encodeURIComponent(guide):''
   });
-  v.querySelectorAll('[data-floor-rule]').forEach(input=>input.addEventListener('change',e=>{
-    const rule=decisionFloorSet()&&(decisionFloorSet().rules||[]).find(item=>item.id===e.target.dataset.floorRule);if(!rule)return;
-    const applies=(rule.scope&&rule.scope.categories||[]).includes(cid);
-    decisionSetFloorRule(rule.id,!!e.target.checked);renderContractDecision(cid,facet,contract);
-    const door=document.querySelector('.decision-floor');if(door)door.open=true;
-    const next=document.querySelector(`[data-floor-rule="${rule.id}"]`);if(next)next.focus();
-    announce(`${rule.label} ${e.target.checked?'restored':'loosened'} on this device. ${applies?'Answers updated.':`This applies to ${decisionFloorScopeLabel(rule)}.`}`);
-  }));
-  const floorRestore=document.getElementById('decision-floor-restore');if(floorRestore)floorRestore.onclick=()=>{decisionRestoreFloor();renderContractDecision(cid,facet,contract);const door=document.querySelector('.decision-floor');if(door)door.open=true;const first=document.querySelector('[data-floor-rule]');if(first)first.focus();announce('All published baseline rules restored on this device.');};
-  const reset=document.getElementById('decision-reset');if(reset)reset.onclick=()=>{delete decisionDialState[cid];decisionSaveDials();renderContractDecision(cid,facet,contract);announce('Choices reset to balanced.');};
+  const search=v.querySelector('[data-presentation-search-form]');if(search)search.onsubmit=e=>{e.preventDefault();const input=search.querySelector('input[type="search"]'),term=input&&input.value.trim();if(term)location.hash='#search/'+encodeURIComponent(term);};
+  const saveList=document.getElementById('decision-save-list');if(saveList)saveList.onclick=()=>{const receipt=decisionSaveList(contract,query),status=document.getElementById('decision-save-status');saveList.textContent='List saved';saveList.classList.add('on');if(status)status.innerHTML=`${receipt.choices.length} ranked choices saved on this device. <a href="#saved">See your saved rankings</a>`;announce(`${DATA.meta.label} list saved on this device.`);};
   wireDecisionTable(cid,facet,contract);
   decisionRestoreFocus();
-  const dc=document.getElementById('decision-controls');if(dc)dc.addEventListener('toggle',()=>{decisionControlsOpen=dc.open;});
   renderDecisionAnswers(cid,query);
+  decisionRestoreOpen(v.querySelector('.dp-rated'));
   const challenge=document.getElementById('decision-challenge');if(challenge)renderChallengeBox(cid,challenge);
-  const challengeJump=document.getElementById('decision-challenge-jump');if(challengeJump&&challenge)challengeJump.onclick=()=>{challenge.scrollIntoView({behavior:'smooth',block:'start'});challenge.focus({preventScroll:true});announce('Challenge view. Your current choices stay unchanged.');};
 }
 function renderDecide(cid,facet){
   const v=document.getElementById('view-decide'); if(!v)return;
@@ -3291,20 +3113,28 @@ function presentationGapRecord(id){
   const presentation=CC.presentation&&CC.presentation.current();
   return presentation&&(presentation.taxonomy.decisions||[]).find(item=>item.id===id&&item.state==='not-yet-covered')||null;
 }
-function presentationGapFixture(id){
-  const presentation=CC.presentation&&CC.presentation.current();
-  return presentation&&CC.presentation.fixtureFor(presentation,'category','#not-yet-covered/'+id)||null;
-}
-function presentationGapPath(record){
-  const presentation=CC.presentation.current(), need=(presentation.taxonomy.needs||[]).find(item=>item.id===record.need);
-  const category=need&&(need.categories||[]).find(item=>item.id===record.category), subcategory=category&&(category.subcategories||[]).find(item=>item.id===record.subcategory);
-  return [need&&need.label,category&&category.label,subcategory&&subcategory.label,record.label].filter(Boolean).map(label=>String(label).toLowerCase().replace(/(^|\s)\S/g,ch=>ch.toUpperCase()));
-}
 function renderPresentationGap(id){
   const v=document.getElementById('view-decide'), presentation=CC.presentation&&CC.presentation.current(), record=presentationGapRecord(id);if(!v||!presentation||!record)return false;
-  const route='#not-yet-covered/'+id, fixture=presentationGapFixture(id)||{pageKind:'category',state:'not-yet-covered',title:record.label,route:route,expected:{coverage:'Not yet covered',action:'Suggest sources',path:presentationGapPath(record),mustShow:[record.label,'We do not have a comparison yet'],mustNotClaim:[]}};
-  v.innerHTML=CC.presentation.categoryFrame(presentation,{category:id,route:route,fixture:fixture,parentLabel:(fixture.expected.path||[])[0],needHref:'#need/'+encodeURIComponent(record.need)});
-  const search=v.querySelector('[data-presentation-search-form]');if(search)search.onsubmit=e=>{e.preventDefault();const input=search.querySelector('input[type="search"]'),term=input&&input.value.trim();if(term)location.hash='#search/'+encodeURIComponent(term);};
+  const tax=presentation.taxonomy||{}, need=(tax.needs||[]).find(item=>item.id===record.need);
+  const cat=need&&(need.categories||[]).find(item=>item.id===record.category), sub=cat&&(cat.subcategories||[]).find(item=>item.id===record.subcategory);
+  const sentence=t=>{t=String(t||'');return t.charAt(0).toUpperCase()+t.slice(1);};
+  // The path, without repeating a level that shares its name with the one above it ("Drinks › Drinks").
+  const path=[need&&{label:need.label,href:'#need/'+encodeURIComponent(need.id)},cat&&{label:sentence(cat.label)},sub&&{label:sentence(sub.label)},{label:record.label}]
+    .filter(Boolean).filter((item,index,all)=>!index||displayNeed(item.label).toLowerCase()!==displayNeed(all[index-1].label).toLowerCase());
+  // The closest decisions that are compared: same kind first, then the same area, then the same need.
+  const live=(tax.decisions||[]).filter(item=>item.state==='live');
+  const near=[];const add=list=>{for(const item of list){if(near.length>=4)break;if(!near.some(x=>x.id===item.id))near.push(item);}};
+  add(live.filter(item=>item.subcategory===record.subcategory));
+  add(live.filter(item=>item.category===record.category));
+  add(live.filter(item=>item.need===record.need));
+  const count=cid=>{const c=(CATALOG||[]).find(x=>x.id===cid);return c&&c.n;};
+  v.innerHTML=CC.presentation.categoryFrame(presentation,{
+    live:true,gap:true,category:id,route:'#not-yet-covered/'+id,title:record.label,path:path,
+    coverageText:'It is on the map under '+displayNeed(need?need.label:'')+', and no source-backed comparison has been accepted for it yet.',
+    nearest:near.map(item=>({label:item.label,href:'#decide/'+encodeURIComponent(item.cid||item.id),n:count(item.cid||item.id)})),
+    needHref:need?'#need/'+encodeURIComponent(need.id):'',needLabel:need?need.label:''
+  });
+  const search=v.querySelector('[data-presentation-search-form]');if(search)search.onsubmit=e=>{e.preventDefault();const input=search.querySelector('input[type="search"]'),term=input&&input.value.trim();if(term)goSearch(term);};
   return true;
 }
 function renderPresentationUnknown(id){
@@ -3460,7 +3290,18 @@ function renderDiscover(arg){
 
 // --- H3: universal search across guides + products (honest across entry types) ---
 function searchGuides(q){
-  return (window.CC_GUIDES||[]).filter(g=>(g.title+' '+g.category+' '+g.summary+' '+g.html.replace(/<[^>]+>/g,' ')).toLowerCase().includes(q));
+  return (window.CC_GUIDES||[]).filter(g=>(g.title+' '+g.category+' '+g.summary).toLowerCase().includes(q));
+}
+/* The decisions a query names: by label, by id, or by a synonym the Ask index already knows. */
+function searchDecisions(q){
+  const words=q.split(/\s+/).filter(Boolean), seen=new Set(), out=[];
+  for(const e of askEntries()){
+    if(e.type!=='category'||seen.has(e.hash))continue;
+    if(e.k===q||e.k.includes(q)||(words.length>1&&words.every(w=>e.k.includes(w)))||(q.includes(e.k)&&e.k.length>3)){
+      seen.add(e.hash);const cid=e.hash.split('/')[1];const c=(CATALOG||[]).find(x=>x.id===cid);if(c)out.push(c);
+    }
+  }
+  return out.slice(0,6);
 }
 function searchProducts(q){
   const out=[], data=(window.CC_BUNDLE&&window.CC_BUNDLE.data)||{};
@@ -3469,33 +3310,49 @@ function searchProducts(q){
   return out;
 }
 function openProductFromSearch(catId,code){location.hash='item/'+encodeURIComponent(catId)+'/'+encodeURIComponent(code);}
+let searchShowAll=false;
 function renderSearch(query){
   const v=document.getElementById('view-search'), q=query.toLowerCase().trim();
+  // Every search address runs the resolver the search boxes run: a query that names one place goes
+  // there; one that could mean several lists them first. Until 2026-10-28 only the boxes did, so the
+  // app's own example links ("switch banks", "repairable phone") ended in "We don't cover this yet".
+  if(q&&window._askQ!==query){window._askQ=query;window._askHits=null;searchShowAll=false;
+    resolveAsk(query).then(r=>{if(location.hash.slice(1).split('/')[0]!=='search')return;
+      if(r&&r.kind==='nav'){hopTo(r.hash);return;}
+      if(r&&r.kind==='multi'){window._askHits=r.hits;renderSearch(query);}}).catch(()=>{});}
+  const askHits=(window._askQ===query&&window._askHits)||[];
+  const decisions=q?searchDecisions(q):[];
+  for(const h of askHits){if(h.type!=='category')continue;const cid=(h.hash||'').split('/')[1];const c=(CATALOG||[]).find(x=>x.id===cid);if(c&&!decisions.some(d=>d.id===cid))decisions.push(c);}
+  const decisionIds=new Set(decisions.map(c=>c.id)), otherHits=askHits.filter(h=>h.type!=='category');
   const guides=q?searchGuides(q):[];
   let prods=q?searchProducts(q):[];
   prods.forEach(r=>{r.sameType=(r.type===(DATA&&DATA.meta.type));r.s=r.sameType?score(r.p):null;});
-  prods.sort((a,b)=>((b.s?b.s.score:-1)-(a.s?a.s.score:-1)));
-  const shown=prods.slice(0,30);
+  // Products from the decisions the query names come first, then the rest, each by score.
+  prods.sort((a,b)=>(Number(decisionIds.has(b.catId))-Number(decisionIds.has(a.catId)))||((b.s?b.s.score:-1)-(a.s?a.s.score:-1)));
+  const shown=searchShowAll?prods:prods.slice(0,30);
   let html=`<h2 class="sectionh">${q?`Search: “${esc(query.trim())}”`:'Search'}</h2><form class="hsearch" id="ssearch" style="margin-bottom:1.25rem"><input type="search" id="sq" aria-label="Search products, brands and guides" placeholder="Search products, brands, guides…" autocomplete="off"><button type="submit">Search</button></form>`;
   // Ask found places this could mean — offer them first, as places, not results
-  if(window._askQ===query&&window._askHits&&window._askHits.length){
-    html+=`<div class="facet-h" style="margin-top:0">Places this could mean</div><div class="facets" style="margin-bottom:1rem">${window._askHits.map(h=>`<a class="facet" href="${esc(h.hash)}">${esc(h.label)} <span class="fc">${esc(h.type)}</span></a>`).join('')}</div>`;
+  const HIT_TYPE={Errand:'Task',errand:'Task',guide:'Guide',Guide:'Guide',Label:'Label',tag:'Label',line:'Rule',brand:'Brand',company:'Company'};
+  if(otherHits.length){
+    html+=`<div class="facet-h" style="margin-top:0">Did you mean</div><div class="facets" style="margin-bottom:1rem">${otherHits.map(h=>`<a class="facet" href="${esc(h.hash)}">${esc(h.label)} <span class="fc">${esc(HIT_TYPE[h.type]||h.type)}</span></a>`).join('')}</div>`;
   }
-  html+=`<p class="sectionsub">${q?`Results for “${esc(query)}”, ${guides.length} guide${guides.length!==1?'s':''}, ${prods.length} entr${prods.length!==1?'ies':'y'}${prods.length>30?' (showing 30)':''}`:'Search across guides and everything in the commons.'}</p>`;
-  if(q&&!guides.length&&!prods.length){
+  html+=`<p class="sectionsub">${q?`Results for “${esc(query)}”: ${decisions.length} decision${decisions.length!==1?'s':''}, ${guides.length} guide${guides.length!==1?'s':''}, ${prods.length} product${prods.length!==1?'s':''} and service${prods.length!==1?'s':''}`:'Search across guides and everything in the commons.'}</p>`;
+  if(q&&!guides.length&&!prods.length&&!decisions.length&&!otherHits.length){
     // the designed miss — honest scope, nearest doors, one-tap request; never a bare zero (BUILD-PLAN.md §5)
     const near=askEntries().filter(e=>e.type==='category').filter((e,i,a)=>a.findIndex(x=>x.hash===e.hash)===i)
       .map(e=>({e:e,hit:e.k.split(' ').some(t=>q.split(/\s+/).some(t2=>t&&t2&&(_dist1(t,t2)||t.includes(t2)||t2.includes(t))))}))
       .filter(x=>x.hit).slice(0,4);
-    html+=`<div class="card" style="border-left:3px solid var(--accent)"><b>We don’t cover “${esc(query)}” yet.</b><p class="alts-sub" style="margin:.4rem 0 0">Coverage grows from specific requests. <a href="#contribute/want/${encodeURIComponent(query)}">Request this →</a>${near.length?`</p><div class="facet-h" style="margin-top:.7rem">Closest doors we do have</div><div class="facets">${near.map(x=>`<a class="facet" href="${esc(x.e.hash)}">${esc(x.e.label)}</a>`).join('')}</div><p class="alts-sub" style="margin:.5rem 0 0">`:''}Or walk the <a href="#map">full map →</a></p></div>`;
+    html+=`<div class="card" style="border-left:3px solid var(--accent)"><b>We don’t cover “${esc(query)}” yet.</b><p class="alts-sub" style="margin:.4rem 0 0">Coverage grows from specific requests. <a href="#contribute/want/${encodeURIComponent(query)}">Request this →</a>${near.length?`</p><div class="facet-h" style="margin-top:.7rem">Nearest decisions we cover</div><div class="facets">${near.map(x=>`<a class="facet" href="${esc(x.e.hash)}">${esc(x.e.label)}</a>`).join('')}</div><p class="alts-sub" style="margin:.5rem 0 0">`:''}Or browse everything on <a href="#map">the map</a>.</p></div>`;
   }
+  if(decisions.length) html+=`<div class="alts-h">Decisions</div><div class="search-decisions">`+decisions.map(c=>`<a class="guidecard" href="#decide/${encodeURIComponent(c.id)}"><div class="gt">${esc(c.label)}</div><p class="gs">${Number(c.n)||0} compared. See the picks and the full ranking.</p></a>`).join('')+`</div>`;
   if(guides.length) html+=`<div class="alts-h">Guides</div>`+guides.map(g=>`<a class="guidecard" href="#guide/${g.slug}"><div class="gt">${esc(g.title)}</div>${g.category?`<div class="gc">${esc(g.category)}</div>`:''}<p class="gs">${esc(g.summary)}</p></a>`).join('');
-  if(shown.length) html+=`<div class="alts-h">Entries</div><div id="sresults"></div>`;
+  if(shown.length) html+=`<div class="alts-h">Products and services</div><div id="sresults"></div>`+(prods.length>shown.length?`<p class="listend listmore">Showing ${shown.length} of ${prods.length}. <button type="button" class="catbtn" id="sshowall">Show all ${prods.length}</button></p>`:'');
   v.innerHTML=html;
   if(shown.length){const sr=document.getElementById('sresults');for(const r of shown){
     if(r.sameType){sr.appendChild(listCard(r.p,r.s,r.catLabel,()=>openProductFromSearch(r.catId,r.p.code)));}
     else{const c=el('div',{class:'card click'});c.innerHTML=`<div class="top"><div><span class="nm">${esc(r.p.name)}</span>${r.p.brand?` <span class="br">${esc(r.p.brand)}</span>`:''}<span class="catbadge">${esc(r.catLabel)}</span></div></div>`;makeClickable(c,()=>openProductFromSearch(r.catId,r.p.code),`View ${r.p.name}`);sr.appendChild(c);}
   }}
+  const sa=document.getElementById('sshowall');if(sa)sa.onclick=()=>{searchShowAll=true;renderSearch(query);const c=document.querySelectorAll('#sresults .card')[30];const a=c&&(c.querySelector('a.nm')||c);if(a&&a.focus)a.focus();};
   const si=document.getElementById('sq'); if(si)si.value=query;
   const sf=document.getElementById('ssearch'); if(sf)sf.onsubmit=(e)=>{e.preventDefault();const nq=(si.value||'').trim();if(nq)location.hash='search/'+encodeURIComponent(nq);};
 }
@@ -3574,9 +3431,9 @@ function renderContribute(arg){
   if(contribList.length) html+=`<div style="display:flex;justify-content:space-between;align-items:center;margin:1.75rem 0 .6rem"><span class="alts-h" style="margin:0">${contribList.length} suggestion${contribList.length>1?'s':''} · on this device</span><button class="savetag" id="cexport">export</button></div><div id="clist"></div>`;
   html+=`<div class="card support">
       <div class="alts-h" style="margin:0 0 .4rem">Support this commons</div>
-      <p class="youmuted">One person maintains this project. No brand sponsors it, and nobody's browsing is sold. If it helped, use it, share it, or tell me what needs fixing.</p>
+      <p class="youmuted">One person maintains this project. No brand sponsors it, and nobody's browsing is sold.</p>
       <div class="yourow">
-        ${SUPPORT_MAKER_URL?`<a class="catbtn" href="${esc(SUPPORT_MAKER_URL)}" target="_blank" rel="noopener">${CC.icon('heart',{cls:'is-filled'})} Support the upkeep</a>`:`<span class="youmuted small">Direct support is not open yet. For now, use the project, share it, or send a concrete correction.</span>`}
+        ${SUPPORT_MAKER_URL?`<a class="catbtn" href="${esc(SUPPORT_MAKER_URL)}" target="_blank" rel="noopener">${CC.icon('heart',{cls:'is-filled'})} Support the upkeep</a>`:`<span class="youmuted small">Direct support is not open.</span>`}
         <a class="savetag" href="#explore/causes-to-support">Or fund a cause this data covers →</a>
       </div>
     </div>`;
@@ -3600,17 +3457,12 @@ function renderContribute(arg){
 // --- Stage-0: Explore as a MAP — wander the whole commons; your value-themes light up the territory ---
 function catCriteria(cid){const c=(CATALOG||[]).find(x=>x.id===cid);if(c&&c.criteria)return c.criteria;const ds=window.CC_BUNDLE&&window.CC_BUNDLE.data[cid];return (ds&&ds.criteria)||[];} // from the lightweight index (no products needed)
 function catThemes(cid){const s=new Set();for(const c of catCriteria(cid)){const t=KEY2THEME[c.key];if(t)s.add(t);}return s;}
-function priorityThemeIds(){return THEMES.filter(t=>(themeWeights[t.id]||3)>=4).map(t=>t.id);}
+function priorityThemeIds(){return THEMES.filter(t=>valueLevel(t.id)==='most').map(t=>t.id);}
 function catRelevance(cid){const crit=catCriteria(cid);if(!crit.length)return 0;const pr=new Set(priorityThemeIds());if(!pr.size)return 0;let m=0;for(const c of crit){const t=KEY2THEME[c.key];if(t&&pr.has(t))m++;}return m/crit.length;}
 function catIsHot(cid){return catRelevance(cid)>=0.4;}
-function mapToggle(active){
-  // Links, not tabs: each one loads a page. "Category view" used to point at #explore, which forwards to
-  // the decision page, so from the full ranking it took you away from the view it was named for.
-  const catHref='#rank'+(DATA?('/'+DATA.meta.id):'');
-  const cur=(on)=>on?' on" aria-current="page':'';
-  return `<nav class="modetoggle" aria-label="Explore mode"><a href="#map" class="mt${cur(active==='map')}">${CC.icon('map')} Map</a><a href="${catHref}" class="mt${cur(active==='cat')}">${CC.icon('grid')} Category view</a></nav>`;
-}
-function setExpToggle(){const e=document.getElementById('exptoggle');if(e)e.innerHTML=mapToggle('cat');}
+/* The Map / Category view switch was two links labelled as tabs, one to Explore and one to the page
+   already open. The breadcrumb reaches Explore; this slot now holds the link to the picks (renderList). */
+function setExpToggle(){}
 // T3 — the unified Explore: Map, Browse and Discover are ONE destination ("Explore the commons") seen three
 // ways. This one switcher rides the top of all three; the old #map/#browse/#discover routes still work as
 // deep-links into each lens, so nothing breaks and crumbs/cards/the values-lighting stay valid.
@@ -3942,10 +3794,10 @@ function renderMap(){
   const v=document.getElementById('view-map');if(!v)return;
   const B=window.CC_BUNDLE;if(!B){v.innerHTML='<p class="sectionsub">Loading&hellip;</p>';return;}
   const needs=(B.ontology&&B.ontology.needs)||[];
-  let html=`<header class="explore-head"><h2 class="sectionh">Explore</h2><p class="sectionsub">Search by name, browse eight everyday needs, or start with a task. The baseline and any rules you set apply inside each comparison.</p></header>`;
+  let html=`<header class="explore-head"><h2 class="sectionh">Explore</h2><p class="sectionsub">Everything compared here: search by name, browse by need, or start from a task.</p></header>`;
   html+=`<section class="explore-door ask-door" data-door="ask" aria-labelledby="door-ask"><h3 id="door-ask" class="ask-title">Know what you&rsquo;re after?</h3><form class="askbig" id="mapask"><span class="askbig-i" aria-hidden="true">?</span><input type="search" id="maskq" placeholder="Try &ldquo;switch banks&rdquo; or &ldquo;coffee&rdquo;" autocomplete="off" aria-label="Ask about a product, brand, category, or decision"><button type="submit">Ask</button></form><div class="ask-examples" aria-label="Example questions"><span>Try</span><a href="#search/coffee">coffee</a><a href="#search/switch%20banks">switch banks</a><a href="#search/repairable%20phone">repairable phone</a></div></section>`;
-  html+=`<section class="explore-door map-door" data-door="map" aria-labelledby="door-map"><div class="door-kicker">Browse</div><h3 id="door-map">Eight everyday needs</h3><p class="atlas-sub">Each portal is one need. Bright cells on its face are decisions with a sourced answer; faint cells are named on the map and open for work. Open a portal for the whole need, or step through a door.</p><ul class="needs-map portals">${portalsHTML(needs)}</ul><p class="portal-key">Lit, answered. Faint, named and waiting. The grid behind is the ground the map has not named yet.</p></section>`;
-  html+=`<section class="explore-door decide-door" data-door="decide" aria-labelledby="door-decide"><div class="door-kicker">Start from a task</div><h3 id="door-decide">Tasks</h3><p>A task joins related decisions and produces a list you can save.</p><div class="decision-doors" id="explore-decisions">${EXPLORE_DECISION_DOORS.map(exploreDecisionDoorHTML).join('')}</div><details class="allcats errand-more"><summary>See every task</summary><div id="explore-errands">${exploreAllErrandsHTML()}</div></details></section>`;
+  html+=`<section class="explore-door map-door" data-door="map" aria-labelledby="door-map"><h3 id="door-map">Browse by need</h3><p class="atlas-sub">Each square is one decision. Open a need to see all of them, grouped by kind.</p><ul class="needs-map portals">${portalsHTML(needs)}</ul><p class="portal-key">Bright squares are compared. Faint squares are on the map and not compared yet.</p></section>`;
+  html+=`<section class="explore-door decide-door" data-door="decide" aria-labelledby="door-decide"><h3 id="door-decide">Tasks</h3><p>A task joins related decisions and produces a list you can save.</p><div class="decision-doors" id="explore-decisions">${EXPLORE_DECISION_DOORS.map(exploreDecisionDoorHTML).join('')}</div><details class="allcats errand-more"><summary>See every task</summary><div id="explore-errands">${exploreAllErrandsHTML()}</div></details></section>`;
   html+=`<p class="explore-quietlinks">More views: <a href="#indexes">your saved indexes</a></p>`;
   v.innerHTML=html;
   const f=document.getElementById('mapask');if(f)f.onsubmit=e=>{e.preventDefault();goSearch((document.getElementById('maskq').value||'').trim());};
@@ -3987,8 +3839,10 @@ function renderGarden(){
 // D2 — the ambient lens: a persistent, tappable read of your active values in the chrome (the constitution: values are felt everywhere, never a buried setting).
 function updateNavValues(){
   const n=document.getElementById('navvalues');if(!n)return;
-  n.innerHTML='<span class="nv-lbl">Advanced</span>';
-  n.setAttribute('title','Advanced: close-call priorities');
+  const most=themesSet()?valuesAt('most'):[];
+  n.innerHTML=(most.length?'<span class="nv-dots" aria-hidden="true">'+most.slice(0,4).map(t=>hueDot(t.id)).join('')+'</span>':'')+'<span class="nv-lbl">Your values</span>';
+  const said='Your values: '+(themesSet()?valuesSummary():'not set yet');
+  n.setAttribute('title',said);n.setAttribute('aria-label',said);
 }
 function primaryNavSection(name){
   const sections={home:'home',map:'explore',need:'explore',browse:'explore',discover:'explore',domain:'explore',garden:'explore',explore:'explore',rank:'explore',decide:'explore',card:'explore',node:'explore',search:'explore',guides:'guides',guide:'guides',scan:'scan',you:'you',values:'you'};
@@ -4011,6 +3865,8 @@ function facetLabel(cid,fv){
   if(ont&&ont.domains)for(const d of ont.domains)for(const c of d.categories){if(c.cid===cid&&c.facet===fv)return c.label;}
   return fv?(fv.charAt(0).toUpperCase()+fv.slice(1)):'';
 }
+/* Needs carry an upper-case code label (NOURISH); a trail shows the name the rest of the app uses. */
+function crumbNeed(n){return typeof displayNeed==='function'?displayNeed(n.label):n.label;}
 function crumbTrail(){
   const parts=(location.hash.slice(1)||'home').split('/'), v=parts[0], here=location.hash||'#home';
   const catOf=cid=>(CATALOG||[]).find(c=>c.id===cid);
@@ -4018,17 +3874,17 @@ function crumbTrail(){
   switch(v){
     case 'home': return [];
     case 'map': return [H,{label:'Explore',href:here}];
-    case 'need':{const n=needById(decodeURIComponent(parts[1]||''));return [H,EX,{label:n?n.label:'Need',href:here}];}
+    case 'need':{const n=needById(decodeURIComponent(parts[1]||''));return [H,EX,{label:n?crumbNeed(n):'Need',href:here}];}
     case 'discover': return [H,EX,{label:'Across the commons',href:here}];
     case 'garden': return [H,EX,{label:'Garden',href:here}];
     case 'indexes': return [H,EX,{label:'Your indexes',href:here}];
     case 'domain': return [H,EX,{label:decodeURIComponent(parts[1]||'Area'),href:here}];
-    case 'decide':{const c=catOf(parts[1]),n=needForCategory(c),T=[H,EX];if(n)T.push({label:n.label,href:'#need/'+encodeURIComponent(n.id)});if(c)T.push({label:c.label,href:'#explore/'+parts[1]});T.push({label:'Decide',href:here});return T;}
+    case 'decide':{const c=catOf(parts[1]),n=needForCategory(c),T=[H,EX];if(n)T.push({label:crumbNeed(n),href:'#need/'+encodeURIComponent(n.id)});if(c)T.push({label:c.label,href:'#explore/'+parts[1]});T.push({label:'Decide',href:here});return T;}
     case 'not-yet-covered': return [];
     case 'explore':
-    case 'rank':{const c=catOf(parts[1]),n=needForCategory(c);let fv='';try{fv=parts[2]?decodeURIComponent(parts[2]):'';}catch(e){fv=parts[2]||'';}const T=[H,EX];if(n)T.push({label:n.label,href:'#need/'+encodeURIComponent(n.id)});const base=v==='rank'?rankingHref(parts[1]):('#explore/'+parts[1]);T.push({label:c?c.label:'Category',href:fv?base:here});if(fv)T.push({label:facetLabel(parts[1],fv),href:here});return T;}
-    case 'item':{const cid=parts[1],c=catOf(cid),n=needForCategory(c),T=[H,EX];if(n)T.push({label:n.label,href:'#need/'+encodeURIComponent(n.id)});if(c)T.push({label:c.label,href:'#explore/'+cid});const p=DATA&&DATA.products&&DATA.products.find(x=>x.code===selected);T.push({label:p?p.name:'Entry',href:here});return T;}
-    case 'card':{const cid=parts[1],c=catOf(cid),n=needForCategory(c),T=[H,EX];if(n)T.push({label:n.label,href:'#need/'+encodeURIComponent(n.id)});if(c)T.push({label:c.label,href:'#explore/'+cid});T.push({label:'Verdict card',href:here});return T;}
+    case 'rank':{const c=catOf(parts[1]),n=needForCategory(c);let fv='';try{fv=parts[2]?decodeURIComponent(parts[2]):'';}catch(e){fv=parts[2]||'';}const T=[H,EX];if(n)T.push({label:crumbNeed(n),href:'#need/'+encodeURIComponent(n.id)});const base=v==='rank'?rankingHref(parts[1]):('#explore/'+parts[1]);T.push({label:c?c.label:'Category',href:fv?base:here});if(fv)T.push({label:facetLabel(parts[1],fv),href:here});return T;}
+    case 'item':{const cid=parts[1],c=catOf(cid),n=needForCategory(c),T=[H,EX];if(n)T.push({label:crumbNeed(n),href:'#need/'+encodeURIComponent(n.id)});if(c)T.push({label:c.label,href:'#explore/'+cid});const p=DATA&&DATA.products&&DATA.products.find(x=>x.code===selected);T.push({label:p?p.name:'Entry',href:here});return T;}
+    case 'card':{const cid=parts[1],c=catOf(cid),n=needForCategory(c),T=[H,EX];if(n)T.push({label:crumbNeed(n),href:'#need/'+encodeURIComponent(n.id)});if(c)T.push({label:c.label,href:'#explore/'+cid});T.push({label:'Verdict card',href:here});return T;}
     case 'guides': return [H,{label:'Guides',href:here}];
     case 'guide':{const g=(window.CC_GUIDES||[]).find(x=>x.slug===parts.slice(1).join('/'));return [H,{label:'Guides',href:'#guides'},{label:g?g.title:'Guide',href:here}];}
     case 'values': return [H,{label:'Your values',href:here}];
@@ -4142,9 +3998,9 @@ function renderYouInner(){
   const v=document.getElementById('view-you'); if(!v)return;
   const cnt=k=>{try{const a=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(a)?a.length:0;}catch(e){return 0;}};
   const nSaved=cnt(SAVED_KEY), nNotes=cnt(FEEDBACK_KEY), nContrib=cnt(CONTRIB_KEY);
-  const pri=THEMES.filter(t=>(themeWeights[t.id]||3)>=4);
-  const summary=pri.length?pri.map(t=>`${hueDot(t.id)}${esc(t.label)}`).join('  ·  '):'Balanced, you haven’t prioritised anything yet';
-  const chips=THEMES.map(t=>{const on=(themeWeights[t.id]||3)>=4;return `<button type="button" class="themechip${on?' on':''}" data-theme="${t.id}" title="${esc(t.blurb)}" aria-pressed="${on}"><span class="ti">${hueDot(t.id)}</span>${esc(t.label)}</button>`;}).join('');
+  const pri=THEMES.filter(t=>valueLevel(t.id)==='most');
+  const valuesLine=themesSet()?esc(valuesSummary())+'.':'Not set yet, so every value counts the same.';
+  const valueDots=pri.map(t=>`${hueDot(t.id)}${esc(t.label)}`).join('  ·  ');
   const nLines=decisionActivePersonalLines().length;
   const algChips=Object.keys(ALLERGEN_LABELS).map(k=>{const on=YOU.allergens.includes(k);return `<button type="button" class="themechip${on?' on':''}" data-alg="${k}" aria-pressed="${on}">${esc(ALLERGEN_LABELS[k])}</button>`;}).join('');
   // diet + require chips come from the line registry, so a chip's label always matches what the ranker accepts.
@@ -4158,27 +4014,33 @@ function renderYouInner(){
   const regOpts=REGIONS.map(r=>`<option value="${r}"${YOU.region===r?' selected':''}>${regionLabel(r)}</option>`).join('');
   v.innerHTML=`
     <h2 class="sectionh">You</h2>
-    <p class="sectionsub">This page lives <b>only on this device</b>. Rules filter decisions; Advanced priorities break only exact ties. There is no account, email, or automatic upload.</p>
+    <p class="sectionsub">This page lives <b>only on this device</b>. Your values set where every ranking starts; your rules take things out. There is no account, email, or automatic upload.</p>
     <figure class="imgslot art" data-slot="4" aria-hidden="true"><svg viewBox="0 0 540 150" width="420" height="117" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
       <g style="stroke:var(--hint)"><path d="M196 118c-18-4-30-14-30-30l6-48c40-14 96-14 136 0l6 48c0 16-12 26-30 30"/><path d="M226 70h88v48c0 6-4 10-10 10h-68c-6 0-10-4-10-10z"/></g>
       <g style="stroke:var(--accent)"><circle cx="270" cy="96" r="12"/><path d="M270 84v24M258 96h24" opacity=".7"/><path d="M410 64c8-8 20-10 28-8-4 10-14 16-28 8z"/></g>
     </svg></figure>
+    <div class="youcard" id="you-values">
+      <div class="youhd">Your values</div>
+      <p class="youvalues-line">${valueDots?valueDots+'<br>':''}${valuesLine}</p>
+      <p class="youmuted small">They set where every ranking starts. On any decision you can change what matters for that decision alone.</p>
+      <a class="youbtn" href="#values">${themesSet()?'Change your values':'Set your values'}</a>
+    </div>
     <div class="youcard">
-      <div class="youhd">My rules <span class="youmuted">, set once, applied in every category that can</span></div>
+      <div class="youhd">My rules <span class="youmuted">Set once, applied in every category that can.</span></div>
       <p class="youmuted small" style="margin:-.15rem 0 .5rem">A rule is something you won’t eat, something you require, or a company you won’t fund. It filters only where the facts support it, so it never empties a category it does not touch. You set every rule yourself; nothing is applied for you.</p>
       <div class="youneed">
         <div class="youneed-h">Food you won’t eat</div>
-        <div class="lineset-lbl">Allergies <span class="youmuted small">, only an explicit free claim clears a rule; declarations and no data fold for a label check</span></div>
+        <div class="lineset-lbl">Allergies <span class="youmuted small">Only a product that says it is free of the allergen passes; the rest are folded for a label check.</span></div>
         <div class="themechips" id="you-alg">${algChips}</div>
         <div class="lineset-lbl">Diet</div>
         <div class="themechips" id="you-diet">${dietChips}</div>
       </div>
       <div class="youneed">
-        <div class="youneed-h">Only show me <span class="youmuted small">, certifications &amp; properties, in categories that track them</span></div>
+        <div class="youneed-h">Only show me <span class="youmuted small">Certifications and properties, in categories that record them.</span></div>
         <div class="themechips" id="you-req">${reqChips}</div>
       </div>
       <div class="youneed">
-        <div class="youneed-h">Companies you avoid <span class="youmuted small">, the brand and what it owns, hidden everywhere</span></div>
+        <div class="youneed-h">Companies you avoid <span class="youmuted small">The company and the brands it owns, hidden everywhere.</span></div>
         <div class="themechips" id="you-avoid-active"${activeAv.length?'':' hidden'}>${avoidActiveChips}</div>
         ${activeAv.length?'':'<p class="youmuted small" id="you-avoid-empty">None yet. Add one below, or tap “⊘ Avoid this brand” on any verdict.</p>'}
         <div class="avoidadd">
@@ -4194,15 +4056,8 @@ function renderYouInner(){
       </div>
       ${FORCE.n?`<p class="forceline">${CC.icon('bolt')} ${forceLine()}</p>`:''}
       <p class="youmuted small">Price limits (“never over $X”) come when open price data lands. What we use has no per-item prices yet, so that rule would be silent. Better to leave it out than fake it.</p>
-      <p class="youmuted small"><button class="youbtn" id="you-passport">⤓ Download your file</button> &nbsp;<label class="youbtn" style="cursor:pointer">⤒ Upload a file<input type="file" id="you-passport-in" accept="application/json,.json" hidden></label>. The file carries these ${nLines} rule${nLines===1?'':'s'} plus Advanced close-call priorities, never a name or account. Older compatible files still upload safely.</p>
+      <p class="youmuted small"><button class="youbtn" id="you-passport">⤓ Download your file</button> &nbsp;<label class="youbtn" style="cursor:pointer">⤒ Upload a file<input type="file" id="you-passport-in" accept="application/json,.json" hidden></label>. This is your values file: your values and these ${nLines} rule${nLines===1?'':'s'}, never a name or account. Other apps that read the Open Values Standard can use it. Older compatible files still upload safely.</p>
     </div>
-    <details class="youcard youleanings" id="you-advanced">
-      <summary><span>Advanced: Close-call priorities</span><small>${summary}</small></summary>
-      <div class="youleanings-body"><div class="youhd">Close-call priorities <span class="youmuted">, optional and consulted last</span></div>
-      <p class="youmuted small">These never override the baseline, one of your rules, or the choices in front of you. They only break an exact tie between options that remain eligible.</p>
-      <div class="themechips" id="you-themes">${chips}</div>
-      </div>
-    </details>
     <div class="youcard">
       <div class="youhd">What you’ve made</div>
       <div class="youstats">
@@ -4218,18 +4073,18 @@ function renderYouInner(){
     </div>`:''}
     <div class="youcard">
       <div class="youhd">Your data, your terms</div>
-      <p class="youmuted">This device holds the only copy. <b>Export</b> a file to back it up or move it. <b>Import</b> restores it. <b>Erase</b> removes it.</p>
+      <p class="youmuted">This device holds the only copy of everything here, including saved lists and notes. A backup file keeps all of it; the values file above keeps only your values and rules.</p>
       <div class="yourow">
-        <button class="youbtn" id="you-export">⤓ Export my data</button>
-        <button class="youbtn" id="you-import">⤒ Import a backup</button>
+        <button class="youbtn" id="you-export">⤓ Back up everything</button>
+        <button class="youbtn" id="you-import">⤒ Restore a backup</button>
         <input type="file" id="you-file" accept="application/json,.json" hidden>
       </div>
       <div class="you-danger">
         <button class="youbtn warn" id="you-del">Erase everything on this device</button>
-        <span id="you-delc" class="youconfirm" hidden>Permanently erase my rules, close-call priorities, ${nSaved} saved, ${nNotes} notes, ${nContrib} suggestion${nContrib===1?'':'s'} &amp; every setting this site stores on this device? <button class="youbtn warn" id="you-delyes">Yes, erase</button> <button class="youbtn" id="you-delno">Keep it</button></span>
+        <span id="you-delc" class="youconfirm" hidden>Permanently erase my values, my rules, ${nSaved} saved, ${nNotes} notes, ${nContrib} suggestion${nContrib===1?'':'s'} &amp; every setting this site stores on this device? <button class="youbtn warn" id="you-delyes">Yes, erase</button> <button class="youbtn" id="you-delno">Keep it</button></span>
       </div>
       <p class="youmuted small" id="you-msg" role="status" aria-live="polite"></p>
-      <p class="youmuted small">App build: <b>${esc(CC_BUILD)}</b>, if things look old, hard-refresh (Ctrl+Shift+R).</p>
+      
     </div>
     <div class="youcard">
       <div class="youhd">About accounts</div>
@@ -4242,7 +4097,6 @@ function renderYouInner(){
       </ul>
       <p class="youmuted small">Until real people want to contribute, there’s nothing to sign into, and that restraint is the point. <a href="#contribute">Suggest something for the commons →</a></p>
     </div>`;
-  v.querySelectorAll('#you-themes .themechip').forEach(b=>b.onclick=()=>{const id=b.dataset.theme;themeWeights[id]=(themeWeights[id]||3)>=4?3:5;saveThemes();applyThemes();renderYou();});
   v.querySelectorAll('#you-alg .themechip').forEach(b=>b.onclick=()=>{const k=b.dataset.alg;const i=YOU.allergens.indexOf(k);i<0?YOU.allergens.push(k):YOU.allergens.splice(i,1);excludes=new Set(YOU.allergens);saveYou();renderYou();});
   v.querySelectorAll('[data-diet]').forEach(b=>b.onclick=()=>{const d=b.dataset.diet;const i=YOU.diet.indexOf(d);i<0?YOU.diet.push(d):YOU.diet.splice(i,1);saveYou();renderYou();});
   v.querySelectorAll('[data-avrm]').forEach(b=>b.onclick=()=>{const k=b.dataset.avrm;YOU.avoid=(YOU.avoid||[]).filter(a=>String((typeof a==='string'?a:(a&&(a.id||a.label)))||'')!==k);saveYou();renderYou();});
@@ -4269,6 +4123,14 @@ function renderYouInner(){
 // --- The shareable VERDICT CARD (Masterplan V6): one screenshot-friendly card for a single entity — a balanced
 // banded score, the single most-decisive sourced reason, the no-ads promise, and a way into Explore. The "wow
 // artifact" the first-users research says every launch needs. Self-contained from the bundle (#card/<cid>/<code>). ---
+const _categoryAverages={};
+function categoryAverages(ds){
+  const id=ds&&ds.meta&&ds.meta.id;if(id&&_categoryAverages[id])return _categoryAverages[id];
+  const out={};
+  for(const cr of (ds.criteria||[])){const v=(ds.products||[]).map(p=>p.scores&&p.scores[cr.key]).filter(Number.isFinite);if(v.length)out[cr.label]=v.reduce((a,b)=>a+b,0)/v.length;}
+  if(id)_categoryAverages[id]=out;
+  return out;
+}
 function headlineReason(p, ds, s){
   const sourced=[];
   for(const cr of ds.criteria){
@@ -4278,8 +4140,15 @@ function headlineReason(p, ds, s){
   }
   if(!sourced.length)return null;
   if(s&&s.cap){const c=sourced.find(x=>x.label===s.cap.label); if(c)return c;}
-  sourced.sort((a,b)=>Math.abs(b.v-50)-Math.abs(a.v-50)); // the most decisive axis (extreme either way)
-  return sourced[0];
+  // A reason every product in the category shares tells the reader nothing (NOVA group 1 describes
+  // nearly every ground coffee). Lead with the measure where this one stands furthest above the
+  // category's average; an absent certification label is not a reason either way.
+  const avg=categoryAverages(ds), tier={};for(const cr of ds.criteria)tier[cr.label]=cr.tier;
+  const usable=sourced.filter(x=>!(tier[x.label]==='certified'&&x.v===0));
+  const pool=usable.length?usable:sourced;
+  const lift=x=>x.v-(avg[x.label]!=null?avg[x.label]:50);
+  pool.sort((a,b)=>lift(b)-lift(a)||Math.abs(b.v-50)-Math.abs(a.v-50));
+  return pool[0];
 }
 // The generative value-bloom (§H prototype). Grows an organic mark from the entity's values-signature
 // (CC.engine.signature → theme:score): one petal per value it carries, petal length = the score on that
@@ -4384,7 +4253,10 @@ let _barcodes=null,_barcodesP=null,scanState=null;
 function ensureBarcodes(){
   if(_barcodes)return Promise.resolve(_barcodes);
   if(_barcodesP)return _barcodesP;
-  _barcodesP=fetch('./data/barcodes.json').then(r=>r.json()).then(j=>{_barcodes=j;return j;}).catch(()=>{_barcodes={};return _barcodes;});
+  // A list that failed to load is not an empty list: until 2026-10-29 a failed fetch became {}, and
+  // every scan then read as "not in the local index". Failure now rejects, and the next scan retries.
+  _barcodesP=fetch('./data/barcodes.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+    .then(j=>{_barcodes=j;return j;}).catch(e=>{_barcodesP=null;throw e;});
   return _barcodesP;
 }
 function scanMsg(html){const m=document.getElementById('scan-msg');if(m)m.innerHTML=html;}
@@ -4396,6 +4268,9 @@ function handleCode(code){
     const cid=idx[code];
     if(cid){stopScan();location.hash='item/'+encodeURIComponent(cid)+'/'+encodeURIComponent(code);}
     else renderScanMiss(code);
+  }).catch(()=>{
+    scanMsg('<div class="scanmiss"><b>The barcode list did not load,</b> so <code>'+esc(code)+'</code> was not checked. This is a loading problem, not a missing product. <div class="scanmiss-acts"><button class="scanbtn primary" id="scan-retry">Try again</button><a class="scanbtn" href="#search/'+esc(code)+'">Search by name</a></div></div>');
+    const r=document.getElementById('scan-retry');if(r)r.onclick=()=>handleCode(code);
   });
 }
 function renderScanMiss(code){
@@ -4625,7 +4500,7 @@ function nodeLensSection(n,box){
     const b=el('button',{class:'savebtn'},'Compare its '+esc(c.label.toLowerCase())+' with your rules and priorities →');
     b.onclick=()=>{b.disabled=true;b.textContent='Ranking…';
       getDataset(c).then(ds=>{
-        const w=CC.engine.themeDefaults(ds.criteria,themeWeights,ds.key2theme||CC.engine.KEY2THEME);
+        const w=CC.engine.themeDefaults(ds.criteria,themeWeights,Object.assign({},CC.engine.KEY2THEME,ds.key2theme||{}));
         const hits=(ds.products||[]).filter(match).map(p=>({p:p,s:CC.engine.score(p,{criteria:ds.criteria,weights:w,excludes:new Set(YOU.allergens)})})).filter(x=>x.s).sort((a,b2)=>b2.s.score-a.s.score);
         row.innerHTML='';
         if(!hits.length){row.appendChild(el('p',{class:'alts-sub'},'Nothing of theirs clears your rules in '+esc(c.label.toLowerCase())+'.'));return;}
@@ -6900,13 +6775,15 @@ function route(){
   else if(view==='workbench'){if(!chDev()){location.replace('#you');return;}renderWorkbench();showView('workbench');}
   else if(view==='n'){renderNode(arg);showView('node');}
   // "Advanced" in the top bar opens this section, where it used to land on the top of the same page as "You".
-  else if(view==='you'){renderYou();showView('you');if(arg==='advanced'){const d=document.getElementById('you-advanced');if(d){d.open=true;setTimeout(()=>{d.scrollIntoView({block:'start'});const sm=d.querySelector('summary');if(sm)sm.focus({preventScroll:true});});}}}
+  else if(view==='you'){renderYou();showView('you');if(arg==='advanced'){location.replace('#values');return;}}
   else if(view==='values'){if(arg==='quiz'){startValues();}else{quizPhase='studio';renderValues();}showView('values');}
   else if(view==='institute'){renderInstitute();showView('institute');}
   else if(view==='card'){const segs=arg?arg.split('/'):[];renderCard(segs[0],segs[1]?decodeURIComponent(segs[1]):'');showView('card');}
   else if(view==='decide'){const segs=arg?arg.split('/'):[], cid=segs[0], facet=segs.length>1?decodeURIComponent(segs.slice(1).join('/')):'';const c=cid&&CATALOG.find(x=>x.id===cid);if(!c){hopTo('map');return;}if(!DATA||DATA.meta.id!==cid){const dv=document.getElementById('view-decide');if(dv)dv.innerHTML='<p class="sectionsub" role="status">Loading…</p>';setActiveCat(cid);loadCategory(c).then(()=>{renderDecide(cid,facet);if(currentRouteView()==='decide')focusMain();});}else{renderDecide(cid,facet);}showView('decide');}
   else if(view==='not-yet-covered'){let id='';try{id=decodeURIComponent(arg||'');}catch(e){}if(!renderPresentationGap(id))renderPresentationUnknown(id);showView('decide');}
   else if(view==='scan'){renderScan();showView('scan');}
+  // An address the app does not know says so, with a search, instead of quietly showing Home.
+  else if(view&&view!=='home'&&view!=='main'){renderPresentationUnknown(location.hash.slice(1));showView('decide');}
   else {renderHome();showView('home');}
   const homeView=document.getElementById('view-home'),nav=document.querySelector('.nav');if(nav)nav.classList.toggle('at-home',!!homeView&&homeView.style.display!=='none');
   renderCrumbs();recordNav();updateBackBtn();announce(navLabel(location.hash));focusMain();closeNavMenu();
@@ -6953,6 +6830,7 @@ function boot(){
     }
     syncCatDir();
     if(window.matchMedia){try{CATDIR_WIDE.addEventListener('change',syncCatDir);}catch(e){}}
+    const tuneSummary=document.querySelector('#tune>summary');if(tuneSummary)tuneSummary.addEventListener('click',()=>{document.getElementById('tune').dataset.touched='1';});
     // Picking another decision from the full ranking keeps you in the full ranking.
     cats.addEventListener('click',e=>{const a=e.target.closest('a.tr-row');if(a&&currentRouteView()==='rank'){e.preventDefault();location.hash='rank/'+encodeURIComponent(a.dataset.cid);}});
     const extra=el('div',{class:'catextra'});

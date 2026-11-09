@@ -101,7 +101,7 @@ Clothes fail when they do not fit the life they enter. A garment that pinches, n
 
 This is not an excuse to overbuy. It is a reminder that accessibility and repeat wear are linked. The most values-aligned garment is the one that fits the person who has to live in it.
 
-## Treat transparency as a floor, not a halo
+## Treat transparency as the minimum
 
 Fashion Revolution's [Fashion Transparency Index](https://www.fashionrevolution.org/fashion-transparency-index/) is useful because it asks what large brands publicly disclose, not because disclosure alone proves a brand is ethical. Fashion Revolution is explicit that transparency is a starting condition for accountability. Its [What Fuels Fashion? 2025](https://www.fashionrevolution.org/transparency/) work makes the same point for climate: a brand claim gets stronger when it reaches the supply chain, energy use, coal phase-out, renewable procurement, financing, and measurable targets.
 

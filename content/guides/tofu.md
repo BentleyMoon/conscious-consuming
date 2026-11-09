@@ -42,7 +42,7 @@ Finally, treat flavored tofu like a prepared food. FDA's sodium guidance says 5%
 - **Organic soy** can matter if production standards are a priority; USDA organic labels have defined categories and certifier review ([USDA organic labeling](https://www.ams.usda.gov/rules-regulations/organic/labeling)).
 - **Soy allergy clarity** matters. FDA lists soybeans among the major U.S. food allergens, so the allergen line is not optional fine print ([FDA food allergies](https://www.fda.gov/food/buy-store-serve-safe-food/food-allergies-what-you-need-know)).
 - **Plant-protein substitution** is a real climate lever when tofu replaces higher-impact animal proteins; Our World in Data's food-impact work gives the broad emissions and land-use context ([Our World in Data food impacts](https://ourworldindata.org/environmental-impacts-of-food)).
-- **Recyclable tubs are secondary to actually eating it.** EPA's reduce-and-reuse guidance is a useful reminder that wasted food and packaging both count ([EPA reducing and reusing](https://www.epa.gov/recycle/reducing-and-reusing-basics)).
+- **Recyclable tubs are secondary to actually eating it.** EPA's reduce-and-reuse guidance is a useful reminder that wasted food and packaging both count ([EPA waste management hierarchy](https://www.epa.gov/smm/sustainable-materials-management-non-hazardous-materials-and-waste-management-hierarchy)).
 
 ## Match texture to the meal
 

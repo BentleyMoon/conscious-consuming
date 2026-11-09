@@ -46,11 +46,11 @@ Finally, release the fresh-only guilt. USDA MyPlate treats vegetables as a core 
 - **A can opener you can use** is an accessibility feature, not a footnote.
 - **BPA-free or liner claims** may matter to some shoppers, but FDA's current BPA page says approved food-contact uses remain supported by its safety review; treat liner claims as one packaging signal, not the whole decision.
 
-## Set the canned-vegetable floor
+## What to check first
 
 The floor is a vegetable can someone can find, open, trust, and turn into dinner. It should not require fresh-produce guilt or hide sodium in a sauce.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | vegetable, water, maybe salt are the core ingredients | plain cans are flexible and legible |
 | no-salt-added or lower-sodium is preferred | sodium is usually the sharpest canned-vegetable tradeoff |

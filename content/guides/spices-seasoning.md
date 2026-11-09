@@ -62,11 +62,11 @@ Use a quick label pass:
 | "reduced sodium" | Reduced compared with what baseline? |
 | "seasoning" | Is it a spice blend, a salty mix, or a flavoring system? |
 
-## Set the spice-and-seasoning floor
+## What to check first
 
 The floor is a flavor product that helps simple food happen without hiding salt, sugar, allergens, stale bulk, or vague sourcing. A spice shelf should make cooking easier, not become a museum of expensive dust.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | single spice, salt-free blend, salted blend, paste, or bouillon role is clear | these are different products with different tradeoffs |
 | sodium is checked before "seasoning" language | salt can be the main ingredient while the label sells flavor |

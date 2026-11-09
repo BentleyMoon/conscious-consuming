@@ -52,8 +52,8 @@
             "type": "node-load-plan",
             "loadHint": "eager-metadata",
             "bytes": 6264,
-            "sha256": "37cf4371ccb2e3494d2e5d253c69d11ca9f52ee9401313497f22d80b02061a72",
-            "cacheKey": "node-load-plan.json:37cf4371ccb2e3494d2e5d253c69d11ca9f52ee9401313497f22d80b02061a72"
+            "sha256": "be5a14df54f64ba6f021248d52f647a4c4b874f2fafa5a8288570b76bdc09870",
+            "cacheKey": "node-load-plan.json:be5a14df54f64ba6f021248d52f647a4c4b874f2fafa5a8288570b76bdc09870"
           }
         ]
       },
@@ -65,23 +65,23 @@
         "runtime": true,
         "trigger": "Startup, using the existing small node files already produced by other pipelines.",
         "failureMode": "Disable the affected helper surface rather than fabricating labels or routes.",
-        "bytes": 90156,
+        "bytes": 95441,
         "files": [
           {
             "file": "tags.json",
             "type": "tag",
             "loadHint": "eager",
-            "bytes": 59397,
-            "sha256": "744a1f2d409b9644825b9984850ca4c7d44e346583828b2e3aa8a778ee06c5c2",
-            "cacheKey": "tags.json:744a1f2d409b9644825b9984850ca4c7d44e346583828b2e3aa8a778ee06c5c2"
+            "bytes": 64676,
+            "sha256": "f0f5ec957bf8c2cf96b41823f1f7fb99fdbea28fbb50748538bc70f70bc9c3a8",
+            "cacheKey": "tags.json:f0f5ec957bf8c2cf96b41823f1f7fb99fdbea28fbb50748538bc70f70bc9c3a8"
           },
           {
             "file": "errands.json",
             "type": "errand",
             "loadHint": "eager",
-            "bytes": 17061,
-            "sha256": "a31ed49c0fe839b304a20d9d641fd78e0c9e239ae678bb6b30f14c917d315666",
-            "cacheKey": "errands.json:a31ed49c0fe839b304a20d9d641fd78e0c9e239ae678bb6b30f14c917d315666"
+            "bytes": 17067,
+            "sha256": "e873fb8c13ce2a2425024cb4c79f209f6d4508be88338f281db25142fe7e5d5c",
+            "cacheKey": "errands.json:e873fb8c13ce2a2425024cb4c79f209f6d4508be88338f281db25142fe7e5d5c"
           },
           {
             "file": "synonyms.json",
@@ -101,15 +101,15 @@
         "runtime": true,
         "trigger": "Startup search box, command palette, or any first-use Ask entry point.",
         "failureMode": "Show a search-unavailable state or fall back to existing in-memory search; do not eagerly pull ask-index.json as a rescue path.",
-        "bytes": 655521,
+        "bytes": 681764,
         "files": [
           {
             "file": "ask-core.json",
             "type": "ask-core",
             "loadHint": "eager-search",
-            "bytes": 655521,
-            "sha256": "628b953532fb499e7e21b8a69ef23cc6fb433afdf22794a52b54f17002042992",
-            "cacheKey": "ask-core.json:628b953532fb499e7e21b8a69ef23cc6fb433afdf22794a52b54f17002042992"
+            "bytes": 681764,
+            "sha256": "47d6b93b45db2bff872ff62ea19ede370a7e877db5e7f615dd7c4ddfbf8544c0",
+            "cacheKey": "ask-core.json:47d6b93b45db2bff872ff62ea19ede370a7e877db5e7f615dd7c4ddfbf8544c0"
           }
         ]
       },
@@ -121,23 +121,23 @@
         "runtime": true,
         "trigger": "First visit to a brand or company node page, ownership view, or flagship walkthrough that needs full node context.",
         "failureMode": "Brand/company node pages can be unavailable while category and guide routes remain usable.",
-        "bytes": 1510847,
+        "bytes": 2482872,
         "files": [
           {
             "file": "brands.json",
             "type": "brand",
             "loadHint": "defer-page-nodes",
-            "bytes": 1404141,
-            "sha256": "f4bb959d8ed44425ee86c3ada54364a6190a51d8fdd93fea7c6f4e844dce156a",
-            "cacheKey": "brands.json:f4bb959d8ed44425ee86c3ada54364a6190a51d8fdd93fea7c6f4e844dce156a"
+            "bytes": 2373224,
+            "sha256": "daecf12d78769523a9c8ff6472a1241f7251349575e5a2f200a20d65ff406a1e",
+            "cacheKey": "brands.json:daecf12d78769523a9c8ff6472a1241f7251349575e5a2f200a20d65ff406a1e"
           },
           {
             "file": "companies.json",
             "type": "company",
             "loadHint": "defer-page-nodes",
-            "bytes": 106706,
-            "sha256": "debb9c8b64ed34601c5b6b883723effeb7a86f452bc6b13aa8427a1c5c76478a",
-            "cacheKey": "companies.json:debb9c8b64ed34601c5b6b883723effeb7a86f452bc6b13aa8427a1c5c76478a"
+            "bytes": 109648,
+            "sha256": "e1c65ebb27a1bbd353b1cfcd040793f6347b70c75ceb2bcff28134017a95cda2",
+            "cacheKey": "companies.json:e1c65ebb27a1bbd353b1cfcd040793f6347b70c75ceb2bcff28134017a95cda2"
           }
         ]
       },
@@ -149,15 +149,15 @@
         "runtime": true,
         "trigger": "Product-name search, barcode lookup, or an explicit deeper-results action.",
         "failureMode": "Product lookup can fail independently without breaking startup Ask or generated node pages.",
-        "bytes": 5822286,
+        "bytes": 10033040,
         "files": [
           {
             "file": "ask-index.json",
             "type": "ask",
             "loadHint": "lazy-product-search",
-            "bytes": 5822286,
-            "sha256": "62a2710f98adb9d24487c47116d84bc32c53f3562c06988d65c676819bd3bab7",
-            "cacheKey": "ask-index.json:62a2710f98adb9d24487c47116d84bc32c53f3562c06988d65c676819bd3bab7"
+            "bytes": 10033040,
+            "sha256": "b2fe70b4a88c3312b942d35e1e75743242a82904bedc602b9b08b184a3fb8543",
+            "cacheKey": "ask-index.json:b2fe70b4a88c3312b942d35e1e75743242a82904bedc602b9b08b184a3fb8543"
           }
         ]
       },
@@ -182,33 +182,33 @@
             "file": "ask-traces.json",
             "type": "ask-traces",
             "loadHint": "dev-contract",
-            "bytes": 20091,
-            "sha256": "777dd2f2b91c564ef90d9e107dea8460e698796ae6f35f2ce517cc9298981d13",
-            "cacheKey": "ask-traces.json:777dd2f2b91c564ef90d9e107dea8460e698796ae6f35f2ce517cc9298981d13"
+            "bytes": 19772,
+            "sha256": "fb9a586904d975b64dd0b239df372655ffae47c6057a08e0e39daa427a1f4755",
+            "cacheKey": "ask-traces.json:fb9a586904d975b64dd0b239df372655ffae47c6057a08e0e39daa427a1f4755"
           },
           {
             "file": "ask-presentation.json",
             "type": "ask-presentation",
             "loadHint": "dev-contract",
             "bytes": 5386,
-            "sha256": "21a467e44cefa2124183cb946fd77733ea00690100c17ccba338b681f9d969d7",
-            "cacheKey": "ask-presentation.json:21a467e44cefa2124183cb946fd77733ea00690100c17ccba338b681f9d969d7"
+            "sha256": "026adb70b9e2a6c2bfcb60ef599de6f03467272276606b509823f754f649db2b",
+            "cacheKey": "ask-presentation.json:026adb70b9e2a6c2bfcb60ef599de6f03467272276606b509823f754f649db2b"
           },
           {
             "file": "node-walkthroughs.json",
             "type": "node-walkthroughs",
             "loadHint": "dev-contract",
-            "bytes": 26798,
-            "sha256": "de4c7efca87808ab19c40672a8ab6c4114e78253e48bd53152104cb67859073b",
-            "cacheKey": "node-walkthroughs.json:de4c7efca87808ab19c40672a8ab6c4114e78253e48bd53152104cb67859073b"
+            "bytes": 35995,
+            "sha256": "f78b7861a00f5ae9abde7d87013cdda3180062aef933a1f3009a3d77ff068bc0",
+            "cacheKey": "node-walkthroughs.json:f78b7861a00f5ae9abde7d87013cdda3180062aef933a1f3009a3d77ff068bc0"
           },
           {
             "file": "node-page-contracts.json",
             "type": "node-page-contracts",
             "loadHint": "dev-contract",
             "bytes": 8511,
-            "sha256": "39872fa8229dec25c06e76b747154b56f9668734b9bc3f1aa5980c0b1b521bf9",
-            "cacheKey": "node-page-contracts.json:39872fa8229dec25c06e76b747154b56f9668734b9bc3f1aa5980c0b1b521bf9"
+            "sha256": "4645ad15a737590415a74bef5fd2798f3bcf136c0fd232c667170cd55b8d2b64",
+            "cacheKey": "node-page-contracts.json:4645ad15a737590415a74bef5fd2798f3bcf136c0fd232c667170cd55b8d2b64"
           },
           {
             "file": "node-route-fixtures.json",
@@ -246,9 +246,9 @@
             "file": "node-integration-checklist.json",
             "type": "node-integration-checklist",
             "loadHint": "dev-contract",
-            "bytes": 49097,
-            "sha256": "0d1f3eb70a1210f61484f3f2347bbfa6da8e9ddc804fb919a461b7f327de9472",
-            "cacheKey": "node-integration-checklist.json:0d1f3eb70a1210f61484f3f2347bbfa6da8e9ddc804fb919a461b7f327de9472"
+            "bytes": 49098,
+            "sha256": "4714491398618365ee410820631ea547188ddd3a8fcf1a16bf3c64e7f7ac216b",
+            "cacheKey": "node-integration-checklist.json:4714491398618365ee410820631ea547188ddd3a8fcf1a16bf3c64e7f7ac216b"
           }
         ]
       }
@@ -277,8 +277,8 @@
       "format": "ovs-node-index",
       "version": "0.1",
       "built": "2026-07-07",
-      "bytes": 59397,
-      "sha256": "744a1f2d409b9644825b9984850ca4c7d44e346583828b2e3aa8a778ee06c5c2",
+      "bytes": 64676,
+      "sha256": "f0f5ec957bf8c2cf96b41823f1f7fb99fdbea28fbb50748538bc70f70bc9c3a8",
       "loadHint": "eager",
       "nodes": 105
     },
@@ -288,8 +288,8 @@
       "format": "ovs-node-index",
       "version": "0.1",
       "built": "2026-07-08",
-      "bytes": 17061,
-      "sha256": "a31ed49c0fe839b304a20d9d641fd78e0c9e239ae678bb6b30f14c917d315666",
+      "bytes": 17067,
+      "sha256": "e873fb8c13ce2a2425024cb4c79f209f6d4508be88338f281db25142fe7e5d5c",
       "loadHint": "eager",
       "nodes": 12
     },
@@ -299,11 +299,11 @@
       "format": "ovs-node-index",
       "version": "0.1",
       "built": "2026-07-15",
-      "bytes": 1404141,
-      "sha256": "f4bb959d8ed44425ee86c3ada54364a6190a51d8fdd93fea7c6f4e844dce156a",
+      "bytes": 2373224,
+      "sha256": "daecf12d78769523a9c8ff6472a1241f7251349575e5a2f200a20d65ff406a1e",
       "loadHint": "defer-page-nodes",
-      "nodes": 2036,
-      "longTail": 4981
+      "nodes": 3309,
+      "longTail": 7013
     },
     {
       "type": "company",
@@ -311,8 +311,8 @@
       "format": "ovs-node-index",
       "version": "0.1",
       "built": "2026-07-15",
-      "bytes": 106706,
-      "sha256": "debb9c8b64ed34601c5b6b883723effeb7a86f452bc6b13aa8427a1c5c76478a",
+      "bytes": 109648,
+      "sha256": "e1c65ebb27a1bbd353b1cfcd040793f6347b70c75ceb2bcff28134017a95cda2",
       "loadHint": "defer-page-nodes",
       "nodes": 29
     },
@@ -334,12 +334,12 @@
       "format": "ovs-ask-core-index",
       "version": "0.1",
       "built": "2026-07-15",
-      "bytes": 655521,
-      "sha256": "628b953532fb499e7e21b8a69ef23cc6fb433afdf22794a52b54f17002042992",
+      "bytes": 681764,
+      "sha256": "47d6b93b45db2bff872ff62ea19ede370a7e877db5e7f615dd7c4ddfbf8544c0",
       "loadHint": "eager-search",
-      "tokens": 3021,
-      "aliases": 2750,
-      "targets": 2507
+      "tokens": 3167,
+      "aliases": 2894,
+      "targets": 2641
     },
     {
       "type": "ask",
@@ -347,12 +347,12 @@
       "format": "ovs-ask-index",
       "version": "0.1",
       "built": "2026-07-15",
-      "bytes": 5822286,
-      "sha256": "62a2710f98adb9d24487c47116d84bc32c53f3562c06988d65c676819bd3bab7",
+      "bytes": 10033040,
+      "sha256": "b2fe70b4a88c3312b942d35e1e75743242a82904bedc602b9b08b184a3fb8543",
       "loadHint": "lazy-product-search",
-      "tokens": 65046,
-      "aliases": 2750,
-      "barcodeLikeItems": 20718
+      "tokens": 109095,
+      "aliases": 4059,
+      "barcodeLikeItems": 37547
     },
     {
       "type": "avoid-token",
@@ -384,8 +384,8 @@
       "format": "ovs-ask-traces",
       "version": "0.1",
       "built": "2026-07-15",
-      "bytes": 20091,
-      "sha256": "777dd2f2b91c564ef90d9e107dea8460e698796ae6f35f2ce517cc9298981d13",
+      "bytes": 19772,
+      "sha256": "fb9a586904d975b64dd0b239df372655ffae47c6057a08e0e39daa427a1f4755",
       "loadHint": "dev-contract",
       "traces": 13
     },
@@ -396,7 +396,7 @@
       "version": "0.1",
       "built": "2026-07-15",
       "bytes": 5386,
-      "sha256": "21a467e44cefa2124183cb946fd77733ea00690100c17ccba338b681f9d969d7",
+      "sha256": "026adb70b9e2a6c2bfcb60ef599de6f03467272276606b509823f754f649db2b",
       "loadHint": "dev-contract",
       "qaCases": 13
     },
@@ -406,8 +406,8 @@
       "format": "ovs-node-walkthroughs",
       "version": "0.1",
       "built": "2026-07-15",
-      "bytes": 26798,
-      "sha256": "de4c7efca87808ab19c40672a8ab6c4114e78253e48bd53152104cb67859073b",
+      "bytes": 35995,
+      "sha256": "f78b7861a00f5ae9abde7d87013cdda3180062aef933a1f3009a3d77ff068bc0",
       "loadHint": "dev-contract",
       "walkthroughs": 3
     },
@@ -418,7 +418,7 @@
       "version": "0.1",
       "built": "2026-07-15",
       "bytes": 8511,
-      "sha256": "39872fa8229dec25c06e76b747154b56f9668734b9bc3f1aa5980c0b1b521bf9",
+      "sha256": "4645ad15a737590415a74bef5fd2798f3bcf136c0fd232c667170cd55b8d2b64",
       "loadHint": "dev-contract",
       "contracts": 8
     },
@@ -474,8 +474,8 @@
       "format": "ovs-node-integration-checklist",
       "version": "0.1",
       "built": "2026-07-15",
-      "bytes": 49097,
-      "sha256": "0d1f3eb70a1210f61484f3f2347bbfa6da8e9ddc804fb919a461b7f327de9472",
+      "bytes": 49098,
+      "sha256": "4714491398618365ee410820631ea547188ddd3a8fcf1a16bf3c64e7f7ac216b",
       "loadHint": "dev-contract",
       "phases": 10
     },
@@ -486,7 +486,7 @@
       "version": "0.1",
       "built": "2026-07-15",
       "bytes": 6264,
-      "sha256": "37cf4371ccb2e3494d2e5d253c69d11ca9f52ee9401313497f22d80b02061a72",
+      "sha256": "be5a14df54f64ba6f021248d52f647a4c4b874f2fafa5a8288570b76bdc09870",
       "loadHint": "eager-metadata",
       "stages": 6
     },
@@ -497,18 +497,18 @@
       "version": "0.1",
       "built": "2026-07-15",
       "bytes": 52384,
-      "sha256": "32183dd4383dae2ce9cda8c48eaf333d4429bc336cd1619bf0cecc6bb26f6666",
+      "sha256": "92463c790b5280a9046411f6a4d642b42efb4616e537a2fd488b055437a3d29c",
       "loadHint": "dev-contract",
       "status": "ready-for-app-integration"
     }
   ],
   "totals": {
-    "generatedPageNodes": 2182,
-    "askCoreTokens": 3021,
-    "askCoreTargets": 2507,
-    "askTokens": 65046,
-    "askAliases": 2750,
-    "askBarcodeLikeItems": 20718,
+    "generatedPageNodes": 3455,
+    "askCoreTokens": 3167,
+    "askCoreTargets": 2641,
+    "askTokens": 109095,
+    "askAliases": 4059,
+    "askBarcodeLikeItems": 37547,
     "avoidTokenFamilies": 10,
     "avoidTokens": 208,
     "avoidUniqueTokens": 208,

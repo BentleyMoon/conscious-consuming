@@ -26,11 +26,11 @@ Then check whether the bottle is really one serving. FDA says serving sizes refl
 
 Finally, check caffeine if it matters to you. FDA's caffeine explainer notes that sensitivity varies and that caffeine can appear in drinks, foods, and supplements ([FDA caffeine](https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much)). Cola plus coffee plus an energy drink is not three separate universes.
 
-## Set the soda floor
+## What to check first
 
 Soda can be a treat, mixer, or transition tool. Use a default where sugar or sweetener, caffeine, package size, and frequency are visible before price or branding decides the choice.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | added sugar is read per container | bottle math can shrink the apparent drink |
 | caffeine is checked where relevant | cola, coffee, tea, and energy drinks stack |

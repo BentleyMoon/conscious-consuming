@@ -45,11 +45,11 @@ Finally, read the processing signals. Open Food Facts' NOVA explanation is usefu
 - **Gluten-free labels** matter for people with celiac disease or serious sensitivity; FDA defines when a voluntary gluten-free claim may be used ([FDA gluten-free labeling](https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/gluten-free-labeling-foods)).
 - **Family-size boxes** are economical only if the cereal remains a default you want in the house.
 
-## Set the cereal floor
+## What to check first
 
 A daily cereal should behave like a staple, not a dessert that borrowed breakfast language. The floor is a base people will eat, with sugar and serving size checked against the bowl that actually happens.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | whole grain, oats, bran, or shredded wheat leads | the front of the box can say "grain" while the ingredient list says "sweet snack" |
 | added sugar is checked per actual bowl | light flakes and small servings can make the panel look calmer than breakfast |

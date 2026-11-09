@@ -10,7 +10,7 @@ progress). For the full catalogue, use ingest_dump.py instead (OFF bulk dump).
 Run: `python fetch_raw.py`            (default categories, ~6 pages each)
      `python fetch_raw.py 12`         (override max pages per category)
 """
-import urllib.request, json, time, os, sys
+import urllib.request, urllib.parse, json, time, os, sys
 from tracked_io import open_text
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -128,6 +128,57 @@ CATEGORIES = [
      'tags': ['chocolate-spreads', 'hazelnut-spreads']},
     {'id': 'spices-seasoning', 'label': 'Spices & seasonings',
      'tags': ['spices', 'seasonings', 'herbs-and-spices']},
+    # 2026-10-23: more decisions from the open map, each tag counted on the search service first.
+    # 'union': True gathers every tag listed (tempeh and seitan are one decision, two tags);
+    # without it the first tag that yields 40 products is used, as above.
+    {'id': 'plant-based-cheese', 'label': 'Plant-based cheese', 'tags': ['cheese-substitutes']},
+    {'id': 'cream-and-creamers', 'label': 'Cream and creamers', 'tags': ['creams']},
+    {'id': 'bakery-and-pastries', 'label': 'Bakery and pastries', 'tags': ['pastries', 'viennoiseries']},
+    # Not 'wraps': on Open Food Facts that tag sits under sandwiches and holds filled wraps.
+    {'id': 'flatbreads-and-tortillas', 'label': 'Flatbreads and tortillas',
+     'tags': ['flatbreads', 'tortillas'], 'union': True},
+    {'id': 'frozen-fruit', 'label': 'Frozen fruit', 'tags': ['frozen-fruits']},
+    {'id': 'canned-fruit', 'label': 'Canned fruit', 'tags': ['canned-fruits', 'fruits-in-syrup']},
+    # Three pages a tag: about half of what these tags hold is ham and other deli meat, which
+    # scoring.CATEGORY_MEMBERSHIP sends to deli-and-cured-meat.
+    {'id': 'meat-and-poultry', 'label': 'Meat and poultry',
+     'tags': ['fresh-meats', 'poultries', 'beef'], 'union': True, 'pages': 3},
+    {'id': 'deli-and-cured-meat', 'label': 'Deli and cured meat', 'tags': ['prepared-meats']},
+    {'id': 'tempeh-and-seitan', 'label': 'Tempeh and seitan', 'tags': ['tempeh', 'seitan'], 'union': True},
+    # Not 'noodles': most of it is instant noodles, which the map files under dried and instant meals.
+    {'id': 'noodles', 'label': 'Noodles',
+     'tags': ['egg-noodles', 'chinese-noodles', 'rice-vermicelli', 'udon', 'rice-noodles', 'soba'], 'union': True},
+    {'id': 'cooking-oil', 'label': 'Cooking oil',
+     'tags': ['sunflower-oils', 'rapeseed-oils'], 'union': True},
+    {'id': 'vinegar', 'label': 'Vinegar', 'tags': ['vinegars']},
+    {'id': 'stock-and-bouillon', 'label': 'Stock and bouillon', 'tags': ['broths']},
+    {'id': 'sugar-and-sweeteners', 'label': 'Sugar and sweeteners', 'tags': ['sugars']},
+    {'id': 'salt', 'label': 'Salt', 'tags': ['salts']},
+    {'id': 'olives-and-antipasti', 'label': 'Olives and antipasti', 'tags': ['olives']},
+    {'id': 'mustard', 'label': 'Mustard', 'tags': ['mustards']},
+    {'id': 'hot-sauce', 'label': 'Hot sauce', 'tags': ['hot-sauces']},
+    {'id': 'syrups-and-toppings', 'label': 'Syrups and toppings',
+     'tags': ['maple-syrups', 'dessert-sauces'], 'union': True},
+    {'id': 'chilled-pizza-and-dough', 'label': 'Chilled pizza and dough', 'tags': ['pizza-dough']},
+    {'id': 'fresh-soup-and-salad-pots', 'label': 'Fresh soup and salad pots',
+     'tags': ['prepared-salads', 'refrigerated-soups'], 'union': True},
+    {'id': 'chocolate-bars', 'label': 'Chocolate bars',
+     'tags': ['milk-chocolates', 'filled-chocolates'], 'union': True},
+    {'id': 'sweets-and-candy', 'label': 'Sweets and candy', 'tags': ['candies']},
+    {'id': 'popcorn-and-savoury-snacks', 'label': 'Popcorn and savoury snacks', 'tags': ['popcorn']},
+    {'id': 'frozen-desserts-and-lollies', 'label': 'Frozen desserts and lollies',
+     'tags': ['sorbets', 'ice-pops'], 'union': True},
+    {'id': 'coffee-pods-and-capsules', 'label': 'Coffee pods and capsules', 'tags': ['coffee-capsules']},
+    {'id': 'instant-coffee', 'label': 'Instant coffee', 'tags': ['instant-coffees']},
+    {'id': 'herbal-and-fruit-tea', 'label': 'Herbal and fruit tea',
+     'tags': ['herbal-teas', 'fruit-teas'], 'union': True},
+    {'id': 'hot-chocolate-and-malt-drinks', 'label': 'Hot chocolate and malt drinks', 'tags': ['cocoa-powders']},
+    {'id': 'smoothies', 'label': 'Smoothies', 'tags': ['smoothies']},
+    {'id': 'squash-and-cordial', 'label': 'Squash and cordial',
+     'tags': ['fruit-syrups', 'cordials'], 'union': True},
+    {'id': 'iced-tea-and-coffee', 'label': 'Iced tea and coffee',
+     'tags': ['iced-teas', 'iced-coffees'], 'union': True},
+    {'id': 'kombucha-and-fermented-drinks', 'label': 'Kombucha and fermented drinks', 'tags': ['kombuchas']},
 ]
 MAX_PAGES = int(sys.argv[1]) if len(sys.argv) > 1 else 8
 
@@ -143,6 +194,45 @@ def fetch(url, retries=5):
             last = e
             time.sleep(2 * (i + 1))
     raise last
+
+
+# The search above answered "Page temporarily unavailable" on 2026-10-23 while Open Food Facts'
+# search service answered at once with the same fields. Its results come most-scanned first, so
+# the products people actually buy lead each roster.
+SEARCH = 'https://search.openfoodfacts.org/search'
+
+
+def normalise(p):
+    """The search service returns brands as a list; the scorer reads the comma string."""
+    if isinstance(p.get('brands'), list):
+        p['brands'] = ', '.join(str(b) for b in p['brands'])
+    return p
+
+
+def harvest_search(cat):
+    by_code, used = {}, []
+    # A union shares the page budget between its tags, so no decision's cache outgrows the rest.
+    pages = cat.get('pages') or (max(1, MAX_PAGES // len(cat['tags'])) if cat.get('union') else MAX_PAGES)
+    for tag in cat['tags']:
+        q = urllib.parse.quote(f'categories_tags:"en:{tag}"')
+        for pg in range(1, pages + 1):
+            url = f'{SEARCH}?q={q}&page_size=100&page={pg}&sort_by=-popularity_key&fields={FIELDS_FULL}'
+            try:
+                d = fetch(url)
+            except Exception as e:
+                print(f'    {tag} page {pg} failed ({e!r}), keeping {len(by_code)} so far')
+                break
+            hits = d.get('hits', [])
+            for p in hits:
+                if p.get('code'):
+                    by_code[p['code']] = normalise(p)
+            time.sleep(1.0)
+            if len(hits) < 100:
+                break
+        used.append(tag)
+        if not cat.get('union') and len(by_code) >= 40:
+            break
+    return list(by_code.values()), '+'.join(used), 'search'
 
 
 def harvest(cat):
@@ -177,7 +267,9 @@ for cat in CATEGORIES:
     _p = os.path.join(RAW, cat['id'] + '.jsonl')
     if os.path.isfile(_p) and sum(1 for _ in open(_p, encoding='utf-8')) >= 40 and '--refresh' not in sys.argv:
         print('   cached — skipping (use --refresh to refetch)\n'); summary[cat['id']] = 'cached'; continue
-    products, tag, ftag = harvest(cat)
+    products, tag, ftag = harvest_search(cat)
+    if not products:
+        products, tag, ftag = harvest(cat)
     if not products:
         print('   nothing retrieved (API down?) — skipping; re-run later\n')
         summary[cat['id']] = 0

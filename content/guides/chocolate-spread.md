@@ -45,11 +45,11 @@ Finally, read the supply-chain claims. Fairtrade's cocoa materials explain why c
 - **Jar size** should match treat frequency. A bulk tub changes the default.
 - **Glass or plastic packaging** matters less than whether the product is actually finished and recycled where accepted.
 
-## Set the chocolate-spread floor
+## What to check first
 
 The floor is simple: dessert on bread, with the dessert visible. A chocolate spread should not get to borrow the authority of breakfast, nuts, milk, or cocoa unless those ingredients are actually doing meaningful work.
 
-| Floor check | Why it matters |
+| What to check | Why it matters |
 | --- | --- |
 | first ingredients tell the truth | sugar and oil first means the jar is mostly sweetened fat |
 | serving size matches the spoon | spreads are easy to use in more than label-sized portions |

@@ -68,7 +68,10 @@ function main() {
   expect(!/kosplora|learning|coffee|banking/i.test(shared), 'app/decision.js: shared component contains domain-specific branching or language');
   expect(appIndex.includes('<script src="./decision.js') && appIndex.indexOf('./decision.js') < appIndex.indexOf('./app.js'), 'app/index.html: Conscious Consuming must load the shared decision component before app.js');
   expect(kosplora.includes('<script src="../../app/decision.js') && kosplora.indexOf('../../app/decision.js') < kosplora.indexOf('../../app/shell.js'), 'kosplora/shelf/index.html: illustrative instance must load the same decision component before the shell');
-  for (const call of ['CC.decisionPage.dialWeights', 'CC.decisionPage.recipes', 'CC.decisionPage.answerCardHTML', 'CC.decisionPage.dialHTML']) expect(app.includes(call), `app/app.js: shared component call missing (${call})`);
+  // 2026-10-28: Conscious Consuming's decision page draws its own picks and table, under one control
+  // ("What matters here"). It still ranks eligibility through the shared component, and the instances'
+  // pages (app/shell.js, below) still use its dials and answer cards.
+  for (const call of ['CC.decisionPage.dialWeights', 'CC.decisionPage.recipes']) expect(app.includes(call), `app/app.js: shared component call missing (${call})`);
   for (const call of ['DECISION.recipes', 'DECISION.answerCardHTML', 'DECISION.dialHTML', 'DECISION.dialPosition']) expect(shell.includes(call), `app/shell.js: shared instance call missing (${call})`);
 
   expect(contract.status === 'illustrative', 'Kosplora decision must be marked illustrative in lens data');

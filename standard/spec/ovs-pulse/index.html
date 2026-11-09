@@ -265,6 +265,8 @@
       <a href="../../engine/index.html">Engine</a>
       <a href="../../data/index.html">Data</a>
       <a href="../../conformance/index.html">Conformance</a>
+      <a href="../../build/index.html">Build with it</a>
+      <a href="../../changes/index.html">Changes</a>
       <a href="../../ns/index.html">Namespace</a>
       <a href="https://valuescommons.org/schema/index.json">Schemas</a>
       <a class="home" href="https://valuescommons.org/">Values Commons &rarr;</a>
@@ -293,7 +295,7 @@
 <tr><td><code>version</code> <span class="req">required</span></td><td>The version of the pulse format this file follows, 0.1.</td><td class="t">string</td></tr>
 <tr><td><code>built</code> <span class="req">required</span></td><td>The day the file was built, as YYYY-MM-DD.</td><td class="t">string</td></tr>
 <tr><td><code>windowDays</code> <span class="req">required</span></td><td>How many days of history the file looks back over, such as 90.</td><td class="t">integer</td></tr>
-<tr><td><code>entries</code> <span class="req">required</span></td><td>The recent changes, newest first, up to a fixed limit (120 in the current builder).</td><td class="t">list</td></tr>
+<tr><td><code>entries</code> <span class="req">required</span></td><td>The recent changes, newest first, up to a fixed limit (160 in the current builder), plus the latest entry for any page that limit would leave out.</td><td class="t">list</td></tr>
 <tr><td><code>truncated</code> <span class="req">required</span></td><td>How many further changes were left out because the list hit its limit. 0 means nothing was left out.</td><td class="t">integer</td></tr>
       </tbody>
     </table></div>

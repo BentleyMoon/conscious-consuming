@@ -16,7 +16,7 @@ own.
   low caps the result, so a single dealbreaker cannot be averaged away. A certification axis cannot
   cap, because a missing label only means no paperwork was found; it lowers the average and stops
   there. `research/engine_score_test.js` pins each of these rules.
-- **`app/data/`** 144 category datasets, 24,998 entries, each rating carrying a source and an as-of date.
+- **`app/data/`** 179 category datasets, 41,846 entries, each rating carrying a source and an as-of date.
 - **`research/`** 96 audit scripts. They pin sentences,
   gate claims on receipts, check contrast and accessibility, and fail the build when a number
   drifts from the source it came from.
@@ -55,30 +55,30 @@ node pipeline/build_awards.js    # the awards ledger
 
 ## What it refuses to do
 
-**343 measures are published as withheld.** Where fewer than nine in ten entries in a category
+**424 measures are published as withheld.** Where fewer than nine in ten entries in a category
 carry a sourced score, no award is given and the gap is listed openly with no estimate in its place.
 
 ## How good is the sourcing, exactly
 
-Counted on 28 September 2026, from the data in this repository:
+Counted on 9 November 2026, from the data in this repository:
 
 | Measure | Count | How to recount it |
 | --- | --- | --- |
-| Entries | 24,998 | every `products` entry in `app/data/*.json` |
-| Entries resting on more than one independent source domain | 6,594 | `provenanceSummary.sourceDomainCount > 1` |
+| Entries | 41,846 | every `products` entry in `app/data/*.json` |
+| Entries resting on more than one independent source domain | 6,554 | `provenanceSummary.sourceDomainCount > 1` |
 | Verdict pages built | 4,228 | `node pipeline/build_cards.js` |
-| Verdict pages offered to search engines | 211 | more than one source domain and a check dated to the month, `verdictIsIndexable` in `pipeline/build_cards.js` |
+| Verdict pages offered to search engines | 811 | more than one source domain and a check dated to the month, `verdictIsIndexable` in `pipeline/build_cards.js` |
 
-The gap between the second row and the first is the real state of this corpus: three quarters of
-the entries rest on a single source, and that source is often the seller's own website. Pages under
+The gap between the second row and the first is the real state of this corpus: only about one in six
+entries rests on more than one independent source, and the single source is often the seller's own website. Pages under
 the bar are still built and readable, and they carry `noindex` until their sourcing improves. The
-figures above are a hand count on a date; recompute them rather than trusting them.
+figures above are recounted from the data at each build; recompute them rather than trusting them.
 
-Some further limits, last counted in July 2026: roughly fifty food categories are scored from
+Some further limits, recounted from the data at each build: 83 food and drink categories are scored from
 open-data proxies, where environment is a Green-Score letter and ethics is certification-label
 presence, so an absent label scores zero. That is a paperwork signal, not a moral
-measurement, and a small uncertified producer can score low for exactly that reason. About
-thirty-eight categories are hand-checked with named citations and are considerably stronger.
+measurement, and a small uncertified producer can score low for exactly that reason. 78
+categories are hand-checked on every measure, with a named citation for each fact, and are considerably stronger.
 There are no recorded outside users, and no group has run a real decision through the collective
 tools.
 

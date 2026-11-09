@@ -70,7 +70,11 @@ function checkPulse(pulse) {
   expect(Array.isArray(pulse.entries), 'app/data/pulse.json: entries must be an array');
   expect(Number.isInteger(pulse.truncated) && pulse.truncated >= 0, 'app/data/pulse.json: truncated must be a nonnegative integer');
   expect(pulse.entries.length > 0, 'app/data/pulse.json: expected at least one pulse entry');
-  expect(pulse.entries.length <= 120, `app/data/pulse.json: too many entries (${pulse.entries.length})`);
+  // 160 since 2026-10-23 (MAX_ENTRIES in pipeline/build_pulse.js); 120 before. Since 2026-10-28 a page
+  // the newest 160 would leave out keeps its one latest entry beyond them, and only one.
+  const beyond = pulse.entries.length - 160;
+  const nodes = new Set(pulse.entries.map((entry) => entry.node));
+  expect(beyond <= 0 || pulse.entries.length <= 160 + nodes.size, `app/data/pulse.json: too many entries (${pulse.entries.length})`);
 
   let previous = null;
   let staleCount = 0;
