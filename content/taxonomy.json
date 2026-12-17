@@ -124,12 +124,12 @@
   "families": 232,
   "decisions": 1069,
   "inScope": 1066,
-  "covered": 179,
-  "open": 865,
-  "hold": 22,
+  "covered": 183,
+  "open": 858,
+  "hold": 25,
   "out": 3,
-  "datasets": 179,
-  "coveredPercent": 16.8
+  "datasets": 183,
+  "coveredPercent": 17.2
  },
  "byNeed": {
   "nourish": {
@@ -142,7 +142,7 @@
   },
   "keep-a-home": {
    "inScope": 169,
-   "covered": 10
+   "covered": 11
   },
   "connect": {
    "inScope": 74,
@@ -150,18 +150,18 @@
   },
   "move": {
    "inScope": 106,
-   "covered": 8
+   "covered": 10
   },
   "learn": {
    "inScope": 118,
    "covered": 9
   },
   "give-and-act": {
-   "inScope": 60,
-   "covered": 6
+   "inScope": 61,
+   "covered": 7
   },
   "protect": {
-   "inScope": 102,
+   "inScope": 101,
    "covered": 7
   }
  },
@@ -196,7 +196,7 @@
     "home"
    ],
    "inScope": 165,
-   "covered": 10
+   "covered": 11
   },
   "05": {
    "title": "Furnishings, household equipment and routine household maintenance",
@@ -204,7 +204,7 @@
     "home"
    ],
    "inScope": 165,
-   "covered": 10
+   "covered": 11
   },
   "06": {
    "title": "Health",
@@ -254,7 +254,7 @@
     "travel"
    ],
    "inScope": 174,
-   "covered": 84
+   "covered": 86
   },
   "12": {
    "title": "Insurance and financial services",
@@ -3044,7 +3044,8 @@
          "mode": "buy",
          "cadence": "once",
          "actor": "household",
-         "scope": "open"
+         "scope": "covered",
+         "cid": "heat-pumps"
         },
         {
          "id": "wood-stoves-and-biomass-heating",
@@ -3380,10 +3381,11 @@
          "mode": "subscribe",
          "cadence": "monthly",
          "actor": "household",
-         "scope": "open",
+         "scope": "hold",
          "aka": [
           "water companies"
-         ]
+         ],
+         "reason": "A household in England, Wales or Scotland cannot choose its water supplier, because each company holds a regional monopoly, so a ranking would compare options nobody can pick between. Ofwat, the Environment Agency and the Consumer Council for Water publish performance data by company, but it belongs on a page that tells a household which company serves it and how to complain, and it would become a decision only for the few business customers who can switch retailer."
         },
         {
          "id": "water-filters",
@@ -3415,10 +3417,11 @@
          "mode": "buy",
          "cadence": "monthly",
          "actor": "household",
-         "scope": "open",
+         "scope": "hold",
          "aka": [
           "low-flow showerheads"
-         ]
+         ],
+         "reason": "The EPA WaterSense register is the right source, but its product search runs in the browser and its full list downloads only through an endpoint that needs an API key, so a reader cannot open one page and confirm one model. This can be built when EPA publishes the list as a plain file or a stable page per model, or when a researcher can cite a dated export of the whole list."
         },
         {
          "id": "rainwater-harvesting",
@@ -14046,7 +14049,8 @@
          "mode": "share",
          "cadence": "yearly",
          "actor": "person",
-         "scope": "open"
+         "scope": "covered",
+         "cid": "home-swaps-and-house-sitting"
         },
         {
          "id": "farm-stays-and-eco-lodges",
@@ -14231,8 +14235,8 @@
          "mode": "buy",
          "cadence": "yearly",
          "actor": "person",
-         "scope": "hold",
-         "reason": "The sector contains real placements and real harm, and telling them apart needs local judgement the catalogue cannot supply from a distance. Held until a partner with that judgement can stand behind the comparison."
+         "scope": "covered",
+         "cid": "volunteering-trips"
         },
         {
          "id": "working-holidays-and-exchanges",
@@ -17142,12 +17146,13 @@
          "realm": "work-and-livelihood",
          "field": "being-paid-and-represented",
          "family": "voice-at-work",
-         "need": "protect",
+         "need": "give-and-act",
          "type": "Organizations",
          "mode": "subscribe",
          "cadence": "rare",
          "actor": "person",
-         "scope": "open"
+         "scope": "covered",
+         "cid": "trade-unions"
         },
         {
          "id": "employment-advice-services",
@@ -17209,7 +17214,8 @@
          "mode": "hire",
          "cadence": "rare",
          "actor": "organization",
-         "scope": "open"
+         "scope": "hold",
+         "reason": "Benefits schemes are bought by employers rather than by the person affected, and no public register of per-provider prices or outcomes was found in this pass, so nothing could be scored with a source. It could be built if a regulator or an independent body published comparable provider data, such as claims paid or complaint rates per provider."
         },
         {
          "id": "pay-transparency-and-salary-data",
@@ -17237,7 +17243,8 @@
          "mode": "hire",
          "cadence": "rare",
          "actor": "organization",
-         "scope": "open"
+         "scope": "hold",
+         "reason": "The decision has too few distinct schemes to compare (in practice one accrediting body, the Living Wage Foundation, with regional partners), so the roster floor of twelve cannot be met by comparing schemes. A usable version would compare accredited employers instead, which needs the Living Wage Foundation employer directory to be readable and licensed for reuse, and a second measure beyond accreditation itself."
         }
        ]
       }

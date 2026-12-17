@@ -149,6 +149,16 @@ function main() {
     console.log("RELEASE OBSERVABILITY CHECKS PASS");
     return;
   }
+  // The package-mode receipt is written only by scripts/check-release-modes.mjs, after a preview
+  // build that takes over 500 seconds. Plain verify passes --skip-without-dist and names this audit
+  // as not run, with the reason. Run by itself, in verify:full and in preflight, where the release
+  // chain has built dist/, a missing receipt fails as before.
+  if (!exists("dist/package-mode-check.json") && process.argv.includes("--skip-without-dist")) {
+    console.log("  NOT RUN: dist/package-mode-check.json is absent. Only npm run audit:release-modes writes it, after a preview build of more than 500 seconds.");
+    console.log("  The same assertions run in npm run verify:full and in release preflight, or here whenever dist/ holds the receipts.");
+    console.log("RELEASE OBSERVABILITY CHECKS NOT RUN (no dist/ package receipts)");
+    return;
+  }
   const status = statusIsPrivate ? "" : readText("docs/PROJECT-STATUS.md");
   const modeCheck = readJson("dist/package-mode-check.json");
   const r1Receipt = readJsonIfExists("dist/r1-preflight-check.json");

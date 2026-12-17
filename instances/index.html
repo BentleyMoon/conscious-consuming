@@ -23,10 +23,6 @@
 <meta name="twitter:description" content="Three apps, one scoring engine, one values file: spending, learning and messaging. What they share, and how to build a fourth.">
 <meta name="twitter:image" content="https://valuescommons.org/og-standard.png">
 <style>
-  /* The apps page, in the lab-notebook register the front page and the tour use: plates with
-     figure labels, italic serif headings, one maker's note in pencil per idea. Green is the
-     reader's values and the primary button; ochre is a fact's source and nothing else; graphite
-     is the maker's hand; hatching marks what is named but not built. */
   :root{--bg:#f8f5ee;--surface:#ffffff;--sunk:#eef1ef;--ink:#18211d;--muted:#566560;--hint:#607068;
     --line:#e3e7e5;--line-strong:#cfd8d3;--accent:#1d7a5a;--accent-bright:#17936a;--accent-soft:#e9f3ee;
     --track:#eef1ef;--warn:#a8432f;--ochre:#8a5514;--band:#eef2f0;--on-accent:#ffffff;--graphite:#4d5357;--hatch:rgba(24,33,29,.36);
@@ -65,20 +61,18 @@
   .hero .lede{font-size:1.12rem;color:var(--muted);max-width:60ch;margin:0 0 .8rem}
   .hero .lede b{color:var(--ink)}
 
-  .plate-id{display:flex;justify-content:space-between;align-items:baseline;gap:.3rem 1rem;flex-wrap:wrap;margin:0 0 1rem;padding-bottom:.4rem;border-bottom:1px solid color-mix(in srgb,var(--ink) 55%,transparent)}
-  .plate-id .pn{font-family:var(--font-mono);font-size:0.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
-  .plate-id .fig{font-style:italic;font-size:0.92rem;color:var(--muted)}
+  .caption{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.86rem;line-height:1.5;color:var(--muted);margin:0 0 1rem;max-width:68ch}.caption b{color:var(--ink);font-weight:600}
 
   .plate{padding:clamp(2.2rem,5vw,3.4rem) 0;border-top:1px solid var(--line)}
   .plate:nth-of-type(even){background:var(--band)}
-  .plate h2{font-size:clamp(1.45rem,2.5vw,1.9rem);font-style:italic;font-weight:500;margin:0 0 .4rem}
+  .plate h2{font-size:clamp(1.45rem,2.5vw,1.9rem);font-weight:600;margin:0 0 .4rem}
   .plate .lead{color:var(--muted);max-width:62ch;margin:0 0 1.4rem}
   .cap{font-size:0.9rem;color:var(--muted);margin:1rem 0 0;max-width:64ch}
   .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.2rem,4vw,2.6rem);align-items:start}
   .card{background:var(--surface);border:1px solid var(--line-strong);border-radius:4px;box-shadow:var(--e1);padding:1rem 1.1rem}
-  .hand{font-family:"Segoe Print","Ink Free","Bradley Hand","Chalkboard SE","Marker Felt",cursive;color:var(--graphite);font-size:0.98rem;line-height:1.4;transform:rotate(-1.4deg);transform-origin:left top;margin:1.4rem 0 0;max-width:40ch}
+  .hand{font-family:inherit;font-style:normal;color:var(--muted);font-size:1rem;line-height:1.5;border-left:2px solid color-mix(in srgb,var(--ink) 25%,transparent);padding-left:.75rem;margin:1.4rem 0 0;max-width:40ch}
 
-  .receipt{display:flex;flex-wrap:wrap;gap:.2rem 1.3rem;margin:1.2rem 0 0;padding:.5rem 0;border-top:1px solid color-mix(in srgb,var(--ink) 55%,transparent);border-bottom:1px dotted color-mix(in srgb,var(--ink) 55%,transparent);font-family:var(--font-mono);font-size:0.75rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .receipt{display:flex;flex-wrap:wrap;gap:.2rem 1.3rem;margin:1.2rem 0 0;padding:.5rem 0;border-top:1px solid color-mix(in srgb,var(--ink) 55%,transparent);border-bottom:1px dotted color-mix(in srgb,var(--ink) 55%,transparent);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:0.75rem;color:var(--muted)}
 
   .btns{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.4rem}
   .btn{font-family:var(--font-mono);font-size:0.75rem;font-weight:600;display:inline-flex;align-items:center;min-height:2.75rem;padding:.55rem 1rem;border-radius:3px;border:1px solid var(--line-strong);color:var(--muted);background:transparent}
@@ -86,7 +80,6 @@
   .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
   .btn.primary:hover{background:var(--accent-bright);color:var(--on-accent)}
 
-  /* Fig. 1: the apps, one row each */
   .apps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-strong)}
   .apps li{display:grid;grid-template-columns:11rem minmax(0,1.3fr) minmax(0,1fr) 9rem;gap:.3rem 1.2rem;padding:.9rem .2rem;border-bottom:1px solid var(--line);align-items:baseline}
   .apps .hd{font-family:var(--font-mono);font-size:0.75rem;color:var(--hint);padding:.5rem .2rem}
@@ -109,14 +102,12 @@
   .notes .dev{padding-left:1rem;border-left:2px solid var(--graphite)}
   .notes .fur{padding-left:1rem;border-left:2px dotted var(--line-strong)}
 
-  /* Fig. 2: shared and local */
-  .kept h3{font-size:1.1rem;font-style:italic;font-weight:500;margin:0 0 .5rem}
+  .kept h3{font-size:1.1rem;font-weight:600;margin:0 0 .5rem}
   .kept ul{margin:0;padding:0;list-style:none}
   .kept li{padding:.5rem 0;border-top:1px solid var(--line);font-size:0.98rem}
   .kept li:first-child{border-top:0}
   .kept li b{font-weight:650}
 
-  /* Fig. 3: where each shared value lands */
   .carry{width:100%;border-collapse:collapse;font-size:0.95rem}
   .carry th,.carry td{padding:.5rem .45rem;text-align:left;border-bottom:1px solid var(--line)}
   .carry thead th{font-family:var(--font-mono);font-size:0.75rem;font-weight:600;color:var(--hint);vertical-align:bottom}
@@ -158,20 +149,20 @@
 <header class="masthead">
   <div class="wrap">
     <a class="brand" href="../index.html">&#9671; Values Commons</a>
-    <nav class="exits" aria-label="Explore the apps">
-      <a href="../app/index.html">Conscious Consuming</a>
-      <a href="../kosplora/index.html">Kosplora</a>
-      <a href="messages/index.html">Where to Message</a>
-      <a href="../passport/index.html">Your values</a>
-      <a href="#create">Build the next app</a>
-    </nav>
+    <nav class="exits sitemenu" aria-label="Values Commons">
+      <a href="../passport/index.html">Your values file</a>
+      <a href="../app/g/index.html">Guides</a>
+      <a href="../about/index.html">How it works</a>
+      <a href="../standard/index.html">For builders</a>
+      <a class="open" href="../app/index.html">Open the app &rarr;</a>
+    </nav><style>.masthead nav.sitemenu{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.masthead nav.sitemenu a{font-family:inherit;font-size:1rem;letter-spacing:0;text-transform:none}.masthead nav.sitemenu a.open,.masthead nav.sitemenu a.go{color:var(--accent);font-weight:600}@media (max-width:40rem){.masthead nav.sitemenu a{font-size:.86rem}}</style>
   </div>
 </header>
+<nav class="siblings" aria-label="Apps that use the standard"><div class="wrap"><span>Apps that use the standard</span><a href="../instances/index.html" aria-current="page">The apps</a><a href="../instances/new/index.html">Start a new app</a></div></nav><style>nav.siblings{border-bottom:1px solid var(--line,#ddd);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.86rem}nav.siblings .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;align-items:baseline;padding-top:.5rem;padding-bottom:.5rem}nav.siblings span{color:var(--muted,#555)}nav.siblings a[aria-current]{font-weight:600;text-decoration:none;color:inherit}</style>
 
 <main id="main" tabindex="-1">
   <header class="hero">
     <div class="wrap">
-      <p class="plate-id"><span class="pn">The apps</span><span class="fig">Three apps on one scoring engine, and how to build a fourth.</span></p>
       <h1>Three apps that read the same values file</h1>
       <p class="lede">I built Conscious Consuming first, for everyday spending. Then I wanted to know whether the engine under it was general, or whether it only worked for shopping. So I built two more on the same code, one about learning and one about messaging, and changed only the facts and the look.</p>
       <p class="lede">They work. Set your weights once and <b>the same file</b> ranks groceries, reading lists and messengers. This page shows what the three share, where they differ, and how to make a fourth.</p>
@@ -186,12 +177,11 @@
 
   <section class="plate" id="proofs">
     <div class="wrap">
-      <p class="plate-id"><span class="pn">Plate I</span><span class="fig">Fig. 1. Each app, the decision it helps with, and where its facts come from.</span></p>
       <h2>What each one decides</h2>
       <p class="lead">One is a working app with real data. Two are demos, and they say so on their own pages. The hatched row is the one nobody has built yet.</p>
       <ol class="apps">
         <li class="hd" aria-hidden="true"><span>App</span><span>The decision</span><span>Where the facts come from</span><span>State</span></li>
-        <li><span class="nm"><a href="../app/index.html">Conscious Consuming</a></span><span class="dc">Where your everyday money goes, across <span data-fig="ranked">179</span> categories from banks to bread.</span><span class="src"><span class="lbl">Facts: </span>Open datasets, public filings and hand-checked citations. Every scored fact carries a source record. <a href="../app/index.html#guide/how-scores-work">How scores are made</a></span><span class="st"><b>Live</b>Real data, dated</span></li>
+        <li><span class="nm"><a href="../app/index.html">Conscious Consuming</a></span><span class="dc">Where your everyday money goes, across <span data-fig="ranked">183</span> categories from banks to bread.</span><span class="src"><span class="lbl">Facts: </span>Open datasets, public filings and individual source pages. Every scored fact carries a source record. <a href="../app/index.html#guide/how-scores-work">How scores are made</a></span><span class="st"><b>Live</b>Real data, dated</span></li>
         <li><span class="nm"><a href="../kosplora/index.html">Kosplora</a></span><span class="dc">What to read, watch or try next, one station at a time along a route that starts from a real question.</span><span class="src"><span class="lbl">Facts: </span>Each source on a route carries its author and date.</span><span class="st"><b>Learning demo</b>3 routes, 12 older reading lists</span></li>
         <li><span class="nm"><a href="messages/index.html">Where to Message</a></span><span class="dc">Which messenger to use, weighing privacy, openness and how many of your people are already there.</span><span class="src"><span class="lbl">Facts: </span>Public characteristics as of 2026: encryption defaults, ownership, licence. <a href="messages/lens.js">The whole list</a></span><span class="st"><b>Messaging demo</b>7 messengers, scores illustrative</span></li>
         <li class="unbuilt"><span class="nm">Your subject</span><span class="dc">A school's reading list, a co-op's supplier choice, a town's map of repair shops.</span><span class="src"><span class="lbl">Facts: </span>Yours, each with its source.</span><span class="st"><b>Not built</b><a href="#create">Build it</a></span></li>
@@ -208,7 +198,6 @@
 
   <section class="plate" id="shared">
     <div class="wrap">
-      <p class="plate-id"><span class="pn">Plate II</span><span class="fig">Fig. 2. What every app shares, and what each one can change.</span></p>
       <h2>What every app shares</h2>
       <p class="lead">An app can look and read like its subject. It cannot lock you in, sell a ranking or change the math. Two questions decide whether it belongs here: can your values file come in, and can anyone check and correct the facts?</p>
       <div class="two kept">
@@ -236,7 +225,6 @@
 
   <section class="plate" id="carry">
     <div class="wrap">
-      <p class="plate-id"><span class="pn">Plate III</span><span class="fig">Fig. 3. The ten shared values, and which criterion each one maps to in each app.</span></p>
       <h2>How values carry over</h2>
       <p class="lead">Each app keeps a short map, <code>universalToLocal</code>, from the ten shared values to its own criteria. If no criterion in an app can honestly hold a value, the value stays home. The app says so, and does not make up a score for it.</p>
       <div class="card">
@@ -265,7 +253,7 @@
 
   <section class="plate" id="readiness">
     <div class="wrap">
-      <p class="plate-id"><span class="pn">Before a new app is public</span><span class="fig">Six things that should be true before you share it.</span></p>
+      <p class="caption"><b>Before a new app is public.</b> Six things that should be true before you share it.</p>
       <h2>What the next app needs first</h2>
       <p class="lead">A new app can look like anything. It still keeps the promises the other three keep: your values file works, the evidence can be checked, and nobody pays to rank.</p>
       <ol class="checks">
@@ -281,7 +269,7 @@
 
   <section class="plate" id="steward">
     <div class="wrap">
-      <p class="plate-id"><span class="pn">New subject brief</span><span class="fig">Six questions to answer in writing.</span></p>
+      <p class="caption"><b>New subject brief.</b> Six questions to answer in writing.</p>
       <h2>Write this before code</h2>
       <p class="lead">A clear decision and a small set of sourced facts will do more for an app than any interface. Answer these first. If one has no answer yet, start there.</p>
       <ol class="checks">
@@ -301,7 +289,6 @@
 
   <section class="plate" id="create">
     <div class="wrap">
-      <p class="plate-id"><span class="pn">Plate IV</span><span class="fig">Fig. 4. The four files an app is made of.</span></p>
       <h2>Build the next app</h2>
       <p class="lead">An app is a folder. You write the facts file and the page; the engine and the shell are shared, and you link to them. Any static host is enough.</p>
       <p class="files"><code>lens.js</code> your facts + <code>index.html</code> your page + <code>engine.js</code> + <code>shell.js</code></p>
@@ -346,11 +333,14 @@
   .fam a:hover .fam-name{text-decoration:underline}
   .fam-name{display:block;font-size:.86rem;font-weight:600;color:var(--accent,#1d7a5a)}
   .fam-desc{display:block;font-size:.75rem;line-height:1.4;color:var(--muted,#566560)}
+  .fam .fam-wrong{margin:1rem 0 0;font-family:inherit;font-size:.86rem;color:var(--muted,#566560)}
+  .fam .fam-wrong a{display:inline;text-decoration:underline;color:var(--accent,#1d7a5a)}
   .fam-you{display:inline-block;margin-top:.25rem;font-family:var(--font-mono,ui-monospace,monospace);font-size:.64rem;color:var(--ink,#18211d)}
 </style>
 <nav class="fam" aria-label="The Futurism Institute family">
   <p>The Futurism Institute family</p>
-  <div class="fam-cols"><div><p class="fam-head">Start here</p><ul><li><a href="https://futurisminstitute.org"><span class="fam-name">Futurism Institute</span><span class="fam-desc">How the projects fit together</span></a></li></ul></div><div><p class="fam-head">Research</p><ul><li><a href="https://bentleymoon.com"><span class="fam-name">Bentley Moon</span><span class="fam-desc">Research record and films</span></a></li></ul></div><div><p class="fam-head">Records</p><ul><li><a href="https://bentleymoon.com/research/checking-ai/"><span class="fam-name">Checking AI</span><span class="fam-desc">When one AI can check another</span></a></li><li class="fam-here"><a href="https://valuescommons.org/app/"><span class="fam-name">Conscious Consuming</span><span class="fam-desc">Products and services, by what you care about</span><span class="fam-you">You are here</span></a></li><li><a href="https://dignityneeds.com"><span class="fam-name">Dignity Needs</span><span class="fam-desc">What every person should be able to expect</span></a></li><li><a href="https://kosplora.org"><span class="fam-name">Kosplora</span><span class="fam-desc">Learning and research tools</span></a></li><li><a href="https://legibleai.org"><span class="fam-name">Legible AI</span><span class="fam-desc">A first road into AI safety</span></a></li><li><a href="https://legibleai.org/searches/"><span class="fam-name">AI Searches</span><span class="fam-desc">A shared record of AI answers, with their sources</span></a></li></ul></div><div><p class="fam-head">Groups</p><ul><li><a href="https://socratichearth.org"><span class="fam-name">The Socratic Hearth</span><span class="fam-desc">Talk a question through, disagreements kept</span></a></li><li><a href="https://theworkparty.org"><span class="fam-name">The Work Party</span><span class="fam-desc">What a group agreed, as a file it keeps</span></a></li></ul></div><div><p class="fam-head">Places</p><ul><li><a href="https://earthenbeings.com"><span class="fam-name">Earthen Beings</span><span class="fam-desc">Communities and land projects in the Pacific Northwest</span></a></li><li><a href="https://basicdignity.com"><span class="fam-name">Basic Dignity</span><span class="fam-desc">Draft rules for whoever holds what a person needs, from a shared house to the companies that own AI.</span></a></li></ul></div></div>
+  <div class="fam-cols"><div><p class="fam-head">Start here</p><ul><li><a href="https://futurisminstitute.org"><span class="fam-name">Futurism Institute</span><span class="fam-desc">How the projects fit together</span></a></li></ul></div><div><p class="fam-head">Research</p><ul><li><a href="https://bentleymoon.com"><span class="fam-name">Bentley Moon</span><span class="fam-desc">Research record and films</span></a></li></ul></div><div><p class="fam-head">Records</p><ul><li><a href="https://bentleymoon.com/research/checking-ai/"><span class="fam-name">Checking AI</span><span class="fam-desc">When one AI can check another</span></a></li><li class="fam-here"><a href="https://consciousconsuming.org"><span class="fam-name">Conscious Consuming</span><span class="fam-desc">Everyday choices ranked by what you care about</span><span class="fam-you">You are here</span></a></li><li><a href="https://dignityneeds.com"><span class="fam-name">Dignity Needs</span><span class="fam-desc">Start from what you need, not what to buy</span></a></li><li><a href="https://kosplora.org"><span class="fam-name">Kosplora</span><span class="fam-desc">Learning resources, simulations and tools for weighing evidence</span></a></li><li><a href="https://legibleai.org"><span class="fam-name">Legible AI</span><span class="fam-desc">What can be read of an AI system from outside</span></a></li><li><a href="https://legibleai.org/searches/"><span class="fam-name">AI Searches</span><span class="fam-desc">A planned record of AI answers, with their sources</span></a></li></ul></div><div><p class="fam-head">Groups</p><ul><li><a href="https://socratichearth.org"><span class="fam-name">The Socratic Hearth</span><span class="fam-desc">Say where you stand and what would change your mind</span></a></li><li><a href="https://theworkparty.org"><span class="fam-name">The Work Party</span><span class="fam-desc">What your group agreed, who does it, and by when</span></a></li></ul></div><div><p class="fam-head">Places</p><ul><li><a href="https://earthenbeings.com"><span class="fam-name">Earthen Beings</span><span class="fam-desc">Places to visit, live, work and gather</span></a></li><li><a href="https://basicdignity.com"><span class="fam-name">Basic Dignity</span><span class="fam-desc">Draft rules for whoever holds what a person needs</span></a></li></ul></div></div>
+  <p class="fam-wrong">Something wrong here? <a href="https://futurisminstitute.org/write/?wrong=https%3A%2F%2Fvaluescommons.org%2Finstances%2F">Tell me</a> · <a href="https://bentleymoon.com/changes/">What I've changed</a></p>
 </nav>
 <!-- family:end -->
   </div>

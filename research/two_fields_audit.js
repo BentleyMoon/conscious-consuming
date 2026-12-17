@@ -10,6 +10,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const PINS = require('./pins.js');  // the counts these checks expect, research/pins.json
 const decisionPage = require('../app/decision.js');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -344,7 +345,7 @@ function checkDecisionRegistry(index) {
   // split, authoring their own contracts.
   // Moved 2026-09-29: cloud storage and notes flipped from digital-services facets to their
   // own datasets, wave two of the nine-way split; video calls, maps and social networks remain.
-  expect(contracts.length === 179, `content/decisions.json: expected 179 category contracts, found ${contracts.length}`);
+  expect(PINS.pin('liveDecisions', contracts.length), `content/decisions.json: expected ${PINS.get('liveDecisions')} category contracts, found ${contracts.length}`);
   const categorySet = new Set(categories);
   expect(
     liveCategories.every((category) => categorySet.has(category)) && categories.every((category) => liveCategories.includes(category)),

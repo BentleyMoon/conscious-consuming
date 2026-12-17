@@ -97,9 +97,12 @@ function checkPolicy(ledger) {
   const single = capByKind(ledger, 'single_unrestricted_grant_or_donation');
   expect(rated && rated.capUsd === 0, 'content/ledger.json: rated-entity cap must be 0 USD');
   expect(conditional && conditional.capUsd === 0, 'content/ledger.json: conditional/rank-influencing cap must be 0 USD');
-  expect(single && Number.isFinite(single.capUsd) && single.capUsd > 0, 'content/ledger.json: single unrestricted grant/donation cap must be a positive USD number');
-  expect(single && isString(single.period), 'content/ledger.json: single unrestricted cap must state a period');
-  expect(single && /declined|pledge/i.test(single.rule || ''), 'content/ledger.json: over-cap rule should require decline or public pledge');
+  // A cap on any one grant is optional (Bentley dropped the $35,000 cap on 9 Nov 2026). If one is published, it must be usable.
+  if (single) {
+    expect(Number.isFinite(single.capUsd) && single.capUsd > 0, 'content/ledger.json: single unrestricted grant/donation cap must be a positive USD number');
+    expect(isString(single.period), 'content/ledger.json: single unrestricted cap must state a period');
+    expect(/declined|pledge/i.test(single.rule || ''), 'content/ledger.json: over-cap rule should require decline or public pledge');
+  }
 
   expect(Array.isArray(policy.requiredEntryFields), 'content/ledger.json: policy.requiredEntryFields must be an array');
   for (const field of ['id', 'funder.name', 'amount.value', 'receivedAt', 'noStringsAttestation', 'sourceUrl']) {
@@ -199,7 +202,7 @@ function main() {
   console.log(`  recorded entries: ${entries}`);
   console.log(`  rated-entity cap: $0`);
   console.log(`  conditional-money cap: $0`);
-  console.log(`  single unrestricted cap: ${single ? `$${single.capUsd} / ${single.period}` : 'missing'}`);
+  console.log(`  single unrestricted cap: ${single ? `$${single.capUsd} / ${single.period}` : 'none published'}`);
   console.log(`  who-funds-us lens: ${fs.existsSync(WHO_FUNDS_US) ? 'present' : 'deferred'}`);
   console.log(`  packaged: ${fs.existsSync(DIST) ? 'present' : 'not built'}`);
   console.log(`  warnings: ${warnings.length}`);

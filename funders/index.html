@@ -5,24 +5,20 @@
 <script>try{var t=localStorage.getItem('cc.theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grant brief, Values Commons / Open Values Standard</title>
-<meta name="description" content="Values Commons works and nobody outside the project has used it yet. What exists, what does not, and what a $35,000 grant for six months of first real use would buy.">
+<meta name="description" content="Values Commons works and nobody outside the project has used it yet. What exists, what does not, and what six months of first real use would involve.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#1d7a5a">
 <link rel="icon" href="/app/icon.svg" type="image/svg+xml"><link rel="alternate icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64"><link rel="apple-touch-icon" href="/app/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Values Commons, grant brief">
-<meta property="og:description" content="The app works and nobody outside the project has used it yet. $35,000 would pay for six months of first real use, written up whatever happens.">
+<meta property="og:description" content="The app works and nobody outside the project has used it yet. The plan is six months of first real use, written up whatever happens.">
 <meta property="og:image" content="https://valuescommons.org/funders/og-funders.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Values Commons, grant brief">
-<meta name="twitter:description" content="The app works and nobody outside the project has used it yet. $35,000 would pay for six months of first real use, written up whatever happens.">
+<meta name="twitter:description" content="The app works and nobody outside the project has used it yet. The plan is six months of first real use, written up whatever happens.">
 <meta name="twitter:image" content="https://valuescommons.org/funders/og-funders.png">
 <style>
-  /* The grant brief, in the lab-notebook register of the front page and the tour (2026-09-29).
-     Ink on paper for the brief itself. Green only on the one primary button. Ochre only on a
-     source: the Commission's page, the funding ledger, and where the counts were read. Graphite
-     is the maker's pencil. Hatching marks what does not exist yet. */
   :root{--bg:#f8f5ee;--surface:#ffffff;--sunk:#eef1ef;--ink:#18211d;--muted:#566560;--hint:#607068;
     --line:#e3e7e5;--line-strong:#cfd8d3;--accent:#1d7a5a;--accent-bright:#17936a;--accent-soft:#e9f3ee;
     --track:#eef1ef;--warn:#a8432f;--ochre:#8a5514;--band:#eef2f0;--on-accent:#ffffff;--graphite:#4d5357;--hatch:rgba(24,33,29,.36);
@@ -54,25 +50,22 @@
   .exits a{color:var(--muted);padding:.35rem 0;text-decoration:none}
   .exits a:hover{color:var(--ink)}
 
-  .plate-id{display:flex;justify-content:space-between;align-items:baseline;gap:.3rem 1rem;flex-wrap:wrap;margin:0 0 1rem;padding-bottom:.4rem;border-bottom:1px solid color-mix(in srgb,var(--ink) 55%,transparent)}
-  .plate-id .pn{font-family:var(--font-mono);font-size:0.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
-  .plate-id .fig{font-style:italic;font-size:0.92rem;color:var(--muted)}
+  .caption{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.86rem;line-height:1.5;color:var(--muted);margin:0 0 1rem;max-width:68ch}.caption b{color:var(--ink);font-weight:600}
 
   .hero{padding:clamp(1.8rem,4vw,2.8rem) 0 2.2rem}
   .hero h1{font-size:clamp(2rem,4.2vw,3rem);line-height:1.06;margin:0 0 1rem;max-width:20ch}
   .lede{font-size:1.14rem;color:var(--muted);max-width:60ch;margin:0 0 1rem}
   .lede b{color:var(--ink)}
-  .hand{font-family:"Segoe Print","Ink Free","Bradley Hand","Chalkboard SE","Marker Felt",cursive;color:var(--graphite);font-size:0.98rem;line-height:1.4;transform:rotate(-1.4deg);transform-origin:left top;margin:1.6rem 0 0;max-width:36ch}
+  .hand{font-family:inherit;font-style:normal;color:var(--muted);font-size:1rem;line-height:1.5;border-left:2px solid color-mix(in srgb,var(--ink) 25%,transparent);padding-left:.75rem;margin:1.6rem 0 0;max-width:36ch}
   .hand a{color:var(--graphite);text-decoration-color:currentColor}
 
   section.part{padding:clamp(2.2rem,5vw,3.2rem) 0;border-top:1px solid var(--line)}
   section.part.band{background:var(--band)}
-  .part h2{font-size:clamp(1.45rem,2.6vw,1.95rem);font-style:italic;font-weight:500;margin:0 0 .6rem;max-width:32ch}
+  .part h2{font-size:clamp(1.45rem,2.6vw,1.95rem);font-weight:600;margin:0 0 .6rem;max-width:32ch}
   .part p{max-width:62ch}
   .part .lead{color:var(--muted);margin:0 0 1.4rem}
-  .part h3{font-size:1.1rem;font-style:italic;font-weight:500;margin:1.8rem 0 .5rem}
+  .part h3{font-size:1.1rem;font-weight:600;margin:1.8rem 0 .5rem}
 
-  /* Plate I: what stands and what does not. Solid is built and working; hatching is not. */
   .status{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-strong)}
   .status li{display:grid;grid-template-columns:2.2rem minmax(0,15rem) minmax(0,1fr);gap:.2rem 1rem;align-items:baseline;padding:.75rem 0;border-bottom:1px solid var(--line)}
   .mk{display:inline-block;width:1.6rem;height:.8rem;border:1px solid var(--ink);vertical-align:-.05rem}
@@ -83,7 +76,7 @@
   .legend{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;font-family:var(--font-mono);font-size:0.75rem;color:var(--hint);margin:.8rem 0 0}
   .legend .mk{width:1.1rem;height:.7rem;margin-right:.35rem}
 
-  .receipt{display:flex;flex-wrap:wrap;gap:.2rem 1.3rem;margin:1.8rem 0 .6rem;padding:.5rem 0;border-top:1px solid color-mix(in srgb,var(--ink) 55%,transparent);border-bottom:1px dotted color-mix(in srgb,var(--ink) 55%,transparent);font-family:var(--font-mono);font-size:0.75rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .receipt{display:flex;flex-wrap:wrap;gap:.2rem 1.3rem;margin:1.8rem 0 .6rem;padding:.5rem 0;border-top:1px solid color-mix(in srgb,var(--ink) 55%,transparent);border-bottom:1px dotted color-mix(in srgb,var(--ink) 55%,transparent);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:0.75rem;color:var(--muted)}
   .src{font-family:var(--font-mono);font-size:0.75rem;color:var(--ochre);margin:.4rem 0 0}
   .src a{color:var(--ochre);text-decoration:none;border-bottom:1px dotted var(--ochre)}
   .cap{font-size:0.95rem;color:var(--muted)}
@@ -96,15 +89,14 @@
   .two li{margin:.35rem 0;font-size:1rem}
   .two li b{font-weight:650}
 
-  /* Plate II: the six months */
   .months{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-strong)}
   .months li{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:.2rem 1.2rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
-  .months .when{font-family:var(--font-mono);font-size:0.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:.25rem}
+  .months .when{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:0.75rem;font-weight:700;color:var(--muted);padding-top:.25rem}
   .months b{display:block;font-weight:650}
   .months span.w{display:block;color:var(--muted);font-size:0.97rem}
   .notes{margin:1.6rem 0 0;max-width:64ch}
   .notes p{margin:0 0 .8rem;font-size:1rem}
-  .notes .h{font-family:var(--font-mono);font-size:0.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-right:.35rem}
+  .notes .h{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:0.75rem;font-weight:700;margin-right:.35rem}
 
   .report{margin:.4rem 0 0;padding-left:1.1rem;max-width:62ch}
   .report li{margin:.4rem 0}
@@ -138,20 +130,22 @@
 <header class="masthead">
   <div class="wrap">
     <a class="brand" href="../index.html">&#9671; Values Commons</a>
-    <nav class="exits" aria-label="Site">
-      <a href="../tour/index.html">The tour</a>
-      <a href="../instances/index.html">Apps</a>
-      <a href="../docs/GRANT-ONE-PAGER.html">Written brief</a>
-    </nav>
+    <nav class="exits sitemenu" aria-label="Values Commons">
+      <a href="../passport/index.html">Your values file</a>
+      <a href="../app/g/index.html">Guides</a>
+      <a href="../about/index.html">How it works</a>
+      <a href="../standard/index.html">For builders</a>
+      <a class="open" href="../app/index.html">Open the app &rarr;</a>
+    </nav><style>.masthead nav.sitemenu{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.masthead nav.sitemenu a{font-family:inherit;font-size:1rem;letter-spacing:0;text-transform:none}.masthead nav.sitemenu a.open,.masthead nav.sitemenu a.go{color:var(--accent);font-weight:600}@media (max-width:40rem){.masthead nav.sitemenu a{font-size:.86rem}}</style>
   </div>
 </header>
 
 <main id="brief">
   <header class="hero">
     <div class="wrap">
-      <p class="plate-id"><span class="pn">For funders</span><span class="fig">Grant brief, revised 8 Nov 2026.</span></p>
+      <p class="caption">Grant brief, revised 9 Nov 2026.</p>
       <h1>Values Commons works. Nobody outside the project has used it yet.</h1>
-      <p class="lede">I built it alone. You can open the app today and rank a coffee, a bank or a messenger by what you care about, with a source for every scored fact. What I cannot show you is a stranger using it: I have no record of one. <b>I am asking for $35,000 for six months to find out whether it helps people who did not build it</b>, and to publish what I find either way.</p>
+      <p class="lede">I built it alone. You can open the app today and rank a coffee, a bank or a messenger by what you care about, with a source for every scored fact. What I cannot show you is a stranger using it: I have no record of one. <b>I am looking for a grant to spend six months finding out whether it helps people who did not build it</b>, and to publish what I find either way.</p>
       <p class="lede">The two-minute tour shows the whole thing working, and uploads nothing.</p>
       <div class="btns">
         <a class="btn primary" href="../tour/index.html">Take the 2-minute tour</a>
@@ -163,7 +157,6 @@
 
   <section class="part" id="built">
     <div class="wrap">
-      <p class="plate-id"><span class="pn">Plate I</span><span class="fig">Fig. 1. What is built and working. The hatched marks are things nobody has done yet.</span></p>
       <h2>What exists, and what does not</h2>
       <p class="lead">Conscious Consuming is the first app. It lets a person set rules they keep, make a trade-off between what they care about, and compare real products, services, media, organisations and causes. It is a set of static files, so it installs like an app, works offline and keeps your values on your device.</p>
       <ul class="status">
@@ -177,9 +170,9 @@
         <li><span class="mk hatch" role="img" aria-label="Not done"></span><span class="what">Outside money</span><span class="note">$0 received from anyone. The funding ledger is public and has no entries.</span></li>
       </ul>
       <p class="legend"><span><span class="mk solid"></span>built and working</span><span><span class="mk hatch"></span>not done by anyone yet</span></p>
-      <p class="receipt"><span>Counted <span data-fig="counted">9 Nov 2026</span></span><span><span data-fig="decisions">1,069</span> decisions named, <span data-fig="ranked">179</span> with a ranking</span><span><span data-fig="entries">41,846</span> entries</span><span><span data-fig="guides">141</span> published guides</span><span><span data-fig="cards">4,228</span> comparison pages</span><span><span data-fig="withheld">424</span> measures withheld</span><span><span data-fig="awarded">466</span> top marks</span></p>
+      <p class="receipt"><span>Counted <span data-fig="counted">16 Dec 2026</span></span><span><span data-fig="decisions">1,069</span> decisions named, <span data-fig="ranked">183</span> with a ranking</span><span><span data-fig="entries">41,913</span> entries</span><span><span data-fig="guides">142</span> published guides</span><span><span data-fig="cards">4,295</span> comparison pages</span><span><span data-fig="withheld">442</span> measures withheld</span><span><span data-fig="awarded">470</span> top marks</span></p>
       <p class="src">Counts read from the app's own data files and the <a href="../awards/index.html">awards ledger</a>. Money: the <a href="https://valuescommons.org/funding-ledger.json">funding ledger</a>.</p>
-      <p class="cap">I publish one weakness myself. Only <span data-fig="multi">6,554</span> of the <span data-fig="entries">41,846</span> entries, about one in <span data-fig="multi-one-in">six</span>, are backed by more than one independent source. The others have one, often the seller's own website. A source is a place you can check, and it is not always a second opinion.</p>
+      <p class="cap">I publish one weakness myself. Only <span data-fig="multi">966</span> of the <span data-fig="entries">41,913</span> entries, about one in <span data-fig="multi-one-in">43</span>, are backed by more than one independent source. The others have one, often the seller's own website. A source is a place you can check, and it is not always a second opinion.</p>
     </div>
   </section>
 
@@ -188,15 +181,14 @@
       <h2>Honest information about everyday choices has no business model</h2>
       <p>Tools that help people choose are usually paid for by advertising, affiliate commissions, brand deals or the users' data. Each of those gives someone a reason to push the ranking one way. The labels are not much help either. The European Commission reports that 53% of green claims it examined gave vague, misleading or unfounded information, and 40% had no supporting evidence.</p>
       <p class="src">Source: <a href="https://environment.ec.europa.eu/topics/circular-economy/green-claims_en">European Commission, Green claims</a>, citing its study <i>Environmental claims in the EU</i> (2020).</p>
-      <p>This project refuses all four ways of paying for itself, so somebody has to pay for the time instead. The refusal is written down before any money arrives. The ledger caps money from any brand, maker or service the project rates, or might rate, at $0, forever, and it caps any single grant at $35,000 in a year.</p>
+      <p>This project refuses all four ways of paying for itself, so the work depends on grants that come with no conditions. The refusal is written down before any money arrives. The ledger caps money from any brand, maker or service the project rates, or might rate, at $0, forever, and turns down any money tied to what the site ranks or says.</p>
     </div>
   </section>
 
   <section class="part" id="ask">
     <div class="wrap">
-      <h2>What the money buys</h2>
-      <p class="ask">$35,000</p>
-      <p class="lead">Over six months. It pays for my time to get the tools ready, and then, once I judge them ready, for their first use by people outside the project: finding those people and one or two groups, watching, and writing it up.</p>
+      <h2>What a grant would pay for</h2>
+      <p class="lead">Six months of work. First the tools get ready. Then, once I judge them ready, people outside the project use them for the first time: I find those people and one or two groups, watch, and write it up.</p>
       <div class="two">
         <div>
           <h3>It buys</h3>
@@ -229,7 +221,6 @@
 
   <section class="part band" id="proof-plan">
     <div class="wrap">
-      <p class="plate-id"><span class="pn">Plate II</span><span class="fig">Fig. 2. Six months of work, one job at a time.</span></p>
       <h2>Six months of work</h2>
       <p class="lead">Each stretch has one job, and the last one is to publish what happened. The work with other people starts when I judge the tools ready, not on a date.</p>
       <ol class="months">
@@ -242,7 +233,7 @@
       </ol>
       <div class="notes">
         <p><span class="h">What's happening.</span>Six months: first the tools are made ready, then people outside the project use the app for the first time, starting with people making real choices on their own phones and ends with a public write-up, including whatever did not work.</p>
-        <p><span class="h">Why it matters.</span>Everything solid in Plate I was built by me and tested by me, on me. A tool for choosing by your own values is only worth funding if it helps someone who did not build it, and that is the one check none of my audits can run.</p>
+        <p><span class="h">Why it matters.</span>Everything drawn solid above was built by me and tested by me, on me. A tool for choosing by your own values is only worth funding if it helps someone who did not build it, and that is the one check none of my audits can run.</p>
         <p><span class="h">Devil's advocate.</span>Twenty to fifty volunteers is a pilot, and a small one. People who agree to try a values app already like values apps, so the first cohort will flatter it. The method is also hard on me in particular. It asks me to sit beside a stranger using something I built and say nothing for ten minutes.</p>
         <p><span class="h">Rabbit hole.</span><a href="../tour/index.html">The tour</a> follows one choice from what you care about to a group's plan, on the app's real messaging data.</p>
       </div>
@@ -298,11 +289,14 @@
   .fam a:hover .fam-name{text-decoration:underline}
   .fam-name{display:block;font-size:.86rem;font-weight:600;color:var(--accent,#1d7a5a)}
   .fam-desc{display:block;font-size:.75rem;line-height:1.4;color:var(--muted,#566560)}
+  .fam .fam-wrong{margin:1rem 0 0;font-family:inherit;font-size:.86rem;color:var(--muted,#566560)}
+  .fam .fam-wrong a{display:inline;text-decoration:underline;color:var(--accent,#1d7a5a)}
   .fam-you{display:inline-block;margin-top:.25rem;font-family:var(--font-mono,ui-monospace,monospace);font-size:.64rem;color:var(--ink,#18211d)}
 </style>
 <nav class="fam" aria-label="The Futurism Institute family">
   <p>The Futurism Institute family</p>
-  <div class="fam-cols"><div><p class="fam-head">Start here</p><ul><li><a href="https://futurisminstitute.org"><span class="fam-name">Futurism Institute</span><span class="fam-desc">How the projects fit together</span></a></li></ul></div><div><p class="fam-head">Research</p><ul><li><a href="https://bentleymoon.com"><span class="fam-name">Bentley Moon</span><span class="fam-desc">Research record and films</span></a></li></ul></div><div><p class="fam-head">Records</p><ul><li><a href="https://bentleymoon.com/research/checking-ai/"><span class="fam-name">Checking AI</span><span class="fam-desc">When one AI can check another</span></a></li><li class="fam-here"><a href="https://valuescommons.org/app/"><span class="fam-name">Conscious Consuming</span><span class="fam-desc">Products and services, by what you care about</span><span class="fam-you">You are here</span></a></li><li><a href="https://dignityneeds.com"><span class="fam-name">Dignity Needs</span><span class="fam-desc">What every person should be able to expect</span></a></li><li><a href="https://kosplora.org"><span class="fam-name">Kosplora</span><span class="fam-desc">Learning and research tools</span></a></li><li><a href="https://legibleai.org"><span class="fam-name">Legible AI</span><span class="fam-desc">A first road into AI safety</span></a></li><li><a href="https://legibleai.org/searches/"><span class="fam-name">AI Searches</span><span class="fam-desc">A shared record of AI answers, with their sources</span></a></li></ul></div><div><p class="fam-head">Groups</p><ul><li><a href="https://socratichearth.org"><span class="fam-name">The Socratic Hearth</span><span class="fam-desc">Talk a question through, disagreements kept</span></a></li><li><a href="https://theworkparty.org"><span class="fam-name">The Work Party</span><span class="fam-desc">What a group agreed, as a file it keeps</span></a></li></ul></div><div><p class="fam-head">Places</p><ul><li><a href="https://earthenbeings.com"><span class="fam-name">Earthen Beings</span><span class="fam-desc">Communities and land projects in the Pacific Northwest</span></a></li><li><a href="https://basicdignity.com"><span class="fam-name">Basic Dignity</span><span class="fam-desc">Draft rules for whoever holds what a person needs, from a shared house to the companies that own AI.</span></a></li></ul></div></div>
+  <div class="fam-cols"><div><p class="fam-head">Start here</p><ul><li><a href="https://futurisminstitute.org"><span class="fam-name">Futurism Institute</span><span class="fam-desc">How the projects fit together</span></a></li></ul></div><div><p class="fam-head">Research</p><ul><li><a href="https://bentleymoon.com"><span class="fam-name">Bentley Moon</span><span class="fam-desc">Research record and films</span></a></li></ul></div><div><p class="fam-head">Records</p><ul><li><a href="https://bentleymoon.com/research/checking-ai/"><span class="fam-name">Checking AI</span><span class="fam-desc">When one AI can check another</span></a></li><li class="fam-here"><a href="https://consciousconsuming.org"><span class="fam-name">Conscious Consuming</span><span class="fam-desc">Everyday choices ranked by what you care about</span><span class="fam-you">You are here</span></a></li><li><a href="https://dignityneeds.com"><span class="fam-name">Dignity Needs</span><span class="fam-desc">Start from what you need, not what to buy</span></a></li><li><a href="https://kosplora.org"><span class="fam-name">Kosplora</span><span class="fam-desc">Learning resources, simulations and tools for weighing evidence</span></a></li><li><a href="https://legibleai.org"><span class="fam-name">Legible AI</span><span class="fam-desc">What can be read of an AI system from outside</span></a></li><li><a href="https://legibleai.org/searches/"><span class="fam-name">AI Searches</span><span class="fam-desc">A planned record of AI answers, with their sources</span></a></li></ul></div><div><p class="fam-head">Groups</p><ul><li><a href="https://socratichearth.org"><span class="fam-name">The Socratic Hearth</span><span class="fam-desc">Say where you stand and what would change your mind</span></a></li><li><a href="https://theworkparty.org"><span class="fam-name">The Work Party</span><span class="fam-desc">What your group agreed, who does it, and by when</span></a></li></ul></div><div><p class="fam-head">Places</p><ul><li><a href="https://earthenbeings.com"><span class="fam-name">Earthen Beings</span><span class="fam-desc">Places to visit, live, work and gather</span></a></li><li><a href="https://basicdignity.com"><span class="fam-name">Basic Dignity</span><span class="fam-desc">Draft rules for whoever holds what a person needs</span></a></li></ul></div></div>
+  <p class="fam-wrong">Something wrong here? <a href="https://futurisminstitute.org/write/?wrong=https%3A%2F%2Fvaluescommons.org%2Ffunders%2F">Tell me</a> · <a href="https://bentleymoon.com/changes/">What I've changed</a></p>
 </nav>
 <!-- family:end -->
   </div>

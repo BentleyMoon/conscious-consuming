@@ -218,8 +218,9 @@
       ],
       "properties": {
         "maxBytes": {
-          "description": "The startup size limit in bytes.",
-          "const": 700000
+          "description": "The startup size limit in bytes, as set by the program that builds it. Until 2026-12-10 the schema required exactly 700,000; the app's own index allows 780,000.",
+          "type": "integer",
+          "minimum": 1
         },
         "currentBytes": {
           "description": "The size of ask-core.json in bytes.",

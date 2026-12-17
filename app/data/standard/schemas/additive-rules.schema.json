@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openvaluesstandard.org/schema/additive-rules-v0.1.schema.json",
+  "title": "Open Values Additive Rules v0.1",
+  "description": "Food additives whose legal status differs between two jurisdictions, each status with its official record, and the entries that list each additive. It states what the rules permit, not whether an additive is harmful.",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "id",
+    "additives",
+    "products"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "format": {
+      "const": "ovs-additive-rules"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^0\\.1\\.[0-9]+$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "what": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "string"
+    },
+    "productsFrom": {
+      "type": "string"
+    },
+    "seen": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "limits": {
+      "type": "string"
+    },
+    "additives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "e",
+          "name",
+          "eu",
+          "us"
+        ],
+        "properties": {
+          "e": {
+            "type": "string",
+            "pattern": "^E[0-9]{3,4}[a-z]?$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "usName": {
+            "description": "The additive's name in US rules, or null when no US rule lists it (the additive is not permitted in US food).",
+            "type": ["string", "null"]
+          },
+          "eu": {
+            "type": "object",
+            "required": [
+              "status",
+              "source"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "enum": [
+                  "banned",
+                  "warning-label",
+                  "limited-uses",
+                  "allowed",
+                  "not-authorised"
+                ]
+              },
+              "detail": {
+                "type": "string"
+              },
+              "since": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "until": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "description": "The day this status ends (a revocation already ordered). The check fails from that day until the file is updated."
+              },
+              "source": {
+                "type": "string",
+                "pattern": "^https://",
+                "description": "The official record of the rule."
+              },
+              "quote": {
+                "type": "string",
+                "description": "A short passage copied from that record."
+              }
+            }
+          },
+          "us": {
+            "type": "object",
+            "required": [
+              "status",
+              "source"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "enum": [
+                  "banned",
+                  "warning-label",
+                  "limited-uses",
+                  "allowed",
+                  "not-authorised"
+                ]
+              },
+              "detail": {
+                "type": "string"
+              },
+              "since": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "until": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "description": "The day this status ends (a revocation already ordered). The check fails from that day until the file is updated."
+              },
+              "source": {
+                "type": "string",
+                "pattern": "^https://",
+                "description": "The official record of the rule."
+              },
+              "quote": {
+                "type": "string",
+                "description": "A short passage copied from that record."
+              }
+            }
+          }
+        }
+      }
+    },
+    "products": {
+      "type": "object",
+      "description": "Entry code (a barcode) to the E numbers it lists.",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -3,7 +3,7 @@ title: How scores are calculated
 category: Foundations
 type: curated-guide
 status: published
-last_updated: 2026-08-15
+last_updated: 2026-11-16
 maintainer: Conscious Consuming
 disclosure: This is our methodology, in plain language, so you can trust it or contest it. No brand pays us; nothing is sponsored.
 ---
@@ -52,6 +52,12 @@ This lets you trust the hard facts and weigh the judgements, and it keeps us hon
 
 Missing data is shown as missing, **never guessed, never a zero**. If we lack a fact you care about, the score is pulled toward a neutral 50 and labeled ("based on 4 of 7 facts you value"), and a low-confidence number is muted. We would rather say *"we don't know yet"* than fake a clean answer.
 
+## How many sources stand behind an entry
+
+Each entry says how many places its facts come from. A source counts as independent only when someone other than the maker published it. A company's own website tells you what the company says about itself, so it is shown and linked but not counted. Pages from one publisher count once, however many of its websites they sit on.
+
+By that rule most entries rest on one independent source, and the page says so on each of them, for example "2 sources, 1 independent of the maker". Read that source before you lean on the score. Until November 2026 the maker's own site was counted, and the share of entries with more than one independent source looked about seven times larger than it is.
+
 ## What the number is, and isn't
 
 - It **is** a transparent, values-relative *fit*, "Strong fit for *your* values," not "good product."
@@ -60,7 +66,7 @@ Missing data is shown as missing, **never guessed, never a zero**. If we lack a 
 
 ## You can argue with it
 
-Every score is meant to be contestable. If a fact is wrong or a judgment is off, that's a bug in *our* honesty, tell us via **Contribute**, or (for food/beauty) fix it at the open database the data comes from, where your correction helps everyone. The goal is a commons whose ratings get truer over time because people argue them into shape.
+Every score is meant to be contestable. If a fact is wrong or a judgment is off, that's a bug in *our* honesty, tell us via **Contribute**, or (for food/beauty) fix it at the open database the data comes from, where your correction helps everyone. To change the list itself, where it sits, what it is called or what it measures, use **Propose a change to this list** at the foot of its page. The goal is a commons whose ratings get truer over time because people argue them into shape.
 
 ---
 

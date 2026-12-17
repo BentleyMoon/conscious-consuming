@@ -18,11 +18,11 @@ The collective version is no better. When a group wants to act on shared values,
 
 Current working state:
 
-- **179 categories** across food, personal care, home, clothing, transport, learning and media, technology, money, giving, and mission-led businesses.
-- **41,846 entries**, including open-data food and beauty products plus hand-checked comparisons for choices such as banking, investing, AI assistants, payments, VPNs, clothing, news, and causes.
-- **141 guides** and **4,228 shareable comparison pages**.
-- **An honest sourcing count**: 6,554 of those entries rest on more than one independent source domain; the rest rest on one, often the seller's own site. The gap is published, not hidden.
-- **100% hand-checked evidence coverage** by the app's evidence meter: shown facts are measured, certified, cited, or clearly marked as low-stakes convenience notes.
+- **183 categories** across food, personal care, home, clothing, transport, learning and media, technology, money, giving, and mission-led businesses.
+- **41,913 entries**, including open-data food and beauty products plus source-based comparisons for choices such as banking, investing, AI assistants, payments, VPNs, clothing, news, and causes.
+- **142 guides** and **4,295 shareable comparison pages**.
+- **An honest sourcing count**: 966 of those entries rest on more than one independent source domain; the rest rest on one, often the seller's own site. Until November 2026 this line said 6,554: the maker's own website and a second domain of the same publisher were being counted as independent. The gap is published, not hidden.
+- **Evidence categories** by the app's evidence meter: shown facts are measured, certified, cited, or clearly marked as low-stakes convenience notes.
 - Static, local-first, installable, and offline-capable. Values and saved choices live on the user's own device.
 
 **The larger public good is Values Commons.** It is a commons for values, not one common set of values: people bring their own priorities, inspect the evidence, and fork the decision process instead of surrendering it to a platform.
@@ -65,7 +65,7 @@ A focused **6-month phase** to get the working reference implementation ready, a
 - **Month 6:** improve the adoption guide for people who want to use the commons, correct its facts, adapt the standard, or build an app for another subject.
 - **Closeout:** publish what people tried, what helped, what failed, what changed, and what remains uncertain.
 
-**Requested grant: $35,000.** Running costs are near zero by design; the grant funds time, outreach, validation, and documentation.
+Running costs are near zero by design; a grant funds the six months of work above, the outreach, and the write-up.
 
 ## What We Will Report Back
 

@@ -130,7 +130,7 @@
       "additionalProperties": true,
       "required": ["op", "path", "summary"],
       "properties": {
-        "op": { "description": "The kind of change: add an item to a list, remove an item, edit a field, set a field to a new value, or attach a note without changing data.", "enum": ["add-item", "remove-item", "edit-field", "set-field", "note"] },
+        "op": { "description": "The kind of change: add an item to a list, remove an item, edit a field, set a field to a new value, or attach a note without changing data, or add an entry a reader found missing from a list (add-entry; see the proposal format for its fields).", "enum": ["add-item", "remove-item", "edit-field", "set-field", "note", "add-entry"] },
         "path": { "description": "Where in the target file the change applies, written like a JSON Pointer starting with \"/\", such as \"/publication/privacy\". The seed records use \"*\" to mean every item in a list.", "type": "string", "pattern": "^/" },
         "summary": { "description": "One or two sentences saying what the change does.", "$ref": "#/$defs/nonEmptyString" },
         "impact": { "description": "What the change would make better if it were adopted.", "$ref": "#/$defs/nonEmptyString" },

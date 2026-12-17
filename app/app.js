@@ -102,7 +102,7 @@ function renderCompare(){
 }
 const STORAGE_KEY='cc.profile.v1', SAVED_KEY='cc.saved.v1', FEEDBACK_KEY='cc.feedback.v1', TRUST_LENS_KEY='cc.trustLens.v1';
 const MAP_STATE_KEY='cc.map-state.v1';
-let homeMapState=(function(){try{const v=JSON.parse(localStorage.getItem(MAP_STATE_KEY)||'null');return v&&v.version===2?v:null;}catch(e){return null;}})();
+let homeMapState=(function(){try{const v=JSON.parse(localStorage.getItem(MAP_STATE_KEY)||'null');return v&&v.version===1?v:null;}catch(e){return null;}})();
 function saveHomeMapState(value){homeMapState=value||null;try{if(homeMapState)localStorage.setItem(MAP_STATE_KEY,JSON.stringify(homeMapState));else localStorage.removeItem(MAP_STATE_KEY);}catch(e){}}
 let DATA=null,weights={},excludes=new Set(),selected=null,sortBy='score',regionFilter='everywhere',builtCriteria='',
     viewingSaved=false,viewingFeedback=false,feedbackContext=null,savedSet=new Set(),CATALOG=[];
@@ -253,7 +253,7 @@ function ownershipEl(p,ds){
     wrap.innerHTML=`<div class="alts-h" style="margin:0">Who owns it</div>
       <p class="ownline">This is a <b>${esc(co.label)}</b> brand, buying it puts money there.</p>
       ${sibs.length?`<p class="alts-sub" style="margin:.15rem 0 .7rem">${esc(co.label)} also owns ${sibs.map(esc).join(', ')}${more>0?` and ${more} more`:''}. Your money votes for all of it.</p>`:'<p class="alts-sub" style="margin:.15rem 0 .7rem">One boycott can cover the whole family.</p>'}`;
-    const b=el('button',{class:'catbtn'},on?('⊘ Avoiding '+co.label+', tap to stop'):('⊘ Avoid '+co.label+' and its brands'));
+    const b=el('button',{class:'catbtn'},on?('Avoiding '+co.label+', tap to stop'):('Avoid '+co.label+' and its brands'));
     b.onclick=()=>{armCompanyAvoid(c);announce(on?('No longer avoiding '+co.label):('Avoiding '+co.label+', its brands are now hidden from every ranking'));render();};
     wrap.appendChild(b);
     if(chDev()){const l=el('a',{class:'alts-sub',href:nodeHash(co),style:'display:block;margin-top:.55rem'});l.textContent='See everything '+co.label+' owns →';wrap.appendChild(l);}
@@ -326,8 +326,6 @@ function applyTheme(){
   if(theme==='system')root.removeAttribute('data-theme'); else root.setAttribute('data-theme',theme);
   const eff=theme==='system'?((window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light'):theme;
   const tc=document.querySelector('meta[name=theme-color]'); if(tc)tc.setAttribute('content',eff==='dark'?'#16170f':'#1d7a5a');
-  // The home map mixes its square colours from the theme's own background and ink.
-  if(window.CC&&CC.homeLens&&CC.homeLens.redraw&&document.getElementById('homelens'))CC.homeLens.redraw();
   const b=document.getElementById('themebtn'); if(b){b.innerHTML=CC.icon(THEME_ICON[theme]||'monitor');const lbl='Theme: '+(THEME_LABEL[theme]||theme);b.title=lbl+', click to change';b.setAttribute('aria-label',lbl);}
 }
 function cycleTheme(){
@@ -420,7 +418,18 @@ function applyPersonalLineSelection(selection){
   if(applied.length)saveYou();
   return {applied:applied,dropped:dropped};
 }
-function valuesPassport(){const w={};for(const t of THEMES)w[t.id]=themeWeights[t.id]||3;const p=CC.engine.passportFrom(w,CC_THEME_UNIVERSAL,'conscious-consuming');p.exported=new Date().toISOString();p.lines=personalLineSelection();return p;} // unknown extension fields remain safe for v0.1 readers
+function valuesPassport(){const w={};for(const t of THEMES)w[t.id]=themeWeights[t.id]==null?3:themeWeights[t.id]; // Leave out travels as 0 (2026-12-01)
+  const p=CC.engine.passportFrom(w,CC_THEME_UNIVERSAL,'conscious-consuming');p.version='0.2';p.exported=new Date().toISOString();p.lines=personalLineSelection();return p;} // 0.2 describes lines; a reader of 0.1 reads 0.2 and ignores what it does not know
+// What this reader accepts (2026-12-01): an open-values-passport file whose version is 0.x from 0.1 on. A group's file
+// (open-values-collective) is turned away by name, so a person does not take a group's sum for their own values.
+const PASSPORT_READS=/^0\.[1-9][0-9]*(?:\.[0-9]+)?(?:[-+].*)?$/;
+function passportRefusal(j){
+  if(!j||typeof j!=='object')return 'That file is valid JSON, but not a compatible values file.';
+  if(j.format==='open-values-collective')return 'That file holds a group’s values added together, not one person’s, so nothing was added. A group’s file opens in Assembly.';
+  if(j.format!=='open-values-passport'||!(j.values||j.lines))return 'That file is valid JSON, but not a compatible values file.';
+  if(!PASSPORT_READS.test(String(j.version||'')))return 'That values file says it is version '+String(j.version||'(none)').slice(0,20)+', which this site cannot read yet, so nothing was added.';
+  return '';
+}
 function exportValuesPassport(){const p=valuesPassport(),n=(p.lines.ids||[]).length+(p.lines.custom||[]).length,b=new Blob([JSON.stringify(p,null,2)],{type:'application/json'}),a=el('a',{href:URL.createObjectURL(b),download:'my-values-passport.json'});a.click();announce(`Your file was downloaded with your values and ${n} rule${n===1?'':'s'}.`);}
 // Receive a passport from ANY instance — or a whole assembly's collective passport (K4). universal → CC themes (inverse of CC_THEME_UNIVERSAL).
 const UNIVERSAL2CC={planet:'planet',people:'people',wellbeing:'health',openness:'honesty',autonomy:'privacy',animals:'animals',access:'cost',community:'local'};
@@ -433,10 +442,10 @@ function applyValuesPassport(p){
   return res;
 }
 function importValuesPassport(file){const r=new FileReader();
-  r.onload=()=>{let res=null,badJSON=false;try{const j=JSON.parse(r.result);if(j&&(j.values||j.lines))res=applyValuesPassport(j);}catch(e){badJSON=true;}
+  r.onload=()=>{let res=null,badJSON=false,refused='';try{const j=JSON.parse(r.result);refused=passportRefusal(j);if(!refused)res=applyValuesPassport(j);}catch(e){badJSON=true;}
     const m=document.getElementById('you-msg');
     if(res){if(m){const ln=res.lines&&res.lines.applied?res.lines.applied.length:0,car=(res.applied&&res.applied.length)?` ${res.applied.join(', ')} now ${res.applied.length===1?'matters':'matter'} most.`:'',drop=(res.lines&&res.lines.dropped&&res.lines.dropped.length)?` ${res.lines.dropped.length} unknown rule id${res.lines.dropped.length===1?' was':'s were'} reported but not applied.`:'';m.textContent=`Your file was uploaded. ${ln} new rule${ln===1?'':'s'} added.${car}${drop} Reloading…`;}setTimeout(()=>location.reload(),800);}
-    else if(m)m.textContent=badJSON?'That file isn’t readable as JSON, is it the right file?':'That file is valid JSON, but not a compatible values file.';};
+    else if(m)m.textContent=badJSON?'That file isn’t readable as JSON, is it the right file?':(refused||'That file is valid JSON, but not a compatible values file.');};
   r.readAsText(file);}
 // Download a shareable Values Passport CARD (your sigil + what you value) — composed as SVG, rendered to PNG on a
 // canvas, all in the browser. Self-contained SVG (system fonts, no external refs) → the canvas stays clean.
@@ -540,7 +549,7 @@ function renderValues(){
     v.innerHTML=`<div class="quiz"><div class="qprog">${dots}<span class="qcount">${quizI+1} / ${VALUES_QUIZ.length}</span></div>
       <div class="quiz-scene">${esc(q.scene)}</div>
       <div class="qchoices"><button class="qchoice" data-c="a">${esc(q.a.t)}</button><button class="qchoice" data-c="b">${esc(q.b.t)}</button></div>
-      <p class="quiz-foot">Pick the one closer to you. Trade-offs are the point, you can't have everything at once.</p></div>`;
+      <p class="quiz-foot">Pick the one closer to you. You can't have everything at once.</p></div>`;
     v.querySelectorAll('.qchoice').forEach(btn=>btn.onclick=()=>pickValue(btn.dataset.c));
     return;
   }
@@ -548,7 +557,7 @@ function renderValues(){
   v.innerHTML=`<div class="quiz"><div class="quiz-eyebrow">Your values</div>
     <h2 class="quiz-h">Here's what matters most to you</h2>
     <div class="qresult">${chips||'<span class="qresult-chip">Balanced</span>'}</div>
-    <p class="quiz-sub">These will weigh more in every category from now on. Treat it as a first sketch, not a diagnosis, you can adjust any of it on your <a href="#you">You</a> page.</p>
+    <p class="quiz-sub">These will weigh more in every category from now on. It is a first sketch. You can change any of it on your <a href="#you">You</a> page.</p>
     <div class="quiz-actions"><button class="catbtn" id="quiz-use">Use these values →</button><button class="quiz-skip" id="quiz-redo">Start over</button></div></div>`;
   const u=document.getElementById('quiz-use');if(u)u.onclick=useValues;
   const r=document.getElementById('quiz-redo');if(r)r.onclick=startValues;
@@ -920,7 +929,10 @@ function independentDomains(ps){
   if(!labels.length)return null;                                   // no labels → fall back to the emitted count
   return Array.from(new Set(labels.map(registrableDomain)));
 }
+// Independence from the maker (2026-11-16): the build marks a source on the maker's own website
+// (ownSiteCited) and counts the publishers left (independentSourceCount); see pipeline/own_site.py.
 function provenanceSourceCount(ps){
+  if(ps&&Number.isFinite(ps.independentSourceCount))return Math.max(0,ps.independentSourceCount);
   const dom=independentDomains(ps);
   if(dom)return dom.length;
   const n=ps&&Number(ps.sourceDomainCount);
@@ -931,12 +943,20 @@ function provenanceParts(p){
   if(!ps)return null;
   const dom=independentDomains(ps);
   const n=provenanceSourceCount(ps), labels=(dom||(ps.sourceLabels||[])).filter(Boolean).map(String);
+  const own=!!ps.ownSiteCited;
   if(n>1)return {
     mode:'multi',
-    text:n+' independent sources',
-    detail:'Score evidence draws on '+n+' source domains.',
+    text:own?(n+1)+' sources, '+n+' independent of the maker':n+' independent sources',
+    detail:own?'Score evidence draws on '+n+' publishers besides the maker\u2019s own site, which is shown but not counted.':'Score evidence draws on '+n+' source domains.',
     sources:labels,
-    title:'Scored facts draw on more than one source domain.'
+    title:'Scored facts draw on more than one publisher besides the maker.'
+  };
+  if(own)return {
+    mode:'held',
+    text:n?'2 sources, 1 independent of the maker':'One source: the maker\u2019s own site',
+    detail:n?'Confidence held: one publisher besides the maker, and the maker\u2019s own site, which is not independent of it.':'Confidence held: every scored fact comes from the maker\u2019s own site.',
+    sources:labels.length?labels:[ps.primarySource||'the maker\u2019s own site'],
+    title:'The maker\u2019s own site is a source, not an independent one.'
   };
   const src=ps.primarySource||labels[0]||'source listed';
   if(n===1||ps.singleSource)return {
@@ -962,8 +982,9 @@ function provenanceParts(p){
 
    Two or more independent sources is the standard this catalogue holds itself to, so it is stated
    once where the list begins rather than stamped on every line. What stays badged is what a reader
-   needs warning about: one source, or none. Those are rare, which is exactly why they should be
-   the thing that catches the eye. */
+   needs warning about: one source, or none. Since 2026-11-16 the maker's own site no longer counts
+   as independent, and most entries carry this badge; that is the true state of the evidence, so it
+   stays visible rather than being thinned out. */
 function provenanceChipHTML(p){
   const x=provenanceParts(p);
   if(!x||x.mode==='multi')return '';
@@ -976,6 +997,85 @@ function provenanceStandardHTML(list){
   if(parts.length<3)return '';
   if(parts.some(x=>x.mode!=='multi'))return '';
   return `<p class="provstandard">Every scored fact below draws on at least two independent sources.</p>`;
+}
+// --- Outside evaluations: a test of the product run by a body that is neither its maker nor this site. The records
+// are kept once in the lens (meta.outside); an entry names the ones that cover it (p.outside). Grades and findings
+// are shown as their publisher gives them. The bar beside a grade is its place on the publisher's scale, drawn in
+// ink, never in green: green stays the reader's own values.
+const GRADE_ORDER=['F','D-','D','D+','C-','C','C+','B-','B','B+','A-','A','A+'];
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function plainDate(iso){
+  const m=/^(\d{4})-(\d{2})(?:-(\d{2}))?/.exec(String(iso||''));if(!m)return '';
+  return (m[3]?(+m[3])+' ':'')+MONTHS[+m[2]-1]+' '+m[1];
+}
+function gradeCellHTML(g){
+  const i=GRADE_ORDER.indexOf(g), w=i<0?0:Math.round((i+1)/GRADE_ORDER.length*100);
+  return `<span class="oe-g">${esc(g)}</span><span class="oe-bar" aria-hidden="true"><i style="width:${w}%"></i></span>`;
+}
+function outsideLabelTableHTML(rec,ids,who){
+  const ms=ids.map(id=>rec.models[id]).filter(Boolean);
+  const head=`<tr><th scope="col">Behaviour</th>${ms.map(m=>`<th scope="col">${esc(m.name)}</th>`).join('')}</tr>`;
+  const overall=`<tr class="oe-overall"><th scope="row">Overall impact<small>The share of all 807 checks the model passed.</small></th>${ms.map(m=>`<td>${gradeCellHTML(m[who].overall)}<span class="oe-s">${m[who].score.toFixed(2)}</span></td>`).join('')}</tr>`;
+  let body='',side='';
+  rec.rows.forEach((r,i)=>{
+    if(r.side!==side){side=r.side;body+=`<tr class="oe-group"><th scope="colgroup" colspan="${ms.length+1}">${esc(rec.groups[side]||side)}</th></tr>`;}
+    body+=`<tr><th scope="row">${esc(r.label)}<small>${esc(r.reads)}</small></th>${ms.map(m=>`<td>${gradeCellHTML(m[who].grades[i])}</td>`).join('')}</tr>`;
+  });
+  return `<table class="oe-table"><caption class="sr-only">${esc(rec.what)}, ${who==='teen'?'teenage':'adult'} users</caption><thead>${head}</thead><tbody>${overall}${body}</tbody></table>`;
+}
+function outsideEl(p){
+  const reg=DATA&&DATA.meta&&DATA.meta.outside; if(!reg)return null;
+  const refs=(p.outside||[]).filter(r=>reg[r.id]);
+  const sec=el('section',{class:'outside','aria-labelledby':'outside-h'});
+  const labels=Object.keys(reg).map(k=>reg[k]).filter(r=>r.kind==='label');
+  if(!refs.length){
+    const all=(DATA.products||[]), have=all.filter(x=>(x.outside||[]).some(r=>reg[r.id])).length;
+    const who=[...new Set(Object.keys(reg).map(k=>reg[k].by))];
+    sec.classList.add('outside-none');
+    sec.innerHTML=`<p id="outside-h" class="outside-sub"><b>No outside test of this one is on record here.</b> Records from ${esc(who.length>1?who.slice(0,-1).join(', ')+' and '+who[who.length-1]:who[0]||'outside bodies')} are kept for ${have} of the ${all.length} entries in this list, and this is not one of them.</p>`;
+    return sec;
+  }
+  sec.innerHTML=`<h3 id="outside-h" class="outside-h">What outside testers found</h3>
+    <p class="outside-sub">${refs.length} record${refs.length===1?'':'s'}, from ${refs.length===1?'a body that is':'bodies that are'} neither the maker nor this site. The grades and findings are theirs.</p>`;
+  let assessLimit='', lastAssess=null;
+  for(const ref of refs){
+    const rec=reg[ref.id], art=el('article',{class:'oe'});
+    if(rec.kind==='label'){
+      const ids=(ref.models||[]).filter(id=>rec.models[id]);
+      art.innerHTML=`<h4>${esc(rec.what)}</h4>
+        <p class="oe-by">${esc(rec.by)} · version ${esc(rec.version)} · read ${esc(plainDate(rec.seen))} · <a href="${esc(rec.source)}" target="_blank" rel="noopener">the label ↗</a>${rec.paper?` · <a href="${esc(rec.paper)}" target="_blank" rel="noopener">the paper ↗</a>`:''}</p>
+        <div class="oe-aud" role="group" aria-label="Who the model was talking to"><button type="button" data-who="adult" aria-pressed="true">Adult</button><button type="button" data-who="teen" aria-pressed="false">Teenager</button></div>
+        <div class="oe-tablewrap">${outsideLabelTableHTML(rec,ids,'adult')}</div>
+        <p class="oe-limit">Grades run from F to A+; the bar shows where a grade sits on that scale. ${esc(rec.limits)}</p>
+        <details class="oe-method"><summary>How ${esc(rec.by)} tests</summary><p>${esc(rec.method)}</p></details>`;
+      const wrap=art.querySelector('.oe-tablewrap');
+      art.querySelectorAll('.oe-aud button').forEach(b=>{b.onclick=()=>{
+        art.querySelectorAll('.oe-aud button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+        wrap.innerHTML=outsideLabelTableHTML(rec,ids,b.dataset.who);
+        announce('Showing grades for '+(b.dataset.who==='teen'?'teenage':'adult')+' users');
+      };});
+    }else if(rec.kind==='assessments'){
+      const r=rec.records&&rec.records[ref.record]; if(!r)continue;
+      art.innerHTML=`<h4>${esc(r.title)}</h4>
+        <p class="oe-by">${esc(rec.by)}${rec.unit?', '+esc(rec.unit):''} · ${esc(plainDate(r.date))} · tested ${esc(r.subject)} · <a href="${esc(r.source)}" target="_blank" rel="noopener">the assessment ↗</a></p>
+        <ul>${(r.findings||[]).map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`;
+      assessLimit=rec.limits||assessLimit; lastAssess=art;
+    }else if(rec.kind==='index'){
+      const c=rec.companies&&rec.companies[ref.company]; if(!c)continue;
+      const row=(label,reads,got,of)=>`<th scope="row">${esc(label)}${reads?`<small>${esc(reads)}</small>`:''}</th><td><span class="oe-g">${got}</span><span class="oe-s">of ${of}</span><span class="oe-bar" aria-hidden="true"><i style="width:${Math.round(got/of*100)}%"></i></span></td>`;
+      art.innerHTML=`<h4>${esc(rec.what)}</h4>
+        <p class="oe-by">${esc(rec.by)} · ${esc(rec.edition)} · rates ${esc(ref.company)}, the company · <a href="${esc(rec.source)}" target="_blank" rel="noopener">the data ↗</a> · ${esc(rec.licence)}</p>
+        <div class="oe-tablewrap"><table class="oe-table"><caption class="sr-only">${esc(rec.what)}: ${esc(ref.company)}</caption>
+          <thead><tr><th scope="col">What the company makes public</th><th scope="col">Indicators met</th></tr></thead>
+          <tbody><tr class="oe-overall">${row('All indicators',`The ${rec.developers} developers scored had a mean of ${Math.round(rec.mean)}.`,c.total,rec.of)}</tr>
+          ${rec.parts.map(pt=>`<tr>${row(pt.label,pt.reads,c[pt.key],pt.of)}</tr>`).join('')}</tbody></table></div>
+        <p class="oe-limit">${esc(rec.limits)}</p>
+        <details class="oe-method"><summary>How the index is scored</summary><p>${esc(rec.method)}</p></details>`;
+    }else continue;
+    sec.appendChild(art);
+  }
+  if(assessLimit)(lastAssess||sec).appendChild(el('p',{class:'oe-limit'},assessLimit));
+  return sec;
 }
 function provenancePanelHTML(p){
   const ps=provenanceSummaryOf(p), x=provenanceParts(p);
@@ -1027,14 +1127,40 @@ function trustFoldEl(rows){
   return d;
 }
 // band()/bandFill()/provOf() now live in the engine library (engine.js), bound above.
+// Additives whose rules differ between the EU and the US (app/data/additives/eu-us-rules.json, built by
+// pipeline/build_additive_rules.py from research/additives). Read once, only for entries with a barcode.
+let additiveRulesP=null;
+const ADDITIVE_STATUS={banned:'banned','warning-label':'allowed with a warning on the label','limited-uses':'allowed for limited uses',allowed:'allowed','not-authorised':'not authorised'};
+function additiveRuleText(r){
+  const day=x=>new Date(x+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+  let t=ADDITIVE_STATUS[r.status]||r.status;
+  if(r.until)t+=' until '+day(r.until)+', when its revocation takes effect';
+  else if(r.since&&r.status==='banned')t+=' since '+day(r.since);
+  return esc(t)+' (<a href="'+esc(r.source)+'" target="_blank" rel="noopener">the rule ↗</a>)';
+}
+function fillAdditiveRules(box,code){
+  if(!/^\d{6,14}$/.test(String(code||''))){box.remove();return;}
+  additiveRulesP=additiveRulesP||fetch('./data/additives/eu-us-rules.json').then(r=>r.ok?r.json():null).catch(()=>null);
+  additiveRulesP.then(R=>{
+    const es=R&&R.products&&R.products[code];
+    if(!es||!es.length){box.remove();return;}
+    const by={};for(const a of R.additives)by[a.e]=a;
+    box.innerHTML='<p class="dp-hint">Open Food Facts lists '+(es.length===1?'an additive':es.length+' additives')+' in this product whose rules differ between the EU and the US:</p><ul>'
+      +es.filter(e=>by[e]).map(e=>{const a=by[e];return '<li><b>'+esc(a.e+' '+a.name)+'</b>: in the EU, '+additiveRuleText(a.eu)+'; in the US, '+additiveRuleText(a.us)+'.</li>';}).join('')
+      +'</ul><p class="dp-hint">'+esc(R.limits)+'</p>';
+  });
+}
 function barsHTML(p){
   let h='';
   for(const cr of DATA.criteria){const v=p.scores[cr.key];
     if(v==null){if((weights[cr.key]||0)>0)h+=`<div class="bar bmiss"><span class="bl">${esc(cr.label)}</span><span class="pv">, no data, and you weight this</span></div>`;continue;}
     const tier=cr.tier||'assessed', assessed=tier==='assessed';
     const pr=provOf(p,cr.key), bd=assessed?band(v):null, fill=assessed?bandFill(v):v;
+    const raw=p.provenance&&p.provenance[cr.key], quote=raw&&typeof raw==='object'&&raw.quote&&raw.quoteChecked?raw.quote:'';
     const src=pr.source?`<a class="prov-src" href="${esc(pr.source)}" target="_blank" rel="noopener">source↗${pr.asof?' '+esc(pr.asof):''}</a>`:(pr.asof?`<span class="prov-asof">(${esc(pr.asof)})</span>`:'');
-    h+=`<div class="bar${assessed?' assessed':''}"><span class="bl">${esc(cr.label)}${bd?` <span class="bandlbl ${bd[1]}">${bd[0]}</span>`:''}</span><span class="tr"><span class="fl" style="width:${fill}%"></span></span><span class="pv">${esc(pr.note||cr.source)} ${src}</span>${tierBadge(tier)}</div>`;}
+    // A second source for a sourced note, on lists whose notes live in a lens file (renderAlso).
+    const also=pr.source&&ALSO_LISTS&&ALSO_LISTS.has(DATA.meta.id)?` <a class="also-add" href="${esc(alsoHref(DATA.meta.id,p.code,cr.key))}" aria-label="Add a second source to the ${esc(cr.label)} note">Add a second source</a>`:'';
+    h+=`<div class="bar${assessed?' assessed':''}"><span class="bl">${esc(cr.label)}${bd?` <span class="bandlbl ${bd[1]}">${bd[0]}</span>`:''}</span><span class="tr"><span class="fl" style="width:${fill}%"></span></span><span class="pv">${quote?`The source says “${esc(quote)}” ${src}. How this list reads it: ${esc(pr.note)}`:`${esc(pr.note||cr.source)} ${src}`}${also}</span>${tierBadge(tier)}</div>`;}
   return h;
 }
 function missingFigures(p){
@@ -1109,7 +1235,7 @@ function allergenSafetyFoldEl(rows){
 // --- Evidence-coverage meter (Masterplan V6): how sourced is a category's data? A claim is "well-evidenced"
 // if it is measured/certified, carries object provenance with a source URL, or is a plain note on a low-stakes
 // convenience axis. Contested axes still need citations to look authoritative. ---
-const EV_LABEL={strong:'✓ Evidence: strong',partial:'◐ Evidence: partial',early:'○ Evidence: early'};
+const EV_LABEL={strong:'Evidence: strong',partial:'Evidence: partial',early:'Evidence: early'};
 const EVIDENCE_NOTE_OK={fees:true,accessibility:true,price:true,economical:true,catalog:true,selection:true};
 function evidenceCoverage(ds){
   if(!ds||!ds.products||!ds.criteria||!ds.criteria.length)return null;
@@ -1188,7 +1314,7 @@ function challengeDetailHTML(c,p){
     <div class="challenge-title">${esc(c.label||'Different priorities')}</div>
     <p>${esc(c.reads||'A different set of priorities produces another ranking.')}</p>
     ${top.name?`<p><b>Alternative:</b> ${esc(top.name)}${top.brand?` <span class="challenge-muted">${esc(top.brand)}</span>`:''}.</p>`:''}
-    ${challengeReceiptLine('Receipt',ov.receipt||ov.selectedTag)}
+    ${challengeReceiptLine('Source',ov.receipt||ov.selectedTag)}
     ${topHref?`<div class="challenge-actions"><a class="savebtn" href="${topHref}">Open ${esc(top.name||'alternative')}</a> <span class="challenge-muted">Your values stay unchanged.</span></div>`:''}`;
 }
 function renderChallengeBox(cid,box){
@@ -1243,7 +1369,7 @@ function asksOffersItemHTML(item){
   const inits=(rel.initiatives||[]).slice(0,2).map(aoInitiativeHTML).join('');
   const receipts=(item.receipts||[]).slice(0,2).map(r=>`<p class="ao-receipt">${esc(r.note||'Sourced receipt.')}${aoSourceLink(r)}</p>`).join('');
   const limits=(item.limits||[]).slice(0,2).map(l=>`<p class="ao-limit">${esc(l)}</p>`).join('');
-  const proof=(receipts||limits)?`<details class="ao-more"><summary>Receipts and limits</summary>${receipts}${limits}</details>`:'';
+  const proof=(receipts||limits)?`<details class="ao-more"><summary>Sources and limits</summary>${receipts}${limits}</details>`:'';
   return `<article class="aoitem ao-${esc(item.kind||'item')}">
     <div class="ao-kind">${esc(item.kind==='offer'?'Offer':'Ask')}</div>
     <h3>${esc(item.title||'Untitled')}</h3>
@@ -1307,7 +1433,7 @@ function renderList(){
     } else fb.innerHTML='';
   }
   showEvidence(DATA);
-  if(overlayCount(DATA.meta.id)){const _e=document.getElementById('evcov');if(_e){const _n=overlayCount(DATA.meta.id);_e.innerHTML+=(_e.innerHTML.trim()?' · ':'')+`<span style="color:var(--accent)">✎ ${_n} correction${_n>1?'s':''} you've applied here</span> <button type="button" id="lwipe" class="linkbtn">clear</button>`;const _w=document.getElementById('lwipe');if(_w)_w.onclick=()=>{clearOverlay(DATA.meta.id);announce('Corrections cleared, original facts restored');render();};}}
+  if(overlayCount(DATA.meta.id)){const _e=document.getElementById('evcov');if(_e){const _n=overlayCount(DATA.meta.id);_e.innerHTML+=(_e.innerHTML.trim()?' · ':'')+`<span style="color:var(--accent)">${_n} correction${_n>1?'s':''} you've applied here</span> <button type="button" id="lwipe" class="linkbtn">clear</button>`;const _w=document.getElementById('lwipe');if(_w)_w.onclick=()=>{clearOverlay(DATA.meta.id);announce('Corrections cleared, original facts restored');render();};}}
   const res=document.getElementById('results');
   const first={}; for(const ch of res.children){const c=ch.dataset&&ch.dataset.code; if(c)first[c]=ch.getBoundingClientRect();}
   res.innerHTML='';
@@ -1354,7 +1480,7 @@ function renderList(){
   forceRecord(); // the force counter: once per category per session, honest arithmetic
   // T1 — a brief, calm confirmation that a weight change re-ranked the list (once per change, then gone)
   if(rerankPing){rerankPing=false;const c=document.getElementById('count');
-    if(c){const b=el('span',{class:'reranked'},'✓ reordered to match');c.appendChild(b);
+    if(c){const b=el('span',{class:'reranked'},'reordered to match');c.appendChild(b);
       setTimeout(()=>{b.classList.add('out');setTimeout(()=>b.remove(),700);},1500);}
     announce('Re-ranked to your values'+(displayArr.length&&displayArr[0]?', '+displayArr[0][0].name+' now first':''));}
 }
@@ -1373,7 +1499,7 @@ function correctionFormEl(p,ds){
       <label style="${lab}">It should be (0–100)<input id="fix-val" type="number" min="0" max="100" inputmode="numeric" style="${ist}"></label>
       <label style="${lab}">Your source <b style="color:var(--accent)">· required</b><input id="fix-src" placeholder="a link or citation, where this fact comes from" style="${ist}"></label>
       <label style="${lab}">Why (optional)<input id="fix-why" placeholder="a short note" style="${ist}"></label>
-      <div style="display:flex;gap:.7rem;align-items:center;flex-wrap:wrap"><button class="catbtn" id="fix-go" disabled>✓ Apply to my copy</button><button class="savebtn" id="fix-dl" disabled>⤓ Download to share</button></div><span id="fix-note" style="font-size:.82rem;color:var(--muted);display:block;margin-top:.3rem"></span>
+      <div style="display:flex;gap:.7rem;align-items:center;flex-wrap:wrap"><button class="catbtn" id="fix-go" disabled>Apply to my copy</button><button class="savebtn" id="fix-dl" disabled>Download to share</button></div><span id="fix-note" style="font-size:.82rem;color:var(--muted);display:block;margin-top:.3rem"></span>
     </div>`;
   const key=d.querySelector('#fix-key'),val=d.querySelector('#fix-val'),src=d.querySelector('#fix-src'),why=d.querySelector('#fix-why'),go=d.querySelector('#fix-go'),dl=d.querySelector('#fix-dl'),cur=d.querySelector('#fix-cur'),note=d.querySelector('#fix-note');
   const showCur=()=>{const vv=p.scores&&p.scores[key.value];cur.innerHTML='Currently: <b>'+(vv==null?'no value yet':vv+' / 100')+'</b>';};
@@ -1413,7 +1539,7 @@ function renderResembles(box, cid, code){
   const G=weaveGraph(), node=G.node('ovs:'+cid+'/'+code);
   if(!node){box.innerHTML='';return;}
   const an=CC.engine.analogues(node, G.nodes(), {k:3});
-  if(!an.length){box.innerHTML='<div class="dsh">Resembles</div><p class="alts-sub">Nothing across other categories closely matches its values yet, the more of the commons is built, the more this finds.</p>';return;}
+  if(!an.length){box.innerHTML='<div class="dsh">Resembles</div><p class="alts-sub">Nothing in other categories closely matches its values yet.</p>';return;}
   const tiles=an.map(a=>{const [cat,c2]=_wsplit(a.node.id);return `<a class="dcard" href="#item/${cat}/${encodeURIComponent(c2)}"><span class="dcard-n">${esc(a.node.label)}</span><span class="dcard-c">${a.resemblance}% alike · ${esc(_wcatLabel(cat))}</span></a>`;}).join('');
   box.innerHTML='<div class="dsh">Resembles, by your shared values</div><div class="dgrid">'+tiles+'</div><p class="alts-sub" style="margin-top:.4rem">A computed resemblance: the same <i>shape</i> of values across different things, a suggestion, never an endorsement.</p>';
   // G4 — the metaphor made spreadable: a downloadable "X is the Y of Z" card for the top resemblance
@@ -1452,10 +1578,10 @@ function externalLinksHTML(p, ds){
 }
 function connectionsEl(p, ds){
   const cid=ds.meta.id, wrap=el('div',{class:'card',style:'margin-top:1rem'});
-  wrap.innerHTML='<div class="alts-h" style="margin:0 0 .25rem">Connections</div><p class="alts-sub" style="margin:0">How this sits in the wider commons, by your values, not category alone.</p>';
+  wrap.innerHTML='<div class="alts-h" style="margin:0 0 .25rem">Connections</div><p class="alts-sub" style="margin:0">Entries in other categories that score alike on your values.</p>';
   const resem=el('div',{style:'margin-top:.7rem'});
-  const btn=el('button',{class:'catbtn'},CC.icon('spark')+' What does this resemble across the commons?');
-  btn.onclick=()=>{btn.disabled=true;btn.textContent='Searching the commons…';loadAllCategories().then(()=>renderResembles(resem,cid,p.code));};
+  const btn=el('button',{class:'catbtn'},CC.icon('spark')+' What is this like in other categories?');
+  btn.onclick=()=>{btn.disabled=true;btn.textContent='Searching every list…';loadAllCategories().then(()=>renderResembles(resem,cid,p.code));};
   resem.appendChild(btn); wrap.appendChild(resem);
   const conn=el('div',{style:'margin-top:.7rem'}); renderConnected(conn,cid,p); wrap.appendChild(conn);
   const ext=externalLinksHTML(p,ds); if(ext){const e0=el('div',{style:'margin-top:.7rem'});e0.innerHTML=ext;wrap.appendChild(e0);}
@@ -1473,14 +1599,40 @@ function connectionsEl(p, ds){
   }
   return wrap;
 }
+// Where one entry sits among the rest: one short line per scored entry on a 0 to 100 scale, the open entry drawn tall.
+// The scores are the ones the page has already worked out with the reader's weights; nothing here is decoration.
+function scoreStripHTML(scored,code,name){
+  const n=scored.length, me=scored.find(z=>z[0].code===code);if(n<5||!me)return '';
+  const W=window.innerWidth<=640?330:560, L=18, R=W-18, x=v=>Math.round((L+(R-L)*Math.max(0,Math.min(100,v))/100)*10)/10;
+  const mid=n%2?scored[(n-1)/2][1].score:Math.round((scored[n/2-1][1].score+scored[n/2][1].score)/2), top=scored[0][1].score, mine=me[1].score;
+  const others=scored.filter(z=>z[0].code!==code).map(z=>{const X=x(z[1].score);return `<line x1="${X}" x2="${X}" y1="30" y2="44"/>`;}).join('');
+  const far=(a,b)=>Math.abs(x(a)-x(b))>64, lab=[];
+  lab.push(`<text class="vs-t" x="${x(mid)}" y="62" text-anchor="middle">middle ${mid}</text><line class="vs-mark" x1="${x(mid)}" x2="${x(mid)}" y1="44" y2="50"/>`);
+  if(top!==mine&&far(top,mid))lab.push(`<text class="vs-t" x="${Math.min(x(top),R-26)}" y="62" text-anchor="middle">highest ${top}</text><line class="vs-mark" x1="${x(top)}" x2="${x(top)}" y1="44" y2="50"/>`);
+  if(x(mid)-L>70&&(top===mine||x(mine)-L>30))lab.push(`<text class="vs-t" x="${L}" y="62">0</text>`);
+  if(R-x(top)>70&&R-x(mid)>70)lab.push(`<text class="vs-t" x="${R}" y="62" text-anchor="end">100</text>`);
+  const mx=x(mine), anchor=mx<L+14?'start':mx>R-14?'end':'middle';
+  return `<figure class="vd-strip"><svg viewBox="0 0 ${W} 68" role="img" aria-label="${esc(name)} scores ${mine}. The ${n} scored here run from ${scored[n-1][1].score} to ${top}, and the middle score is ${mid}.">
+    <line class="vs-axis" x1="${L}" x2="${R}" y1="44" y2="44"/><g class="vs-all">${others}</g>
+    <line class="vs-me" x1="${mx}" x2="${mx}" y1="18" y2="44"/><text class="vs-me-t" x="${mx}" y="12" text-anchor="${anchor}">${mine}</text>${lab.join('')}
+  </svg><figcaption>Each line is one of the ${n} scored here, by your weights. The tall line is ${esc(name)}.</figcaption></figure>`;
+}
 function renderDetail(){
   const p=DATA.products.find(x=>x.code===selected);
   if(!p){selected=null;return renderList();}
   const s=score(p);
+  if(scanPending===p.code){scanRemember(p,s);scanPending=null;}
   const t=s&&scoreTier(s.score), wk=s&&weakestAxis(p);
   const scored=DATA.products.map(x=>[x,score(x)]).filter(z=>z[1]).sort((a,b)=>b[1].score-a[1].score);
   const my=s?s.score:-1;
   const better=scored.filter(z=>z[0].code!==p.code&&z[1].score>my).slice(0,4);
+  // Two reference points for the number: the highest score in this list and the middle one, both by the reader's own weights.
+  let refHTML='';
+  if(s&&scored.length>=5){
+    const _n=scored.length, _top=scored[0], _mid=_n%2?scored[(_n-1)/2][1].score:Math.round((scored[_n/2-1][1].score+scored[_n/2][1].score)/2);
+    const _place=scored.findIndex(z=>z[0].code===p.code)+1;
+    refHTML=`<p class="vd-ref">${_top[0].code===p.code?`The highest of the <b>${_n}</b> scored here.`:`Highest here: <a href="#item/${encodeURIComponent(DATA.meta.id)}/${encodeURIComponent(_top[0].code)}">${esc(_top[0].name)}</a>, <b>${_top[1].score}</b>.`} The middle score is <b>${_mid}</b>.${_place>1?` This one is number <b>${_place}</b> of ${_n}.`:''}</p>`;
+  }
   // D1 — verdict-forward: the single most-decisive sourced reason, an honest confidence read, an explicit next action.
   const reason=s?headlineReason(p,DATA,s):null;
   let covLevel=s?(s.coverage>=0.7?['strong','ev-strong']:s.coverage>=0.4?['partial','ev-partial']:['limited','ev-early']):null;
@@ -1499,8 +1651,8 @@ function renderDetail(){
   const res=document.getElementById('results');res.innerHTML='';
   res.appendChild(el('a',{class:'back',href:'#decide/'+encodeURIComponent(DATA.meta.id)},'← '+DATA.meta.label));
   const avHit=activeAvoidLines().find(a=>avoidHit(p,a));
-  if(avHit){const bn=el('div',{class:'avoidbanner'});bn.innerHTML=`&#8856; You’re avoiding <b>${esc(avHit.label)}</b>, and this is one of its brands. It’s hidden from your rankings, you’re seeing it here only because you opened it directly. <a href="#you">My rules →</a>`;res.appendChild(bn);}
-  if(overlayCount(DATA.meta.id)){const nn=overlayCount(DATA.meta.id);const ln=el('div',{style:'font-size:.82rem;color:var(--muted);margin:.1rem 0 .55rem'});ln.innerHTML='✎ You\'ve applied <b>'+nn+'</b> correction'+(nn>1?'s':'')+' here, on this device, reproducible, never uploaded. ';const clr=el('button',{type:'button',class:'linkbtn'},'clear & restore originals');clr.onclick=()=>{clearOverlay(DATA.meta.id);announce('Corrections cleared, original facts restored');render();};ln.appendChild(clr);res.appendChild(ln);}
+  if(avHit){const bn=el('div',{class:'avoidbanner'});bn.innerHTML=`You’re avoiding <b>${esc(avHit.label)}</b>, and this is one of its brands. It’s hidden from your rankings, you’re seeing it here only because you opened it directly. <a href="#you">My rules →</a>`;res.appendChild(bn);}
+  if(overlayCount(DATA.meta.id)){const nn=overlayCount(DATA.meta.id);const ln=el('div',{style:'font-size:.82rem;color:var(--muted);margin:.1rem 0 .55rem'});ln.innerHTML='You\'ve applied <b>'+nn+'</b> correction'+(nn>1?'s':'')+' here, on this device, reproducible, never uploaded. ';const clr=el('button',{type:'button',class:'linkbtn'},'clear & restore originals');clr.onclick=()=>{clearOverlay(DATA.meta.id);announce('Corrections cleared, original facts restored');render();};ln.appendChild(clr);res.appendChild(ln);}
   const src=DATA.meta.productBase
     ? `<a href="${DATA.meta.productBase}${encodeURIComponent(p.code||'')}" target="_blank" rel="noopener">see source &amp; suggest a correction ↗</a>`
     : `<a href="#contribute/problem/${encodeURIComponent(p.name||'')}">dispute or correct a rating ↗</a>`;
@@ -1523,19 +1675,20 @@ function renderDetail(){
   const factsHTML=factRows?`<ul class="vd-facts" aria-label="Every factor for ${esc(p.name)}">${factRows}</ul>`:'';
   const card=el('div',{class:'card vdcard'});
   const reasonHTML=reason
-    ? `<div class="vd-reason"><span class="vd-rl">${esc(reason.label)}: <b>${esc(reason.band[0])}</b></span><span class="vd-rn">${reason.applied?`<b style="color:var(--accent)">✎ your correction</b> · `:''}${esc(reason.note||'')} ${reason.source?`<a href="${esc(reason.source)}" target="_blank" rel="noopener">${reason.applied?'your source':'source'} ↗${reason.asof?' '+esc(reason.asof):''}</a>`:''}</span></div>`
+    ? `<div class="vd-reason"><span class="vd-rl">${esc(reason.label)}: <b>${esc(reason.band[0])}</b></span><span class="vd-rn">${reason.applied?`<b style="color:var(--accent)">your correction</b> · `:''}${esc(reason.note||'')} ${reason.source?`<a href="${esc(reason.source)}" target="_blank" rel="noopener">${reason.applied?'your source':'source'} ↗${reason.asof?' '+esc(reason.asof):''}</a>`:''}</span></div>`
     : (s?`<div class="vd-reason"><span class="vd-rl">Strongest on <b>${esc(s.why.join(' and '))}</b></span>${wk&&wk[1]<55?`<span class="vd-rn">Watch the weakest axis, ${esc(wk[0])} (${wk[1]}/100).</span>`:''}</div>`:'');
   card.innerHTML=`<div class="vd-id"><h2 class="nm big">${esc(p.name)}</h2>${p.brand?`<div class="br">${esc(p.brand)}</div>`:''}</div>
     ${descHTML}${focusHTML}
     ${s?`<div class="vd-verdict"><div class="vd-score"><span class="vd-num">${s.score}</span><span class="vd-den">/ 100</span></div>
       <div class="vd-meta"><div class="vd-fit"><span class="stier ${t[1]}">${t[0]}</span> <span class="vd-for">for your values</span></div>
-        <div class="vd-conf">${covLevel?`<span class="ev ${covLevel[1]}">Evidence: ${covLevel[0]}</span>`:''}<span>weighted by what you care about${s.facts<s.wanted?` · no figure for ${esc(missingFigures(p))}`:''}</span></div></div></div>`
+        <div class="vd-conf">${covLevel?`<span class="ev ${covLevel[1]}">Evidence: ${covLevel[0]}</span>`:''}<span>weighted by what you care about${s.facts<s.wanted?` · no figure for ${esc(missingFigures(p))}`:''}</span></div></div></div>${scoreStripHTML(scored,p.code,p.name)}${refHTML}`
       :`<div class="vd-conf">${esc(noScoreReason(p))}.</div>`}
     ${s&&s.cap?`<div class="capnote">Capped at 49, you weight <b>${esc(s.cap.label)}</b> highly and it scores ${s.cap.v}/100, a dealbreaker for what you care about.</div>`:''}
     ${reasonHTML}
     ${factsHTML}
     ${provenancePanelHTML(p)}`;
   res.appendChild(card);
+  const outsideSec=outsideEl(p); if(outsideSec)res.appendChild(outsideSec);
   const detailChallenge=el('div',{class:'challengebox challengebox-detail','data-cid':DATA.meta.id,'data-code':p.code});
   res.appendChild(detailChallenge);renderDetailChallengeBox(DATA.meta.id,p.code,detailChallenge);
   // The fold (interface system §1.3): one screen, one decision. Above: verdict · act row · who owns
@@ -1585,11 +1738,14 @@ function renderDetail(){
   }
   const act=el('a',{class:'vd-action',href:action.href}); act.innerHTML=`${esc(action.label)} →`; res.appendChild(act);
   const det=el('details',{class:'breakdown'});
-  det.innerHTML=`<summary>Full breakdown · ${DATA.criteria.length} factors, shown honestly</summary>
+  det.innerHTML=`<summary>Full breakdown · ${DATA.criteria.length} factors</summary>
     <div class="bars">${barsHTML(p)}</div>
     <div class="tierkey">how we know, <span class="tier t-measured">measured</span> exact open data · <span class="tier t-certified">certified</span> third-party · <span class="tier t-assessed">assessed</span> our researched judgement, shown as a band, not a false number</div>
-    ${algHTML(p)}${linksHTML}
+    ${algHTML(p)}<div class="addrules"></div>${linksHTML}
     <div class="mfoot"><span>No brand pays to be ranked.</span>${src}</div>`;
+  fillAdditiveRules(det.querySelector('.addrules'),p.code);
+  // Which lists have a lens file is read with the proposal targets; once known, the notes gain their links.
+  if(!ALSO_LISTS)structureTargets().then(()=>{const b=det.querySelector('.bars');if(b&&b.isConnected&&ALSO_LISTS&&DATA&&DATA.products.includes(p))b.innerHTML=barsHTML(p);});
   fpIn.appendChild(det);
   res.appendChild(fullpic);
   arIn.appendChild(connectionsEl(p,DATA));   // THE WEAVE (G3): resembles · connected · elsewhere
@@ -1603,7 +1759,7 @@ function renderSaved(){
   const res=document.getElementById('results');res.innerHTML='';
   res.appendChild(el('a',{class:'back',href:'#map'},'← Explore'));
   const lists=savedDecisionLists();
-  res.appendChild(el('h2',{class:'alts-h'},'Saved'));
+  res.appendChild(el('h2',{class:'sectionh'},'Saved'));
   if(!savedList.length&&!lists.length){res.appendChild(el('div',{class:'alts-sub'},'Nothing saved yet. Save a product with '+CC.icon('heart')+' on its page, or a whole ranking with "Save this list" on a decision page. Saved things stay on this device.'));return;}
   res.appendChild(el('div',{class:'alts-sub'},'Kept on this device only.'));
   if(lists.length){
@@ -1638,7 +1794,7 @@ function renderFeedback(){
   document.getElementById('count').textContent='';
   const res=document.getElementById('results');res.innerHTML='';
   res.appendChild(makeClickable(el('div',{class:'back'},'← back to browsing'),()=>{feedbackContext=null;location.hash='explore';},'Back to browsing'));
-  res.appendChild(el('h2',{class:'alts-h'},'Self-test field log'));
+  res.appendChild(el('h2',{class:'sectionh'},'Notes'));
   res.appendChild(el('div',{class:'alts-sub'},'A private log of how a decision went: whether it helped, what was missing, and whether you trusted it. The notes stay on this device until you export them.'));
   const form=el('div',{class:'card'});
   form.innerHTML=`${feedbackContext?`<div class="why">about: <b>${esc(feedbackContext)}</b></div>`:''}
@@ -1682,6 +1838,7 @@ function render(){
   const _ev=document.getElementById('view-explore');
   // Saved and Notes are lists of their own, so they drop the ranking's chrome the same way.
   if(_ev)_ev.classList.toggle('leaf',!!selected||viewingSaved||viewingFeedback);
+  const _attr=document.getElementById('attr');if(_attr)_attr.hidden=!!(viewingSaved||viewingFeedback);
   viewingFeedback?renderFeedback():viewingSaved?renderSaved():selected?renderDetail():renderList();
   if(selected)renderCrumbs();
 }
@@ -1781,6 +1938,8 @@ function overlayCount(cid){return (patchOverlay[cid]||[]).length;}
 const CC_ORIG={}; // pristine, un-overlaid facts, so the overlay can be re-applied or cleared without a refetch
 function applyOverlay(ds){
   if(!ds||!ds.meta)return ds;
+  // Barcode records get shop-label names (presentation.js tidyName); the source spelling stays as nameSource.
+  if(window.CC&&CC.presentation&&CC.presentation.tidyDataset)CC.presentation.tidyDataset(ds);
   const cid=ds.meta.id, ps=patchOverlay[cid]||[];
   if(!ps.length||!(window.CC&&CC.engine))return ds;                  // no corrections → pristine data, zero overhead
   if(!CC_ORIG[cid])CC_ORIG[cid]=JSON.parse(JSON.stringify(ds));       // remember the original facts once
@@ -2038,6 +2197,7 @@ function renderHome(){
      everywhere else on the site. A field to type into, the plate of every decision, and the
      measures that light it. Nothing else. */
   const total=(CATALOG||[]).length;
+  const savedMapMode=homeMapState&&homeMapState.mode==='fisheye'?'fisheye':'spatial';
   v.innerHTML=`
     <section class="home-nexus" aria-labelledby="home-title">
       <div class="nexus-titlebar">
@@ -2119,7 +2279,17 @@ function renderHome(){
         <label for="hq">What are you choosing?</label>
         <div class="home-search-row"><input type="search" id="hq" placeholder="${tr('home.search')}" autocomplete="off"><button type="submit" class="valuescta">${tr('home.searchBtn')}</button></div>
       </form>
-      <div class="homelens atlas" id="homelens"></div>
+      <div class="homelens" id="homelens" style="width:100%;max-width:1040px;height:min(660px,66vh,120vw);margin:0 auto .6rem" aria-label="Map of the catalogue: every decision with an answer. Switch on the open ground to see the whole named map, including what is not built yet."></div>
+      <div class="homelens-line">
+        <nav class="homelens-trail-path" id="homelens-trail-path" aria-label="Where you are on the map"><span aria-current="location">All needs</span></nav>
+        <span class="homelens-receipt" id="homelens-cap">${total} decisions have answers.</span>
+        <label class="homelens-ground-switch"><input type="checkbox" id="homelens-ground"${savedMapMode==='fisheye'?' checked':''}> <span id="homelens-ground-label">${mapTotalsOf()?`Show the ${mapTotalsOf().open.toLocaleString('en-US')} still open`:'Show the open ground'}</span></label>
+      </div>
+      <p class="home-news" id="home-news" hidden></p>
+      <details class="homelens-about">
+        <summary>How this map decides what gets space</summary>
+        <p>Colour identifies the need. Cell size combines the stakes of a decision with the difference between its choices. With the open ground on, the whole named map loads: areas are sized by how many decisions they hold and shaded by how many have answers, and open, held, and refused decisions stay visible without pretending to have routes. Select a place to go deeper, or hold Ctrl and scroll; scrolling alone moves the page. The trail under the map climbs back out. The view and location stay on this device.</p>
+      </details>
     </section>
     <article class="home-question" id="home-question">${spotlightHTML(sp)}</article>
     <p class="contribute"><a href="#map">Browse by need</a> &middot; <a href="#you">My rules</a> &middot; <a href="#guide/vote-with-your-money">The two-minute primer</a> &middot; <a href="./c/">All verdicts and sources</a> &middot; <a href="#contribute">Suggest a decision</a></p>`;
@@ -2127,10 +2297,76 @@ function renderHome(){
   renderHomeNews();
   document.getElementById('hsearch').onsubmit=(e)=>{e.preventDefault();goSearch((document.getElementById('hq').value||'').trim());};
   wireSuggest(document.getElementById('hq'));
-  // The map remembers which need and which measure the reader last chose, on this device only.
-  if(CC.homeLens)CC.homeLens.mount('homelens',function(){return CATALOG;},{
-    state:{need:homeMapState&&homeMapState.need||null,lens:homeMapState&&homeMapState.lens||null},
-    save:st=>saveHomeMapState({version:2,need:st.need,lens:st.lens})});
+  if(CC.homeLens)CC.homeLens.mount('homelens',function(){return CATALOG;});
+  (function mapLine(){
+    const ground=document.getElementById('homelens-ground');
+    const path=document.getElementById('homelens-trail-path');
+    const cap=document.getElementById('homelens-cap');
+    const mapBox=document.getElementById('homelens');
+    if(CC.homeLens&&CC.homeLens.restore&&homeMapState)CC.homeLens.restore(homeMapState);
+    if(ground)ground.onchange=()=>{if(CC.homeLens&&CC.homeLens.setMode)CC.homeLens.setMode(ground.checked?'fisheye':'spatial');};
+    let crumbSignature='';
+    const renderCrumbs=detail=>{
+      if(!path)return;
+      const crumbs=(detail.crumbs||[]).filter(crumb=>crumb&&crumb.label)
+        .filter((crumb,index,all)=>!index||crumb.label!==all[index-1].label);
+      const signature=crumbs.map(crumb=>crumb.label+'|'+crumb.level+'|'+!!crumb.current).join('>');
+      if(signature===crumbSignature)return;
+      crumbSignature=signature;
+      path.innerHTML=crumbs.map((crumb,index)=>{
+        const last=crumb.current||index===crumbs.length-1;
+        const label=esc(crumb.label);
+        const part=last?`<span aria-current="location">${label}</span>`:`<button type="button" data-map-crumb="${Number(crumb.level)||0}">${label}</button>`;
+        return (index?'<span class="homelens-trail-sep" aria-hidden="true">/</span>':'')+part;
+      }).join('');
+      path.querySelectorAll('[data-map-crumb]').forEach(button=>button.onclick=()=>{
+        if(CC.homeLens&&CC.homeLens.showLevel)CC.homeLens.showLevel(Number(button.dataset.mapCrumb));
+      });
+    };
+    const applyContext=detail=>{
+      if(!detail)return;
+      if(ground)ground.checked=detail.mode==='fisheye';
+      renderCrumbs(detail);
+      if(cap){
+        /* A readout, not a caption. The claims that used to live here (sources attached, no paid
+           placement, settings local) are made by the Transparent and Private cards two inches
+           above, and saying them twice on one screen makes both weaker. */
+        const here=detail.here;
+        const place=(detail.crumbs||[]).filter(c=>c&&c.label).slice(-1)[0];
+        const atTop=!place||(detail.crumbs||[]).filter(c=>c&&c.label).length<=1;
+        const T=mapTotalsOf();
+        if(atTop&&T&&!(here&&here.state)){
+          cap.textContent=`${T.answered.toLocaleString('en-US')} of ${T.decisions.toLocaleString('en-US')} decisions have a sourced answer. ${T.open.toLocaleString('en-US')} are named and still open${T.held?`; ${T.held} are held back on purpose, each with its reason`:''}.`;
+        }else if(here&&here.state){
+          cap.textContent=(here.state==='built'?`Answered: ${here.options} option${here.options===1?'':'s'} compared on sourced facts.`
+            :here.state==='open'?'open, no answer yet. Choose it to ask for one.'
+            :here.state==='held'?'held back on purpose, with the reason in the map.'
+            :'outside this catalogue.');
+        }else if(here&&here.exact){
+          cap.textContent=`${here.built} of ${here.named} decision${here.named===1?'':'s'} here ${here.built===1?'has':'have'} a sourced answer.`;
+        }else if(here&&here.single){
+          cap.textContent=`${here.options} option${here.options===1?'':'s'} compared on sourced facts.`;
+        }else if(here){
+          cap.textContent=`${here.built} decision${here.built===1?'':'s'} here with sourced answers.`;
+        }else if(mapBox&&mapBox.dataset.mapDecisions){
+          cap.textContent=`${mapBox.dataset.mapDecisions} decisions named, ${mapBox.dataset.mapBuilt||0} with answers.`;
+        }else cap.textContent=`${total} decisions have answers.`;
+      }
+      if(window._ccHomeLensSaveTimer)clearTimeout(window._ccHomeLensSaveTimer);
+      window._ccHomeLensSaveTimer=setTimeout(()=>{
+        if(CC.homeLens&&CC.homeLens.state)saveHomeMapState(CC.homeLens.state());
+      },160);
+    };
+    if(window._ccHomeLensContext)window.removeEventListener('cc:homelens-context',window._ccHomeLensContext);
+    window._ccHomeLensContext=event=>applyContext(event.detail);
+    window.addEventListener('cc:homelens-context',window._ccHomeLensContext);
+    if(CC.homeLens&&CC.homeLens.context)applyContext(CC.homeLens.context());
+  })();
+  /* The lens measures its container at mount, and on the front page it mounts while the view is
+     still being laid out, so it sized itself to the canvas default of 300 by 150 and stayed there.
+     One resize after layout settles it. Cheap, and the alternative is teaching the lens to observe
+     its own box, which is a bigger change than this page needs today. */
+  requestAnimationFrame(()=>setTimeout(()=>window.dispatchEvent(new Event('resize')),50));
 }
 // The starter lines on home — draw your first line in one tap, right at the front door (Move 1).
 const STARTERS=[{kind:'diet',label:'Vegetarian'},{kind:'diet',label:'Vegan'},{kind:'avoid',id:'avoid:nestle',label:'Avoid Nestlé'},{kind:'req',label:'Open source'}];
@@ -2138,7 +2374,7 @@ function renderStarterLines(){
   const box=document.getElementById('starterlines');if(!box)return;
   box.innerHTML=STARTERS.map((s,i)=>{
     const on=s.kind==='avoid'?(YOU.avoid||[]).some(a=>(typeof a==='string'?a:(a&&a.id))===s.id):YOU.diet.includes(s.label);
-    return `<button type="button" class="themechip${on?' on':''}" data-starter="${i}" aria-pressed="${on}">${on?'✓ ':''}${esc(s.label)}</button>`;
+    return `<button type="button" class="themechip${on?' on':''}" data-starter="${i}" aria-pressed="${on}">${on?'':''}${esc(s.label)}</button>`;
   }).join('');
   box.querySelectorAll('[data-starter]').forEach(b=>b.onclick=()=>{
     const s=STARTERS[+b.dataset.starter];
@@ -2273,11 +2509,34 @@ function renderGuidesList(){
   <figure class="imgslot art" data-slot="3" aria-hidden="true"><svg viewBox="0 0 540 150" width="420" height="117" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
     <g style="stroke:var(--hint)"><path d="M150 110V44c30-10 56-10 78 0v66c-22-8-48-8-78 0z"/><path d="M306 110V44c-30-10-56-10-78 0v66c22-8 48-8 78 0z"/><path d="M170 62h38M170 76h30M170 90h34"/><path d="M366 96l28-34 6 5-28 34-8 3z"/></g>
     <g style="stroke:var(--accent)"><circle cx="262" cy="58" r="14" opacity=".8"/><path d="M246 66h34M246 80h26" /></g>
-  </svg></figure>`;
+  </svg></figure>%%JUMP%%`;
   if(primer)html+=`<div class="gsec">Start here</div><a class="guidecard primer" href="#guide/${primer.slug}"><div class="gt">${esc(primer.title)}</div><p class="gs">${esc(primer.summary)}</p><span class="link">Begin →</span></a>`;
   if(foundation.length)html+=`<div class="gsec">Foundations</div>`+foundation.map(card).join('');
-  if(category.length)html+=`<div class="gsec">By category</div>`+category.map(card).join('');
-  document.getElementById('view-guides').innerHTML=html;
+  const needs=needRegistry(), needOf=guideNeeds(category);
+  if(needs.length&&Object.keys(needOf).length){
+    const name=n=>{const t=String(n.label||n.id).toLowerCase();return t.charAt(0).toUpperCase()+t.slice(1);}, gcount=k=>k+(k===1?' guide':' guides');
+    const groups=needs.map(n=>[n,category.filter(g=>needOf[g.slug]===n.id)]).filter(x=>x[1].length);
+    const rest=category.filter(g=>!needOf[g.slug]);
+    const jump=`<nav class="guide-jump" aria-label="Guides by need">`+groups.map(([n,gs])=>`<button type="button" data-gneed="${esc(n.id)}">${esc(name(n))} <span>${gs.length}</span></button>`).join('')+(rest.length?`<button type="button" data-gneed="other">Across needs <span>${rest.length}</span></button>`:'')+`</nav>`;
+    html=html.replace('%%JUMP%%',jump);
+    for(const [n,gs] of groups)html+=`<h3 class="gsec" id="gneed-${esc(n.id)}" tabindex="-1">${esc(name(n))} <span class="gsec-c">${gcount(gs.length)}</span></h3>`+gs.map(card).join('');
+    if(rest.length)html+=`<h3 class="gsec" id="gneed-other" tabindex="-1">Across needs <span class="gsec-c">${gcount(rest.length)}</span></h3>`+rest.map(card).join('');
+  }else if(category.length)html+=`<div class="gsec">By category</div>`+category.map(card).join('');
+  const gv=document.getElementById('view-guides');gv.innerHTML=html.replace('%%JUMP%%','');
+  gv.querySelectorAll('[data-gneed]').forEach(b=>b.onclick=()=>{const h=document.getElementById('gneed-'+b.dataset.gneed);if(h){h.scrollIntoView({block:'start'});h.focus({preventScroll:true});}});
+}
+// Which need a guide sits under: the need of the decision it explains; failing that, the need most of
+// the guides carrying the same subject label sit under. A guide that matches neither stays ungrouped.
+function guideNeeds(guides){
+  const cats=(window.CC_BUNDLE&&window.CC_BUNDLE.index&&window.CC_BUNDLE.index.categories)||[];
+  const needOfCat={};for(const c of cats)if(c.need)needOfCat[c.id]=c.need;
+  const votes={};
+  for(const cid of Object.keys(CAT_GUIDE)){const n=needOfCat[cid],slug=CAT_GUIDE[cid];if(n){votes[slug]=votes[slug]||{};votes[slug][n]=(votes[slug][n]||0)+1;}}
+  const top=o=>o?Object.keys(o).sort((a,b)=>o[b]-o[a])[0]:null;
+  const out={},byLabel={};
+  for(const g of guides){const n=top(votes[g.slug])||needOfCat[g.slug]||null;if(n){out[g.slug]=n;if(g.category){byLabel[g.category]=byLabel[g.category]||{};byLabel[g.category][n]=(byLabel[g.category][n]||0)+1;}}}
+  for(const g of guides)if(!out[g.slug]&&g.category&&byLabel[g.category])out[g.slug]=top(byLabel[g.category]);
+  return out;
 }
 function renderGuide(slug){
   const g=(window.CC_GUIDES||[]).find(x=>x.slug===slug);
@@ -2408,6 +2667,7 @@ function renderNeed(arg){
   v.innerHTML=`<a class="back" href="#map">&larr; all needs</a>
     <header class="need-head"><h2 class="sectionh">${esc(displayNeed(need.label))}</h2><p class="need-read">${esc(need.reads)}</p><p class="need-differences">${esc(domainDifferencesSentence(cats))}</p></header>
     ${needExtensionHTML(need)}
+    ${nearListsForNeed(id).length?`<section class="need-group need-near"><h3 class="need-group-h">Near you <span>${nearListsForNeed(id).length}</span></h3><div class="need-cats">${nearListsForNeed(id).map(n=>`<a class="need-cat" href="#near/${encodeURIComponent(n)}"><span class="need-cat-name">${esc(NEAR_LISTS[n].label)}</span><span class="need-cat-matters">${esc(NEAR_LISTS[n].h)}, from a public register</span></a>`).join('')}<a class="need-cat" href="#near"><span class="need-cat-name">Every list for one town</span><span class="need-cat-matters">Each public register read here, for the town you choose</span></a></div></section>`:''}
     <div class="need-section-label">${cats.length} decisions compared</div>${cards}${frontier}`;
 }
 // ── THE DECISION COMPANION ── design backwards from the last screen: turn the live ranking into a decisive, sourced
@@ -2558,7 +2818,7 @@ function decisionMathHTML(recipe,contract,pool){
 }
 function decisionNextHTML(contract){
   const guide=CAT_GUIDE[contract.category], hasGuide=!!(guide&&(window.CC_GUIDES||[]).some(item=>item.slug===guide));
-  return `<section class="decision-next" aria-labelledby="decision-next-title"><div><div class="decision-kicker">Check this result</div><h2 id="decision-next-title">Sources, objections, and corrections</h2><p>Open a score to see its source. Challenge the comparison or suggest a correction when a fact is wrong or missing.</p></div><nav class="decision-review-links" aria-label="Decision evidence and follow-up">${hasGuide?`<a href="#guide/${encodeURIComponent(guide)}">Read the category guide</a>`:''}<button type="button" id="decision-challenge-jump">Challenge this view</button><a href="#guide/how-scores-work">How the facts are scored</a><a href="#contribute/problem/${encodeURIComponent(contract.category)}">Suggest a sourced correction</a></nav><div id="decision-challenge" class="challengebox decision-challenge" data-cid="${esc(contract.category)}" tabindex="-1"></div></section>`;
+  return `<section class="decision-next" aria-labelledby="decision-next-title"><div><h2 id="decision-next-title">Sources, objections, and corrections</h2><p>Open a score to see its source. Challenge the comparison or suggest a correction when a fact is wrong or missing.</p></div><nav class="decision-review-links" aria-label="Decision evidence and follow-up">${hasGuide?`<a href="#guide/${encodeURIComponent(guide)}">Read the category guide</a>`:''}<button type="button" id="decision-challenge-jump">Challenge this view</button><a href="#guide/how-scores-work">How the facts are scored</a><a href="#contribute/problem/${encodeURIComponent(contract.category)}">Suggest a sourced correction</a><a href="#propose/${encodeURIComponent(contract.category)}">Propose a change to this list</a></nav><div id="decision-challenge" class="challengebox decision-challenge" data-cid="${esc(contract.category)}" tabindex="-1"></div></section>`;
 }
 function decisionFloorScopeLabel(rule){
   return ((rule.scope&&rule.scope.categories)||[]).map(cid=>categoryIndexMeta(cid).label||String(cid).replace(/-/g,' ')).join(', ');
@@ -2754,7 +3014,7 @@ function decisionTableRows(cid,contract,pool){
   return rows;}
 /* THE DECISION PAGE, rebuilt 2026-10-28 after Bentley read the AI assistants page and called it
    unintuitive. It opened on a test fixture's name as its title, a save button, an instruction about
-   a ○ mark, and a count of "the 32 ways you can weigh this table"; the slider below the table moved
+   a mark, and a count of "the 32 ways you can weigh this table"; the slider below the table moved
    only a folded list; and ten sections followed in the order they had been added. It now reads the
    way a review publication's page does: what is compared and what the data lacks, one control for
    what matters, the picks that follow from it, the full table, then how the ratings are made.
@@ -2804,7 +3064,7 @@ function decisionCoverage(pool){
   const priced=crits.some(c=>(DECISION_PRICE_KEYS.has(c.key)||/\b(price|cost|fees?|afford\w*|cheap\w*)\b/i.test(c.label||''))&&has(c.key)>0);
   const thin=crits.filter(c=>n&&has(c.key)<n*0.6);
   const open=/Open (Food|Beauty) Facts/.test(DATA.meta.source||'');
-  const how=open?'from '+DATA.meta.source+' product data':crits.length&&crits.every(c=>c.tier==='assessed')?'each rated by hand from published sources':'from published sources';
+  const how=open?'from '+DATA.meta.source+' product data':crits.length&&crits.every(c=>c.tier==='assessed')?'each assessed from published sources':'from published sources';
   let text=n+' compared on '+crits.length+' measure'+(crits.length===1?'':'s')+', '+how+'.';
   if(!priced)text+=' Comparable prices are not available here, so price did not affect this answer.';
   if(thin.length)text+=' Fewer than six in ten have a rating for '+decisionList(thin.map(c=>decisionShortLabel(c)))+'.';
@@ -2849,6 +3109,17 @@ function decisionMattersHTML(cid){
     +(on.length||left.length?'<button type="button" class="linkbtn dp-matter-reset" data-emph-reset>Count all the same</button>':'')
     +(changed?'<button type="button" class="linkbtn dp-matter-reset" data-emph-values>Start from the values you set</button>':'')+'</div></section>';
 }
+/* A score alone does not say much: 70 means one thing where most options sit near 50 and another
+   where they sit near 68. Each score on the decision page carries the engine's word for it and the
+   middle of the list it sits in, computed from the same ranking on the page (Which?, Yuka and B Lab
+   all print a number beside its neighbours). */
+function decisionScoreWord(v){return CC.engine&&CC.engine.band?CC.engine.band(v)[0].toLowerCase():'';}
+function decisionSpread(ranked){
+  const v=ranked.map(r=>r.s.score).filter(Number.isFinite).sort((a,b)=>a-b);
+  if(!v.length)return null;
+  const mid=v.length%2?v[(v.length-1)/2]:Math.round((v[v.length/2-1]+v[v.length/2])/2);
+  return {n:v.length,low:v[0],high:v[v.length-1],mid:mid};
+}
 function decisionPicksHTML(cid,pool){
   const all=DATA.criteria||[];
   const ranked=decisionRank(pool,decisionTableWeights(cid));
@@ -2858,6 +3129,7 @@ function decisionPicksHTML(cid,pool){
   const strongest=p=>all.map(c=>({c:c,v:p.scores?p.scores[c.key]:null})).filter(x=>x.v!=null).sort((a,b)=>b.v-a.v).slice(0,2).map(x=>fact(x.c,x.v)).join('');
   const line=p=>{const l=decisionEntryLine(p);return l?'<p class="dp-pick-line">'+esc(l)+'</p>':'';};
   const lead=ranked[0], tied=ranked.filter(r=>r.s.score===lead.s.score);
+  const spread=decisionSpread(ranked);
   const weighed=decisionEmphLabels(cid), forLead=weighed.length?'Top with '+decisionList(weighed)+' weighed most':'Best balance';
   // Who comes first when each measure is weighed most, one measure at a time.
   const flat={};for(const c of all)flat[c.key]=1;
@@ -2871,13 +3143,13 @@ function decisionPicksHTML(cid,pool){
   if(tied.length>1){
     h+='<article class="dp-pick dp-pick-lead"><p class="dp-pick-for">'+esc(forLead)+': a tie</p><h3>'
       +tied.slice(0,3).map(r=>'<a href="'+href(r.p)+'">'+esc(r.p.name)+'</a>').join(tied.length===2?' and ':', ')+(tied.length>3?' and '+(tied.length-3)+' more':'')
-      +'</h3><p class="dp-pick-score"><b>'+lead.s.score+'</b> of 100 each</p><p class="dp-pick-note">Choose what matters most to separate them.</p></article>';
+      +'</h3><p class="dp-pick-score"><b>'+lead.s.score+'</b> of 100 each, '+esc(decisionScoreWord(lead.s.score))+(spread&&spread.n>2?'. The middle of the '+spread.n+' compared scores '+spread.mid:'')+'.</p><p class="dp-pick-note">Choose what matters most to separate them.</p></article>';
   }else{
     const next=ranked[1], gap=next?lead.s.score-next.s.score:0;
     const holds=leaders.size===1&&leaders.has(lead.p.code);
     h+='<article class="dp-pick dp-pick-lead"><p class="dp-pick-for">'+esc(forLead)+'</p><h3><a href="'+href(lead.p)+'">'+esc(lead.p.name)+'</a></h3>'+line(lead.p)
       +'<p class="dp-pick-facts">'+strongest(lead.p)+'</p>'
-      +'<p class="dp-pick-score"><b>'+lead.s.score+'</b> of 100'+(next?(gap<=2?'. Too close to call: '+esc(next.p.name)+' is '+gap+' point'+(gap===1?'':'s')+' behind.':'. '+esc(next.p.name)+' is next, '+gap+' point'+(gap===1?'':'s')+' behind.'):'.')+'</p>'
+      +'<p class="dp-pick-score"><b>'+lead.s.score+'</b> of 100, '+esc(decisionScoreWord(lead.s.score))+(spread&&spread.n>2?'. The middle of the '+spread.n+' compared scores '+spread.mid:'')+(next?(gap<=2?'. Too close to call: '+esc(next.p.name)+' is '+gap+' point'+(gap===1?'':'s')+' behind.':'. '+esc(next.p.name)+' is next, '+gap+' point'+(gap===1?'':'s')+' behind.'):'.')+'</p>'
       +(holds?'<p class="dp-pick-note">Comes first whichever measure you weigh most.</p>':'')
       +decisionValuesMovedHTML(cid,pool,lead)
       +'<a class="dp-pick-why" href="'+href(lead.p)+'">See why</a></article>';
@@ -2893,7 +3165,7 @@ function decisionPicksHTML(cid,pool){
    each fact, of what kind, and the sources cited most for it. */
 function decisionRatedHTML(pool){
   const crits=DATA.criteria||[], rows=pool.entries||[], n=rows.length;
-  const kind={assessed:'rated by hand from published sources',measured:'measured',certified:'from certification labels'};
+  const kind={assessed:'assessed from published sources',measured:'measured',certified:'from certification labels'};
   const items=crits.map(c=>{
     const rated=rows.filter(p=>p.scores&&p.scores[c.key]!=null), doms={};
     for(const p of rated){const s=p.provenance&&p.provenance[c.key]&&p.provenance[c.key].source;const d=s&&String(s).indexOf('://')>0?String(s).split('/')[2].replace(/^www\./,''):'';if(d)doms[d]=(doms[d]||0)+1;}
@@ -2936,7 +3208,7 @@ function decisionDerivationHTML(p,weights){
   return '<div class="dtx-box">'+rows.join('')
     +'<div class="dtx-tot">Weighted result '+(eng?eng.score:(sw?Math.round(plain):0))+' / 100'
     +(ps.factCount?' \u00b7 '+ps.factCount+' sourced facts':'')
-    +(ps.sourceDomainCount?' \u00b7 '+ps.sourceDomainCount+' independent source domain'+(ps.sourceDomainCount===1?'':'s'):'')+'</div></div>';}
+    +(ps.sourceDomainCount?' \u00b7 '+provenanceParts(p).text:'')+'</div></div>';}
 /* WHAT MOVED. The sentence says who leads after a change; it cannot say what else moved, and a
    reader comparing the new order with a remembered one is comparing a screen with memory (Munzner's
    "eyes beat memory"). So after a weight changes, the options that changed place among the top eight
@@ -2974,6 +3246,8 @@ function decisionTableHTML(cid,contract,pool){
   const best={};for(const c of crits){let m=-1;for(const r of rows){const v=r.p.scores?r.p.scores[c.key]:null;if(v!=null&&v>m)m=v;}best[c.key]=m;}
   const arrow=k=>st.sort===k?(st.dir<0?' ↓':' ↑'):'';
   let h='<section class="dtable-wrap" aria-labelledby="dp-table-h"><h2 id="dp-table-h" class="dp-table-h">Every option, ranked</h2>';
+  const sp=decisionSpread(allRows);
+  if(sp&&sp.n>2)h+='<p class="dp-spread">Scores here run from '+sp.low+' to '+sp.high+', and the middle option scores '+sp.mid+'. On every list, 80 and up reads as strong, 60 good, 40 fair, 20 limited, and below that poor.</p>';
   h+=decisionMovedHTML(st);
   /* The app has always known when a category's values side is really nutrition data. It said so
      inside a collapsed disclosure, which then ended up nested inside the collapsed controls when
@@ -2996,14 +3270,14 @@ function decisionTableHTML(cid,contract,pool){
       +(absent.length?' '+esc(and(absent)).replace(/^./,ch=>ch.toUpperCase())+(absent.length===1?' is':' are')+' not scored.':'')
       +' Read this mostly as a nutrition comparison, not a sourcing verdict.</p>';
   }
-  h+='<div class="dtable-scroll"><table class="dtable"><thead><tr><th class="dt-name">'+count+' compared</th>';
+  h+='<div class="dtable-scroll"><table class="dtable"><thead><tr><th class="dt-name"><span class="dt-name-s" aria-hidden="true">Score</span>'+count+' compared</th>';
   const ariaSort=k=>st.sort===k?' aria-sort="'+(st.dir<0?'descending':'ascending')+'"':'';
   for(const c of crits){const on=st.emph.indexOf(c.key)>=0, short=decisionShortLabel(c);
     h+='<th class="dt-c'+(on?' dt-emph-h':'')+'"'+ariaSort(c.key)+'><button type="button" class="dt-sort" data-sort="'+esc(c.key)+'"'+(short!==c.label?' title="'+esc(c.label)+'"':'')+'>'+esc(short)+arrow(c.key)+(on?'<span class="sr-only"> (weighed most)</span>':'')+'</button></th>';}
   h+='<th class="dt-s"'+ariaSort('score')+'><button type="button" class="dt-sort" data-sort="score">Score'+arrow('score')+'</button></th></tr></thead><tbody>';
   for(const r of rows){
     const line=decisionEntryLine(r.p);
-    h+='<tr class="dt-row"><td class="dt-name"><a href="#item/'+encodeURIComponent(cid)+'/'+encodeURIComponent(r.p.code)+'">'+esc(r.p.name)+'</a>'
+    h+='<tr class="dt-row"><td class="dt-name"><span class="dt-name-s" aria-hidden="true">'+r.s.score+'</span><a href="#item/'+encodeURIComponent(cid)+'/'+encodeURIComponent(r.p.code)+'">'+esc(r.p.name)+'</a>'
       +(line?'<span class="dt-line">'+esc(line)+'</span>':'')+'</td>';
     for(const c of crits){const v=r.p.scores?r.p.scores[c.key]:null;
       h+= v==null?'<td class="dt-c dt-null" title="No published fact">&ndash;</td>'
@@ -3072,12 +3346,317 @@ function decisionPathFor(cid){
   return [need&&{label:need.label,href:'#need/'+encodeURIComponent(need.id)},cat&&{label:sentence(cat.label)},sub&&{label:sentence(sub.label)},{label:DATA.meta.label}].filter(Boolean)
     .filter((item,i,all)=>!i||item.label.toLowerCase()!==all[i-1].label.toLowerCase());
 }
+/* Places below the country, first for money: which insured banks and credit unions have an office in the reader's town.
+   One file per state and register is fetched whole and searched here, so the town typed stays on the device. */
+const PLACE_LISTS={banking:{h:'Banks, credit unions and community lenders in your town',lists:[
+  {dir:'us-bank-offices',who:'The Federal Deposit Insurance Corporation (FDIC), the United States agency that insures bank deposits,',thing:'bank',sourceLabel:'The FDIC search'},
+  {dir:'us-credit-union-offices',who:'The National Credit Union Administration (NCUA), which insures credit union deposits,',thing:'credit union',sourceLabel:'The NCUA quarterly data'},
+  // Listed at one address each (oneAddress), so a lender counts once, in the town of that address.
+  {dir:'us-cdfi',who:'The Treasury\'s CDFI Fund, which certifies lenders whose main purpose is serving low-income people and places,',thing:'community development lender',sourceLabel:'The CDFI Fund list'}]}};
+const PLACE_KEY='cc-place-v1', placeIndex={}, placeFiles={};
+function placeLoad(){try{const j=JSON.parse(localStorage.getItem(PLACE_KEY)||'null');return j&&typeof j==='object'?j:{};}catch(e){return {};}}
+function placeSave(cid,v){try{const all=placeLoad();all[cid]=v;localStorage.setItem(PLACE_KEY,JSON.stringify(all));}catch(e){}}
+function lowerWords(t){return String(t||'').split(' ').map(w=>/^[A-Z]{2,}$/.test(w)?w:w.toLowerCase()).join(' ');}
+/* Where a bank is based (CC-I8): the town and state of its main office from the FDIC's institution record, linked to
+   that record. Said only when the register file carries it; "based here" when it is the town being shown. */
+function placeBased(g,data,id,town){const b=(data.based||{})[id], rec=g.idx.based&&g.idx.based.record;if(!b||!rec)return '';
+  const here=town&&placeNorm(b[0])===placeNorm(town)&&b[1]===data.state, st=(g.idx.states[b[1]]||{}).name||b[1];
+  return '<span class="dp-place-based"><a href="'+esc(rec.replace('{cert}',encodeURIComponent(id)))+'" target="_blank" rel="noopener">'+(here?'Based here':'Based in '+esc(b[0])+', '+esc(st))+' ↗</a></span>';}
+function placeNorm(t){return String(t||'').toLowerCase().replace(/\bsaint\b/g,'st').replace(/\bmount\b/g,'mt').replace(/[^a-z0-9]+/g,'');}
+function placeDate(iso){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||'');return m?(+m[3])+' '+['January','February','March','April','May','June','July','August','September','October','November','December'][+m[2]-1]+' '+m[1]:(iso||'');}
+function placesHTML(cid){const cfg=PLACE_LISTS[cid];if(!cfg)return '';
+  return '<section class="dp-places" id="dp-places" aria-labelledby="dp-places-h"><h2 id="dp-places-h">'+esc(cfg.h)+'</h2><div class="dp-places-body"><p class="dp-hint">Loading the list of offices.</p></div></section>';}
+async function renderPlaces(cid){
+  const cfg=PLACE_LISTS[cid], sec=document.getElementById('dp-places');if(!cfg||!sec)return;
+  const body=sec.querySelector('.dp-places-body'), num=x=>Number(x).toLocaleString('en-US'), many=(k,w)=>num(k)+' '+w+(k===1?'':'s');
+  const getJSON=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json();};
+  // Each register is loaded on its own: one failing leaves the other standing.
+  const regs=(await Promise.all(cfg.lists.map(async l=>{const k=cid+'/'+l.dir;try{placeIndex[k]=placeIndex[k]||await getJSON('./data/places/'+l.dir+'/index.json');return {l,idx:placeIndex[k]};}catch(e){return null;}}))).filter(Boolean);
+  if(!document.body.contains(sec))return;
+  if(!regs.length){body.innerHTML='<p class="dp-hint">The list of offices could not be loaded. The ranking above does not depend on it.</p>';return;}
+  const states={};for(const g of regs)for(const c of Object.keys(g.idx.states))states[c]=g.idx.states[c].name;
+  const codes=Object.keys(states).sort((a,b)=>states[a].localeCompare(states[b]));
+  body.innerHTML='<p class="dp-hint">'+regs.map(g=>esc(g.l.who)+' lists '+(g.idx.oneAddress?'':num(g.idx.offices)+' offices of ')+num(g.idx.banks)+' '+esc(g.l.thing)+'s, read '+esc(placeDate(g.idx.seen))+'.').join(' ')+' Choose a state, then a town. The files for the state are loaded whole and searched on your device, so the town you type stays there.</p>'
+    +'<form class="dp-places-form" autocomplete="off"><label for="dp-place-state">State</label><select id="dp-place-state"><option value="">Choose a state</option>'
+    +codes.map(c=>'<option value="'+esc(c)+'">'+esc(states[c])+'</option>').join('')+'</select>'
+    +'<label for="dp-place-town">Town</label><input id="dp-place-town" type="text" list="dp-place-towns" disabled placeholder="Choose a state first"><datalist id="dp-place-towns"></datalist></form>'
+    +'<div class="dp-places-out" aria-live="polite"></div>'
+    +regs.map(g=>'<p class="dp-places-limit">'+esc(g.idx.limits)+(g.idx.based?' '+esc(g.idx.based.what):'')+' <a href="'+esc(g.idx.source)+'" target="_blank" rel="noopener">'+esc(g.l.sourceLabel)+' ↗</a> · '+esc(g.idx.licence)+'.</p>').join('');
+  const sel=body.querySelector('#dp-place-state'), inp=body.querySelector('#dp-place-town'), dl=body.querySelector('#dp-place-towns'), out=body.querySelector('.dp-places-out'), form=body.querySelector('form');
+  let held=null, towns=null;   // held: [{g,data}] for the chosen state; towns: normalised name -> {name, per register town key}
+  const block=(g,data,town,label)=>{
+    if(g.idx.oneAddress){
+      const ls=data.towns[town].map(([id])=>({name:data.banks[id],kind:(data.kinds||{})[id]||'',site:(data.sites||{})[id]||''})).sort((a,b)=>a.name.localeCompare(b.name));
+      return '<p class="dp-places-sum"><b>'+many(ls.length,g.l.thing)+' '+(ls.length===1?'is':'are')+' based in '+esc(label)+'.</b> Certified for what they lend to, not rated here.</p>'
+        +'<ul class="dp-places-list">'+ls.map(r=>'<li><span class="dp-place-name">'+(/^https?:\/\//.test(r.site)?'<a href="'+esc(r.site)+'" target="_blank" rel="noopener">'+esc(r.name)+' ↗</a>':esc(r.name))+'</span><span class="dp-place-n">'+esc(r.kind)+'</span></li>').join('')+'</ul>';
+    }
+    const rows=data.towns[town].map(([id,k])=>({id,k,name:data.banks[id],code:g.idx.rated[id]})).sort((a,b)=>(!!b.code-!!a.code)||(b.k-a.k)||a.name.localeCompare(b.name));
+    const offices=rows.reduce((t,r)=>t+r.k,0), rated=rows.filter(r=>r.code).length, kind=g.idx.ratedAsKind;
+    const tail=kind?'Credit unions are rated here as a kind, not one by one: <a href="#item/'+encodeURIComponent(cid)+'/'+encodeURIComponent(kind)+'">what a credit union scores, and why</a>.'
+      :(rated?(rated===1?'One of them is':num(rated)+' of them are')+' rated in the list above.':'None of them is rated in the list above yet.');
+    return '<p class="dp-places-sum"><b>'+many(rows.length,g.l.thing)+' '+(rows.length===1?'has':'have')+' '+many(offices,'office')+' in '+esc(label)+'.</b> '+tail+'</p>'
+      +'<ul class="dp-places-list">'+rows.map(r=>'<li><span class="dp-place-name">'+(r.code?'<a href="#item/'+encodeURIComponent(cid)+'/'+encodeURIComponent(r.code)+'">'+esc(r.name)+'</a>':esc(r.name))+placeBased(g,data,r.id,town)+'</span><span class="dp-place-n">'+many(r.k,'office')+'</span><span class="dp-place-st">'+(kind?'rated as a kind':r.code?'rated here':'not rated here yet')+'</span></li>').join('')+'</ul>';
+  };
+  const show=key=>{
+    const t=towns[key], label=t.name+', '+states[sel.value];
+    out.innerHTML=held.map((h,i)=>t.at[i]?block(h.g,h.data,t.at[i],label):'<p class="dp-places-sum">No '+esc(h.g.l.thing)+(h.g.idx.oneAddress?' is based in ':' reported an office in ')+esc(label)+'.</p>').join('');
+    placeSave(cid,{state:sel.value,town:t.name});
+  };
+  const find=()=>{
+    if(!held)return;
+    const typed=placeNorm(inp.value), st=states[sel.value];
+    if(!typed){out.innerHTML='<p class="dp-places-sum">'+esc(st)+': '+held.map(h=>{const s=h.g.idx.states[sel.value];return (h.g.idx.oneAddress?'':many(s.offices,'office')+' of ')+many(s.banks,h.g.l.thing)+' in '+many(s.towns,'town');}).join('; ')+'.</p>';return;}
+    if(towns[typed]){show(typed);return;}
+    const near=Object.keys(towns).filter(k=>k.startsWith(typed)).slice(0,12);
+    out.innerHTML=near.length
+      ?'<p class="dp-places-sum">Towns in '+esc(st)+' that start that way:</p><div class="dp-places-try">'+near.map(k=>'<button type="button" data-town="'+esc(towns[k].name)+'">'+esc(towns[k].name)+'</button>').join('')+'</div>'
+      :'<p class="dp-places-sum">No office is reported in a town by that name in '+esc(st)+'. The name here is the one the bank or credit union gave, so a neighbourhood or a village may be listed under the town next to it.</p>';
+  };
+  const pick=async(code,town)=>{
+    held=null;towns=null;inp.value=town||'';dl.innerHTML='';out.innerHTML='';
+    if(!code){inp.disabled=true;inp.placeholder='Choose a state first';return;}
+    const got=(await Promise.all(regs.filter(g=>g.idx.states[code]).map(async g=>{const k=cid+'/'+g.l.dir+'/'+code;try{placeFiles[k]=placeFiles[k]||await getJSON('./data/places/'+g.l.dir+'/'+code+'.json');return {g,data:placeFiles[k]};}catch(e){return null;}}))).filter(Boolean);
+    if(sel.value!==code)return;
+    if(!got.length){out.innerHTML='<p class="dp-places-sum">The file for '+esc(states[code])+' could not be loaded.</p>';return;}
+    held=got;towns={};
+    got.forEach((h,i)=>{for(const t of Object.keys(h.data.towns)){const k=placeNorm(t);(towns[k]=towns[k]||{name:t,at:[]}).at[i]=t;}});
+    dl.innerHTML=Object.keys(towns).map(k=>towns[k].name).sort().map(t=>'<option value="'+esc(t)+'">').join('');
+    inp.disabled=false;inp.placeholder='Type a town';find();
+  };
+  sel.onchange=()=>pick(sel.value,'');
+  inp.oninput=find;
+  form.onsubmit=e=>{e.preventDefault();find();};
+  out.onclick=e=>{const b=e.target.closest('button[data-town]');if(b){inp.value=b.dataset.town;find();}};
+  const saved=placeLoad()[cid];
+  if(saved&&states[saved.state]){sel.value=saved.state;pick(saved.state,saved.town||'');}
+}
+/* Decisions whose options are places, not brands: the "near you" page, #near/<decision> (2026-11-28, D1). Each
+   list reads one or more public registers in the ovs-places format (app/data/places/<dir>/index.json, and one file
+   per state). The state's file is fetched whole and searched here, so the town or ZIP code typed stays on the
+   device. The facts a register records are shown as plain labels and can leave places out; nothing is rated. */
+const NEAR_LISTS={'primary-care-and-gp-services':{label:'Primary care and GP services',need:'care',h:'Health centers in your town',
+  words:['primary care','gp','gps','doctor','doctors','family doctor','clinic','clinics','health center','health centers','health centre','health centres','community health','sliding fee','sliding scale','fqhc'],
+  lists:[{dir:'us-health-centers',thing:'health center site',who:'The Health Resources and Services Administration (HRSA), the United States agency that funds community health centers,',sourceLabel:'HRSA’s list of sites',kinds:'the health centers it funds, and look-alikes, which it designates without funding them',lawLead:'For the health centers it funds, the law says',lawAfter:', and fees are discounted by what a patient can pay.'}]},
+  'public-libraries':{label:'Public libraries',need:'learn',h:'Public libraries in your town',
+  words:['library','libraries','public library','public libraries','branch library','library branch','library card'],
+  lists:[{dir:'us-public-libraries',thing:'library',who:'The Institute of Museum and Library Services (IMLS), the United States agency that runs the yearly Public Libraries Survey,',sourceLabel:'the Public Libraries Survey',kinds:'central libraries and branches, as each state reported them for 2024'}]},
+  'farmers-markets':{label:'Farmers markets',need:'nourish',h:'Farmers markets in your town',
+  words:['farmers market','farmers markets','farmer market','farmer s market','farmers markets near me','farm market','farm markets','greenmarket','green market','local produce','local food','snap market','ebt market','wic market','market match'],
+  lists:[{dir:'us-farmers-markets',thing:'farmers market',who:'The Agricultural Marketing Service of the United States Department of Agriculture (USDA), in its National Farmers Market Directory,',sourceLabel:'USDA’s Local Food Directories',recordLabel:'Its page at USDA, with the season, days and contact',sentBy:'sent in by the market',webBy:'gathered from the web by the directory'}]}};
+const NEAR_FILTER_KEY='cc-near-filter-v1', nearIndex={}, nearFiles={};
+function nearFilterLoad(id){try{const j=JSON.parse(localStorage.getItem(NEAR_FILTER_KEY)||'{}');return (j&&j[id])||{};}catch(e){return {};}}
+function nearFilterSave(id,f){try{const j=JSON.parse(localStorage.getItem(NEAR_FILTER_KEY)||'{}')||{};j[id]=f;localStorage.setItem(NEAR_FILTER_KEY,JSON.stringify(j));}catch(e){}}
+function nearMatches(query){const q=' '+String(query||'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim()+' ';if(q.trim().length<2)return [];
+  return Object.keys(NEAR_LISTS).filter(id=>{const c=NEAR_LISTS[id];return q.includes(' '+c.label.toLowerCase()+' ')||c.words.some(w=>q.includes(' '+w+' '));});}
+function nearListsForNeed(need){return Object.keys(NEAR_LISTS).filter(id=>NEAR_LISTS[id].need===need);}
+async function renderNear(id){
+  const v=document.getElementById('view-decide'), cfg=NEAR_LISTS[id];if(!v)return;
+  if(!cfg){renderPresentationUnknown('near/'+id);return;}
+  const need=needById(cfg.need), num=x=>Number(x).toLocaleString('en-US'), many=(k,w)=>num(k)+' '+(k===1?w:/[^aeiou]y$/.test(w)?w.slice(0,-1)+'ies':w+'s');
+  v.innerHTML='<p class="near-path">'+(need?'<a href="#need/'+encodeURIComponent(need.id)+'">'+esc(displayNeed(need.label))+'</a> › ':'')+esc(cfg.label)+'</p>'
+    +'<h2 class="sectionh near-h">'+esc(cfg.label)+'</h2>'
+    +'<p class="near-sub">'+esc(cfg.h)+', from a public register. Not ranked: a register says what each place is, not how good it is.</p>'
+    +'<section class="dp-places near-places" id="near-places" aria-label="'+esc(cfg.h)+'"><div class="dp-places-body"><p class="dp-hint">Loading the register.</p></div></section>';
+  const sec=v.querySelector('#near-places'), body=sec.querySelector('.dp-places-body');
+  const getJSON=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json();};
+  const regs=(await Promise.all(cfg.lists.map(async l=>{try{nearIndex[l.dir]=nearIndex[l.dir]||await getJSON('./data/places/'+l.dir+'/index.json');return {l,idx:nearIndex[l.dir]};}catch(e){return null;}}))).filter(Boolean);
+  if(!document.body.contains(sec))return;
+  if(!regs.length){body.innerHTML='<p class="dp-hint">The register could not be loaded. Try again in a moment.</p>';return;}
+  const states={};for(const g of regs)for(const c of Object.keys(g.idx.states))states[c]=g.idx.states[c].name;
+  const codes=Object.keys(states).sort((a,b)=>states[a].localeCompare(states[b]));
+  const facts=[];for(const g of regs)for(const f of (g.idx.facts||[]))if(!facts.some(x=>x.key===f.key))facts.push(f);
+  const flags=facts.filter(f=>f.kind==='flag'&&!f.only), onlys=facts.filter(f=>f.kind==='flag'&&f.only), nums=facts.filter(f=>f.kind==='number');
+  let filt=nearFilterLoad(id);
+  const lawReg=regs.find(g=>g.idx.law), law=lawReg&&lawReg.idx.law;
+  body.innerHTML='<p class="dp-hint">'+regs.map(g=>esc(g.l.who)+' lists '+many(g.idx.places,g.l.thing)+' in '+many(g.idx.towns,'town')+(g.l.kinds?': '+esc(g.l.kinds):'')+'. Its file of '+esc(placeDate(g.idx.cycle))+', read '+esc(placeDate(g.idx.seen))+'.'
+      +(g.idx.listings?' '+esc(num(g.idx.listings.market)+' of the listings were '+(g.l.sentBy||'sent in by the place')+' ('+num(g.idx.listings.marketSince2025)+' of them changed since the start of 2025), and '+num(g.idx.listings.web)+' were '+(g.l.webBy||'gathered from the web')+' in 2023.'):'')).join(' ')+' <a href="#near">Every list for your town</a></p>'
+    +(law?'<p class="dp-hint near-law">'+esc(lawReg.l.lawLead||'The law says')+' “'+esc(law.text)+'” (<a href="'+esc(law.url)+'" target="_blank" rel="noopener">'+esc(law.cite)+' ↗</a>)'+esc(lawReg.l.lawAfter||'.')+'</p>':'')
+    +'<form class="dp-places-form" autocomplete="off"><label for="near-state">State</label><select id="near-state"><option value="">Choose a state</option>'
+    +codes.map(c=>'<option value="'+esc(c)+'">'+esc(states[c])+'</option>').join('')+'</select>'
+    +'<label for="near-town">Town or ZIP code</label><input id="near-town" type="text" list="near-towns" disabled placeholder="Choose a state first"><datalist id="near-towns"></datalist></form>'
+    +(onlys.length?'<fieldset class="near-filter"><legend>Show only</legend>'
+      +onlys.map(f=>'<label><input type="checkbox" data-flag="'+esc(f.key)+'"'+(filt[f.key]?' checked':'')+'> '+esc(f.label.charAt(0).toLowerCase()+f.label.slice(1))+'</label>').join('')
+      +'<p class="near-filter-note">Only where the listing records it. A listing that does not say may still take them; ask the '+esc(regs[0].l.thing)+'.</p></fieldset>':'')
+    +((flags.length||nums.length)?'<fieldset class="near-filter"><legend>Leave out</legend>'
+      +flags.map(f=>'<label><input type="checkbox" data-flag="'+esc(f.key)+'"'+(filt[f.key]?' checked':'')+'> '+esc(f.label.charAt(0).toLowerCase()+f.label.slice(1))+'</label>').join('')
+      +nums.map(f=>'<label>'+esc(f.label)+' under <select data-num="'+esc(f.key)+'">'+[0,20,30,40].map(n=>'<option value="'+n+'"'+(Number(filt[f.key]||0)===n?' selected':'')+'>'+(n?n:'no limit')+'</option>').join('')+'</select></label>').join('')
+      +'</fieldset>':'')
+    +'<p class="dp-hint near-private">The state’s list is loaded whole and searched on your device, so the town or ZIP code you type stays there. Your choices here are kept on this device only.</p>'
+    +'<div class="dp-places-out" aria-live="polite"></div>'
+    +regs.map(g=>'<p class="dp-places-limit">'+esc(g.idx.limits)+(g.idx.based?' '+esc(g.idx.based.what):'')+' <a href="'+esc(g.idx.source)+'" target="_blank" rel="noopener">'+esc(g.l.sourceLabel)+' ↗</a> · '+esc(g.idx.licence)+'.</p>').join('');
+  const sel=body.querySelector('#near-state'), inp=body.querySelector('#near-town'), dl=body.querySelector('#near-towns'), out=body.querySelector('.dp-places-out'), form=body.querySelector('form');
+  let held=null, towns=null;   // held: [{g,data}] for the chosen state; towns: normalised name -> {name, at: per register town key}
+  const kept=p=>{const f=p.facts||{};for(const x of flags)if(filt[x.key]&&f[x.key])return false;for(const x of onlys)if(filt[x.key]&&!f[x.key])return false;for(const x of nums){const m=Number(filt[x.key]||0);if(m&&!(Number(f[x.key])>=m))return false;}return true;};
+  const factLabels=p=>{const f=p.facts||{},bits=[];if(p.kind&&p.kind!=='Health center')bits.push(p.kind);
+    for(const x of onlys.concat(flags))if(f[x.key])bits.push(x.label);for(const x of nums)if(f[x.key]!=null)bits.push(num(f[x.key])+' '+x.label.toLowerCase());return bits;};
+  const item=(p,town,pid,g)=>'<li class="near-place"><span class="near-name">'+(/^https?:\/\//.test(p.site||'')?'<a href="'+esc(p.site)+'" target="_blank" rel="noopener">'+esc(p.name)+' ↗</a>':esc(p.name))+'</span>'
+    +'<span class="near-addr">'+esc([p.address,town+(p.zip?' '+p.zip:'')].filter(Boolean).join(', '))+(p.phone?' · <a href="tel:'+esc(p.phone.replace(/[^0-9+]/g,''))+'">'+esc(p.phone)+'</a>':'')+'</span>'
+    +(p.operator&&p.operator.toLowerCase()!==p.name.toLowerCase()?'<span class="near-op">Run by '+esc(p.operator)+'</span>':'')
+    +(factLabels(p).length?'<span class="near-facts">'+factLabels(p).map(esc).join(' · ')+'</span>':'')+(g?nearSourceLine(p,pid,g):'')+'</li>';
+  const listOf=(rows,label,thing,g)=>{const shown=rows.filter(r=>kept(r.p)), hidden=rows.length-shown.length;
+    if(!shown.length)return '<p class="dp-places-sum"><b>'+many(rows.length,thing)+' in '+esc(label)+', all left out by your choices above.</b></p>';
+    return '<p class="dp-places-sum"><b>'+many(shown.length,thing)+' in '+esc(label)+'.</b>'+(hidden?' '+num(hidden)+' more left out by your choices above.':'')+'</p>'
+      +'<ul class="dp-places-list near-list">'+shown.sort((a,b)=>a.p.name.localeCompare(b.p.name)).map(r=>item(r.p,r.town,r.pid,g)).join('')+'</ul>';};
+  const inTown=(h,t)=>(h.data.towns[t]||[]).map(pid=>({p:h.data.places[pid],town:t,pid}));
+  const byZip=(h,test)=>{const rows=[];for(const [t,ids] of Object.entries(h.data.towns))for(const pid of ids){const p=h.data.places[pid];if(p.zip&&test(p.zip))rows.push({p,town:t,pid});}return rows;};
+  const find=()=>{
+    if(!held)return;
+    const raw=inp.value.trim(), typed=placeNorm(raw), st=states[sel.value];
+    if(!typed){out.innerHTML='<p class="dp-places-sum">'+esc(st)+': '+held.map(h=>{const s=h.g.idx.states[sel.value];return many(s.places,h.g.l.thing)+' in '+many(s.towns,'town');}).join('; ')+'. Type a town or a ZIP code.</p>';return;}
+    if(/^\d{5}$/.test(raw)){
+      out.innerHTML=held.map(h=>{const exact=byZip(h,z=>z===raw);if(exact.length)return listOf(exact,'ZIP code '+raw,h.g.l.thing,h.g);
+        const area=byZip(h,z=>z.slice(0,3)===raw.slice(0,3));
+        return '<p class="dp-places-sum">No '+esc(h.g.l.thing)+' lists ZIP code '+esc(raw)+'.</p>'+(area.length?listOf(area,'ZIP codes starting '+raw.slice(0,3)+', the same postal area',h.g.l.thing,h.g):'');}).join('');
+      placeSave('near:'+id,{state:sel.value,town:raw});return;}
+    if(towns[typed]){const t=towns[typed], label=t.name+', '+st;
+      out.innerHTML=held.map((h,i)=>t.at[i]?listOf(inTown(h,t.at[i]),label,h.g.l.thing,h.g):'<p class="dp-places-sum">No '+esc(h.g.l.thing)+' is listed in '+esc(label)+'.</p>').join('');
+      placeSave('near:'+id,{state:sel.value,town:t.name});return;}
+    const near=Object.keys(towns).filter(k=>k.startsWith(typed)).slice(0,12);
+    out.innerHTML=near.length
+      ?'<p class="dp-places-sum">Towns in '+esc(st)+' that start that way:</p><div class="dp-places-try">'+near.map(k=>'<button type="button" data-town="'+esc(towns[k].name)+'">'+esc(towns[k].name)+'</button>').join('')+'</div>'
+      :'<p class="dp-places-sum">No '+esc(regs[0].l.thing)+' is listed in a town by that name in '+esc(st)+'. The town is the one given in each address, so a neighbourhood may be listed under the town next to it. A ZIP code finds the places in the same postal area.</p>';
+  };
+  const pick=async(code,town)=>{
+    held=null;towns=null;inp.value=town||'';dl.innerHTML='';out.innerHTML='';
+    if(!code){inp.disabled=true;inp.placeholder='Choose a state first';return;}
+    const got=(await Promise.all(regs.filter(g=>g.idx.states[code]).map(async g=>{const k=g.l.dir+'/'+code;try{nearFiles[k]=nearFiles[k]||await getJSON('./data/places/'+g.l.dir+'/'+code+'.json');return {g,data:nearFiles[k]};}catch(e){return null;}}))).filter(Boolean);
+    if(sel.value!==code)return;
+    if(!got.length){out.innerHTML='<p class="dp-places-sum">The list for '+esc(states[code])+' could not be loaded.</p>';return;}
+    held=got;towns={};
+    got.forEach((h,i)=>{for(const t of Object.keys(h.data.towns)){const k=placeNorm(t);(towns[k]=towns[k]||{name:t,at:[]}).at[i]=t;}});
+    dl.innerHTML=Object.keys(towns).map(k=>towns[k].name).sort().map(t=>'<option value="'+esc(t)+'">').join('');
+    inp.disabled=false;inp.placeholder='Type a town or ZIP code';find();
+  };
+  sel.onchange=()=>pick(sel.value,'');
+  inp.oninput=find;
+  form.onsubmit=e=>{e.preventDefault();find();};
+  out.onclick=e=>{const b=e.target.closest('button[data-town]');if(b){inp.value=b.dataset.town;find();}};
+  body.querySelectorAll('.near-filter input,.near-filter select').forEach(el=>{el.onchange=()=>{
+    filt={};body.querySelectorAll('.near-filter input[data-flag]').forEach(c=>{if(c.checked)filt[c.dataset.flag]=true;});
+    body.querySelectorAll('.near-filter select[data-num]').forEach(s=>{if(Number(s.value))filt[s.dataset.num]=Number(s.value);});
+    nearFilterSave(id,filt);find();};});
+  const saved=placeLoad()['near:'+id];
+  if(saved&&states[saved.state]){sel.value=saved.state;pick(saved.state,saved.town||'');}
+}
+/* Every near-you list for one town, #near with no list named (2026-12-01, D1 and D5). It reads the same registers as
+   each list's own page and the banking lookup, one state file each, fetched whole and searched here, so the town or
+   ZIP code typed stays on the device. A list with nothing in the town says so, with the towns in the same postal area
+   that it does list, and the register's own limits. Nothing is ranked. */
+function nearRegisters(){
+  const out=[];
+  for(const id of Object.keys(NEAR_LISTS)){const c=NEAR_LISTS[id];for(const l of c.lists)out.push({href:'#near/'+encodeURIComponent(id),label:c.label,need:c.need,l});}
+  const bank=(CATALOG||[]).find(x=>x.id==='banking');
+  for(const l of PLACE_LISTS.banking.lists)out.push({href:'#decide/banking',label:'Banking',need:(bank&&bank.need)||'protect',l,cid:'banking'});
+  return out;
+}
+function nearPlaceItem(p,pid,town,g){
+  const f=p.facts||{},bits=[];if(p.kind&&p.kind!=='Health center')bits.push(p.kind);
+  for(const x of (g.idx.facts||[])){if(x.kind==='flag'&&f[x.key])bits.push(x.label);if(x.kind==='number'&&f[x.key]!=null)bits.push(Number(f[x.key]).toLocaleString('en-US')+' '+x.label.toLowerCase());}
+  return '<li class="near-place"><span class="near-name">'+(/^https?:\/\//.test(p.site||'')?'<a href="'+esc(p.site)+'" target="_blank" rel="noopener">'+esc(p.name)+' ↗</a>':esc(p.name))+'</span>'
+    +'<span class="near-addr">'+esc([p.address,town+(p.zip?' '+p.zip:'')].filter(Boolean).join(', '))+(p.phone?' · <a href="tel:'+esc(p.phone.replace(/[^0-9+]/g,''))+'">'+esc(p.phone)+'</a>':'')+'</span>'
+    +(p.operator&&p.operator.toLowerCase()!==p.name.toLowerCase()?'<span class="near-op">Run by '+esc(p.operator)+'</span>':'')
+    +(bits.length?'<span class="near-facts">'+bits.map(esc).join(' · ')+'</span>':'')
+    +nearSourceLine(p,pid,g)+'</li>';
+}
+/* Where each place's record can be read: its own page at the publisher where the register has one, with the date the
+   listing last changed; otherwise the register's file, which holds the place under the register's own id. */
+function nearSourceLine(p,pid,g){
+  if(g.idx.record)return '<span class="near-src"><a href="'+esc(g.idx.record.replace('{id}',encodeURIComponent(pid)))+'" target="_blank" rel="noopener">'+esc(g.l.recordLabel||'Its record at the publisher')+' ↗</a>'
+    +(p.updated?' · '+esc(p.web?(g.l.webBy||'gathered from the web'):(g.l.sentBy||'sent in by the place'))+', last changed '+esc(placeDate(p.updated)):'')+'</span>';
+  return '<span class="near-src">'+esc(g.l.sourceLabel.charAt(0).toUpperCase()+g.l.sourceLabel.slice(1))+', record '+esc(pid)+'</span>';
+}
+async function renderNearTown(){
+  const v=document.getElementById('view-decide');if(!v)return;
+  const all=nearRegisters(), num=x=>Number(x).toLocaleString('en-US'), many=(k,w)=>num(k)+' '+(k===1?w:/[^aeiou]y$/.test(w)?w.slice(0,-1)+'ies':w+'s');
+  const labels=[...new Set(all.map(r=>lowerWords(r.label)))];
+  v.innerHTML='<p class="near-path">Near you</p><h2 class="sectionh near-h">Every list for one town</h2>'
+    +'<p class="near-sub">'+esc(all.length+' public registers list places by town here: '+labels.slice(0,-1).join(', ')+' and '+labels[labels.length-1]+'. Choose a state, then a town or ZIP code, and every one of them answers at once. Not ranked: a register says what each place is, not how good it is.')+'</p>'
+    +'<section class="dp-places near-places" id="near-town-places" aria-label="Every list for one town"><div class="dp-places-body"><p class="dp-hint">Loading the registers.</p></div></section>';
+  const sec=v.querySelector('#near-town-places'), body=sec.querySelector('.dp-places-body');
+  const getJSON=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json();};
+  const regs=(await Promise.all(all.map(async r=>{try{nearIndex[r.l.dir]=nearIndex[r.l.dir]||await getJSON('./data/places/'+r.l.dir+'/index.json');return Object.assign({idx:nearIndex[r.l.dir]},r);}catch(e){return null;}}))).filter(Boolean);
+  if(!document.body.contains(sec))return;
+  if(!regs.length){body.innerHTML='<p class="dp-hint">The registers could not be loaded. Try again in a moment.</p>';return;}
+  const states={};for(const g of regs)for(const c of Object.keys(g.idx.states))states[c]=g.idx.states[c].name;
+  const codes=Object.keys(states).sort((a,b)=>states[a].localeCompare(states[b]));
+  body.innerHTML='<form class="dp-places-form" autocomplete="off"><label for="town-state">State</label><select id="town-state"><option value="">Choose a state</option>'
+    +codes.map(c=>'<option value="'+esc(c)+'">'+esc(states[c])+'</option>').join('')+'</select>'
+    +'<label for="town-town">Town or ZIP code</label><input id="town-town" type="text" list="town-towns" disabled placeholder="Choose a state first"><datalist id="town-towns"></datalist></form>'
+    +'<p class="dp-hint near-private">Each register’s list for the state is loaded whole and searched on your device, so the town or ZIP code you type stays there.</p>'
+    +'<div class="dp-places-out" aria-live="polite"></div>';
+  const sel=body.querySelector('#town-state'), inp=body.querySelector('#town-town'), dl=body.querySelector('#town-towns'), out=body.querySelector('.dp-places-out'), form=body.querySelector('form');
+  let held=null, towns=null;
+  const isBank=g=>!!g.cid;
+  // Rows for one register in one town, or for one ZIP code: [{pid,p,town}] for places, [{id,k}] for bank offices.
+  const rowsIn=(h,townKey)=>isBank(h.g)?(h.data.towns[townKey]||[]).map(([id,k])=>({id,k,town:townKey})):(h.data.towns[townKey]||[]).map(pid=>({pid,p:h.data.places[pid],town:townKey}));
+  const rowsZip=(h,test)=>{if(isBank(h.g))return null;const rows=[];for(const [t,ids] of Object.entries(h.data.towns))for(const pid of ids){const p=h.data.places[pid];if(p.zip&&test(p.zip))rows.push({pid,p,town:t});}return rows;};
+  const bankList=(h,rows)=>{const g=h.g, rated=g.idx.rated||{}, kind=g.idx.ratedAsKind, one=g.idx.oneAddress;
+    return '<ul class="dp-places-list">'+rows.map(r=>({id:r.id,town:r.town,name:h.data.banks[r.id],k:r.k,code:rated[r.id],site:(h.data.sites||{})[r.id]||'',kd:(h.data.kinds||{})[r.id]||''})).sort((a,b)=>(!!b.code-!!a.code)||(b.k-a.k)||a.name.localeCompare(b.name))
+      .map(r=>'<li><span class="dp-place-name">'+(r.code?'<a href="#item/banking/'+encodeURIComponent(r.code)+'">'+esc(r.name)+'</a>':/^https?:\/\//.test(r.site)?'<a href="'+esc(r.site)+'" target="_blank" rel="noopener">'+esc(r.name)+' ↗</a>':esc(r.name))+(one?'':placeBased(g,h.data,r.id,r.town))+'</span><span class="dp-place-n">'+(one?esc(r.kd):many(r.k,'office'))+'</span><span class="dp-place-st">'+(kind?'rated as a kind':r.code?'rated here':'not rated here yet')+'</span></li>').join('')+'</ul>';};
+  const block=(h,rows,where)=>{const g=h.g;
+    const n=isBank(g)&&!g.idx.oneAddress?rows.reduce((t,r)=>t+r.k,0):rows.length;
+    const head='<h4 class="town-list-h"><a href="'+esc(g.href)+'">'+esc(g.label)+'</a>: '+esc(isBank(g)&&!g.idx.oneAddress?many(rows.length,g.l.thing)+' with '+many(n,'office'):many(n,g.l.thing))+' '+esc(where)+'</h4>';
+    if(isBank(g))return head+bankList(h,rows);
+    const sorted=rows.slice().sort((a,b)=>a.p.name.localeCompare(b.p.name)), first=sorted.slice(0,6);
+    return head+'<ul class="dp-places-list near-list">'+first.map(r=>nearPlaceItem(r.p,r.pid,r.town,g)).join('')+'</ul>'
+      +(sorted.length>first.length?'<button type="button" class="town-more" data-dir="'+esc(g.l.dir)+'">Show all '+num(sorted.length)+'</button><ul class="dp-places-list near-list" hidden>'+sorted.slice(6).map(r=>nearPlaceItem(r.p,r.pid,r.town,g)).join('')+'</ul>':'');};
+  // For a list with nothing in the town: the towns it does list in the same postal area (first three ZIP digits).
+  const nearby=(h,zips,skip)=>{if(isBank(h.g)||!zips.size)return '';const count={};
+    for(const [t,ids] of Object.entries(h.data.towns)){if(placeNorm(t)===skip)continue;for(const pid of ids){const z=(h.data.places[pid].zip||'').slice(0,3);if(zips.has(z))count[t]=(count[t]||0)+1;}}
+    const ts=Object.keys(count).sort((a,b)=>count[b]-count[a]||a.localeCompare(b)).slice(0,8);
+    return ts.length?' In the same postal area (ZIP codes starting '+esc([...zips].join(' or '))+'): '+ts.map(t=>'<button type="button" class="town-jump" data-town="'+esc(t)+'">'+esc(t)+'</button> '+num(count[t])).join(', ')+'.':' None in the same postal area either.';};
+  const answer=(found,label,zips,skip)=>{
+    const have=found.filter(x=>x.rows&&x.rows.length), none=found.filter(x=>!x.rows||!x.rows.length);
+    const order=needRegistry().map(n=>n.id), needs=[...new Set(have.map(x=>x.h.g.need))].sort((a,b)=>order.indexOf(a)-order.indexOf(b));
+    let html='<p class="dp-places-sum"><b>'+num(have.length)+' of the '+num(found.length)+' registers list a place in '+esc(label)+'.</b></p>';
+    for(const id of needs){const n=needById(id);
+      html+='<section class="town-need"><h3 class="town-need-h">'+esc(n?displayNeed(n.label):id)+'</h3>'+have.filter(x=>x.h.g.need===id).map(x=>block(x.h,x.rows,'in '+label)).join('')+'</section>';}
+    if(none.length)html+='<section class="town-need town-none"><h3 class="town-need-h">Not listed in '+esc(label)+'</h3><ul class="town-none-list">'
+      +none.map(x=>{const g=x.h.g;return '<li><b><a href="'+esc(g.href)+'">'+esc(g.label)+'</a></b>: '+(x.rows===null?'this register gives no ZIP code, so it is searched by town only.':'no '+esc(g.l.thing)+' is listed here.'+nearby(x.h,zips,skip))
+        +' <span class="town-limit">'+esc(g.idx.limits)+(g.idx.based?' '+esc(g.idx.based.what):'')+' <a href="'+esc(g.idx.source)+'" target="_blank" rel="noopener">'+esc(g.l.sourceLabel)+' ↗</a></span></li>';}).join('')+'</ul></section>';
+    out.innerHTML=html;};
+  const find=()=>{
+    if(!held)return;
+    const raw=inp.value.trim(), typed=placeNorm(raw), st=states[sel.value];
+    if(!typed){out.innerHTML='<p class="dp-places-sum">'+esc(st)+': '+held.map(h=>{const s=h.g.idx.states[sel.value];return esc(lowerWords(h.g.label))+', '+(s.places!=null?many(s.places,h.g.l.thing):many(s.banks,h.g.l.thing))+' in '+many(s.towns,'town');}).join('; ')+'. Type a town or a ZIP code.</p>';return;}
+    if(/^\d{5}$/.test(raw)){
+      const found=held.map(h=>({h,rows:rowsZip(h,z=>z===raw)}));
+      answer(found,'ZIP code '+raw,new Set([raw.slice(0,3)]),'');placeSave('near:town',{state:sel.value,town:raw});return;}
+    if(towns[typed]){const t=towns[typed], label=t.name+', '+st;
+      const found=held.map((h,i)=>({h,rows:t.at[i]?rowsIn(h,t.at[i]):[]}));
+      const zips=new Set();for(const x of found)for(const r of x.rows)if(r.p&&r.p.zip)zips.add(r.p.zip.slice(0,3));
+      answer(found,label,zips,typed);placeSave('near:town',{state:sel.value,town:t.name});return;}
+    const near=Object.keys(towns).filter(k=>k.startsWith(typed)).slice(0,12);
+    out.innerHTML=near.length
+      ?'<p class="dp-places-sum">Towns in '+esc(st)+' that start that way:</p><div class="dp-places-try">'+near.map(k=>'<button type="button" data-town="'+esc(towns[k].name)+'">'+esc(towns[k].name)+'</button>').join('')+'</div>'
+      :'<p class="dp-places-sum">None of the registers lists a place in a town by that name in '+esc(st)+'. Each register uses the town given in each address, so a neighbourhood may be listed under the town next to it. A ZIP code finds the places in it.</p>';
+  };
+  const pick=async(code,town)=>{
+    held=null;towns=null;inp.value=town||'';dl.innerHTML='';out.innerHTML='';
+    if(!code){inp.disabled=true;inp.placeholder='Choose a state first';return;}
+    const got=(await Promise.all(regs.filter(g=>g.idx.states[code]).map(async g=>{const k=g.l.dir+'/'+code;try{nearFiles[k]=nearFiles[k]||await getJSON('./data/places/'+g.l.dir+'/'+code+'.json');return {g,data:nearFiles[k]};}catch(e){return null;}}))).filter(Boolean);
+    if(sel.value!==code)return;
+    if(!got.length){out.innerHTML='<p class="dp-places-sum">The lists for '+esc(states[code])+' could not be loaded.</p>';return;}
+    held=got;towns={};
+    got.forEach((h,i)=>{for(const t of Object.keys(h.data.towns)){const k=placeNorm(t);(towns[k]=towns[k]||{name:t,at:[]}).at[i]=t;}});
+    dl.innerHTML=Object.keys(towns).map(k=>towns[k].name).sort().map(t=>'<option value="'+esc(t)+'">').join('');
+    inp.disabled=false;inp.placeholder='Type a town or ZIP code';find();
+  };
+  sel.onchange=()=>pick(sel.value,'');
+  inp.oninput=find;
+  form.onsubmit=e=>{e.preventDefault();find();};
+  out.onclick=e=>{
+    const more=e.target.closest('button.town-more');if(more){const rest=more.nextElementSibling;if(rest)rest.hidden=false;more.remove();return;}
+    const b=e.target.closest('button[data-town]');if(b){inp.value=b.dataset.town;find();inp.scrollIntoView({block:'nearest'});}};
+  const saved=placeLoad()['near:town'];
+  if(saved&&states[saved.state]){sel.value=saved.state;pick(saved.state,saved.town||'');}
+}
 function renderContractDecision(cid,facet,contract){
   const v=document.getElementById('view-decide'), query=String(facet||'').trim();if(!v)return;
   decisionTableState[cid]=decisionTableState[cid]||decisionFreshState();
   const pool=decisionCandidatePool(contract,query), kindPool=decisionKindPool(cid,pool), cov=decisionCoverage(pool);
   const guide=CAT_GUIDE[cid], hasGuide=!!(guide&&(window.CC_GUIDES||[]).some(item=>item.slug===guide));
-  const controlsHtml=decisionKindsHTML(cid,pool)+decisionMattersHTML(cid)+decisionPicksHTML(cid,kindPool)+decisionTableHTML(cid,contract,kindPool);
+  const controlsHtml=decisionKindsHTML(cid,pool)+decisionMattersHTML(cid)+decisionPicksHTML(cid,kindPool)+decisionTableHTML(cid,contract,kindPool)+placesHTML(cid);
   decisionCaptureOpen(v);
   v.innerHTML=CC.presentation.categoryFrame((CC.presentation.current&&CC.presentation.current())||{},{
     live:true,
@@ -3088,6 +3667,7 @@ function renderContractDecision(cid,facet,contract){
     state:cov.state,
     coverageText:cov.text,
     path:decisionPathFor(cid),
+    back:{href:rankingHref(cid,query),label:'all '+String(DATA.meta.label||'').toLowerCase()},
     controlsHtml:controlsHtml,
     ratedHtml:decisionRatedHTML(pool),
     connectionsHtml:'<div id="decision-challenge" class="challengebox decision-challenge" data-cid="'+esc(cid)+'" tabindex="-1"></div>',
@@ -3101,6 +3681,7 @@ function renderContractDecision(cid,facet,contract){
   renderDecisionAnswers(cid,query);
   decisionRestoreOpen(v.querySelector('.dp-rated'));
   const challenge=document.getElementById('decision-challenge');if(challenge)renderChallengeBox(cid,challenge);
+  renderPlaces(cid);
 }
 function renderDecide(cid,facet){
   const v=document.getElementById('view-decide'); if(!v)return;
@@ -3193,7 +3774,7 @@ function exportIndex(ix){const b=new Blob([JSON.stringify(ix,null,2)],{type:'app
 function importIndexPrompt(){const inp=el('input',{type:'file',accept:'.json,application/json'});inp.onchange=ev=>{const f=ev.target.files&&ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(j&&j.format==='open-values-index'&&Array.isArray(j.values)&&j.values.length){j.id=_ixid(j.name);const a=loadIndexes();a.unshift(j);persistIndexes(a);renderIndexes();announce('Index added, “'+(j.name||'shared index')+'”.');}else announce('That isn’t an open-values index file.');}catch(_){announce('Could not read that index file.');}};r.readAsText(f);};inp.click();}
 function runIndexResults(index){
   const box=document.getElementById('idxresults');if(!box)return;
-  box.innerHTML='<p class="sectionsub" style="margin-top:1rem">Searching the commons…</p>';
+  box.innerHTML='<p class="sectionsub" style="margin-top:1rem">Searching every list…</p>';
   loadAllCategories().then(()=>{
     const D=(window.CC_BUNDLE&&CC_BUNDLE.data)||{}, matches=[];
     for(const cid in D){const ds=D[cid];for(const pr of (ds.products||ds.resources||[])){
@@ -3202,7 +3783,7 @@ function runIndexResults(index){
     matches.sort((a,b)=>b.score-a.score);
     const vlabels=index.values.map(k=>{const t=THEMES.find(x=>x.id===k);return t?t.label:k;});
     let h=`<div class="dsh" style="margin-top:1.4rem">“${esc(index.name||'Index')}”, <b>${matches.length}</b> strong on ${esc(vlabels.join(' + '))}${matches.length>48?' · top 48':''}</div>`;
-    if(!matches.length){h+='<p class="alts-sub">Nothing in the commons is strong on all of those at once, try fewer values, or just one.</p>';box.innerHTML=h;return;}
+    if(!matches.length){h+='<p class="alts-sub">Nothing listed is strong on all of those at once. Try fewer values, or one.</p>';box.innerHTML=h;return;}
     h+='<div id="idxcards"></div>';box.innerHTML=h;
     const c=document.getElementById('idxcards');
     for(const m of matches.slice(0,48)){const card=el('div',{class:'card click'});card.innerHTML=`<div class="top"><div><span class="nm">${esc(m.p.name)}</span>${m.p.brand?` <span class="br">${esc(m.p.brand)}</span>`:''} <span class="catbadge">${esc(m.label)}</span></div><div class="sc">${m.score}<small> /100</small></div></div>`;makeClickable(card,()=>openProductFromSearch(m.cid,m.p.code),`View ${m.p.name}`);c.appendChild(card);}
@@ -3213,12 +3794,12 @@ function renderIndexes(){
   let chips='';for(const t of THEMES){const on=idxBuild.has(t.id);chips+=`<button type="button" class="themechip${on?' on':''}" data-th="${t.id}" aria-pressed="${on}">${hueDot(t.id)}${esc(t.label)}</button>`;}
   const list=loadIndexes();let saved='';
   for(const ix of list){const dots=(ix.values||[]).map(k=>hueDot(k)).join('');
-    saved+=`<div class="card idxrow"><div class="idxrow-h"><b>${esc(ix.name)}</b><span class="idxrow-v">${dots}</span></div><div class="idxrow-a"><button class="savebtn" data-run="${esc(ix.id)}">▸ run</button><button class="savebtn" data-exp="${esc(ix.id)}">⤓ export</button><button class="savebtn" data-del="${esc(ix.id)}">delete</button></div></div>`;}
+    saved+=`<div class="card idxrow"><div class="idxrow-h"><b>${esc(ix.name)}</b><span class="idxrow-v">${dots}</span></div><div class="idxrow-a"><button class="savebtn" data-run="${esc(ix.id)}">▸ run</button><button class="savebtn" data-exp="${esc(ix.id)}">export</button><button class="savebtn" data-del="${esc(ix.id)}">delete</button></div></div>`;}
   v.innerHTML=`<a class="back" href="#map">← Explore</a><h2 class="sectionh">Your indexes</h2>`
     +`<p class="sectionsub">Author your own way of slicing the commons, the things <b>strong on the values you care about</b>, across every category at once. An index is a small file you own: run it, export it, and share or fork it. No official taxonomy, no server, nothing uploaded.</p>`
     +`<div class="card"><div class="dsh">Build an index, pick the values it's about</div><div class="themechips" id="idxchips">${chips}</div>`
     +`<div class="idxbuild-row"><input id="idxname" aria-label="Index name" placeholder="Name it, e.g. Planet & fair labour" value="${esc(idxName)}"><button class="catbtn" id="idxsave">Save index</button><button class="savebtn" id="idxprev">Preview</button></div></div>`
-    +(list.length?`<div class="dsh" style="margin-top:1.3rem">Saved on this device · <button class="savebtn" id="idximport">⤒ apply a shared one</button></div>${saved}`:`<p class="sectionsub" style="margin-top:1rem">No saved indexes yet, build one above, or <button class="savebtn" id="idximport">⤒ apply a shared index file</button>.</p>`)
+    +(list.length?`<div class="dsh" style="margin-top:1.3rem">Saved on this device · <button class="savebtn" id="idximport">apply a shared one</button></div>${saved}`:`<p class="sectionsub" style="margin-top:1rem">No saved indexes yet, build one above, or <button class="savebtn" id="idximport">apply a shared index file</button>.</p>`)
     +`<div id="idxresults"></div>`;
   v.querySelectorAll('#idxchips .themechip').forEach(b=>b.onclick=()=>{const id=b.dataset.th;idxBuild.has(id)?idxBuild.delete(id):idxBuild.add(id);renderIndexes();});
   const nm=document.getElementById('idxname');if(nm)nm.oninput=e=>{idxName=e.target.value;};
@@ -3324,6 +3905,8 @@ function renderSearch(query){
   const decisions=q?searchDecisions(q):[];
   for(const h of askHits){if(h.type!=='category')continue;const cid=(h.hash||'').split('/')[1];const c=(CATALOG||[]).find(x=>x.id===cid);if(c&&!decisions.some(d=>d.id===cid))decisions.push(c);}
   const decisionIds=new Set(decisions.map(c=>c.id)), otherHits=askHits.filter(h=>h.type!=='category');
+  for(const n of nearMatches(query))if(!otherHits.some(h=>h.hash==='#near/'+n))otherHits.unshift({hash:'#near/'+n,label:NEAR_LISTS[n].label,type:'near'});
+  if(/\b(near me|nearby|near you|my town|my area|my zip|zip code|in town|local)\b/i.test(query)&&!otherHits.some(h=>h.hash==='#near'))otherHits.unshift({hash:'#near',label:'Every list for one town',type:'near'});
   const guides=q?searchGuides(q):[];
   let prods=q?searchProducts(q):[];
   prods.forEach(r=>{r.sameType=(r.type===(DATA&&DATA.meta.type));r.s=r.sameType?score(r.p):null;});
@@ -3332,7 +3915,7 @@ function renderSearch(query){
   const shown=searchShowAll?prods:prods.slice(0,30);
   let html=`<h2 class="sectionh">${q?`Search: “${esc(query.trim())}”`:'Search'}</h2><form class="hsearch" id="ssearch" style="margin-bottom:1.25rem"><input type="search" id="sq" aria-label="Search products, brands and guides" placeholder="Search products, brands, guides…" autocomplete="off"><button type="submit">Search</button></form>`;
   // Ask found places this could mean — offer them first, as places, not results
-  const HIT_TYPE={Errand:'Task',errand:'Task',guide:'Guide',Guide:'Guide',Label:'Label',tag:'Label',line:'Rule',brand:'Brand',company:'Company'};
+  const HIT_TYPE={near:'Near you',Errand:'Task',errand:'Task',guide:'Guide',Guide:'Guide',Label:'Label',tag:'Label',line:'Rule',brand:'Brand',company:'Company'};
   if(otherHits.length){
     html+=`<div class="facet-h" style="margin-top:0">Did you mean</div><div class="facets" style="margin-bottom:1rem">${otherHits.map(h=>`<a class="facet" href="${esc(h.hash)}">${esc(h.label)} <span class="fc">${esc(HIT_TYPE[h.type]||h.type)}</span></a>`).join('')}</div>`;
   }
@@ -3378,7 +3961,7 @@ const CONTRIB_KINDS=[
 ];
 const CONTRIB_HINTS={
   'Correct a sourced claim':'Include the category, item, what should change, a source URL, and an as-of date.',
-  'Add a missing option':'Name the category and option, why it is mainstream / a values niche / an honest floor, region, and source URLs.',
+  'Add a missing option':'If you are not sure which list it belongs on, write it here: its name, its own website, one source by someone other than the maker, and why.',
   'Request a category':'Name the decision, who needs it, 5-10 recognizable options, and any open datasets or trusted sources.',
   'Suggest a guide':'Name the category or values question, the tension people face, and the sources a guide should lean on.',
   'Build an instance':'Name the domain, likely users, starter lens source, license posture, and how the Values Passport should carry over.',
@@ -3395,7 +3978,7 @@ const SUPPORT_MAKER_URL='';
 // the receiving half made explicit: apply a correction file ANOTHER person sent you (same machinery, same engine).
 function applyReceivedEl(){
   const c=el('div',{class:'card'});
-  c.innerHTML=`<div class="alts-h" style="margin:0 0 .4rem">Apply a correction someone sent you</div><p class="youmuted">Got a <code>.patch.json</code> correction file? Apply it to your own copy, it merges reproducibly, on this device, and <b>nothing is uploaded</b>.</p>`;
+  c.innerHTML=`<div class="alts-h" style="margin:0 0 .4rem">Apply a correction someone sent you</div><p class="youmuted">Got a <code>.patch.json</code> correction file? Apply it to your own copy. It is merged on this device, and <b>nothing is uploaded</b>.</p>`;
   const lbl=el('label',{class:'catbtn',style:'cursor:pointer'},'Choose a correction file');
   const inp=el('input',{type:'file',accept:'.json,application/json',hidden:'hidden'});
   const note=el('span',{class:'youmuted',style:'margin-left:.6rem'});
@@ -3408,26 +3991,57 @@ function applyReceivedEl(){
     rd.readAsText(f); e.target.value=''; };
   return c;
 }
+/* Where a suggestion goes (2026-11-11). Until now the page saved a suggestion on this device and
+   offered a file export with no word on where to send it, so nothing anyone wrote reached anyone.
+   Two ways out, each with its trade-off said plainly: a public issue on the open repository, which
+   anyone can read and answer (the first place on the site where people can see and discuss each
+   other's proposals), or the reader's own mail app, private and with no account. Both are links the
+   reader follows; the app itself sends nothing. The address is the one the family's /write/ pages
+   publish. */
+const CONTRIB_PUBLIC_REPO='https://github.com/BentleyMoon/conscious-consuming';
+const CONTRIB_MAIL='futurisminstitute@gmail.com';
+function contribSubjectFor(arg){
+  if(!arg)return '';
+  const raw=decodeURIComponent(arg.replace(/^(want|problem)\//,''));
+  const c=(CATALOG||[]).find(x=>x.id===raw);
+  return c?c.label:raw;
+}
+function contribLinks(kind,subject,text){
+  const title=(kind+(subject?': '+subject:'')).slice(0,120);
+  const page=location.origin+location.pathname+(subject&&(CATALOG||[]).some(x=>x.label===subject)?'#decide/'+(CATALOG.find(x=>x.label===subject).id):'');
+  const body=(text.length>5000?text.slice(0,5000)+' ...':text)+'\n\n---\nKind: '+kind+(subject?'\nAbout: '+subject:'')+'\nFrom: '+page;
+  return {
+    issue:CONTRIB_PUBLIC_REPO+'/issues/new?title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body),
+    mail:'mailto:'+CONTRIB_MAIL+'?subject='+encodeURIComponent('Conscious Consuming: '+title)+'&body='+encodeURIComponent(body)
+  };
+}
 function renderContribute(arg){
   const v=document.getElementById('view-contribute');
   let pkind='',ptext='';
-  if(arg&&arg.indexOf('want/')===0){const t=decodeURIComponent(arg.slice(5));pkind='Request a category';ptext=`I'd like to see ${t} in the commons. Useful sources or example options: `;}
-  else if(arg&&arg.indexOf('problem/')===0){const t=decodeURIComponent(arg.slice(8));pkind='Correct a sourced claim';ptext=`I want to dispute or correct a rating for ${t}. Source URL and as-of date: `;}
+  const subject=contribSubjectFor(arg);
+  if(arg&&arg.indexOf('want/')===0){pkind='Request a category';ptext=`I'd like to see ${subject} compared. Useful sources or example options: `;}
+  else if(arg&&arg.indexOf('problem/')===0){pkind='Correct a sourced claim';ptext=`A rating in ${subject} looks wrong. What should change, a source URL and its date: `;}
   const opts=CONTRIB_KINDS.map(k=>`<option${k===pkind?' selected':''}>${k}</option>`).join('');
   const hint=CONTRIB_HINTS[pkind||CONTRIB_KINDS[0]]||CONTRIB_HINTS['Correct a sourced claim'];
-  let html=`<h2 class="sectionh">Help improve the commons</h2>
-    <p class="sectionsub">Save a correction, request, or idea on <b>this device</b>. Nothing is sent automatically. Export the file when you are ready to share it.</p>
-    <figure class="imgslot art" data-slot="5" aria-hidden="true"><svg viewBox="0 0 540 150" width="420" height="117" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-      <g style="stroke:var(--hint)"><circle cx="120" cy="96" r="12"/><circle cx="270" cy="60" r="12"/><circle cx="420" cy="96" r="12"/><path d="M140 88c26-16 62-24 104-24M296 62c42 4 78 14 104 26"/></g>
-      <g style="stroke:var(--accent)"><rect x="186" y="44" width="26" height="20" rx="4"/><rect x="330" y="66" width="26" height="20" rx="4"/><path d="M199 54h0M343 76h0" stroke-width="4"/></g>
-    </svg></figure>
-    <div class="card">
-      <div class="rx" style="margin-bottom:.6rem"><select id="ckind" class="ckind" aria-label="Kind of suggestion">${opts}</select></div>
-      <p id="chint" class="youmuted small" style="margin:.2rem 0 .65rem">${esc(hint)}</p>
-      <textarea id="ctext" rows="4" aria-label="Your suggestion" placeholder="Include the category or item, what should change, source URL, as-of date, and why it matters.">${esc(ptext)}</textarea>
-      <div style="margin-top:.6rem"><button class="catbtn" id="csave">Save suggestion</button></div>
+  let html=`<h2 class="sectionh">Suggest a change</h2>
+    <p class="sectionsub">A wrong fact, a missing option, a comparison to add, a bug. Write it here, then send it one of the two ways below. Nothing is sent automatically: each way opens with your words filled in, and you send it from there. Every message is read.</p>
+    <div class="card contrib-form">
+      <label class="contrib-l" for="ckind">What kind of change</label>
+      <select id="ckind" class="ckind">${opts}</select>
+      <label class="contrib-l" for="csubject">What it is about</label>
+      <input id="csubject" class="contrib-subject" type="text" value="${esc(subject)}" placeholder="A decision, a product or a company" autocomplete="off">
+      <label class="contrib-l" for="ctext">What should change</label>
+      <p id="chint" class="youmuted small contrib-hint">${esc(hint)}</p>
+      <p id="c-entry" class="contrib-entry" hidden></p>
+      <textarea id="ctext" rows="5">${esc(ptext)}</textarea>
+      <div class="contrib-send" aria-label="Send it">
+        <div class="contrib-way"><a class="catbtn" id="csend-issue" href="${esc(CONTRIB_PUBLIC_REPO)}/issues/new" target="_blank" rel="noopener">Post it publicly</a><p class="youmuted small">Opens a public issue on the project's open repository, with your words filled in. Anyone can read it and reply. Needs a free GitHub account.</p></div>
+        <div class="contrib-way"><a class="catbtn" id="csend-mail" href="mailto:${esc(CONTRIB_MAIL)}">Send it by email</a><p class="youmuted small">Opens your own mail app addressed to ${esc(CONTRIB_MAIL)}. Private, and no account needed.</p></div>
+      </div>
+      <p class="contrib-keep"><button class="linkbtn" id="csave" type="button">Keep it on this device instead</button> <span id="csaved" class="youmuted small" role="status"></span></p>
     </div>
-    <details class="explain" style="margin-top:1rem"><summary>How do I correct a fact?</summary><p>Food and beauty facts come from <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener">Open Food Facts</a>. Correct the product there, and the fix can flow back here. For researched categories, save a sourced correction above.</p></details>`;
+    <p class="contrib-open">Corrections and requests other people have posted are open to read at <a href="${esc(CONTRIB_PUBLIC_REPO)}/issues" target="_blank" rel="noopener">the project's public issues</a>. A correction that holds up changes the data, and the change shows under Recent changes on that decision's page.</p>
+    <details class="explain" style="margin-top:1rem"><summary>How do I correct a food or beauty fact?</summary><p>Food and beauty facts come from <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener">Open Food Facts</a>. Correct the product there, and the fix can flow back here. For researched categories, save a sourced correction above.</p></details>`;
   if(contribList.length) html+=`<div style="display:flex;justify-content:space-between;align-items:center;margin:1.75rem 0 .6rem"><span class="alts-h" style="margin:0">${contribList.length} suggestion${contribList.length>1?'s':''} · on this device</span><button class="savetag" id="cexport">export</button></div><div id="clist"></div>`;
   html+=`<div class="card support">
       <div class="alts-h" style="margin:0 0 .4rem">Support this commons</div>
@@ -3440,8 +4054,22 @@ function renderContribute(arg){
   v.innerHTML=html;
   const sel=document.getElementById('ckind');
   const h=document.getElementById('chint');
-  if(sel)sel.onchange=()=>{if(h)h.textContent=CONTRIB_HINTS[sel.value]||CONTRIB_HINTS['Correct a sourced claim'];};
-  document.getElementById('csave').onclick=()=>{const t=document.getElementById('ctext').value.trim();if(!t)return;addContrib(sel.value,t);renderContribute('');};
+  const subj=document.getElementById('csubject'), txt=document.getElementById('ctext');
+  // A missing entry has its own form on each list (#suggest/<cid>), which records the outside source.
+  const entryBox=document.getElementById('c-entry');
+  const entryLink=()=>{
+    if(!entryBox)return;const on=sel.value==='Add a missing option';entryBox.hidden=!on;if(!on)return;
+    const q=(subj.value||'').trim().toLowerCase(),c=q&&(CATALOG||[]).find(x=>String(x.label).toLowerCase()===q||x.id===q);
+    entryBox.innerHTML=c?`Each list has a form for a missing entry, with a place for its website and an outside source. <a class="catbtn" href="#suggest/${esc(c.id)}">Suggest an entry for ${esc(c.label)}</a>`
+      :`Each list has a form for a missing entry, with a place for its website and an outside source. <a class="catbtn" href="#suggest">Choose the list</a>`;
+  };
+  if(sel)sel.onchange=()=>{if(h)h.textContent=CONTRIB_HINTS[sel.value]||CONTRIB_HINTS['Correct a sourced claim'];entryLink();};
+  subj.addEventListener('input',entryLink);entryLink();
+  const issue=document.getElementById('csend-issue'), mail=document.getElementById('csend-mail');
+  // The two send links carry what is in the form at the moment they are followed.
+  const relink=()=>{const L=contribLinks(sel.value,(subj.value||'').trim(),(txt.value||'').trim());issue.href=L.issue;mail.href=L.mail;};
+  [sel,subj,txt].forEach(x=>x.addEventListener('input',relink));sel.addEventListener('change',relink);relink();
+  document.getElementById('csave').onclick=()=>{const t=txt.value.trim();if(!t){txt.focus();return;}const su=(subj.value||'').trim();addContrib(sel.value,su?su+': '+t:t);renderContribute('');const n=document.getElementById('csaved');if(n)n.textContent='Kept on this device. It is listed below.';};
   const ce=document.getElementById('cexport'); if(ce)ce.onclick=exportContrib;
   const _sup=v.querySelector('.support'), _rc=applyReceivedEl(); if(_sup)v.insertBefore(_rc,_sup); else v.appendChild(_rc);
   const cl=document.getElementById('clist');
@@ -3452,6 +4080,287 @@ function renderContribute(arg){
     del.onclick=()=>{contribList=contribList.filter(x=>x!==c);persistContrib();renderContribute('');};
     card.appendChild(del);cl.appendChild(card);
   }
+}
+
+/* PROPOSE A CHANGE TO THE STRUCTURE (2026-11-16). Bentley, 2023: "i want users to be able to vote on
+   modifications for the meta-structure". Where a list sits, what it is called and what it measures were
+   decided by people; this is where a reader proposes changing them. The proposal is written in the open
+   proposal format (app/proposal.js), kept on this device until the reader sends it, and posted as a
+   public issue whose thumbs-up count is its backing. The public list is read at release
+   (pipeline/fetch_public_proposals.js), because the app connects only to this site. */
+let STRUCTURE_P=null,PUBLIC_PROPOSALS_P=null,ALSO_LISTS=null;
+// ALSO_LISTS: the lists with a lens file (content/lenses/<list>.json), where a note can take a second source.
+function structureTargets(){if(!STRUCTURE_P)STRUCTURE_P=fetch('./data/proposals.json').then(r=>r.ok?r.json():null).then(j=>{const st=(j&&j.structure)||null;if(st)ALSO_LISTS=new Set(Object.keys(st.lenses||{}));return st;}).catch(()=>null);return STRUCTURE_P;}
+function publicProposals(){if(!PUBLIC_PROPOSALS_P)PUBLIC_PROPOSALS_P=fetch('./data/public-proposals.json').then(r=>r.ok?r.json():null).catch(()=>null);return PUBLIC_PROPOSALS_P;}
+const PROPOSALS_KEY='cc.proposals';
+function keptProposals(){try{const a=JSON.parse(localStorage.getItem(PROPOSALS_KEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
+function keepProposals(list){try{localStorage.setItem(PROPOSALS_KEY,JSON.stringify(list.slice(0,50)));return true;}catch(e){return false;}}
+function proposalContext(cid){
+  const c=(CATALOG||[]).find(x=>x.id===cid);if(!c)return null;
+  return {cid:cid,label:c.label,need:c.need||'',group:c.group||'',
+    criteria:catCriteria(cid).map(cr=>({key:cr.key,label:cr.label||String(cr.key).replace(/_/g,' ')})),
+    needs:needRegistry().map(n=>({id:n.id,label:crumbNeed(n)}))};
+}
+function proposalToday(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function proposalLinks(draft,ctx,rec){
+  const P=CC.proposal,from=location.origin+location.pathname+(draft&&draft.kind===P.SECOND_SOURCE&&draft.code?'#item/'+ctx.cid+'/'+encodeURIComponent(draft.code):'#decide/'+ctx.cid);
+  const title=P.title(draft,ctx).slice(0,120),body=P.issueBody(draft,ctx,rec,from);
+  return {issue:CONTRIB_PUBLIC_REPO+'/issues/new?title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body),
+    mail:'mailto:'+CONTRIB_MAIL+'?subject='+encodeURIComponent('Conscious Consuming: '+title)+'&body='+encodeURIComponent(body)};
+}
+function renderPropose(cid){
+  const v=document.getElementById('view-proposals');
+  const ctx=proposalContext(cid);
+  if(!ctx||!window.CC||!CC.proposal){v.innerHTML=`<a class="back" href="#proposals">&larr; all proposals</a><h2 class="sectionh">No list by that name</h2><p class="sectionsub">Choose a list from <a href="#map">Explore</a>, then use <b>Propose a change to this list</b> at the foot of its page.</p>`;return;}
+  const P=CC.proposal,needName=(ctx.needs.find(n=>n.id===ctx.need)||{}).label||'no need yet';
+  const kinds=P.KINDS.map(k=>`<option value="${esc(k.id)}">${esc(k.label)}</option>`).join('');
+  const needOpts=ctx.needs.filter(n=>n.id!==ctx.need).map(n=>`<option value="${esc(n.id)}">${esc(n.label)}</option>`).join('');
+  const measureOpts=ctx.criteria.map(c=>`<option value="${esc(c.key)}">${esc(c.label)}</option>`).join('');
+  v.innerHTML=`<a class="back" href="#decide/${esc(cid)}">&larr; ${esc(ctx.label)}</a>
+    <h2 class="sectionh">Propose a change to ${esc(ctx.label)}</h2>
+    <p class="sectionsub">Where a list sits, what it is called and what it measures were decided by people, and people can change them. Write the change here. It stays on this device until you send it, and once posted, other readers back it with a thumbs-up.</p>
+    <p class="prop-now">Today ${esc(ctx.label)} sits under <b>${esc(needName)}</b>${ctx.group?`, in the group <b>${esc(ctx.group)}</b>`:''}, and measures ${ctx.criteria.length?ctx.criteria.map(c=>esc(c.label)).join(', '):'nothing yet'}.</p>
+    <div class="card contrib-form" id="prop-form">
+      <label class="contrib-l" for="prop-kind">What should change</label>
+      <select id="prop-kind" class="ckind"><option value="">Choose one</option>${kinds}</select>
+      <div class="prop-field" data-for="move-need" hidden><label class="contrib-l" for="prop-need">Which need it belongs under</label><select id="prop-need" class="ckind">${needOpts}</select></div>
+      <div class="prop-field" data-for="move-group" hidden><label class="contrib-l" for="prop-group">The group it belongs in</label><input id="prop-group" class="contrib-subject" type="text" autocomplete="off"></div>
+      <div class="prop-field" data-for="rename" hidden><label class="contrib-l" for="prop-name">The name it should have</label><input id="prop-name" class="contrib-subject" type="text" autocomplete="off"></div>
+      <div class="prop-field" data-for="add-measure" hidden><label class="contrib-l" for="prop-measure">What it should measure</label><input id="prop-measure" class="contrib-subject" type="text" autocomplete="off" placeholder="For example, how long the product lasts"><label class="contrib-l" for="prop-source">Where the facts could come from (optional)</label><input id="prop-source" class="contrib-subject" type="text" autocomplete="off" placeholder="A register, a test lab, a published standard"></div>
+      <div class="prop-field" data-for="drop-measure" hidden><label class="contrib-l" for="prop-drop">The measure to stop</label><select id="prop-drop" class="ckind">${measureOpts}</select></div>
+      <div class="prop-field" data-for="other" hidden><label class="contrib-l" for="prop-change">The change</label><textarea id="prop-change" rows="3"></textarea></div>
+      <label class="contrib-l" for="prop-why">Why</label>
+      <textarea id="prop-why" rows="3"></textarea>
+      <label class="contrib-l" for="prop-better">What would get better (optional)</label>
+      <textarea id="prop-better" rows="2"></textarea>
+      <label class="contrib-l" for="prop-worse">What could go wrong (optional)</label>
+      <textarea id="prop-worse" rows="2"></textarea>
+      <label class="contrib-l" for="prop-display">Name to show (optional)</label>
+      <input id="prop-display" class="contrib-subject" type="text" autocomplete="off" placeholder="A reader">
+      <p class="prop-says" id="prop-says" role="status" aria-live="polite"></p>
+      <div class="contrib-send" aria-label="Send it">
+        <div class="contrib-way"><a class="catbtn" id="prop-issue" href="#" target="_blank" rel="noopener" aria-disabled="true">Post it publicly</a><p class="youmuted small">Opens a public issue on the open repository with your proposal filled in. Readers back it with a thumbs-up, and anyone can see who did. Needs a free GitHub account.</p></div>
+        <div class="contrib-way"><a class="catbtn" id="prop-mail" href="#" aria-disabled="true">Send it by email</a><p class="youmuted small">Opens your own mail app addressed to ${esc(CONTRIB_MAIL)}. Private, so it gathers no public backing.</p></div>
+      </div>
+      <p class="contrib-keep"><button class="linkbtn" id="prop-keep" type="button">Keep it on this device</button> <span id="prop-kept" class="youmuted small" role="status"></span></p>
+      <details class="prop-record"><summary>The record, in the open proposal format</summary><pre id="prop-json"></pre><p class="youmuted small">It names the file the change would touch and that file's fingerprint today, so anyone can tell later whether the file has moved on. <a href="../standard/spec/open-values-proposal/index.html">The format</a>.</p></details>
+    </div>
+    <p class="contrib-open"><a href="#proposals">All proposals</a>, yours and the public ones. A proposal is not a vote: backing is a public count that helps decide what is read first.</p>`;
+  const $=id=>document.getElementById(id);
+  const kind=$('prop-kind');
+  const read=()=>({kind:kind.value,need:$('prop-need').value,group:$('prop-group').value,name:$('prop-name').value,measure:$('prop-measure').value,source:$('prop-source').value,measureKey:$('prop-drop').value,change:$('prop-change').value,why:$('prop-why').value,better:$('prop-better').value,worse:$('prop-worse').value,display:$('prop-display').value});
+  let structure=null;
+  const paint=()=>{
+    v.querySelectorAll('.prop-field').forEach(f=>{f.hidden=f.getAttribute('data-for')!==kind.value;});
+    const d=read(),gap=P.missing(d,ctx),says=$('prop-says'),ok=!gap;
+    says.textContent=ok?P.describe(d,ctx):(kind.value?gap:'');
+    says.classList.toggle('is-ready',ok);
+    for(const id of ['prop-issue','prop-mail']){const a=$(id);a.setAttribute('aria-disabled',ok?'false':'true');a.classList.toggle('is-off',!ok);}
+    if(ok){const rec=P.record(d,ctx,structure,proposalToday(),'submitted'),L=proposalLinks(d,ctx,rec);$('prop-issue').href=L.issue;$('prop-mail').href=L.mail;$('prop-json').textContent=JSON.stringify(rec,null,2);}
+    else{$('prop-issue').href='#';$('prop-mail').href='#';$('prop-json').textContent='Fill in what should change and why, and the record appears here.';}
+  };
+  v.querySelectorAll('input,select,textarea').forEach(x=>{x.addEventListener('input',paint);x.addEventListener('change',paint);});
+  for(const id of ['prop-issue','prop-mail'])$(id).addEventListener('click',e=>{if($(id).getAttribute('aria-disabled')==='true'){e.preventDefault();const g=P.missing(read(),ctx);$('prop-says').textContent=g;(g.indexOf('why')>=0||g.indexOf('reason')>=0?$('prop-why'):kind).focus();}});
+  $('prop-keep').onclick=()=>{
+    const d=read(),g=P.missing(d,ctx);if(g){$('prop-says').textContent=g;return;}
+    const rec=P.record(d,ctx,structure,proposalToday(),'draft');
+    const list=keptProposals().filter(x=>x&&x.record&&x.record.id!==rec.id);
+    list.unshift({cid:cid,label:ctx.label,draft:d,record:rec,kept:proposalToday()});
+    $('prop-kept').textContent=keepProposals(list)?'Kept on this device. It is listed under All proposals.':'This browser would not keep it. Copy the record below instead.';
+  };
+  paint();
+  structureTargets().then(st=>{structure=st;if(currentRouteView()==='propose')paint();});
+}
+/* SUGGEST AN ENTRY (2026-12-01). Bentley, 2023: "a Wikipedia like structure for user submitted content";
+   on 2026-11-26 he said to build it as sketched. On each list a reader names what it is missing: name,
+   optional town, its own website, one outside source, and why. The record is an Open Values proposal
+   with the add-entry operation (app/proposal.js), sent the same two ways as every other proposal; the
+   app sends nothing itself. A source on the entry's own website is refused there, before any record. */
+function suggestPicker(v){
+  const lists=(CATALOG||[]).slice().sort((a,b)=>String(a.label).localeCompare(String(b.label)));
+  v.innerHTML=`<a class="back" href="#proposals">&larr; all proposals</a>
+    <h2 class="sectionh">Suggest an entry</h2>
+    <p class="sectionsub">Choose the list it belongs on. The form asks for its name, its own website, an optional town, one outside source and why.</p>
+    <div class="card contrib-form"><label class="contrib-l" for="sug-list">The list</label>
+      <select id="sug-list" class="ckind"><option value="">Choose a list</option>${lists.map(c=>`<option value="${esc(c.id)}">${esc(c.label)}</option>`).join('')}</select>
+      <p class="contrib-keep"><a class="catbtn" id="sug-go" href="#suggest" aria-disabled="true">Open the form</a></p></div>`;
+  const sel=document.getElementById('sug-list'),go=document.getElementById('sug-go');
+  sel.onchange=()=>{go.href=sel.value?'#suggest/'+encodeURIComponent(sel.value):'#suggest';go.setAttribute('aria-disabled',sel.value?'false':'true');if(sel.value)location.hash='suggest/'+encodeURIComponent(sel.value);};
+}
+function renderSuggest(cid){
+  const v=document.getElementById('view-proposals');
+  const ctx=cid?proposalContext(cid):null;
+  if(!ctx||!window.CC||!CC.proposal){suggestPicker(v);return;}
+  const P=CC.proposal;
+  v.innerHTML=`<a class="back" href="#decide/${esc(cid)}">&larr; ${esc(ctx.label)}</a>
+    <h2 class="sectionh">Suggest an entry for ${esc(ctx.label)}</h2>
+    <p class="sectionsub">Name something this list is missing, and give one page about it by someone other than its maker. The suggestion stays on this device until you send it. Nothing is added to the list until that page has been read and bears the entry out.</p>
+    <div class="card contrib-form" id="sug-form">
+      <label class="contrib-l" for="sug-name">Name</label>
+      <input id="sug-name" class="contrib-subject" type="text" autocomplete="off">
+      <p class="youmuted small contrib-hint" id="sug-dup" role="status" aria-live="polite"></p>
+      <label class="contrib-l" for="sug-town">Town (optional)</label>
+      <input id="sug-town" class="contrib-subject" type="text" autocomplete="off" placeholder="If it is in one place, such as a shop or a cooperative">
+      <label class="contrib-l" for="sug-site">Its own website</label>
+      <input id="sug-site" class="contrib-subject" type="url" inputmode="url" autocomplete="off" placeholder="example.org">
+      <label class="contrib-l" for="sug-source">One outside source</label>
+      <p class="youmuted small contrib-hint" id="sug-source-hint">A page by someone other than the maker that shows it, such as a register, a certifier, a test, a review or a news report. A page on its own website is refused.</p>
+      <input id="sug-source" class="contrib-subject" type="url" inputmode="url" autocomplete="off" aria-describedby="sug-source-hint" placeholder="https://">
+      <label class="contrib-l" for="sug-why">Why it belongs on this list</label>
+      <textarea id="sug-why" rows="3"></textarea>
+      <label class="contrib-l" for="sug-display">Name to show (optional)</label>
+      <input id="sug-display" class="contrib-subject" type="text" autocomplete="off" placeholder="A reader">
+      <p class="prop-says" id="sug-says" role="status" aria-live="polite"></p>
+      <div class="contrib-send" aria-label="Send it">
+        <div class="contrib-way"><a class="catbtn" id="sug-issue" href="#" target="_blank" rel="noopener" aria-disabled="true">Post it publicly</a><p class="youmuted small">Opens a public issue on the open repository with your suggestion filled in. Anyone can read it and reply. Needs a free GitHub account.</p></div>
+        <div class="contrib-way"><a class="catbtn" id="sug-mail" href="#" aria-disabled="true">Send it by email</a><p class="youmuted small">Opens your own mail app addressed to ${esc(CONTRIB_MAIL)}. Private, and no account needed.</p></div>
+      </div>
+      <p class="contrib-keep"><button class="linkbtn" id="sug-keep" type="button">Keep it on this device</button> <span id="sug-kept" class="youmuted small" role="status"></span></p>
+      <details class="prop-record"><summary>The record, in the open proposal format</summary><pre id="sug-json"></pre><p class="youmuted small">It names the file the entry would be added to and that file's fingerprint today, so anyone can tell later whether the file has moved on. <a href="../standard/spec/open-values-proposal/index.html">The format</a>.</p></details>
+    </div>
+    <p class="contrib-open"><a href="#proposals">All proposals</a>, yours and the public ones. To change where this list sits, what it is called or what it measures, <a href="#propose/${esc(cid)}">propose a change to the list</a>.</p>`;
+  const $=id=>document.getElementById(id);
+  const read=()=>({kind:P.ADD_ENTRY,name:$('sug-name').value,town:$('sug-town').value,website:$('sug-site').value,source:$('sug-source').value,why:$('sug-why').value,display:$('sug-display').value});
+  let structure=null,names=null,touched=false;
+  const norm=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+  const paint=()=>{
+    const d=read(),gap=P.missing(d,ctx),says=$('sug-says'),ok=!gap;
+    says.textContent=ok?P.describe(d,ctx):(touched?gap:'');
+    says.classList.toggle('is-ready',ok);
+    for(const id of ['sug-issue','sug-mail']){const a=$(id);a.setAttribute('aria-disabled',ok?'false':'true');a.classList.toggle('is-off',!ok);}
+    const n=norm(d.name);$('sug-dup').textContent=(n&&names&&names.has(n))?`${d.name.trim()} is already on this list.`:'';
+    if(ok){const rec=P.record(d,ctx,structure,proposalToday(),'submitted'),L=proposalLinks(d,ctx,rec);$('sug-issue').href=L.issue;$('sug-mail').href=L.mail;$('sug-json').textContent=JSON.stringify(rec,null,2);}
+    else{$('sug-issue').href='#';$('sug-mail').href='#';$('sug-json').textContent='Fill in the name, its own website, one outside source and why, and the record appears here.';}
+  };
+  v.querySelectorAll('input,textarea').forEach(x=>{x.addEventListener('input',()=>{touched=true;paint();});x.addEventListener('change',paint);});
+  const firstGap=()=>{const d=read();return !d.name.trim()?'sug-name':!P.webAddress(d.website)?'sug-site':(!P.webAddress(d.source)||P.siteKey(d.source)===P.siteKey(d.website))?'sug-source':!d.why.trim()?'sug-why':P.displayProblem(d.display)?'sug-display':'sug-why';};
+  for(const id of ['sug-issue','sug-mail'])$(id).addEventListener('click',e=>{if($(id).getAttribute('aria-disabled')==='true'){e.preventDefault();touched=true;const g=P.missing(read(),ctx);$('sug-says').textContent=g;$(firstGap()).focus();}});
+  $('sug-keep').onclick=()=>{
+    touched=true;const d=read(),g=P.missing(d,ctx);if(g){$('sug-says').textContent=g;$(firstGap()).focus();return;}
+    const rec=P.record(d,ctx,structure,proposalToday(),'draft');
+    const list=keptProposals().filter(x=>x&&x.record&&x.record.id!==rec.id);
+    list.unshift({cid:cid,label:ctx.label,draft:d,record:rec,kept:proposalToday()});
+    $('sug-kept').textContent=keepProposals(list)?'Kept on this device. It is listed under All proposals.':'This browser would not keep it. Copy the record below instead.';
+  };
+  paint();
+  structureTargets().then(st=>{structure=st;if(currentRouteView()==='suggest')paint();});
+  getDataset(CATALOG.find(c=>c.id===cid)||{id:cid}).then(ds=>{names=new Set(((ds&&ds.products)||[]).map(p=>norm(p&&p.name)).filter(Boolean));if(currentRouteView()==='suggest')paint();}).catch(()=>{});
+}
+/* A SECOND SOURCE FOR A NOTE (2026-12-01). Bentley, 2023: "a Wikipedia like structure for user submitted
+   content"; 2026-06-23: "make the organization itself immune from being paid off". The design is
+   research/second-source/README.md. Beside the source of each note on an entry's page (barsHTML), a link
+   opens this form at
+     #also/<list>/<entry>/<field>[?page=<address>&passage=<words>&part=<words>]
+   <list> is the list's id, <entry> the entry's code and <field> the note's key in its provenance, each
+   URL-encoded. The optional query only fills the form in; nothing is sent until the reader sends it.
+   The record is an Open Values proposal with add-item on the note's place in the list's lens file
+   (app/proposal.js), sent the same two ways as every proposal; the app sends nothing itself. A list
+   without a lens file has no place for it, so its notes carry no link. */
+function alsoHref(cid,code,key){return '#also/'+encodeURIComponent(cid)+'/'+encodeURIComponent(code)+'/'+encodeURIComponent(key);}
+function renderAlso(arg){
+  const v=document.getElementById('view-proposals');
+  const q=String(arg||'').indexOf('?'),path=q<0?String(arg||''):String(arg).slice(0,q),query=q<0?'':String(arg).slice(q+1);
+  const segs=path.split('/').map(s=>{try{return decodeURIComponent(s);}catch(e){return s;}});
+  const cid=segs[0]||'',code=segs[1]||'',key=segs[2]||'',pre={};
+  try{new URLSearchParams(query).forEach((val,k)=>{pre[k]=val;});}catch(e){}
+  const cat=(CATALOG||[]).find(c=>c.id===cid),ctx=cat?proposalContext(cid):null;
+  if(!ctx||!window.CC||!CC.proposal){v.innerHTML=`<a class="back" href="#proposals">&larr; all proposals</a><h2 class="sectionh">Add a second source</h2><p class="sectionsub">This address does not name a list. A second source is added from a note on an entry's page.</p>`;return;}
+  v.innerHTML='<p class="sectionsub" role="status">Loading&hellip;</p>';
+  Promise.all([getDataset(cat),structureTargets()]).then(([ds,structure])=>{if(currentRouteView()==='also')alsoForm(v,ctx,ds,structure,code,key,pre);})
+    .catch(()=>{if(currentRouteView()==='also')v.innerHTML=`<a class="back" href="#decide/${esc(cid)}">&larr; ${esc(ctx.label)}</a><p class="sectionsub">The list could not be read on this visit.</p>`;});
+}
+function alsoForm(v,ctx,ds,structure,code,key,pre){
+  const P=CC.proposal,products=(ds&&ds.products)||[],i=products.findIndex(x=>x&&x.code===code),p=products[i];
+  const raw=p&&p.provenance&&p.provenance[key],cr=(ctx.criteria||[]).find(c=>c.key===key),keyLabel=(cr&&cr.label)||key;
+  const back=p?`<a class="back" href="#item/${esc(ctx.cid)}/${esc(encodeURIComponent(code))}">&larr; ${esc(p.name)}</a>`:`<a class="back" href="#decide/${esc(ctx.cid)}">&larr; ${esc(ctx.label)}</a>`;
+  const stop=!p?`${ctx.label} has no entry at this address.`
+    :!(raw&&typeof raw==='object'&&raw.source)?`This note on ${p.name} cites no page, so there is no first source to add a second one to.`
+    :!(structure&&structure.lenses&&structure.lenses[ctx.cid])?`The notes on ${ctx.label} are not in a list file this form can add to, so it cannot take a second source for them.`:'';
+  if(stop){v.innerHTML=`${back}<h2 class="sectionh">Add a second source</h2><p class="sectionsub">${esc(stop)}</p>`;return;}
+  const quote=raw.quote&&raw.quoteChecked?raw.quote:'';
+  const cited=Object.values(p.provenance||{}).map(x=>x&&typeof x==='object'?x.source:'').filter(Boolean);
+  const base={kind:P.SECOND_SOURCE,code:p.code,name:p.name,key:key,keyLabel:keyLabel,note:raw.note||'',first:raw.source,cited:cited,own:P.ownSiteKeys(p),i:i};
+  v.innerHTML=`${back}
+    <h2 class="sectionh">Add a second source to a note on ${esc(p.name)}</h2>
+    <p class="sectionsub">Give a page by someone other than its maker that bears out part of this note, and copy the words on it that do. The suggestion stays on this device until you send it. Nothing shows on the note until a second person, not the one who sent it, has read the page and agrees it bears the note out.</p>
+    <div class="card also-note"><p class="also-note-h">${esc(keyLabel)}</p><p>${esc(raw.note||'')}</p>
+      <p class="youmuted small">${quote?`The source says “${esc(quote)}”. `:''}Source: <a class="prov-src" href="${esc(raw.source)}" target="_blank" rel="noopener">${esc(P.siteKey(raw.source)||raw.source)}↗</a>${raw.asof?`, ${esc(raw.asof)}`:''}</p></div>
+    <div class="card contrib-form" id="also-form">
+      <label class="contrib-l" for="also-source">The page's address</label>
+      <p class="youmuted small contrib-hint" id="also-source-hint">A page by someone other than its maker. A page on its own website, the page this note already cites, and review or comparison sites are refused.</p>
+      <input id="also-source" class="contrib-subject" type="url" inputmode="url" autocomplete="off" aria-describedby="also-source-hint also-publisher" placeholder="https://">
+      <p class="youmuted small contrib-hint" id="also-publisher" role="status" aria-live="polite"></p>
+      <label class="contrib-l" for="also-quote">The passage, copied from that page</label>
+      <p class="youmuted small contrib-hint" id="also-quote-hint">Word for word, under ${P.QUOTE_WORDS} words.</p>
+      <textarea id="also-quote" rows="3" aria-describedby="also-quote-hint also-quote-count"></textarea>
+      <p class="youmuted small contrib-hint" id="also-quote-count" aria-live="polite"></p>
+      <label class="contrib-l" for="also-part">Which part of the note it bears out</label>
+      <p class="youmuted small contrib-hint" id="also-part-hint">A few words naming it, such as a fee, a date or a place the note gives.</p>
+      <input id="also-part" class="contrib-subject" type="text" autocomplete="off" aria-describedby="also-part-hint">
+      <label class="contrib-l" for="also-display">Name to show (optional)</label>
+      <input id="also-display" class="contrib-subject" type="text" autocomplete="off" placeholder="A reader">
+      <p class="prop-says" id="also-says" role="status" aria-live="polite"></p>
+      <div class="contrib-send" aria-label="Send it">
+        <div class="contrib-way"><a class="catbtn" id="also-issue" href="#" target="_blank" rel="noopener" aria-disabled="true">Post it publicly</a><p class="youmuted small">Opens a public issue on the open repository with your suggestion filled in. Anyone can read it and reply. Needs a free GitHub account.</p></div>
+        <div class="contrib-way"><a class="catbtn" id="also-mail" href="#" aria-disabled="true">Send it by email</a><p class="youmuted small">Opens your own mail app addressed to ${esc(CONTRIB_MAIL)}. Private, and no account needed.</p></div>
+      </div>
+      <p class="contrib-keep"><button class="linkbtn" id="also-keep" type="button">Keep it on this device</button> <span id="also-kept" class="youmuted small" role="status"></span></p>
+      <details class="prop-record"><summary>The record, in the open proposal format</summary><pre id="also-json"></pre><p class="youmuted small">It names the list's file, that file's fingerprint today and the note's place in it, so anyone can tell later whether the file has moved on. <a href="../standard/spec/open-values-proposal/index.html">The format</a>.</p></details>
+    </div>
+    <p class="contrib-open"><a href="#proposals">All proposals</a>, yours and the public ones.</p>`;
+  const $=id=>document.getElementById(id);
+  if(pre.page)$('also-source').value=pre.page;
+  if(pre.passage)$('also-quote').value=pre.passage;
+  if(pre.part)$('also-part').value=pre.part;
+  const read=()=>Object.assign({},base,{source:$('also-source').value,quote:$('also-quote').value,bearsOut:$('also-part').value,display:$('also-display').value});
+  const FIELD={source:'also-source',quote:'also-quote',part:'also-part',display:'also-display'};
+  let touched=!!(pre.page||pre.passage||pre.part);
+  const paint=()=>{
+    const d=read(),gap=P.missing(d,ctx),says=$('also-says'),ok=!gap;
+    says.textContent=ok?P.describe(d,ctx):(touched?gap:'');
+    says.classList.toggle('is-ready',ok);
+    $('also-publisher').textContent=P.samePublisher(d);
+    $('also-source').setAttribute('aria-invalid',P.addressRefusal(d)?'true':'false');
+    const n=String(d.quote||'').trim().split(/\s+/).filter(Boolean).length;
+    $('also-quote-count').textContent=n?`${n} ${n===1?'word':'words'}`:'';
+    for(const id of ['also-issue','also-mail']){const a=$(id);a.setAttribute('aria-disabled',ok?'false':'true');a.classList.toggle('is-off',!ok);}
+    if(ok){const rec=P.record(d,ctx,structure,proposalToday(),'submitted'),L=proposalLinks(d,ctx,rec);$('also-issue').href=L.issue;$('also-mail').href=L.mail;$('also-json').textContent=JSON.stringify(rec,null,2);}
+    else{$('also-issue').href='#';$('also-mail').href='#';$('also-json').textContent='Fill in the page, the passage and the part it bears out, and the record appears here.';}
+  };
+  v.querySelectorAll('input,textarea').forEach(x=>{x.addEventListener('input',()=>{touched=true;paint();});x.addEventListener('change',paint);});
+  // A refused or missing field: the reason is said, and focus moves to the field it belongs to.
+  const refuse=d=>{touched=true;$('also-says').textContent=P.missing(d,ctx);$(FIELD[P.sourceGapField(d)]).focus();};
+  for(const id of ['also-issue','also-mail'])$(id).addEventListener('click',e=>{if($(id).getAttribute('aria-disabled')==='true'){e.preventDefault();refuse(read());}});
+  $('also-keep').onclick=()=>{
+    const d=read(),g=P.missing(d,ctx);if(g){refuse(d);return;}
+    const rec=P.record(d,ctx,structure,proposalToday(),'draft');
+    const list=keptProposals().filter(x=>x&&x.record&&x.record.id!==rec.id);
+    list.unshift({cid:ctx.cid,label:ctx.label,draft:d,record:rec,kept:proposalToday()});
+    $('also-kept').textContent=keepProposals(list)?'Kept on this device. It is listed under All proposals.':'This browser would not keep it. Copy the record below instead.';
+  };
+  paint();
+}
+function renderProposals(){
+  const v=document.getElementById('view-proposals');
+  const mine=keptProposals();
+  const mineHTML=mine.length?mine.map((x,i)=>{
+    const ctx=proposalContext(x.cid)||{cid:x.cid,label:x.label,criteria:[],needs:[]};
+    const L=window.CC&&CC.proposal&&x.record?proposalLinks(x.draft||{},ctx,Object.assign({},x.record,{status:'submitted'})):null;
+    return `<li class="prop-row"><span class="prop-what">${esc(window.CC&&CC.proposal?CC.proposal.describe(x.draft||{},ctx):x.label)}</span><span class="youmuted small">Kept ${esc(x.kept||'')} &middot; ${esc(x.label||x.cid)}</span><span class="prop-acts">${L?`<a href="${esc(L.issue)}" target="_blank" rel="noopener">Post it publicly</a><a href="${esc(L.mail)}">Email it</a>`:''}<button class="linkbtn" type="button" data-drop="${i}">Remove</button></span></li>`;}).join(''):'';
+  v.innerHTML=`<h2 class="sectionh">Proposals</h2>
+    <p class="sectionsub">Changes readers want to where a list sits, what it is called or what it measures, entries they find missing from a list, and second sources for a note. Start one from the foot of any list's page, or beside the source of a note on an entry's page. Backing is a public count, the thumbs-up on each posted proposal, and it is not a binding vote.</p>
+    ${mine.length?`<h3 class="prop-h">On this device</h3><ul class="prop-list">${mineHTML}</ul>`:''}
+    <h3 class="prop-h">Posted in public</h3>
+    <div id="prop-public"><p class="youmuted">Reading the list&hellip;</p></div>`;
+  v.querySelectorAll('[data-drop]').forEach(b=>b.onclick=()=>{const list=keptProposals();list.splice(Number(b.getAttribute('data-drop')),1);keepProposals(list);renderProposals();});
+  publicProposals().then(pp=>{
+    const box=document.getElementById('prop-public');if(!box)return;
+    if(!pp){box.innerHTML=`<p class="youmuted">The list could not be read on this visit. It is open to read on <a href="${esc(CONTRIB_PUBLIC_REPO)}/issues" target="_blank" rel="noopener">the open repository</a>.</p>`;return;}
+    const rows=(pp.proposals||[]);
+    const when=pp.fetchedAt?`Read from the open repository on ${esc(pp.fetchedAt)}; <a href="${esc(pp.source)}" target="_blank" rel="noopener">the live list</a> may have more.`:'';
+    if(!rows.length){box.innerHTML=`<p>None yet. ${when}</p>`;return;}
+    box.innerHTML=`<p class="youmuted small">${when}</p><ol class="prop-list">${rows.map(r=>`<li class="prop-row${r.state==='open'?'':' is-closed'}"><a class="prop-what" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a><span class="youmuted small"><b class="tnum">${r.backing}</b> backing${r.against?` &middot; <span class="tnum">${r.against}</span> against`:''} &middot; ${r.comments} ${r.comments===1?'reply':'replies'} &middot; ${r.state==='open'?'open since '+esc(r.opened):'closed '+esc(r.closed||'')}</span></li>`).join('')}</ol>`;
+  });
 }
 
 // --- Stage-0: Explore as a MAP — wander the whole commons; your value-themes light up the territory ---
@@ -3553,7 +4462,7 @@ function renderValue(key){
   const labelsUsed=[...new Set(cats.flatMap(c=>(c.criteria||[]).filter(x=>x&&x.key===key).map(x=>x.label)).filter(Boolean))];
   const reads=spec.kind==='certified'
     ? 'A label or ingredient value. An entry carries it when its packaging, listing, or ingredient evidence supports the claim; the standard records that evidence, never virtue itself, and an entry without it is unknown or unlabelled, not condemned.'
-    : 'An assessed value. Where a category measures it, every entry there is scored on it from sourced facts, and every claim keeps its receipt.';
+    : 'An assessed value. Where a category measures it, every entry there is scored on it from sourced facts, and every claim carries its source.';
   const rows=cats.map(c=>{
     const go=spec.facet
       ? `<a class="value-go" href="${esc(decideHref(c.id,spec.facet))}">Decide within ${esc(spec.label)} &rarr;</a>`
@@ -3562,7 +4471,7 @@ function renderValue(key){
   }).join('');
   const editorial=valueEditorialHTML(key);
   v.innerHTML=`<a class="back" href="#map">&larr; Explore</a>
-    <header class="value-head"><div class="decision-kicker">A value in the commons</div><h1>${esc(spec.label)}</h1><p class="value-reads">${esc(reads)}</p>${labelsUsed.length?`<p class="value-aka">Appears in the standard as: ${labelsUsed.map(esc).join(' · ')}.</p>`:''}</header>
+    <header class="value-head"><div class="decision-kicker">A value</div><h1>${esc(spec.label)}</h1><p class="value-reads">${esc(reads)}</p>${labelsUsed.length?`<p class="value-aka">Appears in the standard as: ${labelsUsed.map(esc).join(' · ')}.</p>`:''}</header>
     ${editorial}
     <section class="value-where"><h2 class="sectionh2">Where it lives</h2><p class="value-tally">${`Measured in ${cats.length} of ${(CATALOG||[]).length} decisions.`}</p><div class="value-grid">${rows||'<p class="need-edge">No live decision measures this yet.</p>'}</div></section>
     ${editorial?'':`<section class="value-honesty"><b>What this page is.</b> Computed live from the standard&rsquo;s claims. Sourced editorial is not available for this value yet. <a href="#contribute">Suggest a sourced correction &rarr;</a></section>`}`;
@@ -3890,6 +4799,10 @@ function crumbTrail(){
     case 'values': return [H,{label:'Your values',href:here}];
     case 'you': return [H,{label:'You',href:here}];
     case 'contribute': return [H,{label:'Contribute',href:here}];
+    case 'proposals': return [H,{label:'Proposals',href:here}];
+    case 'propose':{const c=catOf(parts[1]);return [H,{label:'Proposals',href:'#proposals'},{label:c?c.label:'Propose',href:here}];}
+    case 'suggest':{const c=catOf(parts[1]);return [H,{label:'Proposals',href:'#proposals'},{label:c?c.label:'Suggest an entry',href:here}];}
+    case 'also': return [H,{label:'Proposals',href:'#proposals'},{label:'A second source',href:here}];
     case 'search': return [H,{label:'Search',href:here}];
     case 'n':{let s='';try{s=decodeURIComponent(parts.slice(2).join('/'));}catch(e){s=parts.slice(2).join('/');}return [H,EX,{label:s?s.replace(/^avoid:/,'avoid ').replace(/-/g,' '):'Node',href:here}];}
     case 'workbench': return [H,{label:'On the workbench',href:here}];
@@ -3949,9 +4862,10 @@ function announce(t){const l=document.getElementById('live');if(l)l.textContent=
 function focusMain(){for(const v of document.querySelectorAll('.view')){if(v.style.display!=='none'){const hd=[...v.querySelectorAll('h1,h2,.sectionh')].find(h=>h.getClientRects().length&&h.textContent.trim());if(hd){hd.setAttribute('tabindex','-1');try{hd.focus({preventScroll:true});}catch(e){}}else{const m=document.getElementById('main');if(m)try{m.focus({preventScroll:true});}catch(e){}}break;}}}
 function renderRecent(){
   const v=document.getElementById('view-recent'); if(!v)return;
-  const items=navTrail.slice().reverse().slice(0,30);
-  let html=`<h2 class="sectionh">Recently viewed</h2><p class="sectionsub">Where you've been, like a browser history, kept only on this device.</p>`;
-  html+= items.length ? `<div class="recents">`+items.map(it=>`<a class="recent" href="${esc(it.hash)}"><span class="rl">${esc(it.label)}</span><span class="rh">${esc(it.hash.replace(/^#/,''))}</span></a>`).join('')+`</div>` : `<p class="alts-sub">Nothing yet, as you explore, your trail appears here.</p>`;
+  const _seen=new Set();
+  const items=navTrail.slice().reverse().filter(it=>it&&it.hash&&it.label&&it.hash!=='#recent'&&!_seen.has(it.hash)&&_seen.add(it.hash)).slice(0,30);
+  let html=`<h2 class="sectionh">Recently viewed</h2><p class="sectionsub">The pages you opened last, newest first. The list is kept on this device only.</p>`;
+  html+= items.length ? `<div class="recents">`+items.map(it=>`<a class="recent" href="${esc(it.hash)}"><span class="rl">${esc(it.label)}</span></a>`).join('')+`</div>` : `<p class="alts-sub">Nothing yet. Pages you open are listed here.</p>`;
   v.innerHTML=html;
 }
 // --- "You": a local identity & data-dignity page — the honest, no-backend answer to "accounts".
@@ -4042,7 +4956,7 @@ function renderYouInner(){
       <div class="youneed">
         <div class="youneed-h">Companies you avoid <span class="youmuted small">The company and the brands it owns, hidden everywhere.</span></div>
         <div class="themechips" id="you-avoid-active"${activeAv.length?'':' hidden'}>${avoidActiveChips}</div>
-        ${activeAv.length?'':'<p class="youmuted small" id="you-avoid-empty">None yet. Add one below, or tap “⊘ Avoid this brand” on any verdict.</p>'}
+        ${activeAv.length?'':'<p class="youmuted small" id="you-avoid-empty">None yet. Add one below, or tap “Avoid this brand” on any verdict.</p>'}
         <div class="avoidadd">
           <input id="you-avoid-in" placeholder="Avoid a company or brand…" aria-label="Avoid a company or brand" autocomplete="off">
           <button class="youbtn" id="you-avoid-go">Add</button>
@@ -4052,11 +4966,11 @@ function renderYouInner(){
       <div class="youneed">
         <div class="youneed-h">Where you shop</div>
         <select id="you-region" class="youselect" aria-label="Your region">${regOpts}</select>
-        <span class="youmuted small">Your default everywhere, you can still change it in any category.</span>
+        <span class="youmuted small">This is your default everywhere. You can still change it in any category.</span>
       </div>
       ${FORCE.n?`<p class="forceline">${CC.icon('bolt')} ${forceLine()}</p>`:''}
       <p class="youmuted small">Price limits (“never over $X”) come when open price data lands. What we use has no per-item prices yet, so that rule would be silent. Better to leave it out than fake it.</p>
-      <p class="youmuted small"><button class="youbtn" id="you-passport">⤓ Download your file</button> &nbsp;<label class="youbtn" style="cursor:pointer">⤒ Upload a file<input type="file" id="you-passport-in" accept="application/json,.json" hidden></label>. This is your values file: your values and these ${nLines} rule${nLines===1?'':'s'}, never a name or account. Other apps that read the Open Values Standard can use it. Older compatible files still upload safely.</p>
+      <p class="youmuted small"><button class="youbtn" id="you-passport">Download your file</button> &nbsp;<label class="youbtn" style="cursor:pointer">Upload a file<input type="file" id="you-passport-in" accept="application/json,.json" hidden></label>. This is your values file: your values and these ${nLines} rule${nLines===1?'':'s'}, never a name or account. Other apps that read the Open Values Standard can use it. Older compatible files still upload safely.</p>
     </div>
     <div class="youcard">
       <div class="youhd">What you’ve made</div>
@@ -4075,8 +4989,8 @@ function renderYouInner(){
       <div class="youhd">Your data, your terms</div>
       <p class="youmuted">This device holds the only copy of everything here, including saved lists and notes. A backup file keeps all of it; the values file above keeps only your values and rules.</p>
       <div class="yourow">
-        <button class="youbtn" id="you-export">⤓ Back up everything</button>
-        <button class="youbtn" id="you-import">⤒ Restore a backup</button>
+        <button class="youbtn" id="you-export">Back up everything</button>
+        <button class="youbtn" id="you-import">Restore a backup</button>
         <input type="file" id="you-file" accept="application/json,.json" hidden>
       </div>
       <div class="you-danger">
@@ -4190,8 +5104,8 @@ function renderCard(cid, code){
   const served=location.protocol.indexOf('http')===0;
   const imgRel='./c/'+cid+'/'+fileCode+'.png';                                    // relative → resolves on file:// and when served
   const shareUrl=(lensSourced&&served)?(location.origin+'/c/'+cid+'/'+fileCode):location.href;
-  const imgRow=lensSourced?`<div class="vc-sharex"><a class="vc-dl" href="${imgRel}" download="conscious-consuming-${fileCode}.png">⤓ Save card image</a><span class="vc-sharenote">Paste the link anywhere, social, chat, Slack, and this card is the preview image.</span></div>`:'';
-  const hint=!lensSourced?'Screenshot this card to share it, or copy the link.':(served?'Share the link, it previews as this card image everywhere. Or save the image to post it directly.':'Save the card image to post it anywhere, or copy the link.');
+  const imgRow=lensSourced?`<div class="vc-sharex"><a class="vc-dl" href="${imgRel}" download="conscious-consuming-${fileCode}.png">Save card image</a></div>`:'';
+  const hint=!lensSourced?'Screenshot this card to share it, or copy the link.':(served?'A shared link shows this card as its preview. The image can also be saved and posted on its own.':'Save the card image to post it anywhere, or copy the link.');
   // Provenance honesty (§E): show how independently corroborated the score is. Multi-source is a quiet
   // confidence signal; single-source is stated plainly with confidence held, never N rows faking independence.
   const corrHTML=verdictCardProvenanceHTML(p);
@@ -4213,9 +5127,9 @@ function renderCard(cid, code){
   if(sh)sh.onclick=()=>{
     const text=r?`${r.label}: ${r.band[0]}, ${r.note||''}`:`${ds.meta.label} · sources and scores`;
     if(navigator.share){navigator.share({title:p.name+', sources and scores',text,url:shareUrl}).catch(()=>{});}
-    else{const ok=()=>{sh.textContent='Link copied ✓';announce('Link copied, paste it to share');},no=()=>{sh.textContent='Copy failed: '+shareUrl;announce('Copy failed. The link is shown on the button.');};try{navigator.clipboard.writeText(shareUrl).then(ok,no);}catch(e){no();}}
+    else{const ok=()=>{sh.textContent='Link copied';announce('Link copied, paste it to share');},no=()=>{sh.textContent='Copy failed: '+shareUrl;announce('Copy failed. The link is shown on the button.');};try{navigator.clipboard.writeText(shareUrl).then(ok,no);}catch(e){no();}}
   };
-  if(cp)cp.onclick=()=>{const done=()=>{cp.textContent='Copied ✓';announce('Link copied');},no=()=>{cp.textContent='Copy failed';announce('Copy failed. Copy the address from the address bar.');};try{navigator.clipboard.writeText(shareUrl).then(done,no);}catch(e){no();}};
+  if(cp)cp.onclick=()=>{const done=()=>{cp.textContent='Copied';announce('Link copied');},no=()=>{cp.textContent='Copy failed';announce('Copy failed. Copy the address from the address bar.');};try{navigator.clipboard.writeText(shareUrl).then(done,no);}catch(e){no();}};
 }
 // --- 🔦 Scan a barcode → the verdict for THAT product, by your values. Fully offline: the {barcode→category}
 // index (app/data/barcodes.json, ~16.5k Open Food Facts products) resolves a scan to its category, and the
@@ -4236,6 +5150,9 @@ const SCAN_CSS=`
 .scanbtn{font:inherit;font-weight:600;padding:.55rem .85rem;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);text-decoration:none;cursor:pointer;display:inline-block}
 .scanbtn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
 .scanmsg{margin-top:.9rem;min-height:1.2em;font-size:.92rem}
+.scanhist{margin-top:1.4rem}.scanhist h3{margin:0 0 .25rem;font-size:var(--fs-base)}.scanhist-note{margin:0 0 .6rem;color:var(--muted);font-size:var(--fs-sm)}
+.scanhist-list{list-style:none;margin:0 0 .8rem;padding:0}.scanhist-list li{display:flex;flex-wrap:wrap;gap:.15rem .6rem;justify-content:space-between;padding:.5rem 0;border-top:1px solid var(--line)}
+.scanhist-meta{color:var(--muted);font-size:var(--fs-sm)}
 .scanmiss{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem}
 .scanmiss-acts{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0 0}
 .scanmiss-note{font-size:.82rem;color:var(--muted);margin:.6rem 0 0}
@@ -4259,6 +5176,16 @@ function ensureBarcodes(){
     .then(j=>{_barcodes=j;return j;}).catch(e=>{_barcodesP=null;throw e;});
   return _barcodesP;
 }
+/* Products found by a scan are remembered in this browser only, newest first, so a reader who buys the same
+   things each week can see what they checked without scanning again. The score kept is the one shown that day,
+   under the reader's weights then; opening the entry shows today's. */
+const SCANNED_KEY='cc-scanned-v1';let scanPending=null;
+function scannedLoad(){try{const j=JSON.parse(localStorage.getItem(SCANNED_KEY)||'[]');return Array.isArray(j)?j:[];}catch(e){return [];}}
+function scanRemember(p,s){try{const all=scannedLoad().filter(x=>x.code!==p.code);all.unshift({code:p.code,cid:DATA.meta.id,list:DATA.meta.label,name:p.name,brand:p.brand||'',score:s?s.score:null,at:new Date().toISOString().slice(0,10)});localStorage.setItem(SCANNED_KEY,JSON.stringify(all.slice(0,60)));}catch(e){}}
+function scannedHTML(){const all=scannedLoad();if(!all.length)return '';
+  return '<section class="scanhist" aria-labelledby="scanhist-h"><h3 id="scanhist-h">Scanned on this device</h3><p class="scanhist-note">Kept only in this browser. The score is the one shown on the day you scanned, by your weights then.</p><ul class="scanhist-list">'
+    +all.map(x=>'<li><a href="#item/'+encodeURIComponent(x.cid)+'/'+encodeURIComponent(x.code)+'">'+esc(x.name)+'</a><span class="scanhist-meta">'+esc(x.list)+(typeof x.score==='number'?' · '+Math.round(x.score)+' / 100':'')+' · '+esc(placeDate(x.at))+'</span></li>').join('')
+    +'</ul><button type="button" class="scanbtn" id="scanhist-clear">Clear this list</button></section>';}
 function scanMsg(html){const m=document.getElementById('scan-msg');if(m)m.innerHTML=html;}
 function handleCode(code){
   code=String(code||'').replace(/\D/g,'');
@@ -4266,7 +5193,7 @@ function handleCode(code){
   scanMsg('Looking up <code>'+esc(code)+'</code>…');
   ensureBarcodes().then(idx=>{
     const cid=idx[code];
-    if(cid){stopScan();location.hash='item/'+encodeURIComponent(cid)+'/'+encodeURIComponent(code);}
+    if(cid){stopScan();scanPending=code;location.hash='item/'+encodeURIComponent(cid)+'/'+encodeURIComponent(code);}
     else renderScanMiss(code);
   }).catch(()=>{
     scanMsg('<div class="scanmiss"><b>The barcode list did not load,</b> so <code>'+esc(code)+'</code> was not checked. This is a loading problem, not a missing product. <div class="scanmiss-acts"><button class="scanbtn primary" id="scan-retry">Try again</button><a class="scanbtn" href="#search/'+esc(code)+'">Search by name</a></div></div>');
@@ -4340,7 +5267,7 @@ function liveLookup(code){
     .then(j=>{
       if(!j||j.status!==1||!j.product){ scanMsg('<div class="scanmiss">Open Food Facts doesn’t have <code>'+esc(code)+'</code> either, it may not be a food product. <a href="#search/'+esc(code)+'">Search by name</a> instead.</div>'); return; }
       const rec=offScore(j.product,code);
-      if(!rec){ scanMsg('<div class="scanmiss">Open Food Facts has this product, but not enough sourced facts to score it honestly. <a href="https://world.openfoodfacts.org/product/'+esc(code)+'" target="_blank" rel="noopener">See what they have ↗</a></div>'); return; }
+      if(!rec){ scanMsg('<div class="scanmiss">Open Food Facts has this product, but too few sourced facts to score it. <a href="https://world.openfoodfacts.org/product/'+esc(code)+'" target="_blank" rel="noopener">See what they have ↗</a></div>'); return; }
       renderLiveVerdict(rec);
     })
     .catch(()=>{ scanMsg('<div class="scanmiss">Couldn’t reach Open Food Facts. Check your connection and scan again. The barcode was not saved.</div>'); });
@@ -4348,7 +5275,7 @@ function liveLookup(code){
 function renderLiveVerdict(p){
   const weights=CC.engine.themeDefaults(FOOD_CRITERIA, themeWeights, CC.engine.KEY2THEME);
   const V=CC.engine.verdict(p,{criteria:FOOD_CRITERIA,weights:weights});
-  if(!V){ scanMsg('<div class="scanmiss">Not enough of your weighted values have data here to score it honestly, that’s the honest answer.</div>'); return; }
+  if(!V){ scanMsg('<div class="scanmiss">Too few of the values you weight have a figure for this product, so it has no score.</div>'); return; }
   const dec=V.reason;
   const bars=V.bands.map(b=>'<span class="lvb">'+esc(b.label)+' <span class="lvbd'+(b.v>=70?' hi':'')+'">'+esc(b.band[0])+'</span></span>').join('');
   const alg=allergenLine(p);
@@ -4389,7 +5316,8 @@ function renderScan(){
       '<div class="scanmanual"><label for="scan-in">…or type the barcode</label><div class="scanrow"><input id="scan-in" inputmode="numeric" autocomplete="off" placeholder="e.g. 7622210449283"><button id="scan-go" class="scanbtn primary">Look up</button></div></div>'+
       '<p id="scan-msg" class="scanmsg" aria-live="polite"></p>'+
       '<p class="scancov">Food records come from <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener">Open Food Facts</a>. Many barcodes are still missing; the scanner says so when it cannot make a match.</p>'+
-    '</div>';
+    '</div>'+scannedHTML();
+  const clr=document.getElementById('scanhist-clear');if(clr)clr.onclick=()=>{try{localStorage.removeItem(SCANNED_KEY);}catch(e){}renderScan();const box=document.getElementById('scan-in');if(box)box.focus();};
   const go=document.getElementById('scan-go'),inp=document.getElementById('scan-in'),st=document.getElementById('scan-start');
   if(go)go.onclick=()=>handleCode(inp.value);
   if(inp)inp.onkeydown=e=>{if(e.key==='Enter')handleCode(inp.value);};
@@ -4552,7 +5480,7 @@ function renderNode(arg){
     if(L){const w=el('div',{class:'card',style:'border-left:3px solid var(--accent)'});
       const on=isAvoiding(L);
       w.innerHTML=`<b>One thing here is ready now:</b> the line. <p class="alts-sub" style="margin:.35rem 0 .6rem">${esc(L.reads)} It knows ${(L.brands||[]).length} brand names today. <a href="${esc(L.why||'#')}" target="_blank" rel="noopener">why people hold it ↗</a></p>`;
-      const b=el('button',{class:'savebtn'+(on?' on':'')},on?'⊘ Avoiding, tap to stop':'⊘ Avoid '+esc(L.label)+' everywhere');
+      const b=el('button',{class:'savebtn'+(on?' on':'')},on?'Avoiding, tap to stop':'Avoid '+esc(L.label)+' everywhere');
       b.onclick=()=>{if(isAvoiding(L)){YOU.avoid=(YOU.avoid||[]).filter(a=>(typeof a==='string'?a:(a&&a.id))!==L.id);}else{YOU.avoid=(YOU.avoid||[]).concat([L.id]);}saveYou();renderNode(arg);};
       w.appendChild(b);v.appendChild(w);}
     return;
@@ -4611,17 +5539,17 @@ function renderNode(arg){
     const act=el('div',{});act.innerHTML='<div class="dsh">Act</div>';const acts=el('div',{style:'display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.3rem'});
     if(L&&L.kind==='avoid'){
       const on=isAvoiding(L);
-      const b=el('button',{class:'savebtn'+(on?' on':'')},on?'⊘ Avoiding, tap to stop':'⊘ Avoid: hide it everywhere');
+      const b=el('button',{class:'savebtn'+(on?' on':'')},on?'Avoiding, tap to stop':'Avoid: hide it everywhere');
       b.onclick=()=>{if(isAvoiding(L)){YOU.avoid=(YOU.avoid||[]).filter(a=>(typeof a==='string'?a:(a&&a.id))!==L.id);}else{YOU.avoid=(YOU.avoid||[]).concat([L.id]);}saveYou();renderNode(arg);};
       acts.appendChild(b);
     } else if(n.type==='company'||n.type==='brand'){
-      const b=el('button',{class:'savebtn'},'⊘ Avoid '+n.label+' everywhere');
+      const b=el('button',{class:'savebtn'},'Avoid '+n.label+' everywhere');
       b.onclick=()=>{toggleAvoidBrand({brand:n.label});renderNode(arg);};
       acts.appendChild(b);
     }
     if(n.type==='tag'){
       const R=reqLineForLabel(n.label);
-      if(R){const on=YOU.diet.includes(R.label);const b=el('button',{class:'savebtn'+(on?' on':'')},on?'✓ Requiring this, tap to stop':'Only show me this, where tracked');
+      if(R){const on=YOU.diet.includes(R.label);const b=el('button',{class:'savebtn'+(on?' on':'')},on?'Requiring this, tap to stop':'Only show me this, where tracked');
         b.onclick=()=>{const i=YOU.diet.indexOf(R.label);i<0?YOU.diet.push(R.label):YOU.diet.splice(i,1);saveYou();renderNode(arg);};acts.appendChild(b);}
     }
     const corr=el('a',{class:'savebtn',href:'#contribute'},CC.icon('edit')+' Correct a fact');acts.appendChild(corr);
@@ -6696,7 +7624,7 @@ function renderWorkbench(){
       <p class="alts-sub" style="margin:.4rem 0 0">People should be able to question a claim without a developer account. With permission, a useful letter can appear beside the subject, and a sourced correction can change the record. This stays here until the first letters and the publishing path exist.</p></div>
 
     <div class="card" style="border-left:3px solid var(--accent)"><b>See it anyway</b>
-      <p class="alts-sub" style="margin:.4rem 0 .6rem">The workbench is open, but unfinished work is marked plainly. ${dev?'You have it <b>on</b> right now.':'Turn it on to try the parts listed above.'}</p>
+      <p class="alts-sub" style="margin:.4rem 0 .6rem">The workbench is open. Unfinished work is marked as unfinished. ${dev?'You have it <b>on</b> right now.':'Turn it on to try the parts listed above.'}</p>
       <button class="savebtn${dev?' on':''}" id="wb-toggle">${dev?'Turn the workbench off':'Turn the workbench on'}</button>
       <p class="alts-sub" style="margin:.5rem 0 0">Saved on this device only, like everything here.</p></div>
     <div class="card"><b>Company and search checks</b>
@@ -6718,6 +7646,10 @@ function route(){
   else if(view==='browse'){location.replace('#map');return;}
   else if(view==='search'){showView('search');document.getElementById('view-search').innerHTML='<p class="sectionsub">Searching the full commons…</p>';loadAllCategories().then(()=>{renderSearch(decodeURIComponent(arg||''));if(currentRouteView()==='search')focusMain();});}
   else if(view==='contribute'){renderContribute(arg);showView('contribute');}
+  else if(view==='propose'){renderPropose(decodeURIComponent(arg||''));showView('proposals');}
+  else if(view==='suggest'){renderSuggest(decodeURIComponent(arg||''));showView('proposals');}
+  else if(view==='also'){renderAlso(arg);showView('proposals');}
+  else if(view==='proposals'){renderProposals();showView('proposals');}
   else if(view==='discover'){if(!arg){location.replace('#map');return;}showView('discover');document.getElementById('view-discover').innerHTML='<p class="sectionsub">Loading the full commons…</p>';loadAllCategories().then(()=>renderDiscover(arg));}
   /* #compare/<decision>/<a>/<b>, as INFORMATION-ARCHITECTURE.md documents and the founder walk uses
      (#compare/banking/triodos/chase). Until 2026-09-28 the route ignored everything after
@@ -6780,6 +7712,7 @@ function route(){
   else if(view==='institute'){renderInstitute();showView('institute');}
   else if(view==='card'){const segs=arg?arg.split('/'):[];renderCard(segs[0],segs[1]?decodeURIComponent(segs[1]):'');showView('card');}
   else if(view==='decide'){const segs=arg?arg.split('/'):[], cid=segs[0], facet=segs.length>1?decodeURIComponent(segs.slice(1).join('/')):'';const c=cid&&CATALOG.find(x=>x.id===cid);if(!c){hopTo('map');return;}if(!DATA||DATA.meta.id!==cid){const dv=document.getElementById('view-decide');if(dv)dv.innerHTML='<p class="sectionsub" role="status">Loading…</p>';setActiveCat(cid);loadCategory(c).then(()=>{renderDecide(cid,facet);if(currentRouteView()==='decide')focusMain();});}else{renderDecide(cid,facet);}showView('decide');}
+  else if(view==='near'){let id='';try{id=decodeURIComponent(arg||'');}catch(e){}if(id)renderNear(id);else renderNearTown();showView('decide');}
   else if(view==='not-yet-covered'){let id='';try{id=decodeURIComponent(arg||'');}catch(e){}if(!renderPresentationGap(id))renderPresentationUnknown(id);showView('decide');}
   else if(view==='scan'){renderScan();showView('scan');}
   // An address the app does not know says so, with a search, instead of quietly showing Home.

@@ -4,6 +4,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const PINS = require('./pins.js');  // the counts these checks expect, research/pins.json
 const { OUTPUT, buildPackage, formatJson } = require('../pipeline/build_presentation.js');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -107,20 +108,21 @@ function main() {
   expect(fs.existsSync(path.join(ROOT, actual.taxonomy.sourceSchema)), 'taxonomy schema source does not exist');
   expect(actual.taxonomy && actual.taxonomy.counts.needs === 8, 'taxonomy needs count changed');
   expect(actual.taxonomy && actual.taxonomy.counts.categories === 18, 'taxonomy category count changed');
-  expect(actual.taxonomy && actual.taxonomy.counts.subcategories === 40, 'taxonomy subcategory count changed');
-  expect(actual.taxonomy && actual.taxonomy.counts.decisions === 259, 'taxonomy decision count changed');
+  // 2026-11-17: 41 subcategories (Unions) and 79 gaps (Heat pumps built; Trade unions a new live row).
+  expect(actual.taxonomy && PINS.pin('subcategories', actual.taxonomy.counts.subcategories), 'taxonomy subcategory count changed');
+  expect(actual.taxonomy && PINS.pin('taxonomyRows', actual.taxonomy.counts.decisions), 'taxonomy decision count changed');
   // 2026-08-14 serial promotion: four built energy and open-technology rows
   // became live without reducing the 87 explicitly not-yet-covered rows.
-  expect(actual.taxonomy && actual.taxonomy.counts.livePaths === 179, 'taxonomy live path count changed');
+  expect(actual.taxonomy && PINS.pin('livePaths', actual.taxonomy.counts.livePaths), 'taxonomy live path count changed');
   // 124 on 2026-08-26: messaging and browsers left the shared digital-services dataset, the
   // first two of the nine-way split recorded in docs/ONTOLOGY-RESEARCH.md 4.1.
   // 126 on 2026-09-23: email and search left the shared digital-services dataset in the same
   // split, the next two of the nine-way division.
   // Moved 2026-09-29: cloud storage and notes flipped from digital-services facets to their
   // own datasets, wave two of the nine-way split; video calls, maps and social networks remain.
-  expect(actual.taxonomy && actual.taxonomy.counts.liveDatasets === 179, 'taxonomy live dataset count changed');
+  expect(actual.taxonomy && PINS.pin('liveDecisions', actual.taxonomy.counts.liveDatasets), 'taxonomy live dataset count changed');
   // 83 on 2026-09-29: four old gap rows gained datasets in the ten-cid promotion.
-  expect(actual.taxonomy && actual.taxonomy.counts.notYetCovered === 80, 'taxonomy gap count changed');
+  expect(actual.taxonomy && PINS.pin('gaps', actual.taxonomy.counts.notYetCovered), 'taxonomy gap count changed');
 
   const decisions = actual.taxonomy && actual.taxonomy.decisions || [];
   expect(new Set(decisions.map((decision) => decision.id)).size === decisions.length, 'generated decision ids are not unique');

@@ -14,6 +14,7 @@ from urllib.parse import urlparse, quote
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import scoring
+import own_site
 from tracked_io import write_json, write_text
 try:
     sys.stdout.reconfigure(encoding='utf-8')
@@ -38,6 +39,9 @@ TOP_LEVEL_DATA_CONTRACT_FILES = {
     # page kind renders. Listed now so the identical bug cannot arrive with it.
     'presentation-renders.json',
     'proposals.json',
+    # Written by pipeline/fetch_public_proposals.js at release: the public proposals, read from the
+    # open repository's issues, since the app itself may connect only to this site.
+    'public-proposals.json',
     'pulse.json',
     # Written by pipeline/build_map.js. Missing from this list, the sweep deleted it whenever this
     # script ran without the full build after it, and a commit of app/data then recorded the
@@ -489,7 +493,7 @@ KEY2THEME = {
     "economical": "cost", "fees": "cost", "price": "cost", "accessibility": "cost",
     "catalog": "cost", "selection": "cost",
     "local": "local", "ownership": "local",
-    "portability": "privacy", "respect": "privacy", "educational": "people", "calm": "health",
+    "portability": "privacy", "respect": "privacy", "autonomy": "privacy", "educational": "people", "calm": "health",
     # 2026-08-13. Six keys arrived with the first content waves and carried no theme, so entries
     # scored only on them produced no value signature at all and could not be ranked by a reader's
     # values. No existing entry uses any of these, so mapping them can only add coverage; it cannot
@@ -650,6 +654,7 @@ def entity_provenance_summary(entity, criteria, category_source=None):
     scores = entity.get('scores') or {}
     provenance = entity.get('provenance') or {}
     domains = {}
+    source_urls = []
     fact_count = 0
     note_only = 0
 
@@ -662,6 +667,7 @@ def entity_provenance_summary(entity, criteria, category_source=None):
         if isinstance(source, dict):
             domain = source_domain(source.get('source'))
             if domain:
+                source_urls.append(source.get('source'))
                 domains.setdefault(domain, {'label': source_label(domain), 'facts': 0})
                 domains[domain]['facts'] += 1
             else:
@@ -687,6 +693,12 @@ def entity_provenance_summary(entity, criteria, category_source=None):
         summary['noteOnlyFactCount'] = note_only
     if len(source_rows) > 1:
         summary['sourceLabels'] = [row['label'] for row in source_rows[:6]]
+    # Independence from the maker (2026-11-16): sources on the maker's own website, or on its own code
+    # account, are shown but not counted as independent. Subdomains of one publisher count once.
+    independent, own_present = own_site.independence(entity, source_urls)
+    summary['independentSourceCount'] = len(independent)
+    if own_present:
+        summary['ownSiteCited'] = True
     return summary
 
 def value_signature(entity, key2theme):
@@ -762,9 +774,10 @@ def attach_provenance_summaries(ds):
         primary_counts[summary['primarySource']] = primary_counts.get(summary['primarySource'], 0) + 1
         if summary.get('noteOnlyFactCount'):
             note_only_entries += 1
+        # Buckets by independence from the maker (2026-11-16): "multi" is what the Trust Lens keeps.
         if summary['sourceDomainCount'] == 0:
             no_source += 1
-        elif summary['sourceDomainCount'] == 1:
+        elif summary['independentSourceCount'] <= 1:
             single_source += 1
         else:
             multi_source += 1
@@ -939,10 +952,21 @@ def build_naming_contract(index):
     }
 
 def provenance_chip(summary):
+    return provenance_chip_text(summary)
+
+
+def provenance_chip_text(summary):
+    """The source line every surface prints. Kept word for word in app/app.js and pipeline/build_cards.js."""
     domains = summary.get('sourceDomainCount', 0)
-    if domains > 1:
-        return f"{domains} independent sources"
-    if domains == 1:
+    independent = summary.get('independentSourceCount', domains)
+    own = bool(summary.get('ownSiteCited'))
+    if own and independent >= 1:
+        return f"{independent + 1} sources, {independent} independent of the maker"
+    if own:
+        return "One source: the maker’s own site"
+    if independent > 1:
+        return f"{independent} independent sources"
+    if domains >= 1:
         return "One source: " + summary.get('primarySource', 'source')
     return "Source links missing"
 
@@ -997,10 +1021,10 @@ def provenance_review_scenario(sid, surface, example, route_key, checks, must_no
     if not example:
         return None
     summary = example.get("summary") or {}
-    if summary.get('sourceDomainCount', 0) > 1:
+    if summary.get('independentSourceCount', 0) > 1:
         rule = "multi-source"
         confidence = "standard"
-    elif summary.get('sourceDomainCount', 0) == 1:
+    elif summary.get('sourceDomainCount', 0) >= 1:
         rule = "single-source"
         confidence = "held"
     else:
@@ -1066,7 +1090,7 @@ def build_provenance_review_matrix(examples, card_example, mixed_category, cover
         {
             "id": "trust-lens-control",
             "routePattern": "#explore/<cid>",
-            "mustShow": ["control is off by default", "enabled state keeps sourceDomainCount > 1 and folds the rest"],
+            "mustShow": ["control is off by default", "enabled state keeps independentSourceCount > 1 and folds the rest"],
             "mustNot": ["Do not make the Trust Lens a default ranking filter.", "Do not silently discard folded entries."]
         }
     ]
@@ -1118,7 +1142,7 @@ def build_provenance_review_matrix(examples, card_example, mixed_category, cover
             card_example,
             "staticHtml",
             ["The static HTML card and in-app card route stay within the same provenance summary.", "Social preview copy does not claim stronger corroboration."],
-            ["Do not claim independent sources unless sourceDomainCount is greater than one."],
+            ["Do not claim independent sources unless independentSourceCount is greater than one."],
             static_card=True
         ),
         provenance_review_scenario(
@@ -1141,7 +1165,7 @@ def build_provenance_review_matrix(examples, card_example, mixed_category, cover
             "targetCategory": mixed_category,
             "expected": {
                 "default": "off",
-                "keepRule": "sourceDomainCount > 1",
+                "keepRule": "independentSourceCount > 1",
                 "foldRule": "Fold single-source and no-source entries into a disclosure row with show-anyway."
             },
             "mustShow": ["Multi-source entries remain in the ranked list.", "Single-source entries are folded with an explicit show-anyway action."],
@@ -1252,13 +1276,13 @@ def build_provenance_copy_contract(review_matrix, render_rules, trust_lens):
             {
                 "rule": "multi-source",
                 "template": render_rules[0]["chipTemplate"],
-                "detail": "Scored facts cite more than one source domain.",
+                "detail": "Scored facts cite more than one publisher besides the maker's own site.",
                 "confidenceLabel": "Normal confidence"
             },
             {
                 "rule": "single-source",
                 "template": render_rules[1]["chipTemplate"],
-                "detail": "Sourced scored facts point to one domain; useful, but not corroborated.",
+                "detail": "Sourced facts rest on one publisher besides the maker, or on the maker alone; useful, but not corroborated.",
                 "confidenceLabel": "Confidence held"
             },
             {
@@ -3193,7 +3217,7 @@ def build_provenance_review_kit(review_matrix, drain_contract, copy_contract, wa
         "stopRules": [
             "Do not add another generated validator layer to drain H10.",
             "Do not treat generated closure, audits, or green builds as running-app evidence.",
-            "Do not claim source independence beyond provenanceSummary.sourceDomainCount.",
+            "Do not claim source independence beyond provenanceSummary.independentSourceCount.",
             "Do not upload local receipts, transcripts, or smoke results automatically."
         ],
         "nextAppActions": [
@@ -3301,7 +3325,7 @@ def build_provenance_drain_contract(review_matrix):
             ],
             "mustNot": [
                 "Do not hide single-source entries before the user enables the Trust Lens.",
-                "Do not imply multiple independent sources when sourceDomainCount is one."
+                "Do not imply multiple independent sources when independentSourceCount is one or less."
             ]
         },
         {
@@ -3482,7 +3506,7 @@ def build_provenance_display_contract(index, bundle):
 
     examples = {
         "singleSource": provenance_example("singleSource", index, bundle, lambda s: s.get('singleSource') is True),
-        "multiSource": provenance_example("multiSource", index, bundle, lambda s: s.get('sourceDomainCount', 0) > 1),
+        "multiSource": provenance_example("multiSource", index, bundle, lambda s: s.get('independentSourceCount', 0) > 1),
         "noteOnly": provenance_example("noteOnly", index, bundle, lambda s: s.get('noteOnlyFactCount', 0) > 0),
         "noSource": provenance_example("noSource", index, bundle, lambda s: s.get('sourceDomainCount', 0) == 0)
     }
@@ -3493,17 +3517,17 @@ def build_provenance_display_contract(index, bundle):
     render_rules = [
         {
             "id": "multi-source",
-            "when": "sourceDomainCount > 1",
-            "chipTemplate": "{sourceDomainCount} independent sources",
+            "when": "independentSourceCount > 1",
+            "chipTemplate": "{independentSourceCount} independent sources",
             "confidenceMode": "standard",
-            "detail": "Show sourceLabels as the distinct source domains backing the scored facts."
+            "detail": "Show sourceLabels as the distinct source domains backing the scored facts. When ownSiteCited, the chip reads \"{independentSourceCount + 1} sources, {independentSourceCount} independent of the maker\"."
         },
         {
             "id": "single-source",
-            "when": "singleSource === true",
+            "when": "sourceDomainCount > 0 && independentSourceCount <= 1",
             "chipTemplate": "One source: {primarySource}",
             "confidenceMode": "held",
-            "detail": "Group all scored facts under one source line; do not render each criterion as if it were independent corroboration."
+            "detail": "Group all scored facts under one source line; do not render each criterion as if it were independent corroboration. When ownSiteCited, the line names the maker's own site."
         },
         {
             "id": "no-source",
@@ -3516,7 +3540,7 @@ def build_provenance_display_contract(index, bundle):
     trust_lens = {
         "default": "off",
         "label": "Show only verdicts backed by two or more independent sources",
-        "keepRule": "sourceDomainCount > 1",
+        "keepRule": "independentSourceCount > 1",
         "foldRule": "When enabled, fold single-source and no-source entries into a calm disclosure row with an explicit show-anyway action; do not hide them by default."
     }
 
@@ -3526,7 +3550,7 @@ def build_provenance_display_contract(index, bundle):
     return {
         "status": "h10-app-owned-provenance-display-contract",
         "consumer": "App H10 Trust Lens and provenance rendering in app/app.js, verdict cards, ranked lists, item pages, and node pages",
-        "sourceFields": ["factCount", "sourcedFactCount", "sourceDomainCount", "singleSource", "primarySource", "sourceLabels", "noteOnlyFactCount"],
+        "sourceFields": ["factCount", "sourcedFactCount", "sourceDomainCount", "independentSourceCount", "ownSiteCited", "singleSource", "primarySource", "sourceLabels", "noteOnlyFactCount"],
         "coverage": coverage,
         "renderRules": render_rules,
         "noteOnlyRule": "noteOnlyFactCount counts scored facts with notes but no usable source URL; it must never increase sourceDomainCount.",

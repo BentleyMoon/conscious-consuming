@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openvaluesstandard.org/schema/public-proposals-v0.1.schema.json",
+  "title": "Open Values Public Proposals v0.1",
+  "description": "The proposals readers have posted in public to change where a list sits, what it is called or what it measures, as read from the open repository's issues at release. Backing is the thumbs-up count on each issue. The app may connect only to its own site, so it reads this file instead of asking GitHub.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "version", "source", "fetchedAt", "note", "counts", "proposals"],
+  "properties": {
+    "format": { "description": "Names this file's format.", "const": "ovs-public-proposals" },
+    "version": { "description": "Format version.", "type": "string", "pattern": "^[0-9]+[.][0-9]+[.][0-9]+$" },
+    "source": { "description": "The live list this file was read from.", "type": "string", "pattern": "^https://" },
+    "fetchedAt": { "description": "The day the list was read.", "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "note": { "description": "What the file holds, in one sentence.", "type": "string" },
+    "counts": {
+      "description": "How many proposals are open and how many are closed.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["open", "closed"],
+      "properties": {
+        "open": { "type": "integer", "minimum": 0 },
+        "closed": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "proposals": {
+      "description": "One row per posted proposal, open ones first, then by backing.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["number", "title", "url", "state", "backing", "against", "comments", "opened", "closed", "by"],
+        "properties": {
+          "number": { "description": "The issue number.", "type": "integer", "minimum": 1 },
+          "title": { "description": "The proposal in one line, without the Proposal: prefix.", "type": "string" },
+          "url": { "description": "The issue page.", "type": "string", "pattern": "^https://github[.]com/" },
+          "state": { "description": "open or closed.", "enum": ["open", "closed"] },
+          "backing": { "description": "Thumbs-up count on the issue.", "type": "integer", "minimum": 0 },
+          "against": { "description": "Thumbs-down count on the issue.", "type": "integer", "minimum": 0 },
+          "comments": { "description": "Number of comments.", "type": "integer", "minimum": 0 },
+          "opened": { "description": "The day it was posted.", "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "closed": { "description": "The day it was closed, or null.", "type": ["string", "null"] },
+          "by": { "description": "The GitHub name the person chose to post under, or null.", "type": ["string", "null"] }
+        }
+      }
+    }
+  }
+}

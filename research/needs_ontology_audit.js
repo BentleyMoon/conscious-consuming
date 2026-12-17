@@ -9,6 +9,7 @@
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
+const PINS = require('./pins.js');  // the counts these checks expect, research/pins.json
 
 const ROOT = path.resolve(__dirname, '..');
 const failures = [];
@@ -48,18 +49,19 @@ const EXPECTED_DOMAINS = [
    less the ones already counted), KEEP A HOME 5 -> 7 (electricity suppliers, mattresses), MOVE
    2 -> 3 (airlines), PROTECT 5 -> 7 (mortgages, credit cards). NOURISH is untouched at 50, which
    is the point: the catalogue stopped being a grocery list tonight. */
+/* The values below are the history to 2026-11-28; research/pins.json (liveByNeed) holds the live ones.
 const EXPECTED_LIVE_BY_NEED = {
   nourish: 83,  // 2026-10-23: 33 food decisions from Open Food Facts
   care: 38,  // 2026-10-23: two personal-care decisions from Open Beauty Facts; 36 on 2026-09-29: ten rows in the promotion live under care, including Baby food & formula, whose row sits with Kids & family while the taxonomy decision feeds
-  'keep-a-home': 10,
+  'keep-a-home': 11,  // 2026-11-17: Heat pumps, built from the ENERGY STAR register
   // 12 on 2026-09-23: email and search left the shared digital-services dataset in the split,
   // the same kind of move as messaging and browsers on 2026-08-26.
   connect: 17,  // 2026-09-29: video calls, maps and social networks gained datasets; the parent stays on its own row
   move: 9,  // 2026-10-13: new cars and hybrids; 7 on 2026-10-12, electric vehicles
   learn: 9,
-  'give-and-act': 6,
+  'give-and-act': 7,  // 2026-11-17: Trade unions
   protect: 7,
-};
+}; */
 /* The compatibility index is pinned by hash so it cannot drift by accident. Moving this constant
    is meant to be an act somebody performs on purpose and explains, which is what this comment is.
 
@@ -141,7 +143,13 @@ const EXPECTED_LIVE_BY_NEED = {
 // Beauty Facts. The waiting "Meat & poultry" row gained its cid and took the map's label, "Meat and
 // poultry". 34 rows were added, each after the last row of its group. NOURISH 50 -> 83, CARE 36 -> 38,
 // rows 225 -> 259.
-const ROUND9_DOMAIN_SIGNATURE = 'a6bc26fc821df5c1e11fe92ef5c6e8020909843eb1016b5ee70db77f2a352d0f';
+// Re-pinned 2026-11-17: the waiting "Heat pumps" row under Energy at home gained its cid, heat-pumps,
+// built from the ENERGY STAR certified heat pump register. No row was added, relabelled or regrouped;
+// the projection moved by exactly one cid field. KEEP A HOME 10 -> 11, rows stay 259.
+// Re-pinned again 2026-11-17: a "Trade unions" row (Organizations, group Voice at work, need give-and-act)
+// joined Companies & makers, built from the Certification Officer register. Rows 259 -> 260, GIVE & ACT 6 -> 7.
+// From 2026-11-28 the signature itself is pinned in research/pins.json as round9Signature; re-pin it with
+// scripts/repin.mjs and say there what moved.
 
 function read(rel) {
   try {
@@ -189,7 +197,7 @@ function main() {
   expect(/domain.*compatibility|compatibility.*domain/i.test(String(ontology.note || '')), 'content/ontology.json: note must state domain compatibility');
   expect(JSON.stringify((ontology.needs || []).map((need) => [need.id, need.label])) === JSON.stringify(EXPECTED_NEEDS), 'content/ontology.json: eight needs must use the approved ids, labels, and order');
   expect(JSON.stringify((ontology.domains || []).map((domain) => domain.label)) === JSON.stringify(EXPECTED_DOMAINS), 'content/ontology.json: legacy domain order changed');
-  expect(signature(legacyProjection(ontology)) === ROUND9_DOMAIN_SIGNATURE, 'content/ontology.json: a Round 9 domain, category, cid, facet, type, or group changed');
+  expect(PINS.pin('round9Signature', signature(legacyProjection(ontology))), 'content/ontology.json: a Round 9 domain, category, cid, facet, type, or group changed');
 
   const validNeeds = new Set(EXPECTED_NEEDS.map(([id]) => id));
   const rowCounts = Object.fromEntries([...validNeeds].map((id) => [id, 0]));
@@ -220,8 +228,8 @@ function main() {
     }
   }
 
-  expect(rows === 259, `content/ontology.json: expected 259 category rows, found ${rows}`);
-  expect(liveRows === 179, `content/ontology.json: expected 179 live rows including facets, found ${liveRows}`);
+  expect(PINS.pin('taxonomyRows', rows), `content/ontology.json: expected ${PINS.get('taxonomyRows')} category rows, found ${rows}`);
+  expect(PINS.pin('livePaths', liveRows), `content/ontology.json: expected ${PINS.get('livePaths')} live rows including facets, found ${liveRows}`);
   // Moved 2026-08-26: messaging and browsers flipped from digital-services facets to their own
   // datasets, the first two of the nine-way split in docs/ONTOLOGY-RESEARCH.md 4.1.
   // Moved again 2026-09-23: email and search flipped the same way, the next two of the nine-way
@@ -235,10 +243,10 @@ function main() {
   // split, the next two of the nine-way division.
   // Moved 2026-09-29: cloud storage and notes flipped from digital-services facets to their
   // own datasets, wave two of the nine-way split; video calls, maps and social networks remain.
-  expect(cidRecords.size === 179, `content/ontology.json: expected 179 unique live categories, found ${cidRecords.size}`);
+  expect(PINS.pin('liveDecisions', cidRecords.size), `content/ontology.json: expected ${PINS.get('liveDecisions')} unique live categories, found ${cidRecords.size}`);
   for (const id of validNeeds) {
     expect(rowCounts[id] > 0, `content/ontology.json: ${id} is an orphan need`);
-    expect(liveSets[id].size === EXPECTED_LIVE_BY_NEED[id], `content/ontology.json: ${id} expected ${EXPECTED_LIVE_BY_NEED[id]} live categories, found ${liveSets[id].size}`);
+    expect(PINS.pin('liveByNeed.' + id, liveSets[id].size), `content/ontology.json: ${id} expected ${PINS.get('liveByNeed.' + id)} live categories, found ${liveSets[id].size}`);
   }
 
   const learn = (ontology.needs || []).find((need) => need.id === 'learn') || {};
@@ -252,7 +260,7 @@ function main() {
 
   // 126 on 2026-09-23: email and search left the shared digital-services dataset in the split,
   // 2026-09-23.
-  expect(Array.isArray(index.categories) && index.categories.length === 179, `app/data/index.json: expected 179 live categories, found ${(index.categories || []).length}`);
+  expect(Array.isArray(index.categories) && PINS.pin('liveDecisions', index.categories.length), `app/data/index.json: expected ${PINS.get('liveDecisions')} live categories, found ${(index.categories || []).length}`);
   expect(JSON.stringify(index.ontology) === JSON.stringify(ontology), 'app/data/index.json: embedded ontology differs from content/ontology.json');
   const generatedIds = new Set();
   for (const category of index.categories || []) {

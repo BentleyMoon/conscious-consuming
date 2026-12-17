@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openvaluesstandard.org/schema/passport-v0.2.schema.json",
+  "title": "Open Values Passport v0.2",
+  "description": "A small file that says how much each of ten shared values matters to one person, from 0 to 5, with no name in it. The person keeps it and can carry it to any app that reads the format.",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "values"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "format": {
+      "const": "open-values-passport",
+      "description": "Always \"open-values-passport\". Tells a reader that this file is a values file."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^0\\.[1-9][0-9]*(?:\\.[0-9]+)?(?:[-+].*)?$",
+      "description": "The version of the passport format this file follows: 0.2, or 0.1 for a file written before 0.2. A reader of 0.2 reads 0.1 files, and reads later 0.x files, ignoring fields it does not know."
+    },
+    "source": {
+      "type": "string",
+      "description": "Which app wrote the file, such as \"conscious-consuming\", or the group's name when the file was made by adding up several people's files. Not a person's name."
+    },
+    "exported": {
+      "type": "string",
+      "description": "When the file was downloaded, as an ISO 8601 date and time. Conscious Consuming sets it; other apps may leave it out."
+    },
+    "values": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "planet": {
+          "$ref": "#/$defs/weight",
+          "description": "Weight for the environment: sustainability and how long things last. 0 to 5."
+        },
+        "people": {
+          "$ref": "#/$defs/weight",
+          "description": "Weight for fairness to other people: ethics and how workers and others are treated. 0 to 5."
+        },
+        "openness": {
+          "$ref": "#/$defs/weight",
+          "description": "Weight for openness: transparency, open and free things, independence, and being able to leave. 0 to 5."
+        },
+        "access": {
+          "$ref": "#/$defs/weight",
+          "description": "Weight for access: low cost, accessible, and easy to start. 0 to 5."
+        },
+        "wellbeing": {
+          "$ref": "#/$defs/weight",
+          "description": "Weight for wellbeing: health, safety and calm. 0 to 5."
+        },
+        "autonomy": {
+          "$ref": "#/$defs/weight",
+          "description": "Weight for autonomy: privacy, control and ownership. 0 to 5."
+        },
+        "animals": {
+          "$ref": "#/$defs/weight",
+          "description": "Weight for the welfare of animals. 0 to 5."
+        },
+        "community": {
+          "$ref": "#/$defs/weight",
+          "description": "Weight for community: local, independent and co-operative options. 0 to 5."
+        },
+        "quality": {
+          "$ref": "#/$defs/weight",
+          "description": "Weight for quality: rigour, craft, depth and accuracy. 0 to 5."
+        },
+        "joy": {
+          "$ref": "#/$defs/weight",
+          "description": "Weight for joy: engagement, delight and beauty. 0 to 5."
+        }
+      },
+      "description": "How much the person cares about each shared value, from 0 (ignore it) to 5 (matters most). 3 is neutral. A value that is missing was not set, which is not the same as 0."
+    },
+    "lines": {
+      "type": "object",
+      "description": "Optional, added in 0.2. The rules the person chose: allergies, diets, labels they require and companies or brands they avoid. A rule is named by its id in the Open Values list of rules at registryVersion; a reader that does not know an id reports it and does not apply it. Brands the person typed travel as custom rules. Nothing in it names the person.",
+      "required": [
+        "format",
+        "version"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "format": {
+          "const": "open-values-line-selection",
+          "description": "Always \"open-values-line-selection\"."
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^0\\.[1-9][0-9]*(?:\\.[0-9]+)?$",
+          "description": "The version of the rules block, 0.1."
+        },
+        "registryVersion": {
+          "type": "string",
+          "description": "The version of the list of rules the ids come from, such as \"0.2\". May be empty."
+        },
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "uniqueItems": true,
+          "description": "The ids of the chosen rules, sorted."
+        },
+        "custom": {
+          "type": "array",
+          "description": "Companies or brands the person typed to avoid, one rule each.",
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "brands"
+            ],
+            "additionalProperties": true,
+            "properties": {
+              "id": {
+                "type": "string",
+                "maxLength": 160
+              },
+              "kind": {
+                "const": "avoid"
+              },
+              "label": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "reads": {
+                "type": "string",
+                "maxLength": 240
+              },
+              "brands": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 120
+                }
+              },
+              "custom": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "weight": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5
+    }
+  }
+}

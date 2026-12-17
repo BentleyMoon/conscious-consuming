@@ -54,7 +54,7 @@
       "properties": {
         "note": { "description": "One or two sentences saying what the source shows.", "$ref": "#/$defs/nonEmptyString" },
         "source": { "description": "The web address of the source, starting with http:// or https://.", "type": "string", "pattern": "^https?://" },
-        "asof": { "description": "When the source was checked, as a year such as \"2026\", or a year and month such as \"2026-08\".", "type": "string", "pattern": "^(19|20)\\d{2}$" }
+        "asof": { "description": "When the source was checked, as a year such as \"2026\", or a year and month such as \"2026-08\".", "type": "string", "pattern": "^(19|20)\\d{2}(?:-(0[1-9]|1[0-2]))?$" }
       }
     },
     "selectedTag": {

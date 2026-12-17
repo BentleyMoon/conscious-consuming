@@ -1,5 +1,6 @@
 // Comprehensive verification of the continuous R&D run (32-category commons + Discover + Lab).
 const fs = require('fs');
+const PINS = require('./pins.js');  // the counts these checks expect, research/pins.json
 const window = {};
 eval(fs.readFileSync('app/data.js', 'utf8'));
 eval(fs.readFileSync('app/guides.js', 'utf8'));
@@ -15,7 +16,7 @@ const KEY2THEME = {
   processing: 'health', nutrition_grade: 'health', protein: 'health', low_sugar: 'health', health: 'health', safety: 'health', calm: 'health', wellbeing: 'health',
   ethics: 'people', labor: 'people', artist_pay: 'people', impact: 'people', ways_to_help: 'people', educational: 'people',
   transparency: 'honesty', independence: 'honesty', nonprofit: 'honesty', certification: 'honesty', depth: 'honesty',
-  privacy: 'privacy', openness: 'privacy', jurisdiction: 'privacy', security: 'privacy', portability: 'privacy', respect: 'privacy',
+  privacy: 'privacy', openness: 'privacy', jurisdiction: 'privacy', security: 'privacy', portability: 'privacy', respect: 'privacy', autonomy: 'privacy',
   vegan: 'animals', cruelty_free: 'animals',
   economical: 'cost', fees: 'cost', price: 'cost', accessibility: 'cost', catalog: 'cost', selection: 'cost',
   local: 'local', ownership: 'local',
@@ -163,7 +164,7 @@ const checks = {
   // 124 on 2026-08-26: the digital-services split gave messaging and browsers their own datasets.
   // 126 on 2026-09-23: the same split gave email and search their own datasets.
   // 128 on 2026-09-29: cloud storage and notes joined in wave two of the split.
-  'categories = 179': cats.length === 179 ? 179 : 'FAIL(' + cats.length + ')',
+  ['categories = ' + PINS.get('liveDecisions')]: PINS.pin('liveDecisions', cats.length) ? cats.length : 'FAIL(' + cats.length + ')',
   'all 15 live category domains': liveCategoryDomains.size === 15 ? 'yes' : 'FAIL(' + liveCategoryDomains.size + ')',
   'priced food have economical': PRICED.every(id => B.data[id] && B.data[id].criteria.some(c => c.key === 'economical')),
   'food with economical (all)': FOOD.filter(id => B.data[id] && B.data[id].criteria.some(c => c.key === 'economical')).length,

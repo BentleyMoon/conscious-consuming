@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openvaluesstandard.org/schema/places-v0.1.schema.json",
+  "title": "Open Values Places v0.1",
+  "description": "Places below the country, from one public register, as small files a reader's device can search: an index naming the register, its licence, its limits and the facts it records about each place, and one file per state listing the places by town. A decision whose options are places (health centers, markets, lenders) reads them; nothing in them is a rating.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["format", "version", "id"],
+  "properties": {
+    "format": { "const": "ovs-places" },
+    "version": { "type": "string", "pattern": "^0\\.1\\.[0-9]+$" },
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "decision": { "type": "string", "description": "The map decision these places answer." },
+    "by": { "type": "string", "description": "Who keeps the register." },
+    "what": { "type": "string" },
+    "source": { "type": "string", "format": "uri" },
+    "api": { "type": "string", "format": "uri", "description": "The file or endpoint the places were read from." },
+    "licence": { "type": "string" },
+    "limits": { "type": "string", "description": "What the register does not cover, in plain words." },
+    "seen": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "cycle": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "The date of the register's own file." },
+    "facts": {
+      "type": "array",
+      "description": "The facts a place may carry, declared once so a reader can filter by them.",
+      "items": {
+        "type": "object",
+        "required": ["key", "label", "kind"],
+        "properties": {
+          "key": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9]*$" },
+          "label": { "type": "string" },
+          "kind": { "enum": ["flag", "number", "text"] }
+        }
+      }
+    },
+    "places": {
+      "description": "In the index, how many places; in a state file, the places by id.",
+      "oneOf": [
+        { "type": "integer", "minimum": 0 },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["name", "facts"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "kind": { "type": "string" },
+              "operator": { "type": "string" },
+              "address": { "type": "string" },
+              "zip": { "type": "string" },
+              "phone": { "type": "string" },
+              "site": { "type": "string" },
+              "facts": { "type": "object" }
+            }
+          }
+        }
+      ]
+    },
+    "towns": {
+      "description": "In the index, how many towns; in a state file, each town's place ids.",
+      "oneOf": [
+        { "type": "integer", "minimum": 0 },
+        { "type": "object", "additionalProperties": { "type": "array", "items": { "type": "string" } } }
+      ]
+    },
+    "state": { "type": "string", "pattern": "^[A-Z]{2}$" },
+    "states": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["name", "places", "towns"],
+        "properties": { "name": { "type": "string" }, "places": { "type": "integer" }, "towns": { "type": "integer" } }
+      }
+    }
+  }
+}

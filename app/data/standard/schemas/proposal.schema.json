@@ -52,11 +52,26 @@
       "additionalProperties": true,
       "required": ["op", "path", "summary", "impact", "risk"],
       "properties": {
-        "op": { "description": "The kind of change: add an item to a list, remove an item, edit a field, set a field to a new value, or attach a note without changing data.", "enum": ["add-item", "remove-item", "edit-field", "set-field", "note"] },
+        "op": { "description": "The kind of change: add an item to a list, remove an item, edit a field, set a field to a new value, attach a note without changing data, or add an entry a reader found missing from a list (add-entry, which must carry entry and source).", "enum": ["add-item", "remove-item", "edit-field", "set-field", "note", "add-entry"] },
         "path": { "description": "Where in the target file the change applies, written like a JSON Pointer starting with \"/\", such as \"/publication/privacy\". The seed records use \"*\" to mean every item in a list.", "type": "string", "pattern": "^/" },
         "summary": { "description": "One or two sentences saying what the change does.", "$ref": "#/$defs/nonEmptyString" },
         "impact": { "description": "What the change would make better if it were adopted.", "$ref": "#/$defs/nonEmptyString" },
-        "risk": { "description": "What could go wrong if the change were adopted.", "$ref": "#/$defs/nonEmptyString" }
+        "risk": { "description": "What could go wrong if the change were adopted.", "$ref": "#/$defs/nonEmptyString" },
+        "entry": { "description": "For add-entry: the entry a reader found missing from the list.", "$ref": "#/$defs/entry" },
+        "source": { "description": "For add-entry: one page by someone other than the entry's maker that shows the entry exists and belongs on the list. It must not be on the entry's own website; app/proposal.js refuses that, and research/suggest_entry_audit.js checks the refusal.", "$ref": "#/$defs/webAddress" }
+      },
+      "if": { "properties": { "op": { "const": "add-entry" } }, "required": ["op"] },
+      "then": { "required": ["entry", "source"] }
+    },
+    "webAddress": { "type": "string", "pattern": "^https?://[^/\\s]+\\.[^/\\s]+(?:/\\S*)?$" },
+    "entry": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["name", "website"],
+      "properties": {
+        "name": { "description": "The entry's name, as the reader wrote it.", "$ref": "#/$defs/nonEmptyString" },
+        "town": { "description": "Where it is, when it is in one place, such as a shop or a cooperative. Optional.", "$ref": "#/$defs/nonEmptyString" },
+        "website": { "description": "The entry's own website.", "$ref": "#/$defs/webAddress" }
       }
     },
     "signature": {

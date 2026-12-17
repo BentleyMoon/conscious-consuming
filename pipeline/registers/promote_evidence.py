@@ -61,7 +61,8 @@ def promote(check: bool) -> tuple[int, int]:
                     raise PromotionError(f"{cid}: approved criterion {criterion} is not in the lens")
                 if criterion not in product.get("scores", {}):
                     raise PromotionError(f"{cid}/{code}: approved criterion has no existing score")
-                product.setdefault("provenance", {})[criterion] = provenance
+                # kind "register": built by program from a register (open-values-source, 28 Nov 2026).
+                product.setdefault("provenance", {})[criterion] = {**provenance, "kind": "register"}
                 promoted += 1
         rendered = json.dumps(updated, ensure_ascii=False, indent=1) + "\n"
         if check:

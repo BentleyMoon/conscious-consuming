@@ -85,6 +85,16 @@ for (const { rel, doc } of byId.values()) {
   });
 }
 
+// Every schema the build publishes is named by a registry entry, as its schema or, for an older address a
+// format still serves, in its sourceOfTruth, so /schema/index.json can say which format each one is for.
+const registryEntries = JSON.parse(fs.readFileSync(path.join(ROOT, 'app', 'data', 'standard', 'registry.json'), 'utf8')).entries || [];
+const named = new Set();
+for (const e of registryEntries) {
+  if (e.schema) named.add(e.schema);
+  for (const p of e.sourceOfTruth || []) if (p.startsWith('app/data/standard/schemas/')) named.add(p);
+}
+for (const { rel } of byId.values()) if (!named.has(rel)) failures.push(`${rel}: no registry entry names this schema, so the schema index would list it with no format`);
+
 console.log('Schema identity audit');
 console.log(`  schemas: ${byId.size} unique ids under ${BASE}`);
 console.log(`  cross-schema $refs resolved: ${refs}`);

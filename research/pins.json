@@ -1,0 +1,70 @@
+{
+  "about": "The counts the checks expect, in one place. Until 2026-11-28 each was typed into the check that used it, so a new list meant editing about a dozen files by hand. A count that moves without a re-pin still fails verify, as before. To re-pin after a deliberate change, build, then run: node scripts/repin.mjs \"what changed and why\". It runs every check that reads this file, records what each one found, refuses if two checks disagree, and adds a dated line to the history below. The comments left in the checks are the history before 2026-11-28.",
+  "pins": {
+    "liveDecisions": 183,
+    "livePaths": 183,
+    "taxonomyRows": 262,
+    "subcategories": 41,
+    "gaps": 79,
+    "batchRoutes": 181,
+    "interfaceStrings": 381,
+    "liveByNeed": {
+      "nourish": 83,
+      "care": 38,
+      "keep-a-home": 11,
+      "connect": 17,
+      "move": 11,
+      "learn": 9,
+      "give-and-act": 7,
+      "protect": 7
+    },
+    "round9Signature": "96649e64798f7f566df77cf60e89f6d1292983e22addca90132977b48c6e112b"
+  },
+  "history": [
+    {
+      "day": "2026-11-28",
+      "why": "The counts moved here from the checks that typed them (build_presentation, decision_rollout, needs_ontology, presentation_ontology, presentation_design, presentation_package, product_voice, provenance_summary, two_fields, verify_run). No count changed.",
+      "moved": {}
+    },
+    {
+      "day": "2026-12-02",
+      "why": "Two new lists from the stays release: Home swaps and house sitting, and Volunteering trips (stays-1201), placed under Travel & leisure, Places to stay, need move",
+      "moved": {
+        "liveDecisions": [
+          181,
+          183
+        ],
+        "batchRoutes": [
+          179,
+          181
+        ],
+        "round9Signature": [
+          "3c8ddfb2fa967bdf8f0cf2847ff71f1a6de57575093a209de18394d23f61ef01",
+          "1275a930840c3a1ccb66b16c8f14470973f7c10d3942d5eee8e483121ad30982"
+        ],
+        "taxonomyRows": [
+          260,
+          262
+        ],
+        "livePaths": [
+          181,
+          183
+        ],
+        "liveByNeed.move": [
+          9,
+          11
+        ]
+      }
+    },
+    {
+      "day": "2026-12-02",
+      "why": "The Volunteering trips row in content/ontology.json takes type Initiatives, as the list itself and the Volunteering row declare, instead of Services",
+      "moved": {
+        "round9Signature": [
+          "1275a930840c3a1ccb66b16c8f14470973f7c10d3942d5eee8e483121ad30982",
+          "96649e64798f7f566df77cf60e89f6d1292983e22addca90132977b48c6e112b"
+        ]
+      }
+    }
+  ]
+}

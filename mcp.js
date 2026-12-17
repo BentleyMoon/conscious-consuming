@@ -160,9 +160,11 @@ async function doSearch(query, loadJson, appBase) {
 // --- fetch: compose an honest document for an id ---
 function provLine(ps) {
   if (!ps) return null;
-  if (ps.singleSource) return 'One source: ' + (ps.primarySource || 'unnamed') + '. Confidence held: repeated criteria from one source are not independent corroboration.';
-  const n = ps.sourceDomainCount || (ps.sourceLabels || []).length;
-  return n + ' independent source domains' + ((ps.sourceLabels && ps.sourceLabels.length) ? ' (' + ps.sourceLabels.slice(0, 4).join(', ') + ')' : '') + '.';
+  const n = Number.isFinite(ps.independentSourceCount) ? ps.independentSourceCount : (ps.sourceDomainCount || (ps.sourceLabels || []).length);
+  const own = ps.ownSiteCited ? ' The maker\u2019s own website is also cited; it is not counted as independent.' : '';
+  if (n <= 1 && ps.ownSiteCited) return (n ? 'One independent source.' : 'One source: the maker\u2019s own website.') + own + ' Confidence held.';
+  if (ps.singleSource || n <= 1) return 'One source: ' + (ps.primarySource || 'unnamed') + '. Confidence held: repeated criteria from one source are not independent corroboration.';
+  return n + ' independent source domains' + ((ps.sourceLabels && ps.sourceLabels.length) ? ' (' + ps.sourceLabels.slice(0, 4).join(', ') + ')' : '') + '.' + own;
 }
 async function itemDoc(cat, p, ds, appBase, loadJson) {
   const facts = [];
@@ -209,7 +211,7 @@ async function fetchCategory(cid, loadJson, appBase) {
   if (!ds || !Array.isArray(ds.products)) return { error: 'unknown category: ' + cid };
   const strength = (p) => {
     const ps = p.provenanceSummary || {};
-    return (ps.sourceDomainCount || 0) * 1000 + (ps.sourcedFactCount || 0);
+    return (Number.isFinite(ps.independentSourceCount) ? ps.independentSourceCount : (ps.sourceDomainCount || 0)) * 1000 + (ps.sourcedFactCount || 0);
   };
   const entries = [...ds.products].sort((a, b) => strength(b) - strength(a)).slice(0, 12).map((p) => ({
     id: 'ovs:item/' + cid + '/' + p.code,

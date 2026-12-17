@@ -9,6 +9,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const PINS = require('./pins.js');  // the counts these checks expect, research/pins.json
 
 const ROOT = path.resolve(__dirname, '..');
 // Counts move only when a decision is promoted from gap to live, and the move is recorded here.
@@ -26,17 +27,17 @@ const EXPECTED = {
   needs: 8,
   categories: 18,
   // 40 on 2026-09-29: the later-life care subcategory joined under Health and wellbeing.
-  subcategories: 40,
-  rows: 259,  // 2026-10-23: 34 rows for the Open Food Facts and Open Beauty Facts decisions; 225 on 2026-10-13: a Hybrid and plug-in hybrid cars row under Cars; 224 on 2026-09-29, six new rows in the ten-cid promotion
-  livePaths: 179,  // 2026-10-23: 33 food and 2 personal-care decisions from Open Food Facts and Open Beauty Facts; 144 on 2026-10-13: new-cars and hybrids from the same adapter; 142 on 2026-10-12, electric-vehicles from the fueleconomy.gov adapter; 141 on 2026-09-29, the ten-cid promotion
+  subcategories: PINS.get('subcategories'),  // research/pins.json from 2026-11-28;  // 2026-11-17: an Unions subcategory joined Organizations and shared action, so trade unions (need give-and-act) has a place
+  rows: PINS.get('taxonomyRows'),  // research/pins.json from 2026-11-28;  // 2026-11-17: a Trade unions row under Companies & makers; 259 on 2026-10-23: 34 rows for the Open Food Facts and Open Beauty Facts decisions; 225 on 2026-10-13: a Hybrid and plug-in hybrid cars row under Cars; 224 on 2026-09-29, six new rows in the ten-cid promotion
+  livePaths: PINS.get('livePaths'),  // research/pins.json from 2026-11-28;  // 2026-11-17: Heat pumps (ENERGY STAR) and Trade unions (Certification Officer); 179 on 2026-10-23: 2026-10-23: 33 food and 2 personal-care decisions from Open Food Facts and Open Beauty Facts; 144 on 2026-10-13: new-cars and hybrids from the same adapter; 142 on 2026-10-12, electric-vehicles from the fueleconomy.gov adapter; 141 on 2026-09-29, the ten-cid promotion
   // 124 on 2026-08-26: messaging and browsers flipped from digital-services facets to their
   // own datasets, the first two of the nine-way split. Rows stay 217, live paths stay 130.
   // 126 on 2026-09-23: email and search flipped the same way, the next two of the split.
   // Moved 2026-09-29: cloud storage and notes flipped from digital-services facets to their
   // own datasets, wave two of the nine-way split; video calls, maps and social networks remain.
-  liveDatasets: 179,  // 2026-10-23: 33 food and 2 personal-care decisions from Open Food Facts and Open Beauty Facts; 144 on 2026-10-13: new-cars and hybrids; 142 on 2026-10-12, electric-vehicles; 141 on 2026-09-29, the final digital-services splits landed and the parent dataset retired
+  liveDatasets: PINS.get('liveDecisions'),  // research/pins.json from 2026-11-28;  // 2026-11-17: Heat pumps and Trade unions; 179 on 2026-10-23: 2026-10-23: 33 food and 2 personal-care decisions from Open Food Facts and Open Beauty Facts; 144 on 2026-10-13: new-cars and hybrids; 142 on 2026-10-12, electric-vehicles; 141 on 2026-09-29, the final digital-services splits landed and the parent dataset retired
   // 83 on 2026-09-29: four old gap rows gained datasets in the ten-cid promotion.
-  gaps: 80,  // 2026-10-23: the waiting Meat & poultry row gained its dataset; 81 on 2026-10-13: the Cars gap row became New cars; 82 on 2026-10-12, electric-vehicles moved from gap to live
+  gaps: PINS.get('gaps'),  // research/pins.json from 2026-11-28;  // 2026-11-17: the waiting Heat pumps row gained its dataset; 80 on 2026-10-23: 2026-10-23: the waiting Meat & poultry row gained its dataset; 81 on 2026-10-13: the Cars gap row became New cars; 82 on 2026-10-12, electric-vehicles moved from gap to live
 };
 
 function readJson(rel) {
@@ -118,11 +119,11 @@ function inspect(ontology, index, options = {}) {
 
   expect(needs.length === EXPECTED.needs, `expected ${EXPECTED.needs} needs, found ${needs.length}`);
   expect(categories.length === EXPECTED.categories, `expected ${EXPECTED.categories} presentation categories, found ${categories.length}`);
-  expect(leaves.length === EXPECTED.subcategories, `expected ${EXPECTED.subcategories} subcategories, found ${leaves.length}`);
-  expect(rows.length === EXPECTED.rows, `expected ${EXPECTED.rows} source rows, found ${rows.length}`);
-  expect(liveRows.length === EXPECTED.livePaths, `expected ${EXPECTED.livePaths} live paths, found ${liveRows.length}`);
-  expect(liveIds.size === EXPECTED.liveDatasets, `expected ${EXPECTED.liveDatasets} live datasets, found ${liveIds.size}`);
-  expect(gaps.length === EXPECTED.gaps, `expected ${EXPECTED.gaps} gaps, found ${gaps.length}`);
+  expect(PINS.pin('subcategories', leaves.length), `expected ${EXPECTED.subcategories} subcategories, found ${leaves.length}`);
+  expect(PINS.pin('taxonomyRows', rows.length), `expected ${EXPECTED.rows} source rows, found ${rows.length}`);
+  expect(PINS.pin('livePaths', liveRows.length), `expected ${EXPECTED.livePaths} live paths, found ${liveRows.length}`);
+  expect(PINS.pin('liveDecisions', liveIds.size), `expected ${EXPECTED.liveDatasets} live datasets, found ${liveIds.size}`);
+  expect(PINS.pin('gaps', gaps.length), `expected ${EXPECTED.gaps} gaps, found ${gaps.length}`);
 
   expect(presentation.version === 1, `presentation version must be 1, found ${presentation.version}`);
   expect(presentation.leafState && presentation.leafState.liveWhen === 'cid is present', 'presentation live state must be derived from cid presence');
@@ -189,7 +190,7 @@ function inspect(ontology, index, options = {}) {
     const generatedCategories = (index && index.categories) || [];
     const generatedIds = generatedCategories.map((category) => category.id);
     expect(JSON.stringify(index && index.ontology) === JSON.stringify(ontology), 'generated index ontology differs from content/ontology.json');
-    expect(generatedCategories.length === EXPECTED.liveDatasets, `generated index expected ${EXPECTED.liveDatasets} categories, found ${generatedCategories.length}`);
+    expect(PINS.pin('liveDecisions', generatedCategories.length), `generated index expected ${EXPECTED.liveDatasets} categories, found ${generatedCategories.length}`);
     for (const duplicate of duplicateValues(generatedIds)) errors.push(`generated index duplicate category ${duplicate}`);
     const generatedSet = new Set(generatedIds);
     for (const id of liveIds) expect(generatedSet.has(id), `live dataset ${id} missing from generated index`);

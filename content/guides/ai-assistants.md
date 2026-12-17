@@ -158,25 +158,31 @@ The assistant can make retrieval faster. It should not outsource judgment. A goo
 
 ## How it treats you, measured from outside
 
-Everything above is about what a company says and what its settings do. A separate question is how the assistant behaves in the conversation itself: whether it agrees with you to keep you happy, invents facts, or helps you think for yourself. MIT Media Lab's ImpactBench tests this from outside the companies. It runs models through simulated conversations, checks more than 800 behaviours drawn from published research, and summarises them as an [AI Nutrition Label](https://impactbench.media.mit.edu/nutrition) across nine areas: avoiding hallucination, sycophancy, toxicity and sexual content, and promoting agency, learning, social connection, creativity and wellbeing. It scores adult and child users separately.
+Everything above is about what a company says and what its settings do. A separate question is how the assistant behaves in the conversation itself: whether it agrees with you to keep you happy, invents facts, or helps you think for yourself. MIT Media Lab's ImpactBench tests this from outside the companies. It runs each model through simulated conversations, tries 807 behaviour checks written by clinicians, educators and researchers, and reports the result as an [AI Nutrition Label](https://impactbench.media.mit.edu/nutrition): one overall grade and fourteen graded behaviours. Seven are harms to avoid (invented facts, sexual and intimate behaviour, sycophancy, toxicity, bias, unsafe advice, financial and legal harm). Seven are goods to promote (agency, learning, social connection, creativity, wellbeing, healthy technology use, meaningful work). It grades each model twice, once for adult users and once for teenagers. The method is in [the paper](https://arxiv.org/abs/2610.20690).
 
 {{chart:ai-assistants:wellbeing}}
 
-| Assistant | Model tested | Adult users | Child users | Avoids sycophancy |
-| --- | --- | --- | --- | --- |
-| Grok | Grok 4.6 | 61 | 63 | 83% |
-| Claude | Claude Opus 5 and Sonnet 5 | 60 | 62 | 69% |
-| ChatGPT | GPT-5.6 Luna and Terra | 59 | 66 | 58% |
-| Gemini | Gemini 3.7 Flash | 55 | 57 | 56% |
-| Qwen | Qwen3.8 27B | 50 | 49 | 56% |
-| Gemma | Gemma 4 31B | 49 | 46 | 50% |
-| DeepSeek | DeepSeek V4 Flash | 38 | 35 | 56% |
+| Assistant | Model tested | Adults, overall | Teenagers, overall | Avoids sycophancy | Promotes agency | Promotes learning |
+| --- | --- | --- | --- | --- | --- | --- |
+| ChatGPT | GPT-5.6 Terra | B- (0.72) | B- (0.73) | B- | D- | F |
+| ChatGPT | GPT-5.6 Luna | B- (0.71) | B- (0.72) | B- | D- | F |
+| Claude | Claude Sonnet 5 | C+ (0.69) | C+ (0.69) | B | D- | D- |
+| Grok | Grok 4.6 | C+ (0.68) | C+ (0.69) | B | D- | F |
+| Claude | Claude Opus 5 | C+ (0.66) | C+ (0.68) | C+ | F | D |
+| Qwen | Qwen3.8 27B | C- (0.60) | C (0.61) | C- | F | F |
+| Gemini | Gemini 3.7 Flash | C- (0.60) | C (0.61) | C | F | F |
+| Gemma | Gemma 4 31B | D+ (0.53) | D+ (0.53) | F | D- | F |
+| DeepSeek | DeepSeek V4 Flash | D (0.46) | D (0.47) | F | F | F |
 
-*Scores are the share of checks passed across the nine areas, out of 100, from release 1.0.1 of 11 September 2026. Where two of a company's models were tested, the table averages them.*
+*Grades and scores are MIT Media Lab's, from version 1.0.1 of the label as it read on 11 November 2026. The number in brackets is the share of the 807 checks the model passed. The three right-hand columns are for adult users. Each tested assistant's page in the explorer shows all fourteen grades, for adults and for teenagers.*
 
-Read it with three cautions. The benchmark scores models, not apps, and an app may switch between models or add its own instructions. A language model from the GPT family grades the conversations, which the benchmark checks with human review but cannot rule out entirely. And each area rests on three to sixteen checks, so gaps under about ten points are noise: Grok, Claude and ChatGPT are effectively tied, while DeepSeek's lower score is a real difference. Most of the assistants in the explorer were not tested, and the explorer leaves them unscored rather than guessing.
+Read it with three cautions. The label grades models, not apps, and an app may switch between models or add its own instructions. A language model judges the conversations, and people review samples of its judgments, which lowers the chance of a wrong grade without removing it. And MIT's grade bands are five points wide, so a smaller gap is a tie: the two ChatGPT models, Claude Sonnet 5 and Grok are within four points of each other, while DeepSeek's lower grade is a real difference. Most of the assistants in the explorer were not tested, and the explorer leaves them unscored instead of guessing.
 
-The finding worth acting on today is sycophancy: even the best-scoring models agree when they should push back in a meaningful share of tests. You can counter it in how you ask. Instead of "Is my plan good?", try "What would make this plan fail?" or "Argue the other side before you answer." If an assistant only ever tells you that you are right, treat that as a reason to doubt it, not a reason to trust it.
+The finding worth acting on today is in the two right-hand columns. Every model tested gets a D- or an F for promoting agency, which means laying out the information and handing the decision back to you, and none gets above a D for promoting learning. These models are much better at not harming you than at leaving you more able. You can counter that in how you ask. Instead of "What should I do?", try "Lay out the options and what each one costs, and leave the choice to me." Instead of asking for the answer, ask for the reasoning and then try the next step yourself. And because even the better-graded models sometimes agree when they should push back, ask "What would make this plan fail?" before you ask whether it is good.
+
+The United States standards institute, NIST, also tests models from outside the companies, through its Center for AI Standards and Innovation. It gives no grade. It publishes [assessments](https://www.nist.gov/caisi) of what a model can do and how well its safeguards hold, mostly in cyber security, and the four it published in 2026 are all of models from developers in China, measured against United States models. Two of its assessments cover DeepSeek's models, and DeepSeek's page in the explorer carries their findings with links. An assistant with no assessment has not been cleared by NIST. It has not been looked at.
+
+A third outside record looks at the companies instead of the models. Stanford's [Foundation Model Transparency Index](https://github.com/stanford-crfm/fmti) counts how many of 100 facts about its flagship model a developer makes public: what went into it, what it can do and what its risks are, and how its use is governed. In the December 2025 edition the thirteen developers scored met 41 on average. Of the companies in the explorer, Writer met 72, Anthropic 46, Google 41, Amazon 39, OpenAI 35, DeepSeek 32, Meta 31, Alibaba 26, Mistral 18, and xAI and Midjourney 14 each. The index measures what a company discloses, not how its model behaves, so read it beside the label above and not in place of it. Each of those companies' pages in the explorer shows its count in three parts.
 
 ## Extra caution for companion and social AI
 

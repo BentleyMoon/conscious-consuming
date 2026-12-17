@@ -458,7 +458,8 @@ function validatePassport(value, label = 'passport') {
   const errors = [];
   if (!isObject(value)) return [`${label}: must be an object`];
   push(errors, value.format === 'open-values-passport', `${label}: wrong format`);
-  push(errors, /^0\.1(?:\.0)?(?:[-+].*)?$/.test(String(value.version || '')), `${label}: version must start with 0.1`);
+  // 0.2 (2026-12-01) describes the optional lines block; a reader of 0.1 reads 0.2 and later 0.x files (STANDARD-v1 rule 2).
+  push(errors, /^0\.[1-9][0-9]*(?:\.[0-9]+)?(?:[-+].*)?$/.test(String(value.version || '')), `${label}: version must be 0.1 or a later 0.x`);
   if (!isObject(value.values) || !Object.keys(value.values).length) errors.push(`${label}.values: missing non-empty object`);
   else {
     for (const [key, weight] of Object.entries(value.values)) {
@@ -466,16 +467,26 @@ function validatePassport(value, label = 'passport') {
       push(errors, validWeight(weight), `${label}.values.${key}: weight must be 0..5`);
     }
   }
+  if (value.lines !== undefined) {
+    if (!isObject(value.lines)) errors.push(`${label}.lines: must be an object when present`);
+    else {
+      push(errors, value.lines.format === 'open-values-line-selection', `${label}.lines: wrong format`);
+      push(errors, /^0\.[1-9][0-9]*(?:\.[0-9]+)?$/.test(String(value.lines.version || '')), `${label}.lines: version must be 0.1 or a later 0.x`);
+      if (value.lines.ids !== undefined) push(errors, Array.isArray(value.lines.ids) && value.lines.ids.every(id => typeof id === 'string'), `${label}.lines.ids: must be a list of rule ids`);
+      if (value.lines.custom !== undefined) push(errors, Array.isArray(value.lines.custom), `${label}.lines.custom: must be a list`);
+    }
+  }
   return errors;
 }
 
 // A position from the Socratic Hearth (written in the websites repository). 0.2 (2026-10-26) adds optional
-// fields for an answering card and the writer's sorted reasons; a 0.1 file stays valid.
+// fields for an answering card and the writer's sorted reasons; a 0.1 file stays valid. 0.3 (2026-12-01) adds
+// card_id, writer, source, question_from and line, and a card_id inside answering; 0.1 and 0.2 files stay valid.
 function validatePosition(value, label = 'position') {
   const errors = [];
   if (!isObject(value)) return [`${label}: must be an object`];
   push(errors, value.format === 'open-values-position', `${label}: wrong format`);
-  push(errors, /^0\.[12](?:\.0)?(?:[-+].*)?$/.test(String(value.version || '')), `${label}: version must be 0.1 or 0.2`);
+  push(errors, /^0\.[123](?:\.0)?(?:[-+].*)?$/.test(String(value.version || '')), `${label}: version must be 0.1, 0.2 or 0.3`);
   push(errors, typeof value.recorded === 'string' && value.recorded.length > 0, `${label}.recorded: missing date`);
   push(errors, typeof value.position === 'string' && value.position.trim().length > 0, `${label}.position: missing`);
   if (value.their_case_for_you !== undefined) push(errors, ['fair', 'not fair'].includes(value.their_case_for_you), `${label}.their_case_for_you: must be fair or not fair`);
@@ -486,6 +497,37 @@ function validatePosition(value, label = 'position') {
       push(errors, isObject(r) && ['for', 'against', 'unsure'].includes(r.side), `${label}.reasons[${i}].side: must be for, against or unsure`);
     });
   }
+  const cardId = (v) => typeof v === 'string' && v.length >= 8 && v.length <= 64;
+  if (value.card_id !== undefined) push(errors, cardId(value.card_id), `${label}.card_id: text of 8 to 64 characters`);
+  if (value.writer !== undefined) push(errors, typeof value.writer === 'string' && value.writer.length <= 80, `${label}.writer: text up to 80 characters`);
+  const textFields = (obj, keys, where) => {
+    if (!isObject(obj)) { errors.push(`${where}: must be an object`); return; }
+    for (const k of keys) if (obj[k] !== undefined) push(errors, typeof obj[k] === 'string', `${where}.${k}: must be text`);
+  };
+  if (value.source !== undefined) textFields(value.source, ['kind', 'name', 'address', 'statement_id'], `${label}.source`);
+  if (value.question_from !== undefined) textFields(value.question_from, ['name', 'kept_by', 'address', 'words'], `${label}.question_from`);
+  if (value.line !== undefined) textFields(value.line, ['set', 'version', 'id', 'page'], `${label}.line`);
+  if (value.answering !== undefined) {
+    textFields(value.answering, ['question', 'position', 'recorded'], `${label}.answering`);
+    if (isObject(value.answering) && value.answering.card_id !== undefined) push(errors, cardId(value.answering.card_id), `${label}.answering.card_id: text of 8 to 64 characters`);
+  }
+  return errors;
+}
+
+// A back-and-forth of position cards in one file (registered 2026-12-01 for the Socratic Hearth). Each card is a
+// whole position, checked as position 0.3 checks it, which accepts every 0.1 and 0.2 card.
+function validateExchange(value, label = 'exchange') {
+  const errors = [];
+  if (!isObject(value)) return [`${label}: must be an object`];
+  push(errors, value.format === 'open-values-exchange', `${label}: wrong format`);
+  push(errors, /^0\.1(?:\.0)?(?:[-+].*)?$/.test(String(value.version || '')), `${label}: version must be 0.1`);
+  push(errors, typeof value.recorded === 'string' && value.recorded.length > 0, `${label}.recorded: missing date`);
+  if (value.question !== undefined) push(errors, typeof value.question === 'string', `${label}.question: must be text`);
+  if (!Array.isArray(value.cards) || !value.cards.length) { errors.push(`${label}.cards: must hold at least one card`); return errors; }
+  value.cards.forEach((card, i) => {
+    const at = `${label}.cards[${i}]`;
+    errors.push(...validatePosition(card, at));
+  });
   return errors;
 }
 
@@ -2929,7 +2971,7 @@ function validateAsksOffersIndex(value, label = 'asks-offers-index') {
 const PROPOSAL_STATUS_ENUM = new Set(['template', 'draft', 'submitted', 'withdrawn', 'superseded', 'archived']);
 const ATTESTATION_STATUS_ENUM = new Set(['template', 'submitted', 'withdrawn', 'archived']);
 const ATTESTATION_STANCE_ENUM = new Set(['support', 'concern', 'needs-work', 'oppose', 'abstain']);
-const PROPOSAL_OP_ENUM = new Set(['add-item', 'remove-item', 'edit-field', 'set-field', 'note']);
+const PROPOSAL_OP_ENUM = new Set(['add-item', 'remove-item', 'edit-field', 'set-field', 'note', 'add-entry']);
 
 function validateGovernanceActor(value, label) {
   const errors = [];
@@ -4134,6 +4176,7 @@ const validators = {
   'open-values-category-dataset': validateLens,
   'open-values-passport': validatePassport,
   'open-values-position': validatePosition,
+  'open-values-exchange': validateExchange,
   'open-values-learning-work': validateLearningWork,
   'open-values-ontology': validateOntology,
   'open-values-category-index': validateCategoryIndex,

@@ -1,0 +1,851 @@
+{
+ "format": "ovs-additive-rules",
+ "version": "0.1.0",
+ "id": "eu-us-food-additives",
+ "what": "Food additives whose legal status differs between the European Union and the United States, each with the official record for both, and the food entries on this site that list them.",
+ "sources": "EU: Regulation (EC) No 1333/2008 and the acts that amend it, on EUR-Lex. US: Title 21 of the Code of Federal Regulations (eCFR) and the Federal Register.",
+ "productsFrom": "Open Food Facts product database, Parquet export (huggingface.co/datasets/openfoodfacts/product-database), additive tags read 28 November 2026",
+ "seen": "2026-11-28",
+ "limits": "Only additives whose rules differ are listed, and only at the EU and federal US level; state laws are not included. An entry is listed when Open Food Facts records the additive in its ingredients, which can be out of date or incomplete. A rule says what is permitted, not whether an additive is harmful in the amounts used.",
+ "additives": [
+  {
+   "e": "E171",
+   "name": "Titanium dioxide",
+   "usName": "Titanium dioxide (21 CFR 73.575)",
+   "eu": {
+    "status": "banned",
+    "detail": "Deleted from the Union list for food; foods made under the old rules could be sold only until 7 August 2022, then until their durability date. Still listed in Annex II Part B for medicines.",
+    "since": "2022-02-07",
+    "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R0063",
+    "quote": "the entry for the food additive E 171 (Titanium dioxide) is deleted"
+   },
+   "us": {
+    "status": "allowed",
+    "detail": "Listed colour additive exempt from certification; allowed for foods generally up to 1 percent of the food by weight (not in foods with a standard of identity unless the standard permits colour).",
+    "source": "https://www.ecfr.gov/current/title-21/section-73.575",
+    "quote": "may be safely used for coloring foods generally, subject to the following restrictions"
+   }
+  },
+  {
+   "e": "E127",
+   "name": "Erythrosine",
+   "usName": "FD&C Red No. 3",
+   "eu": {
+    "status": "limited-uses",
+    "detail": "Authorised only for cocktail cherries and candied cherries (200 mg/kg) and bigareaux cherries in syrup and in cocktails (150 mg/kg); may not be sold directly to the consumer as a colour.",
+    "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02008R1333-20261108",
+    "quote": "E 127 Erythrosine 200 only cocktail cherries and candied cherries"
+   },
+   "us": {
+    "status": "allowed",
+    "detail": "Still listed for foods generally today; FDA revoked the food and ingested-drug uses, effective 15 January 2027 (food makers must comply by then; the listing 74.1303 for ingested drugs goes 18 Jan 2028).",
+    "until": "2027-01-15",
+    "source": "https://www.federalregister.gov/d/2025-00830",
+    "quote": "FDA is revoking the authorized uses in food and ingested drugs of FD&C Red No. 3"
+   }
+  },
+  {
+   "e": "E102",
+   "name": "Tartrazine",
+   "usName": "FD&C Yellow No. 5",
+   "eu": {
+    "status": "warning-label",
+    "detail": "Authorised in many foods with limits; foods containing it must carry the warning 'may have an adverse effect on activity and attention in children' (with the colour's name or E number).",
+    "since": "2010-07-20",
+    "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02008R1333-20261108",
+    "quote": "may have an adverse effect on activity and attention in children."
+   },
+   "us": {
+    "status": "allowed",
+    "detail": "Certified colour allowed for foods generally in amounts consistent with good manufacturing practice; must be declared by name on the label of foods containing it.",
+    "source": "https://www.ecfr.gov/current/title-21/section-74.705",
+    "quote": "may be safely used for coloring foods (including dietary supplements) generally in amounts consistent with good manufacturing practice"
+   }
+  },
+  {
+   "e": "E104",
+   "name": "Quinoline yellow",
+   "usName": "D&C Yellow No. 10 (drug and cosmetic colour only)",
+   "eu": {
+    "status": "warning-label",
+    "detail": "Authorised in many foods with limits; warning 'may have an adverse effect on activity and attention in children' required.",
+    "since": "2010-07-20",
+    "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02008R1333-20261108",
+    "quote": "may have an adverse effect on activity and attention in children."
+   },
+   "us": {
+    "status": "not-authorised",
+    "detail": "Not listed for food. D&C Yellow No. 10 is listed only for drugs (74.1710) and cosmetics (74.2710).",
+    "source": "https://www.ecfr.gov/current/title-21/section-74.1710",
+    "quote": "may be safely used for coloring drugs generally in amounts consistent with current good manufacturing practice"
+   }
+  },
+  {
+   "e": "E110",
+   "name": "Sunset yellow FCF",
+   "usName": "FD&C Yellow No. 6",
+   "eu": {
+    "status": "warning-label",
+    "detail": "Authorised in many foods with limits; warning 'may have an adverse effect on activity and attention in children' required.",
+    "since": "2010-07-20",
+    "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02008R1333-20261108",
+    "quote": "may have an adverse effect on activity and attention in children."
+   },
+   "us": {
+    "status": "allowed",
+    "detail": "Certified colour allowed for foods generally in amounts consistent with current good manufacturing practice.",
+    "source": "https://www.ecfr.gov/current/title-21/section-74.706",
+    "quote": "may be safely used for coloring foods (including dietary supplements) generally in amounts consistent with current good manufacturing practice"
+   }
+  },
+  {
+   "e": "E122",
+   "name": "Azorubine / carmoisine",
+   "usName": null,
+   "eu": {
+    "status": "warning-label",
+    "detail": "Authorised in many foods with limits; warning 'may have an adverse effect on activity and attention in children' required.",
+    "since": "2010-07-20",
+    "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02008R1333-20261108",
+    "quote": "may have an adverse effect on activity and attention in children."
+   },
+   "us": {
+    "status": "not-authorised",
+    "detail": "No listing for food in 21 CFR parts 73 or 74; not a permitted US colour additive.",
+    "source": "https://www.ecfr.gov/current/title-21/part-74/subpart-A",
+    "quote": "Subpart A—Foods"
+   }
+  },
+  {
+   "e": "E124",
+   "name": "Ponceau 4R (cochineal red A)",
+   "usName": null,
+   "eu": {
+    "status": "warning-label",
+    "detail": "Authorised in many foods with limits; warning 'may have an adverse effect on activity and attention in children' required.",
+    "since": "2010-07-20",
+    "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02008R1333-20261108",
+    "quote": "may have an adverse effect on activity and attention in children."
+   },
+   "us": {
+    "status": "not-authorised",
+    "detail": "No listing for food in 21 CFR parts 73 or 74; not a permitted US colour additive.",
+    "source": "https://www.ecfr.gov/current/title-21/part-74/subpart-A",
+    "quote": "Subpart A—Foods"
+   }
+  },
+  {
+   "e": "E129",
+   "name": "Allura red AC",
+   "usName": "FD&C Red No. 40",
+   "eu": {
+    "status": "warning-label",
+    "detail": "Authorised in many foods with limits; warning 'may have an adverse effect on activity and attention in children' required.",
+    "since": "2010-07-20",
+    "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02008R1333-20261108",
+    "quote": "may have an adverse effect on activity and attention in children."
+   },
+   "us": {
+    "status": "allowed",
+    "detail": "Certified colour allowed for foods generally in amounts consistent with good manufacturing practice.",
+    "source": "https://www.ecfr.gov/current/title-21/section-74.340",
+    "quote": "may be safely used for coloring foods (including dietary supplements) generally in amounts consistent with good manufacturing practice"
+   }
+  },
+  {
+   "e": "E123",
+   "name": "Amaranth",
+   "usName": "FD&C Red No. 2",
+   "eu": {
+    "status": "limited-uses",
+    "detail": "Authorised only in named drinks and foods: spirit drinks, aromatised wines and wine-based drinks, bitter soda, alcoholic drinks under 15 percent alcohol, and fish roe except sturgeon (caviar); not sold directly to consumers.",
+    "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02008R1333-20261108",
+    "quote": "E 123 Amaranth 30 only alcoholic beverages with alcoholic strength by volume less than 15 %"
+   },
+   "us": {
+    "status": "banned",
+    "detail": "Certification cancelled; any use in food, drugs or cosmetics after 28 January 1976 is adulteration.",
+    "since": "1976-01-28",
+    "source": "https://www.ecfr.gov/current/title-21/section-81.30",
+    "quote": "use of this color additive in the manufacture of food, drugs, or cosmetics after this date will result in adulteration."
+   }
+  },
+  {
+   "e": "E216",
+   "name": "Propyl paraben (propyl p-hydroxybenzoate)",
+   "usName": "Propylparaben",
+   "eu": {
+    "status": "banned",
+    "detail": "E 216 and E 217 were withdrawn from the food additive lists by Directive 2006/52/EC; trade and use of non-complying products prohibited from 15 August 2008. Not on the Union list today (only E 214, 215, 218, 219).",
+    "since": "2008-08-15",
+    "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006L0052",
+    "quote": "It is necessary to withdraw E 216"
+   },
+   "us": {
+    "status": "allowed",
+    "detail": "Generally recognised as safe as an antimicrobial; used at good manufacturing practice levels, about 0.1 percent maximum.",
+    "source": "https://www.ecfr.gov/current/title-21/section-184.1670",
+    "quote": "Current good manufacturing practice results in a maximum level of 0.1 percent in food."
+   }
+  },
+  {
+   "e": "E320",
+   "name": "Butylated hydroxyanisole (BHA)",
+   "usName": "BHA",
+   "eu": {
+    "status": "limited-uses",
+    "detail": "Authorised (as E 310-320, with propyl gallate and TBHQ) only in named foods such as fats and oils for professional heat-treated food manufacture, frying fat, dehydrated potatoes, precooked cereals, cake mixes, dehydrated meat, dehydrated soups, sauces, nuts, and cereal snacks, mostly 200 mg/kg.",
+    "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02008R1333-20261108",
+    "quote": "E 310-320 Propyl gallate, TBHQ and BHA 200 (1) (41) only fats and oils"
+   },
+   "us": {
+    "status": "limited-uses",
+    "detail": "Food additive allowed only in listed foods (dehydrated potato shreds, active dry yeast, dry mixes, dry cereals, dry diced glazed fruit, shortening emulsion stabilisers, potato flakes and granules, sweet potato flakes) at set ppm.",
+    "source": "https://www.ecfr.gov/current/title-21/section-172.110",
+    "quote": "may be safely used in or on specified foods, as follows:"
+   }
+  },
+  {
+   "e": "E321",
+   "name": "Butylated hydroxytoluene (BHT)",
+   "usName": "BHT",
+   "eu": {
+    "status": "limited-uses",
+    "detail": "Authorised only in fats and oils for professional heat-treated food manufacture, frying oil and fat, lard, fish oil, beef, poultry and sheep fat, and frying fat in butter products (100 mg/kg).",
+    "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02008R1333-20261108",
+    "quote": "E 321 Butylated hydroxytoluene (BHT) 100 only frying fat"
+   },
+   "us": {
+    "status": "limited-uses",
+    "detail": "Food additive allowed only in listed foods (dehydrated potato shreds, dry breakfast cereals, shortening emulsion stabilisers, potato flakes and granules, sweet potato flakes) at set ppm (total BHA plus BHT).",
+    "source": "https://www.ecfr.gov/current/title-21/section-172.115",
+    "quote": "may be safely used in or on specified foods, as follows:"
+   }
+  },
+  {
+   "e": "E924",
+   "name": "Potassium bromate",
+   "usName": "Potassium bromate",
+   "eu": {
+    "status": "not-authorised",
+    "detail": "Not on the Union list: no entry for E 924 in Annex II or III of Regulation 1333/2008, so it may not be used in food.",
+    "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02008R1333-20261108",
+    "quote": "Only food additives included in the Community list in Annex II may be placed on the market as such and used in foods"
+   },
+   "us": {
+    "status": "limited-uses",
+    "detail": "Allowed in malting of barley (up to 75 ppm bromate, malt for beer or spirits only) and as an optional ingredient of bromated flour and standard breads (up to 50 ppm in flour).",
+    "source": "https://www.ecfr.gov/current/title-21/section-172.730",
+    "quote": "may be safely used in the malting of barley under the following prescribed conditions"
+   }
+  },
+  {
+   "e": "E927a",
+   "name": "Azodicarbonamide",
+   "usName": "Azodicarbonamide",
+   "eu": {
+    "status": "not-authorised",
+    "detail": "Not on the Union list: no entry for E 927a in Annex II or III of Regulation 1333/2008.",
+    "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02008R1333-20261108",
+    "quote": "Only food additives included in the Community list in Annex II may be placed on the market as such and used in foods"
+   },
+   "us": {
+    "status": "limited-uses",
+    "detail": "Allowed only as a flour aging and bleaching ingredient and as a dough conditioner in bread, up to 45 ppm of the flour.",
+    "source": "https://www.ecfr.gov/current/title-21/section-172.806",
+    "quote": "aging and bleaching ingredient in cereal flour in an amount not to exceed 2.05 grams per 100 pounds of flour"
+   }
+  },
+  {
+   "e": "E443",
+   "name": "Brominated vegetable oil (BVO)",
+   "usName": "Brominated vegetable oil",
+   "eu": {
+    "status": "not-authorised",
+    "detail": "Not on the Union list: no entry for E 443 in Annex II or III of Regulation 1333/2008.",
+    "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02008R1333-20261108",
+    "quote": "Only food additives included in the Community list in Annex II may be placed on the market as such and used in foods"
+   },
+   "us": {
+    "status": "banned",
+    "detail": "FDA revoked its only authorisation (stabiliser for fruit-flavoured drinks, up to 15 ppm); rule effective 2 August 2024, compliance one year later (2 August 2025).",
+    "since": "2024-08-02",
+    "source": "https://www.federalregister.gov/d/2024-14300",
+    "quote": "the final rule revokes the authorization for the use of BVO as a food ingredient"
+   }
+  },
+  {
+   "e": "E173",
+   "name": "Aluminium",
+   "usName": "Aluminum powder (drug and cosmetic colour only)",
+   "eu": {
+    "status": "limited-uses",
+    "detail": "Authorised only as an external coating of sugar confectionery for decorating cakes and pastries (quantum satis); may not be sold directly to the consumer.",
+    "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02008R1333-20261108",
+    "quote": "E 173 Aluminium quantum satis only external coating of sugar confectionery for the decoration of cakes and pastries"
+   },
+   "us": {
+    "status": "not-authorised",
+    "detail": "Aluminum powder is listed only for drugs and cosmetics (21 CFR 73.1645, 73.2645); no food listing in Part 73 Subpart A.",
+    "source": "https://www.fda.gov/industry/color-additive-inventories/color-additive-status-list",
+    "quote": "Aluminum Powder Permanently listed, exempt from certification Drugs, Cosmetics"
+   }
+  }
+ ],
+ "products": {
+  "0009300000802": [
+   "E102"
+  ],
+  "0009300003346": [
+   "E102"
+  ],
+  "0014285002260": [
+   "E110",
+   "E123"
+  ],
+  "0016000206984": [
+   "E102",
+   "E110"
+  ],
+  "0027568049449": [
+   "E102",
+   "E110",
+   "E129"
+  ],
+  "0028293090058": [
+   "E102",
+   "E110"
+  ],
+  "0028400361415": [
+   "E102",
+   "E110",
+   "E129"
+  ],
+  "0028400673938": [
+   "E102",
+   "E110",
+   "E129"
+  ],
+  "0030100128984": [
+   "E321"
+  ],
+  "0038000222733": [
+   "E110",
+   "E129"
+  ],
+  "0041303100066": [
+   "E102",
+   "E110",
+   "E129"
+  ],
+  "0041335001270": [
+   "E129"
+  ],
+  "0041420048548": [
+   "E102",
+   "E110",
+   "E129"
+  ],
+  "0052000328660": [
+   "E129"
+  ],
+  "0057664003915": [
+   "E129"
+  ],
+  "0067200003330": [
+   "E129"
+  ],
+  "0070074002460": [
+   "E110",
+   "E129"
+  ],
+  "0070670008866": [
+   "E129"
+  ],
+  "0070847029427": [
+   "E102",
+   "E110"
+  ],
+  "0070847898146": [
+   "E129"
+  ],
+  "0070847898320": [
+   "E129"
+  ],
+  "0071899051015": [
+   "E102",
+   "E110",
+   "E129"
+  ],
+  "0074683005942": [
+   "E171"
+  ],
+  "0076112000030": [
+   "E102",
+   "E110"
+  ],
+  "0076410906102": [
+   "E110"
+  ],
+  "0076410906249": [
+   "E102",
+   "E110"
+  ],
+  "0078742295183": [
+   "E102",
+   "E110",
+   "E129"
+  ],
+  "0079200616007": [
+   "E129"
+  ],
+  "0196761499020": [
+   "E102",
+   "E127",
+   "E129"
+  ],
+  "0628110499011": [
+   "E102",
+   "E129"
+  ],
+  "0636725000010": [
+   "E110"
+  ],
+  "0724836004024": [
+   "E110"
+  ],
+  "0728028357462": [
+   "E216"
+  ],
+  "0810019602887": [
+   "E102",
+   "E129"
+  ],
+  "0871459000015": [
+   "E171"
+  ],
+  "0871459000220": [
+   "E171"
+  ],
+  "0884394007971": [
+   "E129"
+  ],
+  "2000000147240": [
+   "E110"
+  ],
+  "20319342": [
+   "E127"
+  ],
+  "20458270": [
+   "E127"
+  ],
+  "20682293": [
+   "E171"
+  ],
+  "20714703": [
+   "E171"
+  ],
+  "26026657": [
+   "E171"
+  ],
+  "26041230": [
+   "E127"
+  ],
+  "27031261": [
+   "E171"
+  ],
+  "3011360006301": [
+   "E320"
+  ],
+  "3036812050442": [
+   "E320"
+  ],
+  "3036815437196": [
+   "E320"
+  ],
+  "3222476599568": [
+   "E127"
+  ],
+  "3250391427307": [
+   "E127"
+  ],
+  "3250391427338": [
+   "E127"
+  ],
+  "3250391576180": [
+   "E127"
+  ],
+  "3256225722259": [
+   "E127"
+  ],
+  "3263851993427": [
+   "E127"
+  ],
+  "3263852070714": [
+   "E127"
+  ],
+  "3299342249667": [
+   "E127"
+  ],
+  "3410280023021": [
+   "E127"
+  ],
+  "3439495011616": [
+   "E127"
+  ],
+  "3580282297130": [
+   "E127"
+  ],
+  "3587100000132": [
+   "E102"
+  ],
+  "3664346305839": [
+   "E321"
+  ],
+  "3760039986399": [
+   "E171"
+  ],
+  "3760205598241": [
+   "E102",
+   "E122"
+  ],
+  "4001686215562": [
+   "E171"
+  ],
+  "4009900482776": [
+   "E320"
+  ],
+  "4009900524247": [
+   "E171"
+  ],
+  "4009900524261": [
+   "E171"
+  ],
+  "4061458283236": [
+   "E127"
+  ],
+  "4104720021904": [
+   "E171"
+  ],
+  "4311501302583": [
+   "E127"
+  ],
+  "4751028310614": [
+   "E102",
+   "E110",
+   "E124"
+  ],
+  "4800194151320": [
+   "E102",
+   "E110"
+  ],
+  "4891208040181": [
+   "E102",
+   "E110",
+   "E320",
+   "E321"
+  ],
+  "5000159303774": [
+   "E171"
+  ],
+  "5010102240100": [
+   "E127"
+  ],
+  "5011053022272": [
+   "E171"
+  ],
+  "5050083172007": [
+   "E320"
+  ],
+  "5054267000612": [
+   "E110",
+   "E124"
+  ],
+  "5056784900482": [
+   "E110"
+  ],
+  "5056784900635": [
+   "E110",
+   "E129"
+  ],
+  "5056784900826": [
+   "E110",
+   "E129"
+  ],
+  "5060517882976": [
+   "E129"
+  ],
+  "5060639123582": [
+   "E129"
+  ],
+  "5060639127108": [
+   "E129"
+  ],
+  "5060751213727": [
+   "E129"
+  ],
+  "5060896621326": [
+   "E129"
+  ],
+  "5060896623863": [
+   "E102",
+   "E129"
+  ],
+  "5060896625409": [
+   "E102",
+   "E129"
+  ],
+  "5060896625461": [
+   "E102",
+   "E129"
+  ],
+  "5060896625669": [
+   "E102",
+   "E129"
+  ],
+  "5061013944342": [
+   "E110",
+   "E129"
+  ],
+  "5061013945363": [
+   "E102",
+   "E110"
+  ],
+  "5201583089160": [
+   "E171"
+  ],
+  "5449000000088": [
+   "E104"
+  ],
+  "5449000046413": [
+   "E104"
+  ],
+  "5449000060068": [
+   "E104"
+  ],
+  "5449000144874": [
+   "E122",
+   "E124"
+  ],
+  "5940568000065": [
+   "E129"
+  ],
+  "5998058300157": [
+   "E171"
+  ],
+  "6002732003667": [
+   "E104",
+   "E110",
+   "E122"
+  ],
+  "6111178002322": [
+   "E102",
+   "E110"
+  ],
+  "6111180003775": [
+   "E102",
+   "E110"
+  ],
+  "6111184004259": [
+   "E124"
+  ],
+  "6111242040847": [
+   "E110"
+  ],
+  "6111255520626": [
+   "E102"
+  ],
+  "6130763000024": [
+   "E102",
+   "E110"
+  ],
+  "6221033000612": [
+   "E321"
+  ],
+  "7037210119959": [
+   "E321"
+  ],
+  "7037210120641": [
+   "E321"
+  ],
+  "7501000111503": [
+   "E102",
+   "E129"
+  ],
+  "7501006559316": [
+   "E102"
+  ],
+  "7501006559484": [
+   "E102",
+   "E129"
+  ],
+  "7501052470085": [
+   "E102"
+  ],
+  "7503013543975": [
+   "E129"
+  ],
+  "7506192502689": [
+   "E102",
+   "E110"
+  ],
+  "7771718072094": [
+   "E171"
+  ],
+  "7796373002934": [
+   "E129"
+  ],
+  "7898918205296": [
+   "E110"
+  ],
+  "7898918205326": [
+   "E102"
+  ],
+  "80962175": [
+   "E321"
+  ],
+  "8410564029188": [
+   "E102",
+   "E129"
+  ],
+  "8410764003773": [
+   "E171"
+  ],
+  "8412450580698": [
+   "E320",
+   "E321"
+  ],
+  "8413178004084": [
+   "E171"
+  ],
+  "8413700081804": [
+   "E102"
+  ],
+  "8480000228239": [
+   "E321"
+  ],
+  "8480000347022": [
+   "E102"
+  ],
+  "8480017204875": [
+   "E127"
+  ],
+  "8710400006954": [
+   "E127"
+  ],
+  "8711000371282": [
+   "E173"
+  ],
+  "8711200539352": [
+   "E320"
+  ],
+  "8850123120565": [
+   "E102"
+  ],
+  "8850228000106": [
+   "E102"
+  ],
+  "8850309200319": [
+   "E320",
+   "E321"
+  ],
+  "8850389100684": [
+   "E129"
+  ],
+  "8850987131707": [
+   "E320",
+   "E321"
+  ],
+  "8852018101154": [
+   "E320"
+  ],
+  "8852018800019": [
+   "E320"
+  ],
+  "8901030922787": [
+   "E122"
+  ],
+  "8901063139329": [
+   "E110",
+   "E122"
+  ],
+  "8901262173483": [
+   "E102",
+   "E110"
+  ],
+  "8901262173599": [
+   "E102"
+  ],
+  "8901262174114": [
+   "E102",
+   "E110"
+  ],
+  "8901725001230": [
+   "E102",
+   "E110"
+  ],
+  "8901725006358": [
+   "E110",
+   "E127"
+  ],
+  "8901764048319": [
+   "E129"
+  ],
+  "8901764362309": [
+   "E102",
+   "E110"
+  ],
+  "8901764362804": [
+   "E102",
+   "E110"
+  ],
+  "8902080002337": [
+   "E110"
+  ],
+  "8902080364022": [
+   "E102"
+  ],
+  "8902346050133": [
+   "E110"
+  ],
+  "8906000212202": [
+   "E110"
+  ],
+  "8934563282158": [
+   "E320",
+   "E321"
+  ],
+  "8934563451141": [
+   "E320",
+   "E321"
+  ],
+  "8964000101704": [
+   "E129"
+  ],
+  "9300614000603": [
+   "E102"
+  ],
+  "9300614001228": [
+   "E102"
+  ],
+  "9300681399754": [
+   "E102",
+   "E110"
+  ],
+  "9310179005623": [
+   "E102"
+  ],
+  "9345905008906": [
+   "E129"
+  ],
+  "9555022300030": [
+   "E321"
+  ],
+  "9556001171337": [
+   "E320"
+  ],
+  "9556860821138": [
+   "E102"
+  ]
+ }
+}

@@ -307,22 +307,24 @@ expectIncludes("docs/README.md", "Public On-Ramp", "docs on-ramp map");
 expectIncludes("docs/README.md", "The reorganization established the public names", "docs map reorganization closeout");
 expectIncludes("docs/README.md", "Before the first invitations", "docs map adoption feedback closeout");
 expectIncludes("passport/index.html", "Values Passport", "passport page title/copy");
-expectIncludes("passport/index.html", "Core files", "passport core-file navigation");
+// 2026-11-24: every page carries the one site menu (pipeline/build_site_menu.js); the passport's own "Core files" menu went.
+expectIncludes("passport/index.html", 'aria-label="Values Commons"', "passport carries the site menu");
 // 2026-09-29: Bentley asked for plain wording; the caption "Privacy promise: ..." became a plain description of the section.
-expectIncludes("passport/index.html", "The four privacy rules", "passport privacy section");
+expectIncludes("passport/index.html", "What the file will not do", "passport privacy section");
 expectIncludes("passport/index.html", "No identity", "passport privacy contract");
 // 2026-09-29: Bentley asked for plain wording; the rule "No fake transfer" is now named "No guessing".
 expectIncludes("passport/index.html", "No guessing", "passport honest-transfer rule");
 expectIncludes("passport/index.html", "No account required", "passport no-account portability rule");
 // 2026-09-29: Bentley asked for plain wording; the "Use this next:" tagline was cut from the caption.
-expectIncludes("passport/index.html", "Every page that writes or reads the file", "passport next-use section");
+expectIncludes("passport/index.html", "Where the same file works", "passport next-use section");
 // 2026-10-12. "Group agreement" became "Group values": the Work Party is where a group records what it agreed.
 expectIncludes("passport/index.html", "Add up your group&rsquo;s values", "passport group-values CTA");
-expectIncludes("assembly/index.html", "https://theworkparty.org/#group-files", "group values points at the family map of group files");
+expectIncludes("assembly/index.html", "https://theworkparty.org/state/", "group values points at the Work Party page where a group writes down its agreement");
 expectNotIncludes("passport/index.html", "Try CC", "passport app-first CTA");
 expectIncludes("instances/index.html", "Build the next app", "app creation path");
 expectIncludes("instances/index.html", "What every app shares", "shared app structure section");
-expectIncludes("instances/index.html", "Explore the apps", "app catalogue navigation");
+// 2026-11-24: the page menus gave way to the one site menu (pipeline/build_site_menu.js); the apps pages keep a row of their own.
+expectIncludes("instances/index.html", "Apps that use the standard", "app catalogue navigation");
 expectIncludes("instances/index.html", "How values carry over", "values portability section");
 expectIncludes("instances/index.html", "Before a new app is public", "app readiness checklist");
 expectIncludes("instances/index.html", "New subject brief", "new-subject scaffold");
@@ -343,15 +345,15 @@ expectIncludes("contribute/index.html", "Use the new-subject brief", "new-subjec
 expectIncludes("contribute/index.html", "Correct a fact", "contribution ecosystem CTA");
 expectNotIncludes("contribute/index.html", "Try CC", "contribution app-first CTA");
 expectIncludes("weave/index.html", "See what a choice is connected to", "relationship-map purpose");
-expectIncludes("weave/index.html", "Explore the map", "relationship-map navigation");
+expectIncludes("weave/index.html", 'aria-label="Values Commons"', "relationship-map carries the site menu");
 expectIncludes("weave/index.html", "Trust rules", "relationship-map trust rules");
 expectIncludes("weave/index.html", "Name both sides", "relationship endpoint rule");
 expectIncludes("weave/index.html", "Show the source or calculation", "relationship basis rule");
 expectIncludes("weave/index.html", "Keep corrections visible", "relationship contestability rule");
-expectIncludes("weave/index.html", "Relationship file", "relationship-file section");
+expectIncludes("weave/index.html", 'id="edge-file"', "relationship-file section");
 expectIncludes("weave/index.html", "open-values-edges", "weave edge-file contract");
 expectIncludes("weave/index.html", "Add a relationship", "relationship contribution section");
-expectIncludes("weave/index.html", "What the map should do", "relationship action section");
+expectIncludes("weave/index.html", "Four kinds of link, two of them built", "relationship action section");
 expectNotIncludes("weave/index.html", "Try CC", "weave app-first CTA");
 expectIncludes("kosplora/index.html", "Instance spine", "Kosplora instance navigation");
 // 2026-09-29: "Instance spine" was internal jargon read aloud to screen readers; the voice rewrite names the nav for what it links to.
@@ -374,7 +376,7 @@ expectIncludes("slate/index.html", "What the plan must keep visible", "slate pla
 expectIncludes("slate/index.html", "Each line keeps its reason", "slate attached-reason rule");
 expectIncludes("slate/index.html", "What the group split on is printed above the plan", "slate dissent visibility rule");
 expectIncludes("slate/index.html", "A fact you think is wrong can be fixed", "slate contestability rule");
-expectIncludes("tour/index.html", "Tour exits", "tour ecosystem exit links");
+expectIncludes("tour/index.html", 'aria-label="Values Commons"', "tour carries the site menu");
 expectIncludes("tour/index.html", "Choose your next move", "tour next-move chooser");
 expectIncludes("tour/index.html", "Correct a claim", "tour workshop route");
 expectIncludes("tour/index.html", "Trace relationships", "tour weave route");
@@ -397,9 +399,12 @@ expectIncludes("instances/messages/index.html", "What this demo proves", "Messag
 expectIncludes("instances/messages/index.html", "The shared code that draws the page was not edited to make it", "Messages zero-shell proof");
 // 2026-09-29. The brief was rewritten in Bentley's first-person voice; four pinned phrases were an
 // abstract heading, a "we", and two rhythm triplets, so each pin moved to the sentence doing its job.
-expectIncludes("funders/index.html", "What the money buys", "funder support section");
+expectIncludes("funders/index.html", "What a grant would pay for", "funder support section");
+// 2026-11-09. Bentley dropped the $35,000 figure, the single-grant cap and "pays for my time"; keep them out.
+expectNotIncludes("funders/index.html", "$35,000", "funder page names the dropped $35,000 figure");
+expectNotIncludes("funders/index.html", "pays for my time", "funder page says the grant pays for his time");
 expectNotIncludes("funders/index.html", "noindex", "funder noindex directive conflicts with its public sitemap entry");
-expectIncludes("funders/index.html", "first use by people outside the project", "funder public-use framing");
+expectIncludes("funders/index.html", "people outside the project use them for the first time", "funder public-use framing");
 expectIncludes("funders/index.html", "What I would test", "funder test plan");
 expectIncludes("funders/index.html", "One new subject", "funder new-subject test");
 expectIncludes("funders/index.html", "Six months of work", "funder work plan");
@@ -447,6 +452,16 @@ expectNotIncludes(
   "Part 5 | Product polish and launch surfaces, pending",
   "stale Part 5 pending status",
 );
+
+// 2026-11-24: Bentley chose the front page's plain register for the pages that still read as a lab notebook.
+// Plate and figure labels, the handwriting face and capitalised labels stay off them.
+for (const rel of ["about/index.html", "passport/index.html", "assembly/index.html", "slate/index.html",
+  "workshop/index.html", "weave/index.html", "instances/index.html", "tour/index.html", "funders/index.html",
+  "awards/index.html", "standard/index.html"]) {
+  expectNotIncludes(rel, 'class="plate-id"', "plate label (plain register)");
+  expectNotIncludes(rel, "Segoe Print", "handwriting face (plain register)");
+  expectNotIncludes(rel, "text-transform:uppercase", "capitalised label (plain register)");
+}
 
 checkLocalLinks(routeFiles);
 checkRouteMetadataContract(shareMetaRouteFiles);

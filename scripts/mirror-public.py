@@ -74,7 +74,7 @@ elif '--write' in sys.argv:
 pub_docs = {p for p in subprocess.run(['git', 'ls-tree', '-r', '--name-only', 'HEAD', '--', 'docs'],
                                       cwd=PUB, capture_output=True, text=True, encoding='utf-8')
             .stdout.replace(chr(92), '/').split(chr(10)) if p.strip()}
-PUBLISH_ANYWAY = {'docs/README-public.md'}
+PUBLISH_ANYWAY = {'docs/README-public.md', 'docs/METHODS.md'}  # METHODS.md from 2026-11-28: how the lists are made and checked
 
 # GENERATED, AND SAID TO BE. The public repository stores the guides but not the 3,428 verdict
 # pages, and its front page says so: they are rebuilt with `node pipeline/build_cards.js`. The

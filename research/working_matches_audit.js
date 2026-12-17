@@ -27,7 +27,9 @@ function lift(name) {
   return app.slice(start, start + 1 + next);
 }
 
-let src = lift('decisionDerivationHTML');
+// The total line names its sources the way the chips do (provenanceParts), so lift those helpers too.
+const helpers = ['provenanceSummaryOf', 'registrableDomain', 'independentDomains', 'provenanceSourceCount', 'provenanceParts'];
+let src = helpers.map(lift).join('\n') + '\n' + lift('decisionDerivationHTML');
 if (process.argv.includes('--prove')) {
   src = src.replace(/Weighted result '\+\(eng\?eng\.score:\(sw\?Math\.round\(plain\):0\)\)/, "Weighted result '+(sw?Math.round(acc/sw):'0')");
 }

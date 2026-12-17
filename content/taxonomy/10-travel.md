@@ -32,7 +32,7 @@ edge: Going somewhere and staying there. The daily commute belongs to Transport;
 - Vacation rentals | aka: holiday lets, short-term rentals
 - Bed and breakfasts and guesthouses
 - Camping and caravan sites
-- Home swaps and house sitting | mode: share
+- Home swaps and house sitting | mode: share | cid: home-swaps-and-house-sitting
 - Farm stays and eco-lodges
 
 ### Booking
@@ -51,7 +51,7 @@ edge: Going somewhere and staying there. The daily commute belongs to Transport;
 - Local guides and community tourism | actor: community
 
 ### Trips with a purpose
-- Volunteering trips | type: I | hold: The sector contains real placements and real harm, and telling them apart needs local judgement the catalogue cannot supply from a distance. Held until a partner with that judgement can stand behind the comparison.
+- Volunteering trips | type: I | cid: volunteering-trips
 - Working holidays and exchanges
 - Retreats and pilgrimage
 

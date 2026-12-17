@@ -25,15 +25,15 @@ edge: The decisions a person makes as a worker, and the small number a very smal
 ## Being paid and represented
 
 ### Voice at work | type: O
-- Trade unions | mode: subscribe
+- Trade unions | mode: subscribe | cid: trade-unions | need: give-and-act
 - Employment advice services | type: I | mode: free
 - Workplace grievance and whistleblowing support | type: I
 
 ### Pay and benefits | actor: organization
 - Payroll and pay platforms
-- Employee benefits schemes
+- Employee benefits schemes | hold: Benefits schemes are bought by employers rather than by the person affected, and no public register of per-provider prices or outcomes was found in this pass, so nothing could be scored with a source. It could be built if a regulator or an independent body published comparable provider data, such as claims paid or complaint rates per provider.
 - Pay transparency and salary data | type: I | mode: free
-- Living wage accreditation | type: I
+- Living wage accreditation | type: I | hold: The decision has too few distinct schemes to compare (in practice one accrediting body, the Living Wage Foundation, with regional partners), so the roster floor of twelve cannot be met by comparing schemes. A usable version would compare accredited employers instead, which needs the Living Wage Foundation employer directory to be readable and licensed for reuse, and a second measure beyond accreditation itself.
 
 ## Working for yourself | actor: organization | cadence: yearly
 

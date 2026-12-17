@@ -8,6 +8,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const PINS = require('./pins.js');  // the counts these checks expect, research/pins.json
 const publicCopy = require('./public_copy.js');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -201,11 +202,12 @@ function checkVoice(designFiles, designTexts, walkText) {
   // architecture string. Every candidate still passes the voice patterns below.
   // 379 as of 2026-09-23: the email/search split's amendment paragraph in
   // docs/design/INFORMATION-ARCHITECTURE.md added one bold "Amended ..." heading string.
+  // 381 as of 2026-11-17: the Unions subcategory label joined Organizations and shared action.
   // 380 as of 2026-10-23: the same document's amendment for the Open Food Facts and Open Beauty
   // Facts promotion added one more.
   // The strings are drawn from the design documents, so without them the count says nothing.
   if (!designFiles.some(publicCopy.isAbsentPrivateDoc)) {
-    expect(candidates.length === 380, `D1-D3: expected 380 proposed interface strings, found ${candidates.length}`);
+    expect(PINS.pin('interfaceStrings', candidates.length), `D1-D3: expected ${PINS.get('interfaceStrings')} proposed interface strings, found ${candidates.length}`);
   }
 
   for (const candidate of candidates) {

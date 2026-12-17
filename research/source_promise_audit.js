@@ -77,9 +77,45 @@ expect(appJs.includes('noteOnlyFactCount'),
 expect(/do not count as independent sources/.test(appJs),
   'app.js no longer tells the reader that note-only facts are excluded from the independent-source count.');
 
+// 4. A passage shown as the source's own words must be the one a program found on the saved copy of the
+//    cited page (research/quoted/<date>/checks.json), short, and dated. Counted per list.
+const KINDS = new Set(['quoted', 'evaluation', 'register']);
+const checks = new Map();
+const quotedDir = path.join(ROOT, 'research/quoted');
+if (fs.existsSync(quotedDir)) {
+  for (const day of fs.readdirSync(quotedDir)) {
+    const f = path.join(quotedDir, day, 'checks.json');
+    if (!fs.existsSync(f)) continue;
+    for (const c of JSON.parse(fs.readFileSync(f, 'utf8'))) checks.set(`${c.list}|${c.code}|${c.key}|${c.checked}`, c);
+  }
+}
+const quotedBy = {};
+for (const c of cats) {
+  const id = c.id || c.slug;
+  const file = path.join(ROOT, 'app/data', c.file || `${id}.json`);
+  if (!fs.existsSync(file)) continue;
+  const d = JSON.parse(fs.readFileSync(file, 'utf8'));
+  for (const p of d.products || []) {
+    for (const [key, pr] of Object.entries(p.provenance || {})) {
+      if (!pr || typeof pr !== 'object') continue;
+      const at = `${id} / ${p.code || p.name} / ${key}`;
+      if (pr.kind !== undefined) expect(KINDS.has(pr.kind), `${at}: kind must be quoted, evaluation or register`);
+      if (pr.quote === undefined) continue;
+      expect(pr.kind === 'quoted', `${at}: a note with a quote must be kind "quoted"`);
+      expect(String(pr.quote).trim().split(/\s+/).length < 25, `${at}: the quote is 25 words or longer`);
+      expect(/^\d{4}-\d{2}-\d{2}$/.test(String(pr.quoteChecked || '')), `${at}: the quote has no check date`);
+      const rec = checks.get(`${id}|${p.code}|${key}|${pr.quoteChecked}`);
+      expect(rec && rec.quote === pr.quote && rec.source === pr.source,
+        `${at}: the quote is not the passage recorded in research/quoted/${pr.quoteChecked}/checks.json`);
+      quotedBy[id] = (quotedBy[id] || 0) + 1;
+    }
+  }
+}
+
 const pct = total ? ((noteOnly / total) * 100).toFixed(3) : '0';
 console.log(`  provenance records: ${total}`);
 console.log(`  note-only (no source URL): ${noteOnly} (${pct}%)`);
+console.log(`  notes with a checked passage: ${Object.entries(quotedBy).map(([k, n]) => `${k} ${n}`).join(', ') || 'none'}`);
 if (noteOnly) {
   const cats = [...new Set(where.map((w) => w.split(' / ')[0]))];
   console.log(`  categories affected: ${cats.join(', ')}`);

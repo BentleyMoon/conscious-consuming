@@ -8,6 +8,8 @@
 */
 const fs = require('fs');
 const path = require('path');
+const PINS = require('./pins.js');  // the counts these checks expect, research/pins.json
+const ownSite = require('./own_site.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const DATA = path.join(ROOT, 'app', 'data');
@@ -86,6 +88,7 @@ function expectedEntrySummary(ds, entity) {
   const scores = entity.scores || {};
   const provenance = entity.provenance || {};
   const domains = {};
+  const sourceUrls = [];
   let factCount = 0;
   let noteOnlyFactCount = 0;
 
@@ -97,6 +100,7 @@ function expectedEntrySummary(ds, entity) {
     if (source && typeof source === 'object' && !Array.isArray(source)) {
       const domain = sourceDomain(source.source);
       if (domain) {
+        sourceUrls.push(source.source);
         if (!domains[domain]) domains[domain] = { label: sourceLabel(domain), facts: 0 };
         domains[domain].facts++;
       } else {
@@ -119,6 +123,9 @@ function expectedEntrySummary(ds, entity) {
   };
   if (noteOnlyFactCount) summary.noteOnlyFactCount = noteOnlyFactCount;
   if (rows.length > 1) summary.sourceLabels = rows.slice(0, 6).map(row => row.label);
+  const { independent, ownPresent } = ownSite.independence(entity, sourceUrls);
+  summary.independentSourceCount = independent.size;
+  if (ownPresent) summary.ownSiteCited = true;
   return summary;
 }
 
@@ -134,9 +141,11 @@ function checkEntrySummary(cid, entity, expected) {
   expect(actual && typeof actual === 'object', `${prefix}: missing provenanceSummary`);
   if (!actual || typeof actual !== 'object') return;
 
-  for (const key of ['factCount', 'sourcedFactCount', 'sourceDomainCount', 'singleSource', 'primarySource']) {
+  for (const key of ['factCount', 'sourcedFactCount', 'sourceDomainCount', 'independentSourceCount', 'singleSource', 'primarySource']) {
     expect(actual[key] === expected[key], `${prefix}: provenanceSummary.${key} expected ${JSON.stringify(expected[key])}, found ${JSON.stringify(actual[key])}`);
   }
+  expect(Boolean(actual.ownSiteCited) === Boolean(expected.ownSiteCited), `${prefix}: ownSiteCited expected ${Boolean(expected.ownSiteCited)}, found ${Boolean(actual.ownSiteCited)}`);
+  expect(actual.independentSourceCount <= actual.sourceDomainCount, `${prefix}: independentSourceCount should never exceed the cited domains`);
   expect((actual.noteOnlyFactCount || 0) === (expected.noteOnlyFactCount || 0), `${prefix}: noteOnlyFactCount expected ${expected.noteOnlyFactCount || 0}, found ${actual.noteOnlyFactCount || 0}`);
 
   if (expected.sourceLabels) {
@@ -162,7 +171,7 @@ function expectedProfile(ds, summaries) {
     primaryCounts.set(summary.primarySource, (primaryCounts.get(summary.primarySource) || 0) + 1);
     if (summary.noteOnlyFactCount) noteOnlyEntries++;
     if (summary.sourceDomainCount === 0) noSourceEntries++;
-    else if (summary.sourceDomainCount === 1) singleSourceEntries++;
+    else if (summary.independentSourceCount <= 1) singleSourceEntries++;
     else multiSourceEntries++;
   }
 
@@ -196,9 +205,7 @@ function checkProfile(label, actual, expected) {
 }
 
 function expectedChip(summary) {
-  if ((summary.sourceDomainCount || 0) > 1) return `${summary.sourceDomainCount} independent sources`;
-  if ((summary.sourceDomainCount || 0) === 1) return `One source: ${summary.primarySource || 'source'}`;
-  return 'Source links missing';
+  return ownSite.chipText(summary);
 }
 
 function checkDisplayExample(kind, example, datasetsById, predicate, shouldExist) {
@@ -231,8 +238,8 @@ function safeCardCode(code) {
 }
 
 function expectedRule(summary) {
-  if ((summary.sourceDomainCount || 0) > 1) return 'multi-source';
-  if ((summary.sourceDomainCount || 0) === 1) return 'single-source';
+  if ((summary.independentSourceCount || 0) > 1) return 'multi-source';
+  if ((summary.sourceDomainCount || 0) >= 1) return 'single-source';
   return 'no-source';
 }
 
@@ -326,7 +333,7 @@ function checkReviewMatrix(matrix, coverage, datasetsById) {
 
   const lensScenario = byId.get('trust-lens-control');
   expect(lensScenario?.expected?.default === 'off', 'trust-lens-control: default should be off');
-  expect(lensScenario?.expected?.keepRule === 'sourceDomainCount > 1', 'trust-lens-control: keepRule mismatch');
+  expect(lensScenario?.expected?.keepRule === 'independentSourceCount > 1', 'trust-lens-control: keepRule mismatch');
   expect(/Fold single-source/i.test(String(lensScenario?.expected?.foldRule || '')), 'trust-lens-control: foldRule should describe folded single-source entries');
   const targetCategory = lensScenario?.targetCategory || {};
   const cat = [...datasetsById.values()].find(ds => ds.meta && ds.meta.id === targetCategory.category);
@@ -516,7 +523,8 @@ function checkCopyContract(copy, renderRules, trustLensControl, reviewMatrix) {
     const row = chipByRule.get(rule);
     expect(Boolean(row), `provenanceDisplayContract.copyContract.chipCopy missing ${rule}`);
     if (!row) continue;
-    expect(stringLengthOk(row.template, max.chip), `${rule}: chip template should be non-empty and within max length`);
+    // Measured as a reader sees it: a count placeholder renders as at most two digits.
+    expect(stringLengthOk(String(row.template || '').replace(/\{[A-Za-z]+\}/g, '99'), max.chip), `${rule}: chip template should be non-empty and within max length`);
     expect(stringLengthOk(row.detail, max.shortDetail), `${rule}: chip detail should be non-empty and within max length`);
     expect(stringLengthOk(row.confidenceLabel, max.chip), `${rule}: confidence label should be non-empty and within max length`);
     for (const value of [row.template, row.detail, row.confidenceLabel]) {
@@ -2132,7 +2140,7 @@ function checkReviewKit(reviewKit, reviewMatrix, drainContract, copyContract, wa
   expect((closure.completionRules || []).some(line => /screenshots/i.test(line) && /analytics identifiers/i.test(line)), 'closure completionRules should keep privacy boundary');
   expect((closure.stopRules || []).some(line => /another generated validator layer/i.test(line)), 'closure stopRules should stop validator recursion');
   expect((closure.stopRules || []).some(line => /green builds/i.test(line) && /running-app evidence/i.test(line)), 'closure stopRules should reject audit-only drain');
-  expect((closure.stopRules || []).some(line => /source independence/i.test(line) && /sourceDomainCount/i.test(line)), 'closure stopRules should preserve source independence boundary');
+  expect((closure.stopRules || []).some(line => /source independence/i.test(line) && /independentSourceCount/i.test(line)), 'closure stopRules should preserve source independence boundary');
   expect((closure.stopRules || []).some(line => /upload/i.test(line) && /automatically/i.test(line)), 'closure stopRules should reject automatic upload');
   expect((closure.nextAppActions || []).some(line => /ranked lists/i.test(line) && /Trust Lens/i.test(line)), 'closure nextAppActions should name provenance surfaces');
   expect((closure.nextAppActions || []).some(line => /local H10 receipt/i.test(line) && /transcript smoke/i.test(line)), 'closure nextAppActions should name local smoke path');
@@ -2164,14 +2172,14 @@ function checkDisplayContract(contract, coverage, datasetsById) {
   expect(contract.h10DrainableFromDataAlone === false, 'provenanceDisplayContract.h10DrainableFromDataAlone: data contract alone must not drain H10');
   expect(JSON.stringify(contract.coverage) === JSON.stringify(coverage), `provenanceDisplayContract.coverage expected ${JSON.stringify(coverage)}, found ${JSON.stringify(contract.coverage)}`);
 
-  const requiredFields = ['factCount', 'sourcedFactCount', 'sourceDomainCount', 'singleSource', 'primarySource', 'sourceLabels', 'noteOnlyFactCount'];
+  const requiredFields = ['factCount', 'sourcedFactCount', 'sourceDomainCount', 'independentSourceCount', 'ownSiteCited', 'singleSource', 'primarySource', 'sourceLabels', 'noteOnlyFactCount'];
   for (const field of requiredFields) {
     expect((contract.sourceFields || []).includes(field), `provenanceDisplayContract.sourceFields: missing ${field}`);
   }
 
   const rules = new Map((contract.renderRules || []).map(rule => [rule.id, rule]));
   expect(rules.size === 3, 'provenanceDisplayContract.renderRules: expected multi-source, single-source, and no-source rules');
-  expect(rules.get('multi-source')?.chipTemplate === '{sourceDomainCount} independent sources', 'provenanceDisplayContract: multi-source chip template drifted');
+  expect(rules.get('multi-source')?.chipTemplate === '{independentSourceCount} independent sources', 'provenanceDisplayContract: multi-source chip template drifted');
   expect(rules.get('multi-source')?.confidenceMode === 'standard', 'provenanceDisplayContract: multi-source confidence should remain standard');
   expect(rules.get('single-source')?.chipTemplate === 'One source: {primarySource}', 'provenanceDisplayContract: single-source chip template drifted');
   expect(rules.get('single-source')?.confidenceMode === 'held', 'provenanceDisplayContract: single-source confidence should be held');
@@ -2181,12 +2189,12 @@ function checkDisplayContract(contract, coverage, datasetsById) {
 
   const lens = contract.trustLensControl || {};
   expect(lens.default === 'off', 'provenanceDisplayContract.trustLensControl.default: should be off by default');
-  expect(lens.keepRule === 'sourceDomainCount > 1', 'provenanceDisplayContract.trustLensControl.keepRule: should require independent corroboration');
+  expect(lens.keepRule === 'independentSourceCount > 1', 'provenanceDisplayContract.trustLensControl.keepRule: should require independent corroboration');
   expect(/do not hide them by default/i.test(String(lens.foldRule || '')), 'provenanceDisplayContract.trustLensControl.foldRule: should keep single-source visibility honest');
 
   const examples = contract.examples || {};
   checkDisplayExample('singleSource', examples.singleSource, datasetsById, s => s.singleSource === true, coverage.singleSourceEntries > 0);
-  checkDisplayExample('multiSource', examples.multiSource, datasetsById, s => s.sourceDomainCount > 1, coverage.multiSourceEntries > 0);
+  checkDisplayExample('multiSource', examples.multiSource, datasetsById, s => s.independentSourceCount > 1, coverage.multiSourceEntries > 0);
   checkDisplayExample('noteOnly', examples.noteOnly, datasetsById, s => (s.noteOnlyFactCount || 0) > 0, coverage.noteOnlyEntries > 0);
   checkDisplayExample('noSource', examples.noSource, datasetsById, s => s.sourceDomainCount === 0, coverage.noSourceEntries > 0);
   checkReviewMatrix(contract.reviewMatrix, coverage, datasetsById);
@@ -2196,8 +2204,49 @@ function checkDisplayContract(contract, coverage, datasetsById) {
   checkReviewKit(contract.reviewKit, contract.reviewMatrix, contract.drainContract, contract.copyContract, contract.walkthrough);
 }
 
+/* The maker's own website is a source, never an independent one (2026-11-16). Hand cases from the
+   data as it stood: each says what the reader should see, so a change to the rule shows up here first. */
+function checkOwnSiteCases() {
+  const line = (entity, urls) => {
+    const { independent, ownPresent } = ownSite.independence(entity, urls);
+    const hosts = new Set(urls.map(u => ownSite.hostOf(u).host).filter(Boolean));
+    return ownSite.chipText({ sourceDomainCount: hosts.size, independentSourceCount: independent.size, ownSiteCited: ownPresent || undefined, primarySource: [...hosts][0] });
+  };
+  const cases = [
+    ['JPMorgan Chase: its own fee page, the SEC and a climate league table',
+      { links: [{ label: 'Website', url: 'https://www.chase.com/' }] },
+      ['https://www.chase.com/personal/checking/total-checking', 'https://www.sec.gov/Archives/x.htm', 'https://www.bankingonclimatechaos.org/report.pdf'],
+      '3 sources, 2 independent of the maker'],
+    ['a newspaper cited only on its own pages, two hosts of one site',
+      { links: [{ label: 'Website', url: 'https://www.washingtonpost.com/' }] },
+      ['https://www.washingtonpost.com/policies-and-standards/', 'https://jobs.washingtonpost.com/'],
+      'One source: the maker’s own site'],
+    ['an Open Beauty Facts record is not the maker',
+      { links: [{ label: 'Open Beauty Facts', url: 'https://world.openbeautyfacts.org/product/1' }] },
+      ['https://world.openbeautyfacts.org/product/1'],
+      'One source: world.openbeautyfacts.org'],
+    ["the maker's code account is the maker; another account on the same host is not",
+      { links: [{ label: 'Website', url: 'https://tuta.com/' }, { label: 'Source', url: 'https://github.com/tutao/tutanota' }] },
+      ['https://tuta.com/encryption', 'https://github.com/tutao/tutanota', 'https://github.com/privacyguides/privacyguides.org', 'https://www.eff.org/x'],
+      '3 sources, 2 independent of the maker'],
+    ['three outside publishers and no own site',
+      { links: [{ label: 'EPA fuel economy figures', url: 'https://www.fueleconomy.gov/feg/x' }] },
+      ['https://www.fueleconomy.gov/feg/x', 'https://www.epa.gov/y', 'https://www.iihs.org/z'],
+      '3 independent sources'],
+  ];
+  for (const [what, entity, urls, want] of cases) {
+    const got = line(entity, urls);
+    expect(got === want, `own-site case "${what}": expected "${want}", found "${got}"`);
+  }
+  // Bite: with no own site read from the links, the Chase case must read differently, or the case proves nothing.
+  const bitten = line({ links: [] }, cases[0][2]);
+  expect(bitten !== cases[0][3], 'own-site bite: removing the links did not change the Chase line, so the case cannot fail');
+  console.log(`  own-site cases: ${cases.length}, and the bite changes the line`);
+}
+
 function main() {
   console.log('Provenance summary audit');
+  checkOwnSiteCases();
   const indexPath = path.join(DATA, 'index.json');
   const index = readJson(indexPath);
   if (!index) process.exit(1);
@@ -2241,7 +2290,7 @@ function main() {
   // 126 on 2026-09-23: the same split gave email and search their own datasets.
   // Moved 2026-09-29: cloud storage and notes flipped from digital-services facets to their
   // own datasets, wave two of the nine-way split; video calls, maps and social networks remain.
-  expect(categories.length === 179, `app/data/index.json: expected 179 categories, found ${categories.length}`);
+  expect(PINS.pin('liveDecisions', categories.length), `app/data/index.json: expected ${PINS.get('liveDecisions')} categories, found ${categories.length}`);
   expect(entries > 20000, `app/data: expected broad entry coverage, found ${entries}`);
   expect(singleSource > 10000, `app/data: expected visible single-source population, found ${singleSource}`);
   expect(multiSource > 100, `app/data: expected visible multi-source population, found ${multiSource}`);

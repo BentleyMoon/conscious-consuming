@@ -9,7 +9,7 @@ or the public site. Output: drag or deploy `dist/` to a static host.
     python pipeline/build_site.py --preview
     python pipeline/build_site.py --public
 """
-import os, re, shutil, sys, json, argparse, datetime as _dt, html as _html, hashlib
+import os, re, shutil, sys, json, argparse, subprocess, datetime as _dt, html as _html, hashlib
 from urllib.parse import quote
 from urllib.parse import urlsplit
 sys.stdout.reconfigure(encoding='utf-8')
@@ -246,8 +246,17 @@ def _write_schema_ids():
     count = 0
     # Which registry entry names each schema, so the index can say what format a schema is for
     # (the builders' kit, 2026-10-13: tools read /schema/index.json instead of scraping pages).
+    # A format whose schema moved to a new address keeps serving the older one (position 0.2 beside 0.3,
+    # 2026-12-01); the entry names the older file in sourceOfTruth, and the index lists it under the same
+    # format with the version its own $id carries.
     with open(os.path.join(ROOT, 'app', 'data', 'standard', 'registry.json'), encoding='utf-8') as fh:
-        by_schema = {e.get('schema'): e for e in json.load(fh).get('entries', [])}
+        entries = json.load(fh).get('entries', [])
+    by_schema = {e.get('schema'): e for e in entries}
+    earlier = {}
+    for e in entries:
+        for p in e.get('sourceOfTruth') or []:
+            if p.startswith('app/data/standard/schemas/') and p not in by_schema:
+                earlier[p] = e
     index = []
     for fn in sorted(os.listdir(src_dir)):
         if not fn.endswith('.schema.json'):
@@ -258,16 +267,24 @@ def _write_schema_ids():
         if not schema_id.startswith(SCHEMA_BASE):
             continue
         shutil.copy2(os.path.join(src_dir, fn), os.path.join(out_dir, schema_id[len(SCHEMA_BASE):]))
-        entry = by_schema.get('app/data/standard/schemas/' + fn) or {}
+        rel = 'app/data/standard/schemas/' + fn
+        entry = by_schema.get(rel) or earlier.get(rel) or {}
+        version = entry.get('declaredVersion') or entry.get('version', '')
+        if rel not in by_schema:
+            m = re.search(r'-v(\d+(?:\.\d+)*)\.schema\.json$', schema_id)
+            version = m.group(1) if m else ''
         index.append({
             'id': schema_id,
             'title': schema.get('title', ''),
             'format': entry.get('id', ''),
             'status': entry.get('status', ''),
-            'version': entry.get('declaredVersion') or entry.get('version', ''),
+            'version': version,
             'spec': ('https://openvaluesstandard.org/spec/' + entry['id'] + '/') if entry.get('id') else '',
         })
         count += 1
+    unnamed = [row['id'] for row in index if not row['format']]
+    if unnamed:
+        raise SystemExit('schema index: no registry entry names these schemas, so they would be listed with no format: ' + ', '.join(unnamed))
     with open(os.path.join(out_dir, 'index.json'), 'w', encoding='utf-8', newline='\n') as fh:
         json.dump({'format': 'open-values-schema-index', 'standard': 'open-values-standard',
                    'base': SCHEMA_BASE, 'schemas': index}, fh, ensure_ascii=False, indent=2)
@@ -306,6 +323,11 @@ def _write_stack_files(generated_at, lens_rows):
     }
     open(os.path.join(stack_root, 'index.json'), 'w', encoding='utf-8').write(json.dumps(index, indent=2) + '\n')
 
+def _meta_content(text, attr, value):
+    pattern = r'<meta\b(?=[^>]*\b' + attr + r'=["\']' + re.escape(value) + r'["\'])[^>]*\bcontent=(["\'])(.*?)\1[^>]*>'
+    m = re.search(pattern, text, re.I | re.S)
+    return _html.unescape(m.group(2)).strip() if m else ''
+
 def _strip_existing_share_meta(text):
     text = re.sub(r'\n?<link\b(?=[^>]*\brel=["\']canonical["\'])[^>]*>', '', text, flags=re.I)
     text = re.sub(r'\n?<meta\b(?=[^>]*\bproperty=["\']og:[^"\']+["\'])[^>]*>', '', text, flags=re.I)
@@ -340,7 +362,10 @@ def apply_route_metadata():
             continue
         text = open(hp, encoding='utf-8').read()
         extracted_title = _first_match(text, r'<title>(.*?)</title>')
-        description = _first_match(text, r'<meta\b(?=[^>]*\bname=["\']description["\'])[^>]*\bcontent=["\']([^"\']*)["\'][^>]*>') or fallback_description
+        # The page's own og:description wins over its plain description. Each value is read up to its own
+        # closing quote, so an apostrophe inside a double-quoted value no longer ends it (that cut the
+        # standard's share text at "by a person"), and entities are decoded once before _share_meta escapes.
+        description = _meta_content(text, 'property', 'og:description') or _meta_content(text, 'name', 'description') or fallback_description
         page_url = _route_url(info)
         image_url = _absolute_url(info.get('image', '/og-standard.png'), page_url)
         cleaned = _strip_existing_share_meta(text)
@@ -570,7 +595,6 @@ def _write_root_sitemap():
     ROUTE_META is already the registry of every public route, so the ecosystem half is derived
     from it rather than from a second hand-kept list that would drift out of sync.
     """
-    today = _dt.date.today().isoformat()
     urls = ['/']
     # /kosplora/ answers with a redirect to kosplora.org (worker.js), so it is not a page of this site.
     redirected = {'/kosplora/'}
@@ -591,19 +615,34 @@ def _write_root_sitemap():
                 for fmt in sorted(os.listdir(sec_dir)):
                     if os.path.isfile(os.path.join(sec_dir, fmt, 'index.html')):
                         urls.append('/standard/spec/%s/' % fmt)
-    rows = ''.join(
-        '  <url><loc>%s%s</loc><lastmod>%s</lastmod></url>\n' % (SITE_ORIGIN, u, today)
-        for u in urls
-    )
+    # A LASTMOD SAYS WHEN THE PAGE LAST CHANGED, NOT WHEN IT WAS BUILT (2026-11-11). Every entry used to
+    # carry the build date, which told search engines all of these pages changed on every release, so
+    # they learn to ignore the field. Each page now carries the date of the last commit to its own source
+    # file (about/index.html for /about/); a page with no such file (the generated kit pages) carries none,
+    # which the sitemap protocol allows.
+    def changed(path):
+        src = os.path.join(ROOT, 'index.html') if path == '/' else os.path.join(ROOT, path.strip('/'), 'index.html')
+        if not os.path.isfile(src):
+            return None
+        try:
+            out = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', src], cwd=ROOT,
+                                 capture_output=True, text=True, timeout=30).stdout.strip()
+            return out or None
+        except Exception:
+            return None
+    def row(u):
+        d = changed(u)
+        return '  <url><loc>%s%s</loc>%s</url>\n' % (SITE_ORIGIN, u, ('<lastmod>%s</lastmod>' % d) if d else '')
+    rows = ''.join(row(u) for u in urls)
     pages = ('<?xml version="1.0" encoding="UTF-8"?>\n'
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows + '</urlset>\n')
     open(os.path.join(DIST, 'sitemap-pages.xml'), 'w', encoding='utf-8').write(pages)
 
     index = ('<?xml version="1.0" encoding="UTF-8"?>\n'
              '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-             '  <sitemap><loc>%s/sitemap-pages.xml</loc><lastmod>%s</lastmod></sitemap>\n'
-             '  <sitemap><loc>%s/app/sitemap.xml</loc><lastmod>%s</lastmod></sitemap>\n'
-             '</sitemapindex>\n') % (SITE_ORIGIN, today, SITE_ORIGIN, today)
+             '  <sitemap><loc>%s/sitemap-pages.xml</loc></sitemap>\n'
+             '  <sitemap><loc>%s/app/sitemap.xml</loc></sitemap>\n'
+             '</sitemapindex>\n') % (SITE_ORIGIN, SITE_ORIGIN)
     open(os.path.join(DIST, 'sitemap.xml'), 'w', encoding='utf-8').write(index)
     print('sitemap: %d ecosystem pages, indexed with the app sitemap at /sitemap.xml' % len(urls))
 

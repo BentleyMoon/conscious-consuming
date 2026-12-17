@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('cc.theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Open Values Position v0.2 - Open Values Standard</title>
+<title>Open Values Position v0.3 - Open Values Standard</title>
 <meta name="description" content="A position a person could be talked out of: where they stand, how firmly, the strongest case against it in its holder's own terms, and what would change their mind.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#1d7a5a">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://valuescommons.org/standard/spec/open-values-position/">
 <meta property="og:site_name" content="Open Values Standard">
-<meta property="og:title" content="Open Values Position v0.2 - Open Values Standard">
+<meta property="og:title" content="Open Values Position v0.3 - Open Values Standard">
 <meta property="og:description" content="A position a person could be talked out of: where they stand, how firmly, the strongest case against it in its holder's own terms, and what would change their mind.">
 <meta property="og:image" content="https://valuescommons.org/og-ovs.png">
 <meta property="og:image:width" content="1200">
@@ -59,7 +59,7 @@
   section{border-top:1px solid var(--line)}
   main>section:nth-of-type(even){background:var(--band)}
   section>.wrap{padding-top:clamp(2.4rem,5vw,3.8rem);padding-bottom:clamp(2.4rem,5vw,3.8rem)}
-  .sh{font-size:clamp(1.5rem,2.5vw,1.95rem);font-style:italic;font-weight:500;margin:0 0 .5rem}
+  .sh{font-size:clamp(1.5rem,2.5vw,1.95rem);font-weight:600;margin:0 0 .5rem}
   /* One drawn line glyph per idea, in the app's icon language. Green only on the values file. */
   .glyph{width:1.7rem;height:1.7rem;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;color:var(--muted);flex:none}
   .glyph.v{color:var(--accent)}
@@ -92,11 +92,10 @@
   .join path{fill:none;stroke:var(--muted);stroke-width:1.2}
   .join polygon{fill:var(--muted)}
 
-  /* specimens: real files, annotated like plates in a field guide */
   .plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem;margin-top:1.4rem}
   .plate{background:var(--surface);border:1px solid var(--line-strong);border-radius:4px;box-shadow:var(--e1);display:flex;flex-direction:column;min-width:0}
   .plate header{padding:.9rem 1.05rem .6rem}
-  .plate h3{font-size:1.15rem;font-style:italic;font-weight:500;margin:0}
+  .plate h3{font-size:1.15rem;font-weight:600;margin:0}
   .plate header p{margin:.2rem 0 0;font-size:0.9rem;color:var(--muted)}
   .plate pre{margin:0;padding:.85rem 1.05rem;background:var(--code);border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:0.78rem;line-height:1.6;overflow-x:auto;color:var(--ink)}
   .plate pre .k{color:var(--muted)}
@@ -108,15 +107,11 @@
   .plate ol li::marker{font-family:var(--font-mono);font-size:0.75rem;font-weight:700;color:var(--ink)}
   .plate ol b{color:var(--ink);font-weight:600}
 
-  /* The lab-plate register, shared with the front page: plates name themselves, the rules are
-     experiments a reader can run, and one note sits in the maker's hand, in graphite. */
   :root{--graphite:#4d5357}
   @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--graphite:#b6bcc0}}
   :root[data-theme="dark"]{--graphite:#b6bcc0}
-  .plate-id{display:flex;justify-content:space-between;align-items:baseline;gap:.3rem 1rem;flex-wrap:wrap;margin:0 0 1.2rem;padding-bottom:.4rem;border-bottom:1px solid color-mix(in srgb,var(--ink) 55%,transparent)}
-  .plate-id .pn{font-family:var(--font-mono);font-size:0.75rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ink)}
-  .plate-id .fig{font-style:italic;font-size:0.92rem;color:var(--muted)}
-  .hand{font-family:"Segoe Print","Ink Free","Bradley Hand","Chalkboard SE","Marker Felt",cursive;color:var(--graphite);font-size:0.98rem;line-height:1.4;transform:rotate(-1.6deg);transform-origin:left top;margin:1.4rem 0 0;max-width:34ch}
+  .caption{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.86rem;line-height:1.5;color:var(--muted);margin:0 0 1rem;max-width:68ch}.caption b{color:var(--ink);font-weight:600}
+  .hand{font-family:inherit;font-style:normal;color:var(--muted);font-size:1rem;line-height:1.5;border-left:2px solid color-mix(in srgb,var(--ink) 25%,transparent);padding-left:.75rem;margin:1.4rem 0 0;max-width:34ch}
   .try{margin-top:.6rem;font-family:var(--font-mono);font-size:0.75rem;font-weight:600;min-height:2.4rem;padding:.3rem .85rem;border:1px solid var(--accent);border-radius:3px;background:transparent;color:var(--accent);cursor:pointer}
   .try:hover,.try:focus-visible{background:var(--accent-soft)}
 
@@ -166,7 +161,7 @@
   /* conformance: rule, meaning, how it is checked */
   .conf{width:100%;border-collapse:collapse;margin-top:1rem;font-size:0.95rem}
   .conf th,.conf td{text-align:left;vertical-align:baseline;padding:.7rem 1rem .7rem 0;border-bottom:1px solid var(--line)}
-  .conf thead th{font-family:var(--font-mono);font-size:0.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--hint);font-weight:600}
+  .conf thead th{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:0.75rem;color:var(--hint);font-weight:600}
   .conf tbody th{font-weight:650;width:22%}
   .conf td{color:var(--muted);font-size:0.92rem}
   .conf td.how{font-family:var(--font-mono);font-size:0.75rem;color:var(--muted);width:30%}
@@ -177,7 +172,7 @@
   .stand{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(1.6rem,4vw,3rem);align-items:start}
   .uses{width:100%;border-collapse:collapse;font-size:0.95rem}
   .uses th,.uses td{text-align:left;padding:.55rem .8rem .55rem 0;border-bottom:1px solid var(--line);vertical-align:baseline}
-  .uses thead th{font-family:var(--font-mono);font-size:0.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--hint);font-weight:600}
+  .uses thead th{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:0.75rem;color:var(--hint);font-weight:600}
   .uses td{color:var(--muted);font-size:0.9rem}
   .reg{display:flex;height:1.1rem;border-radius:3px;overflow:hidden;margin:.6rem 0 .45rem;border:1px solid var(--line-strong)}
   .reg i{display:block;height:100%}
@@ -191,7 +186,7 @@
   .steps li::before{content:"";position:absolute;left:-4px;top:.5rem;width:7px;height:7px;border-radius:50%;background:var(--bg);border:1px solid var(--muted)}
   .steps li.now::before{background:var(--muted)}
   .steps b{display:block;font-family:var(--font-mono);font-size:0.75rem;color:var(--muted);letter-spacing:.04em}
-  h3.sub{font-size:1.2rem;font-style:italic;font-weight:500;margin:0 0 .4rem}
+  h3.sub{font-size:1.2rem;font-weight:600;margin:0 0 .4rem}
   .fine{font-size:0.9rem;color:var(--muted);margin:.8rem 0 0}
 
   footer{border-top:1px solid var(--line-strong);background:var(--sunk)}
@@ -251,6 +246,17 @@
   .regtable code{font-size:.75rem}
   .tablewrap{overflow-x:auto}
   .yours{border-left:3px solid var(--accent);padding:.5rem 0 .5rem 1rem;margin:1.5rem 0;max-width:68ch}
+  .kit-main h2 .hl{margin-left:.5rem;font-size:.86rem;font-weight:400;color:var(--hint);text-decoration:none;opacity:0}
+  .kit-main h2:hover .hl,.kit-main h2 .hl:focus{opacity:1}
+  .kit-main h2{scroll-margin-top:1rem}
+  .onpage{margin:0 0 1.5rem;padding:.75rem 1rem;border:1px solid var(--line);border-radius:5px;max-width:68ch}
+  .onpage p{margin:0 0 .25rem;font-size:.75rem;font-family:var(--font-mono);color:var(--hint)}
+  .onpage ul{margin:0;padding:0;list-style:none;columns:2 14rem;column-gap:1.5rem;font-size:.86rem}
+  .onpage li{margin:.25rem 0;break-inside:avoid}
+  .kit-main p code,.kit-main li code,.kit-main td code{overflow-wrap:anywhere}
+  .exwrap{position:relative}
+  .copy{position:absolute;top:.5rem;right:.5rem;font:inherit;font-size:.75rem;padding:.25rem .5rem;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--muted);cursor:pointer}
+  .copy:hover,.copy:focus{color:var(--ink);border-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -259,16 +265,11 @@
   <div class="wrap">
     <a class="brand" href="../../index.html">&#9671; Open Values Standard<small>for builders</small></a>
     <nav class="links" aria-label="The builders' kit">
-      <a href="../../index.html">Overview</a>
-      <a href="../../spec/index.html">Spec</a>
-      <a href="../../registry/index.html">Registry</a>
+      <a href="../../spec/index.html" aria-current="page">Spec</a>
       <a href="../../engine/index.html">Engine</a>
       <a href="../../data/index.html">Data</a>
-      <a href="../../conformance/index.html">Conformance</a>
       <a href="../../build/index.html">Build with it</a>
       <a href="../../changes/index.html">Changes</a>
-      <a href="../../ns/index.html">Namespace</a>
-      <a href="https://valuescommons.org/schema/index.json">Schemas</a>
       <a class="home" href="https://valuescommons.org/">Values Commons &rarr;</a>
     </nav>
   </div>
@@ -276,43 +277,49 @@
 <main id="main" class="kit-main" tabindex="-1">
   <div class="wrap">
     <p class="crumbs"><a href="../index.html">Spec</a> / <code>open-values-position</code></p>
-    <h1>Open Values Position v0.2</h1>
+    <h1>Open Values Position v0.3</h1>
     <p class="lede">One person's position on a question: where they stand, how sure they are, the strongest case against it in its holders' own words, and what would change their mind. The Socratic Hearth page makes it in the browser and the person keeps it; the Work Party can read it.</p>
     <ul class="facts">
       <li><b>Files people or tools write</b></li>
       <li>Status: <b>draft</b></li>
-      <li>Version: <b>0.2</b></li>
+      <li>Version: <b>0.3</b></li>
       <li>Format name in the file: <code>open-values-position</code></li>
     </ul>
     <p>Draft. It may still change before it is called stable. A file someone writes by hand or with a tool, and keeps.</p>
-    <h2>Who writes it and who reads it</h2>
+    <nav class="onpage" aria-label="On this page"><p>On this page</p><ul><li><a href="#who-writes-it-and-who-reads-it">Who writes it and who reads it</a></li><li><a href="#fields">Fields</a></li><li><a href="#a-file-that-passes">A file that passes</a></li><li><a href="#a-file-that-must-be-rejected">A file that must be rejected</a></li><li><a href="#the-schema">The schema</a></li></ul></nav>
+    <h2 id="who-writes-it-and-who-reads-it">Who writes it and who reads it<a class="hl" href="#who-writes-it-and-who-reads-it" aria-label="Link to this section">#</a></h2>
     <p>Written by <code>Futurism Institute sites: sites/futurism-institute/public/js/hearth.js</code>. Read by <code>Futurism Institute sites: sites/futurism-institute/public/js/work-party.js</code>.</p>
-    <h2>Fields</h2>
+    <h2 id="fields">Fields<a class="hl" href="#fields" aria-label="Link to this section">#</a></h2>
     <div class="tablewrap"><table class="fields">
       <thead><tr><th scope="col">Field</th><th scope="col">What it means</th><th scope="col">Type</th></tr></thead>
       <tbody>
 <tr><td><code>format</code> <span class="req">required</span></td><td>Always &quot;open-values-position&quot;. Tells a reader that this file is one person's position on a question.</td><td class="t">always &quot;open-values-position&quot;</td></tr>
-<tr><td><code>version</code> <span class="req">required</span></td><td>The version of the position format this file follows: 0.2, or 0.1 for files written before 26 Oct 2026. A reader of 0.2 also reads 0.1 files, which lack only optional fields.</td><td class="t">string</td></tr>
+<tr><td><code>version</code> <span class="req">required</span></td><td>The version of the position format this file follows: 0.3, or 0.2 or 0.1 for files written before it. A reader of 0.3 also reads 0.1 and 0.2 files, which lack only optional fields.</td><td class="t">string</td></tr>
 <tr><td><code>recorded</code> <span class="req">required</span></td><td>The date the browser saved the file, YYYY-MM-DD.</td><td class="t">string</td></tr>
+<tr><td><code>card_id</code></td><td>A random string made in the browser when the card is saved, so a reply can point at this card. It is made per card, never per person or device: a person who writes two cards has two ids. Added in 0.3.</td><td class="t">string</td></tr>
+<tr><td><code>writer</code></td><td>What the person chose to write about themselves: a first name, a role, a nickname. It is not an account and nothing checks it. A reader MUST NOT treat two cards with the same writer as the same person, and MUST NOT total cards by writer. Present only when filled in. Added in 0.3.</td><td class="t">string</td></tr>
 <tr><td><code>question</code></td><td>The question the position answers, as the person wrote it.</td><td class="t">string</td></tr>
+<tr><td><code>question_from</code></td><td>Where the question was first asked, as the card's writer states it: a claim, not a check. words is the question as first asked there, so a reader can see whether the person changed it. A reader SHOULD show address as a link only when it starts with https. Present only when the question came from somewhere else. Added in 0.3.</td><td class="t">object</td></tr>
+<tr><td><code>source</code></td><td>Where a statement the person started from came from, such as a statement in a Polis conversation. It never says the person agreed with the statement, and it is a claim, not a check. Present only when the person started from one. Added in 0.3.</td><td class="t">object</td></tr>
 <tr><td><code>position</code> <span class="req">required</span></td><td>Where the person stands, in one or two sentences: the claim, not the argument for it.</td><td class="t">string</td></tr>
 <tr><td><code>confidence</code></td><td>How firmly the position is held, as the page's slider set it.</td><td class="t">number</td></tr>
 <tr><td><code>confidence_after_case_against</code></td><td>How firmly it is held after writing the strongest case against it. Present only if the second slider was moved.</td><td class="t">number</td></tr>
 <tr><td><code>strongest_case_against</code></td><td>The strongest case against the position, written in words the people who hold that view would accept.</td><td class="t">string</td></tr>
 <tr><td><code>would_change_my_mind</code></td><td>What would change the person's mind: something a person could go and check.</td><td class="t">string</td></tr>
 <tr><td><code>about_line</code></td><td>The rule or line the question is about, copied in by the person. Present only when filled in.</td><td class="t">string</td></tr>
+<tr><td><code>line</code></td><td>Where the line in about_line is published, so a reader can find it again after its words change: the set it belongs to, that set's version, the line's id in the set, and the page that shows it. Present only when the card is about a published line. Added in 0.3.</td><td class="t">object</td></tr>
 <tr><td><code>what_i_know</code></td><td>What the person knows about the question, including from their own experience. Present only when filled in.</td><td class="t">string</td></tr>
 <tr><td><code>case_against_called_fair_by</code></td><td>The name or role of someone who disagrees and has said the case against is a fair statement of their view. Present only when filled in; nobody is contacted by the page.</td><td class="t">string</td></tr>
 <tr><td><code>proposed_wording</code></td><td>The person's own rewording of the rule or line in about_line. Present only when filled in.</td><td class="t">string</td></tr>
 <tr><td><code>look_again_on</code></td><td>A date to look at the position again, as YYYY-MM-DD. Present only when filled in.</td><td class="t">string</td></tr>
-<tr><td><code>answering</code></td><td>Present only on a card written in answer to one that arrived by link: the question, position and recorded date of the card it answers.</td><td class="t">object</td></tr>
+<tr><td><code>answering</code></td><td>Present only on a card written in answer to one that arrived by link: the question, position and recorded date of the card it answers, and from 0.3 its card_id when that card has one. A reader matches a 0.1 or 0.2 card by its text and date.</td><td class="t">object</td></tr>
 <tr><td><code>their_case_for_you</code></td><td>On an answering card: whether the other card's version of this writer's side was fair to them. Present only when answered.</td><td class="t">one of &quot;fair&quot;, &quot;not fair&quot;</td></tr>
 <tr><td><code>how_you_would_put_it</code></td><td>On an answering card: how this writer would put their own side, when the other card's version misses it. Present only when filled in.</td><td class="t">string</td></tr>
 <tr><td><code>reasons</code></td><td>What the writer knew about the question, listed before choosing a side, each sorted for, against or unsure. Present only when filled in. Added in 0.2.</td><td class="t">list of object</td></tr>
       </tbody>
     </table></div>
     <p>A reader MUST ignore fields it does not know, so a file can carry more than this list and still be read. A writer MUST NOT change what a listed field means.</p>
-    <h2>A file that passes</h2>
+    <h2 id="a-file-that-passes">A file that passes<a class="hl" href="#a-file-that-passes" aria-label="Link to this section">#</a></h2>
     <p class="why">A 0.2 position may list the reasons its writer knew, each marked for, against or unsure.</p>
     <pre class="ex"><code>{
   &quot;format&quot;: &quot;open-values-position&quot;,
@@ -332,7 +339,70 @@
     }
   ]
 }</code></pre>
-    <h2>A file that must be rejected</h2>
+    <p class="why">A 0.3 card may carry its own card_id, what the writer chose to say about themselves, where the question was first asked, the statement the writer started from, and the card_id of the card it answers.</p>
+    <pre class="ex"><code>{
+  &quot;format&quot;: &quot;open-values-position&quot;,
+  &quot;version&quot;: &quot;0.3&quot;,
+  &quot;recorded&quot;: &quot;2026-12-03&quot;,
+  &quot;card_id&quot;: &quot;h-7q3m2k9x4c&quot;,
+  &quot;writer&quot;: &quot;Rosa, the Tuesday circle&quot;,
+  &quot;question&quot;: &quot;Should the town library open on Sundays?&quot;,
+  &quot;question_from&quot;: {
+    &quot;name&quot;: &quot;The Riverside Hearth&quot;,
+    &quot;kept_by&quot;: &quot;Riverside Library Friends&quot;,
+    &quot;address&quot;: &quot;https://riverside.example/hearth/&quot;,
+    &quot;words&quot;: &quot;Should the library open on Sundays?&quot;
+  },
+  &quot;source&quot;: {
+    &quot;kind&quot;: &quot;polis&quot;,
+    &quot;name&quot;: &quot;Riverside library conversation&quot;,
+    &quot;address&quot;: &quot;https://pol.is/xyz&quot;,
+    &quot;statement_id&quot;: &quot;42&quot;
+  },
+  &quot;position&quot;: &quot;Yes, for four hours in the afternoon.&quot;,
+  &quot;confidence&quot;: 70,
+  &quot;confidence_after_case_against&quot;: 55,
+  &quot;strongest_case_against&quot;: &quot;Sunday staffing costs time and a half, and the money would come from weekday children's hours.&quot;,
+  &quot;would_change_my_mind&quot;: &quot;Sunday door counts from the two libraries nearby that already open.&quot;,
+  &quot;reasons&quot;: [
+    {
+      &quot;text&quot;: &quot;Students have nowhere quiet to work on weekends.&quot;,
+      &quot;side&quot;: &quot;for&quot;
+    },
+    {
+      &quot;text&quot;: &quot;Sunday staffing costs time and a half.&quot;,
+      &quot;side&quot;: &quot;against&quot;
+    }
+  ],
+  &quot;answering&quot;: {
+    &quot;question&quot;: &quot;Should the town library open on Sundays?&quot;,
+    &quot;position&quot;: &quot;No, keep the hours as they are.&quot;,
+    &quot;recorded&quot;: &quot;2026-12-01&quot;,
+    &quot;card_id&quot;: &quot;h-2b8d5n1w7t&quot;
+  },
+  &quot;their_case_for_you&quot;: &quot;fair&quot;
+}</code></pre>
+    <p class="why">A 0.3 card about a published line may say where the line is: its set, the set's version, its id and its page, beside the words copied into about_line.</p>
+    <pre class="ex"><code>{
+  &quot;format&quot;: &quot;open-values-position&quot;,
+  &quot;version&quot;: &quot;0.3&quot;,
+  &quot;recorded&quot;: &quot;2026-12-03&quot;,
+  &quot;card_id&quot;: &quot;h-5r9t2v6y1p&quot;,
+  &quot;question&quot;: &quot;Should the library's opening hours rule change?&quot;,
+  &quot;about_line&quot;: &quot;The library is open Monday to Saturday, at hours the board sets each spring.&quot;,
+  &quot;line&quot;: {
+    &quot;set&quot;: &quot;riverside-library-rules&quot;,
+    &quot;version&quot;: &quot;2.1&quot;,
+    &quot;id&quot;: &quot;14&quot;,
+    &quot;page&quot;: &quot;https://riverside.example/library/rules/&quot;
+  },
+  &quot;position&quot;: &quot;Yes, to add Sunday afternoons.&quot;,
+  &quot;confidence&quot;: 60,
+  &quot;strongest_case_against&quot;: &quot;A fixed Sunday in the rule takes the choice away from next year's board.&quot;,
+  &quot;would_change_my_mind&quot;: &quot;If the board says it would add Sundays without the rule changing.&quot;,
+  &quot;proposed_wording&quot;: &quot;The library is open every day, at hours the board sets each spring.&quot;
+}</code></pre>
+    <h2 id="a-file-that-must-be-rejected">A file that must be rejected<a class="hl" href="#a-file-that-must-be-rejected" aria-label="Link to this section">#</a></h2>
     <p class="why">A reason's side must be for, against or unsure.</p>
     <pre class="ex"><code>{
   &quot;format&quot;: &quot;open-values-position&quot;,
@@ -348,8 +418,44 @@
     }
   ]
 }</code></pre>
-    <h2>The schema</h2>
-    <p>Its address is <a href="/schema/position-v0.2.schema.json"><code>https://openvaluesstandard.org/schema/position-v0.2.schema.json</code></a>. Validators can fetch it there; the file is also in the repository at <code>app/data/standard/schemas/position.schema.json</code>.</p>
+    <p class="why">A card_id is 8 to 64 characters, so a short id that two cards could share by chance is refused.</p>
+    <pre class="ex"><code>{
+  &quot;format&quot;: &quot;open-values-position&quot;,
+  &quot;version&quot;: &quot;0.3&quot;,
+  &quot;recorded&quot;: &quot;2026-12-03&quot;,
+  &quot;card_id&quot;: &quot;h-1&quot;,
+  &quot;position&quot;: &quot;Yes, for four hours in the afternoon.&quot;
+}</code></pre>
+    <p class="why">writer holds at most 80 characters: a name, a role or a nickname, not a profile.</p>
+    <pre class="ex"><code>{
+  &quot;format&quot;: &quot;open-values-position&quot;,
+  &quot;version&quot;: &quot;0.3&quot;,
+  &quot;recorded&quot;: &quot;2026-12-03&quot;,
+  &quot;writer&quot;: &quot;Rosa, who has lived on Elm Street for twenty years, chairs the Tuesday circle and works at the school&quot;,
+  &quot;position&quot;: &quot;Yes, for four hours in the afternoon.&quot;
+}</code></pre>
+    <p class="why">The card_id that answering carries follows the same rule as a card's own: 8 to 64 characters.</p>
+    <pre class="ex"><code>{
+  &quot;format&quot;: &quot;open-values-position&quot;,
+  &quot;version&quot;: &quot;0.3&quot;,
+  &quot;recorded&quot;: &quot;2026-12-03&quot;,
+  &quot;position&quot;: &quot;No, keep the hours as they are.&quot;,
+  &quot;answering&quot;: {
+    &quot;question&quot;: &quot;Should the town library open on Sundays?&quot;,
+    &quot;position&quot;: &quot;Yes, for four hours in the afternoon.&quot;,
+    &quot;recorded&quot;: &quot;2026-12-01&quot;,
+    &quot;card_id&quot;: &quot;x&quot;
+  }
+}</code></pre>
+    <p class="why">A reader of 0.3 reads 0.1, 0.2 and 0.3 files. A file that says a later version is refused rather than read as if it were 0.3.</p>
+    <pre class="ex"><code>{
+  &quot;format&quot;: &quot;open-values-position&quot;,
+  &quot;version&quot;: &quot;0.4&quot;,
+  &quot;recorded&quot;: &quot;2026-12-03&quot;,
+  &quot;position&quot;: &quot;Yes, for four hours in the afternoon.&quot;
+}</code></pre>
+    <h2 id="the-schema">The schema<a class="hl" href="#the-schema" aria-label="Link to this section">#</a></h2>
+    <p>Its address is <a href="/schema/position-v0.3.schema.json"><code>https://openvaluesstandard.org/schema/position-v0.3.schema.json</code></a>. Validators can fetch it there; the file is also in the repository at <code>app/data/standard/schemas/position-v0.3.schema.json</code>.</p>
     <p class="why">The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as described in <a href="https://www.rfc-editor.org/rfc/rfc2119">RFC 2119</a> and <a href="https://www.rfc-editor.org/rfc/rfc8174">RFC 8174</a> when, and only when, they appear in capitals.</p>
     <p class="yours"><b>Whether this format fits your app is your call.</b> The spec says what a file MUST hold. Which formats you read and write, and what your app does with them, is yours to decide.</p>
   </div>
@@ -372,15 +478,19 @@
   .fam a:hover .fam-name{text-decoration:underline}
   .fam-name{display:block;font-size:.86rem;font-weight:600;color:var(--accent,#1d7a5a)}
   .fam-desc{display:block;font-size:.75rem;line-height:1.4;color:var(--muted,#566560)}
+  .fam .fam-wrong{margin:1rem 0 0;font-family:inherit;font-size:.86rem;color:var(--muted,#566560)}
+  .fam .fam-wrong a{display:inline;text-decoration:underline;color:var(--accent,#1d7a5a)}
   .fam-you{display:inline-block;margin-top:.25rem;font-family:var(--font-mono,ui-monospace,monospace);font-size:.64rem;color:var(--ink,#18211d)}
 </style>
 <nav class="fam" aria-label="The Futurism Institute family">
   <p>The Futurism Institute family</p>
-  <div class="fam-cols"><div><p class="fam-head">Start here</p><ul><li><a href="https://futurisminstitute.org"><span class="fam-name">Futurism Institute</span><span class="fam-desc">How the projects fit together</span></a></li></ul></div><div><p class="fam-head">Research</p><ul><li><a href="https://bentleymoon.com"><span class="fam-name">Bentley Moon</span><span class="fam-desc">Research record and films</span></a></li></ul></div><div><p class="fam-head">Records</p><ul><li><a href="https://bentleymoon.com/research/checking-ai/"><span class="fam-name">Checking AI</span><span class="fam-desc">When one AI can check another</span></a></li><li><a href="https://valuescommons.org/app/"><span class="fam-name">Conscious Consuming</span><span class="fam-desc">Products and services, by what you care about</span></a></li><li><a href="https://dignityneeds.com"><span class="fam-name">Dignity Needs</span><span class="fam-desc">What every person should be able to expect</span></a></li><li><a href="https://kosplora.org"><span class="fam-name">Kosplora</span><span class="fam-desc">Learning and research tools</span></a></li><li><a href="https://legibleai.org"><span class="fam-name">Legible AI</span><span class="fam-desc">A first road into AI safety</span></a></li><li><a href="https://legibleai.org/searches/"><span class="fam-name">AI Searches</span><span class="fam-desc">A shared record of AI answers, with their sources</span></a></li></ul></div><div><p class="fam-head">Groups</p><ul><li><a href="https://socratichearth.org"><span class="fam-name">The Socratic Hearth</span><span class="fam-desc">Talk a question through, disagreements kept</span></a></li><li><a href="https://theworkparty.org"><span class="fam-name">The Work Party</span><span class="fam-desc">What a group agreed, as a file it keeps</span></a></li></ul></div><div><p class="fam-head">Places</p><ul><li><a href="https://earthenbeings.com"><span class="fam-name">Earthen Beings</span><span class="fam-desc">Communities and land projects in the Pacific Northwest</span></a></li><li><a href="https://basicdignity.com"><span class="fam-name">Basic Dignity</span><span class="fam-desc">Draft rules for whoever holds what a person needs, from a shared house to the companies that own AI.</span></a></li></ul></div></div>
+  <div class="fam-cols"><div><p class="fam-head">Start here</p><ul><li><a href="https://futurisminstitute.org"><span class="fam-name">Futurism Institute</span><span class="fam-desc">How the projects fit together</span></a></li></ul></div><div><p class="fam-head">Research</p><ul><li><a href="https://bentleymoon.com"><span class="fam-name">Bentley Moon</span><span class="fam-desc">Research record and films</span></a></li></ul></div><div><p class="fam-head">Records</p><ul><li><a href="https://bentleymoon.com/research/checking-ai/"><span class="fam-name">Checking AI</span><span class="fam-desc">When one AI can check another</span></a></li><li><a href="https://consciousconsuming.org"><span class="fam-name">Conscious Consuming</span><span class="fam-desc">Everyday choices ranked by what you care about</span></a></li><li><a href="https://dignityneeds.com"><span class="fam-name">Dignity Needs</span><span class="fam-desc">Start from what you need, not what to buy</span></a></li><li><a href="https://kosplora.org"><span class="fam-name">Kosplora</span><span class="fam-desc">Learning resources, simulations and tools for weighing evidence</span></a></li><li><a href="https://legibleai.org"><span class="fam-name">Legible AI</span><span class="fam-desc">What can be read of an AI system from outside</span></a></li><li><a href="https://legibleai.org/searches/"><span class="fam-name">AI Searches</span><span class="fam-desc">A planned record of AI answers, with their sources</span></a></li></ul></div><div><p class="fam-head">Groups</p><ul><li><a href="https://socratichearth.org"><span class="fam-name">The Socratic Hearth</span><span class="fam-desc">Say where you stand and what would change your mind</span></a></li><li><a href="https://theworkparty.org"><span class="fam-name">The Work Party</span><span class="fam-desc">What your group agreed, who does it, and by when</span></a></li></ul></div><div><p class="fam-head">Places</p><ul><li><a href="https://earthenbeings.com"><span class="fam-name">Earthen Beings</span><span class="fam-desc">Places to visit, live, work and gather</span></a></li><li><a href="https://basicdignity.com"><span class="fam-name">Basic Dignity</span><span class="fam-desc">Draft rules for whoever holds what a person needs</span></a></li></ul></div></div>
+  <p class="fam-wrong">Something wrong here? <a href="https://futurisminstitute.org/write/?wrong=https%3A%2F%2Fvaluescommons.org%2Fstandard%2Fspec%2Fopen-values-position%2F">Tell me</a> · <a href="https://bentleymoon.com/changes/">What I've changed</a></p>
 </nav>
 <!-- family:end -->
   </div>
 </footer>
+<script src="../../kit.js"></script>
 <script src="../../../app/theme.js"></script>
 </body>
 </html>

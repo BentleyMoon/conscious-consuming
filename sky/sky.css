@@ -1,0 +1,79 @@
+/* THE SKY MASTHEAD's layout and its place box (sky/sky.js). Every rule is global, because the
+   place box is built by a script and a scoped rule can never reach a node a script creates. The
+   text colours come from tokens.css, which restates the family's inks under [data-skyfield]. */
+
+[data-sky-mast] { position: relative; isolation: isolate; overflow: clip; background: linear-gradient(#9dbfee, #e3edf8); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) [data-sky-mast] { background: linear-gradient(#05071a, #0d1130); } }
+:root[data-theme="dark"] [data-sky-mast] { background: linear-gradient(#05071a, #0d1130); }
+.sky-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; pointer-events: none; }
+
+/* A soft halo behind words drawn over stars, the sun or the moon. */
+[data-skyfield] :where(h1, h2, h3, p, li, a, dt, dd, blockquote, figcaption, cite, small, span) { text-shadow: var(--sky-halo, none); }
+
+[data-sky-receipt] {
+  max-width: 60ch; font-family: var(--fi-font-mono); font-size: var(--fi-text-xs); color: var(--fi-ink-muted);
+}
+
+.sky-place { margin-top: var(--fi-space-2); max-width: 60ch; font-family: var(--fi-font-mono); font-size: var(--fi-text-xs); color: var(--fi-ink-muted); }
+.sky-link {
+  font: inherit; color: var(--fi-accent); background: none; border: 0; padding: 0.25rem 0; min-height: 24px;
+  text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; text-shadow: inherit;
+}
+.sky-form:not([hidden]) { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--fi-space-2) var(--fi-space-3); margin-top: var(--fi-space-2); }
+.sky-form label { flex-basis: 100%; }
+.sky-combo { position: relative; flex: 1 1 14rem; min-width: min(18rem, 100%); }
+.sky-combo input {
+  box-sizing: border-box; width: 100%;
+  font: inherit; font-size: var(--fi-text-sm); color: var(--fi-text);
+  background: color-mix(in srgb, var(--fi-bg) 70%, transparent); border: 1px solid var(--fi-line); border-radius: 6px;
+  padding: 0.5rem 0.65rem;
+}
+.sky-combo input::placeholder { color: var(--fi-ink-muted); }
+.sky-options {
+  position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 5; max-height: 17rem; overflow: auto;
+  background: var(--fi-bg); border: 1px solid var(--fi-line); border-radius: 6px; padding: 0.25rem 0;
+}
+.sky-options[hidden] { display: none; }
+.sky-option { padding: 0.45rem 0.65rem; cursor: pointer; font-size: var(--fi-text-sm); color: var(--fi-text); text-shadow: none; }
+.sky-option:hover, .sky-option[aria-selected="true"] { background: var(--fi-bg-sunk); text-decoration: underline; }
+.sky-go {
+  font: inherit; font-size: var(--fi-text-sm); color: var(--fi-text); cursor: pointer;
+  background: color-mix(in srgb, var(--fi-bg) 70%, transparent); border: 1px solid currentColor; border-radius: 6px; padding: 0.5rem 0.9rem;
+}
+.sky-quick { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 0 var(--fi-space-4); margin: 0; }
+.sky-msg { flex-basis: 100%; margin: 0; }
+.sky-msg:empty { display: none; }
+.sky-credit { flex-basis: 100%; color: var(--fi-ink-muted); }
+.sky-credit a { color: inherit; }
+
+/* A band of sky around a page's opening, where the page had no masthead of its own (the Hearth, the
+   Work Party), and the caption's place in any masthead. The last thing in a sky masthead keeps clear
+   of the strip of ground drawn along its foot. */
+.sky-band { padding-bottom: var(--fi-space-3); }
+.sky-band__head { padding-bottom: var(--fi-space-2); }
+.sky-note { margin: var(--fi-space-5) 0 0; }
+[data-sky-mast] .sky-place { margin-bottom: 2.25rem; }
+
+/* THE SIDE LABEL (Bentley, 2026-10-05). The caption and the place box wait behind a small label at
+   the masthead's lower right, and open on hover, on keyboard focus, or on a tap that pins them. On a
+   phone the label is the one word "Sky". */
+.sky-tag { position: absolute; right: max(16px, var(--fi-space-4)); bottom: 0.6rem; z-index: 3;
+  font-family: var(--fi-font-mono); font-size: var(--fi-text-xs); color: var(--fi-ink-muted); text-align: right; }
+.sky-tag__label {
+  font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-shadow: inherit;
+  padding: 0.35rem 0; min-height: 24px; opacity: 0.75; letter-spacing: 0.02em;
+}
+.sky-tag__label::before { content: '✦ '; opacity: 0.7; }
+.sky-tag:hover .sky-tag__label, .sky-tag[data-open] .sky-tag__label, .sky-tag__label:focus-visible { opacity: 1; }
+.sky-tag__panel {
+  display: none; position: absolute; right: 0; bottom: 100%; width: min(24rem, calc(100vw - 32px));
+  text-align: left; padding: var(--fi-space-3); border: 1px solid var(--fi-line); border-radius: 8px;
+  background: color-mix(in srgb, var(--fi-bg) 88%, transparent); backdrop-filter: blur(6px);
+}
+/* A bridge of hover across the gap between label and panel, so the panel does not close mid-reach. */
+.sky-tag__panel::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 0.6rem; }
+@media (hover: hover) { .sky-tag:hover .sky-tag__panel { display: block; } }
+.sky-tag:has(:focus-visible) .sky-tag__panel, .sky-tag[data-open] .sky-tag__panel { display: block; }
+.sky-tag [data-sky-receipt] { margin: 0; max-width: none; }
+.sky-tag .sky-place { margin: var(--fi-space-2) 0 0; max-width: none; }
+@media (max-width: 40rem) { .sky-tag__where { display: none; } }

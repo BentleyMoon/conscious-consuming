@@ -42,7 +42,7 @@ const __ovs = {};
     vegan: 'animals', cruelty_free: 'animals',
     economical: 'cost', fees: 'cost', price: 'cost', accessibility: 'cost', catalog: 'cost', selection: 'cost',
     local: 'local', ownership: 'local',
-    portability: 'privacy', respect: 'privacy', educational: 'people', calm: 'health', wellbeing: 'health'
+    portability: 'privacy', respect: 'privacy', autonomy: 'privacy', educational: 'people', calm: 'health', wellbeing: 'health'
   };
 
   // Project a Values Passport (theme → weight) onto a lens's criteria → per-criterion weights.

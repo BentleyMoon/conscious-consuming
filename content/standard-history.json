@@ -84,7 +84,11 @@
     "open-values-position": "2026-10-12",
     "open-values-agreement": "2026-10-12",
     "open-values-lens-patch": "2026-10-13",
-    "open-values-learning-work": "2026-10-26"
+    "open-values-learning-work": "2026-10-26",
+    "ovs-public-proposals": "2026-11-16",
+    "ovs-places": "2026-11-28",
+    "ovs-additive-rules": "2026-11-28",
+    "open-values-exchange": "2026-12-01"
   },
   "changes": [
     {
@@ -159,6 +163,88 @@
       "date": "2026-10-26",
       "subject": "open-values-learning-work",
       "change": "Listed: a learner's saved work from a Kosplora activity, which the same activity opens again. Kosplora has written it since 14 Oct; it was missing from the registry until today."
+    },
+    {
+      "date": "2026-11-16",
+      "subject": "ovs-public-proposals",
+      "change": "Listed: the proposals readers have posted as issues on the open repository to change where a list sits, what it is called or what it measures, with each one's thumbs-up count, read at release. The app reads this file because it may not ask GitHub itself."
+    },
+    {
+      "date": "2026-11-28",
+      "subject": "ovs-places",
+      "change": "Listed: places below the country from one public register, by state and town, with the facts the register records about each one. The first register in it is HRSA's list of health center sites, for the primary care decision."
+    },
+    {
+      "date": "2026-11-28",
+      "subject": "open-values-source",
+      "change": "A citation may carry quote (the passage the note rests on, copied exactly from the cited page), quoteChecked (the day a program found it on a saved copy) and kind (quoted, evaluation or register). All three are optional; the banking and electricity supplier lists are the first to carry them."
+    },
+    {
+      "date": "2026-11-28",
+      "subject": "ovs-places",
+      "change": "A second register in the same shape: the public libraries each state reported to the Institute of Museum and Library Services' Public Libraries Survey for fiscal year 2024, central libraries and branches, for the public libraries decision."
+    },
+    {
+      "date": "2026-11-28",
+      "subject": "ovs-additive-rules",
+      "change": "Listed: food additives whose rules differ between the EU and the US (16, from Regulation (EC) No 1333/2008 and Title 21 of the US Code of Federal Regulations), each rule with its official record and a passage from it, and the food entries that list them."
+    },
+    {
+      "date": "2026-12-01",
+      "subject": "open-values-proposal",
+      "change": "A new operation, add-entry: an entry a reader found missing from a list, with its name, its own website, an optional town, and one outside source, a page by someone other than the maker. A source on the entry's own website is refused. The governance ledger and its index accept the same operation."
+    },
+    {
+      "date": "2026-12-01",
+      "subject": "open-values-position",
+      "version": "0.3.0",
+      "change": "Version 0.3: five optional fields. card_id is a random string made per card, so a reply can point at the card it answers, and answering may carry it. writer is what the person chose to write about themselves; it is not an account and nothing checks it. source says where a statement the person started from came from, such as a Polis conversation, and question_from where the question was first asked and in what words. line says where the line a card is about is published: its set, the set's version, its id and its page. Files that say 0.1 or 0.2 stay valid. The 0.3 schema has its own address; the 0.2 schema stays at its address, unchanged."
+    },
+    {
+      "date": "2026-12-01",
+      "subject": "open-values-exchange",
+      "change": "Listed: a back-and-forth of position cards in one file, the first card and every card written in reply, oldest first, each one a whole position, unchanged. Cards are checked against position 0.3, which accepts every 0.1 and 0.2 card. The Socratic Hearth writes it from the cards that arrived by link and the reader's own reply. Cards carry no names."
+    },
+    {
+      "date": "2026-12-01",
+      "subject": "open-values-passport",
+      "version": "0.2.0",
+      "change": "Version 0.2: the rules a person chose (allergies, diets, labels they require, companies they avoid) are described as an optional block, lines, which Conscious Consuming has written in every values file since 14 July 2026. A value set to Leave out is written as 0, where earlier files wrote 3. A reader of 0.1 reads 0.2 files and ignores lines, and a reader of 0.2 reads 0.1 files. Conscious Consuming now checks a file’s format and version before reading it and turns away a group’s file by name."
+    },
+    {
+      "date": "2026-12-10",
+      "subject": "open-values-decision-contracts",
+      "change": "The consumer notes may carry page, the note naming the shared decision page. The builder has written it since July and the schema refused it, so every category file and the category index failed the validator. Files without it stay valid, so no version moved."
+    },
+    {
+      "date": "2026-12-10",
+      "subject": "ovs-ask-core-index",
+      "change": "budget.maxBytes may be any positive integer, where the schema had required exactly 700,000; the app sets 780,000. Files that say 700,000 stay valid, so no version moved."
+    },
+    {
+      "date": "2026-12-10",
+      "subject": "ovs-ask-index",
+      "change": "A target id may hold more than one slash, as item ids do (ovs:item/milk/6130433000019). The schema allowed one, so 120,166 of 125,125 token targets failed the validator. Every id it accepted before is still accepted, so no version moved."
+    },
+    {
+      "date": "2026-12-10",
+      "subject": "open-values-challenge-set",
+      "change": "asof accepts a year and month such as 2026-08, as its description always said; the pattern allowed only a year. No version moved."
+    },
+    {
+      "date": "2026-12-10",
+      "subject": "open-values-challenge-index",
+      "change": "asof accepts a year and month such as 2026-08, as its description always said; the pattern allowed only a year. No version moved."
+    },
+    {
+      "date": "2026-12-10",
+      "subject": "ovs-additive-rules",
+      "change": "usName may be null when no US rule lists the additive, as for azorubine and Ponceau 4R, which are not permitted in US food. The file already said so and the schema refused it. No version moved."
+    },
+    {
+      "date": "2026-12-10",
+      "subject": "open-values-register-shelf",
+      "change": "The shelf may carry candidates and candidatesNote: registers checked and waiting for a first citation. The shelf has carried them since 12 October and the schema refused them. No version moved."
     }
   ]
 }

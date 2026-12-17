@@ -5,7 +5,7 @@
 <script>try{var t=localStorage.getItem('cc.theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The data - Open Values Standard</title>
-<meta name="description" content="Every Conscious Consuming comparison as an open data file in the category-dataset format, 179 files, under the Open Database License 1.0, with every scored fact carrying its source.">
+<meta name="description" content="Every Conscious Consuming comparison as an open data file in the category-dataset format, 183 files, under the Open Database License 1.0, with every scored fact carrying its source.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#1d7a5a">
 <link rel="icon" href="/app/icon.svg" type="image/svg+xml">
@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://valuescommons.org/standard/data/">
 <meta property="og:site_name" content="Open Values Standard">
 <meta property="og:title" content="The data - Open Values Standard">
-<meta property="og:description" content="Every Conscious Consuming comparison as an open data file in the category-dataset format, 179 files, under the Open Database License 1.0, with every scored fact carrying its source.">
+<meta property="og:description" content="Every Conscious Consuming comparison as an open data file in the category-dataset format, 183 files, under the Open Database License 1.0, with every scored fact carrying its source.">
 <meta property="og:image" content="https://valuescommons.org/og-ovs.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -59,7 +59,7 @@
   section{border-top:1px solid var(--line)}
   main>section:nth-of-type(even){background:var(--band)}
   section>.wrap{padding-top:clamp(2.4rem,5vw,3.8rem);padding-bottom:clamp(2.4rem,5vw,3.8rem)}
-  .sh{font-size:clamp(1.5rem,2.5vw,1.95rem);font-style:italic;font-weight:500;margin:0 0 .5rem}
+  .sh{font-size:clamp(1.5rem,2.5vw,1.95rem);font-weight:600;margin:0 0 .5rem}
   /* One drawn line glyph per idea, in the app's icon language. Green only on the values file. */
   .glyph{width:1.7rem;height:1.7rem;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;color:var(--muted);flex:none}
   .glyph.v{color:var(--accent)}
@@ -92,11 +92,10 @@
   .join path{fill:none;stroke:var(--muted);stroke-width:1.2}
   .join polygon{fill:var(--muted)}
 
-  /* specimens: real files, annotated like plates in a field guide */
   .plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem;margin-top:1.4rem}
   .plate{background:var(--surface);border:1px solid var(--line-strong);border-radius:4px;box-shadow:var(--e1);display:flex;flex-direction:column;min-width:0}
   .plate header{padding:.9rem 1.05rem .6rem}
-  .plate h3{font-size:1.15rem;font-style:italic;font-weight:500;margin:0}
+  .plate h3{font-size:1.15rem;font-weight:600;margin:0}
   .plate header p{margin:.2rem 0 0;font-size:0.9rem;color:var(--muted)}
   .plate pre{margin:0;padding:.85rem 1.05rem;background:var(--code);border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:0.78rem;line-height:1.6;overflow-x:auto;color:var(--ink)}
   .plate pre .k{color:var(--muted)}
@@ -108,15 +107,11 @@
   .plate ol li::marker{font-family:var(--font-mono);font-size:0.75rem;font-weight:700;color:var(--ink)}
   .plate ol b{color:var(--ink);font-weight:600}
 
-  /* The lab-plate register, shared with the front page: plates name themselves, the rules are
-     experiments a reader can run, and one note sits in the maker's hand, in graphite. */
   :root{--graphite:#4d5357}
   @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--graphite:#b6bcc0}}
   :root[data-theme="dark"]{--graphite:#b6bcc0}
-  .plate-id{display:flex;justify-content:space-between;align-items:baseline;gap:.3rem 1rem;flex-wrap:wrap;margin:0 0 1.2rem;padding-bottom:.4rem;border-bottom:1px solid color-mix(in srgb,var(--ink) 55%,transparent)}
-  .plate-id .pn{font-family:var(--font-mono);font-size:0.75rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ink)}
-  .plate-id .fig{font-style:italic;font-size:0.92rem;color:var(--muted)}
-  .hand{font-family:"Segoe Print","Ink Free","Bradley Hand","Chalkboard SE","Marker Felt",cursive;color:var(--graphite);font-size:0.98rem;line-height:1.4;transform:rotate(-1.6deg);transform-origin:left top;margin:1.4rem 0 0;max-width:34ch}
+  .caption{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.86rem;line-height:1.5;color:var(--muted);margin:0 0 1rem;max-width:68ch}.caption b{color:var(--ink);font-weight:600}
+  .hand{font-family:inherit;font-style:normal;color:var(--muted);font-size:1rem;line-height:1.5;border-left:2px solid color-mix(in srgb,var(--ink) 25%,transparent);padding-left:.75rem;margin:1.4rem 0 0;max-width:34ch}
   .try{margin-top:.6rem;font-family:var(--font-mono);font-size:0.75rem;font-weight:600;min-height:2.4rem;padding:.3rem .85rem;border:1px solid var(--accent);border-radius:3px;background:transparent;color:var(--accent);cursor:pointer}
   .try:hover,.try:focus-visible{background:var(--accent-soft)}
 
@@ -166,7 +161,7 @@
   /* conformance: rule, meaning, how it is checked */
   .conf{width:100%;border-collapse:collapse;margin-top:1rem;font-size:0.95rem}
   .conf th,.conf td{text-align:left;vertical-align:baseline;padding:.7rem 1rem .7rem 0;border-bottom:1px solid var(--line)}
-  .conf thead th{font-family:var(--font-mono);font-size:0.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--hint);font-weight:600}
+  .conf thead th{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:0.75rem;color:var(--hint);font-weight:600}
   .conf tbody th{font-weight:650;width:22%}
   .conf td{color:var(--muted);font-size:0.92rem}
   .conf td.how{font-family:var(--font-mono);font-size:0.75rem;color:var(--muted);width:30%}
@@ -177,7 +172,7 @@
   .stand{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(1.6rem,4vw,3rem);align-items:start}
   .uses{width:100%;border-collapse:collapse;font-size:0.95rem}
   .uses th,.uses td{text-align:left;padding:.55rem .8rem .55rem 0;border-bottom:1px solid var(--line);vertical-align:baseline}
-  .uses thead th{font-family:var(--font-mono);font-size:0.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--hint);font-weight:600}
+  .uses thead th{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:0.75rem;color:var(--hint);font-weight:600}
   .uses td{color:var(--muted);font-size:0.9rem}
   .reg{display:flex;height:1.1rem;border-radius:3px;overflow:hidden;margin:.6rem 0 .45rem;border:1px solid var(--line-strong)}
   .reg i{display:block;height:100%}
@@ -191,7 +186,7 @@
   .steps li::before{content:"";position:absolute;left:-4px;top:.5rem;width:7px;height:7px;border-radius:50%;background:var(--bg);border:1px solid var(--muted)}
   .steps li.now::before{background:var(--muted)}
   .steps b{display:block;font-family:var(--font-mono);font-size:0.75rem;color:var(--muted);letter-spacing:.04em}
-  h3.sub{font-size:1.2rem;font-style:italic;font-weight:500;margin:0 0 .4rem}
+  h3.sub{font-size:1.2rem;font-weight:600;margin:0 0 .4rem}
   .fine{font-size:0.9rem;color:var(--muted);margin:.8rem 0 0}
 
   footer{border-top:1px solid var(--line-strong);background:var(--sunk)}
@@ -251,6 +246,17 @@
   .regtable code{font-size:.75rem}
   .tablewrap{overflow-x:auto}
   .yours{border-left:3px solid var(--accent);padding:.5rem 0 .5rem 1rem;margin:1.5rem 0;max-width:68ch}
+  .kit-main h2 .hl{margin-left:.5rem;font-size:.86rem;font-weight:400;color:var(--hint);text-decoration:none;opacity:0}
+  .kit-main h2:hover .hl,.kit-main h2 .hl:focus{opacity:1}
+  .kit-main h2{scroll-margin-top:1rem}
+  .onpage{margin:0 0 1.5rem;padding:.75rem 1rem;border:1px solid var(--line);border-radius:5px;max-width:68ch}
+  .onpage p{margin:0 0 .25rem;font-size:.75rem;font-family:var(--font-mono);color:var(--hint)}
+  .onpage ul{margin:0;padding:0;list-style:none;columns:2 14rem;column-gap:1.5rem;font-size:.86rem}
+  .onpage li{margin:.25rem 0;break-inside:avoid}
+  .kit-main p code,.kit-main li code,.kit-main td code{overflow-wrap:anywhere}
+  .exwrap{position:relative}
+  .copy{position:absolute;top:.5rem;right:.5rem;font:inherit;font-size:.75rem;padding:.25rem .5rem;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--muted);cursor:pointer}
+  .copy:hover,.copy:focus{color:var(--ink);border-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -259,16 +265,11 @@
   <div class="wrap">
     <a class="brand" href="../index.html">&#9671; Open Values Standard<small>for builders</small></a>
     <nav class="links" aria-label="The builders' kit">
-      <a href="../index.html">Overview</a>
       <a href="../spec/index.html">Spec</a>
-      <a href="../registry/index.html">Registry</a>
       <a href="../engine/index.html">Engine</a>
-      <a href="../data/index.html">Data</a>
-      <a href="../conformance/index.html">Conformance</a>
+      <a href="../data/index.html" aria-current="page">Data</a>
       <a href="../build/index.html">Build with it</a>
       <a href="../changes/index.html">Changes</a>
-      <a href="../ns/index.html">Namespace</a>
-      <a href="https://valuescommons.org/schema/index.json">Schemas</a>
       <a class="home" href="https://valuescommons.org/">Values Commons &rarr;</a>
     </nav>
   </div>
@@ -276,13 +277,13 @@
 <main id="main" class="kit-main" tabindex="-1">
   <div class="wrap">
     <h1>The data</h1>
-    <p class="lede">Every comparison in Conscious Consuming is an open data file you can download and score with your own app. There are 179, and every scored fact in them carries where it came from.</p>
-    <h2>Licence</h2>
+    <p class="lede">Every comparison in Conscious Consuming is an open data file you can download and score with your own app. There are 183, and every scored fact in them carries where it came from.</p>
+    <h2 id="licence">Licence<a class="hl" href="#licence" aria-label="Link to this section">#</a></h2>
     <p>The data is under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License 1.0</a>: you may copy, change and build on it, and you MUST share what you build from it under the same licence and say where it came from. Food and personal-care facts come from <a href="https://world.openfoodfacts.org/">Open Food Facts</a> and Open Beauty Facts under the same licence. The engine and the sites' code are under AGPL-3.0-or-later, and the guides under CC BY-SA 4.0.</p>
-    <h2>How a fact is recorded</h2>
+    <h2 id="how-a-fact-is-recorded">How a fact is recorded<a class="hl" href="#how-a-fact-is-recorded" aria-label="Link to this section">#</a></h2>
     <p>Every score sits beside a provenance record: a note saying what the fact is, the source it came from, and the date the source says it was true. A score with no source is not published; where the evidence is too thin, the measure is withheld. The record's fields are in <a href="../spec/open-values-source/index.html">the source format</a>, and a whole file in <a href="../spec/open-values-category-dataset/index.html">the category dataset format</a>.</p>
     <p>The list of every file, with its criteria and counts, is <a href="../../app/data/index.json"><code>index.json</code></a> (<a href="../spec/open-values-category-index/index.html">its format</a>).</p>
-    <h2>The files</h2>
+    <h2 id="the-files">The files<a class="hl" href="#the-files" aria-label="Link to this section">#</a></h2>
     <div class="tablewrap"><table class="fields">
       <thead><tr><th scope="col">Decision</th><th scope="col">Entries</th><th scope="col">File</th></tr></thead>
       <tbody>
@@ -360,8 +361,10 @@
         <tr><td>Hair conditioner</td><td class="t">59</td><td><a href="../../app/data/hair-conditioner.json"><code>hair-conditioner.json</code></a></td></tr>
         <tr><td>Hand cream</td><td class="t">107</td><td><a href="../../app/data/hand-cream.json"><code>hand-cream.json</code></a></td></tr>
         <tr><td>Headphones and earbuds</td><td class="t">17</td><td><a href="../../app/data/headphones-and-earbuds.json"><code>headphones-and-earbuds.json</code></a></td></tr>
+        <tr><td>Heat pumps</td><td class="t">19</td><td><a href="../../app/data/heat-pumps.json"><code>heat-pumps.json</code></a></td></tr>
         <tr><td>Herbal and fruit tea</td><td class="t">390</td><td><a href="../../app/data/herbal-and-fruit-tea.json"><code>herbal-and-fruit-tea.json</code></a></td></tr>
         <tr><td>Home care services</td><td class="t">16</td><td><a href="../../app/data/home-care-services.json"><code>home-care-services.json</code></a></td></tr>
+        <tr><td>Home swaps and house sitting</td><td class="t">12</td><td><a href="../../app/data/home-swaps-and-house-sitting.json"><code>home-swaps-and-house-sitting.json</code></a></td></tr>
         <tr><td>Honey</td><td class="t">328</td><td><a href="../../app/data/honey.json"><code>honey.json</code></a></td></tr>
         <tr><td>Hot chocolate and malt drinks</td><td class="t">485</td><td><a href="../../app/data/hot-chocolate-and-malt-drinks.json"><code>hot-chocolate-and-malt-drinks.json</code></a></td></tr>
         <tr><td>Hot sauce</td><td class="t">511</td><td><a href="../../app/data/hot-sauce.json"><code>hot-sauce.json</code></a></td></tr>
@@ -455,6 +458,7 @@
         <tr><td>Tempeh and seitan</td><td class="t">470</td><td><a href="../../app/data/tempeh-and-seitan.json"><code>tempeh-and-seitan.json</code></a></td></tr>
         <tr><td>Tofu</td><td class="t">350</td><td><a href="../../app/data/tofu.json"><code>tofu.json</code></a></td></tr>
         <tr><td>Toothpaste</td><td class="t">218</td><td><a href="../../app/data/toothpaste.json"><code>toothpaste.json</code></a></td></tr>
+        <tr><td>Trade unions</td><td class="t">24</td><td><a href="../../app/data/trade-unions.json"><code>trade-unions.json</code></a></td></tr>
         <tr><td>Used cars</td><td class="t">16</td><td><a href="../../app/data/used-cars.json"><code>used-cars.json</code></a></td></tr>
         <tr><td>Vet services</td><td class="t">13</td><td><a href="../../app/data/vet-services.json"><code>vet-services.json</code></a></td></tr>
         <tr><td>Video calls</td><td class="t">14</td><td><a href="../../app/data/video-calls.json"><code>video-calls.json</code></a></td></tr>
@@ -462,6 +466,7 @@
         <tr><td>Vinegar</td><td class="t">546</td><td><a href="../../app/data/vinegar.json"><code>vinegar.json</code></a></td></tr>
         <tr><td>Vitamins and supplements</td><td class="t">13</td><td><a href="../../app/data/vitamins-and-supplements.json"><code>vitamins-and-supplements.json</code></a></td></tr>
         <tr><td>Volunteering</td><td class="t">12</td><td><a href="../../app/data/volunteering.json"><code>volunteering.json</code></a></td></tr>
+        <tr><td>Volunteering trips</td><td class="t">12</td><td><a href="../../app/data/volunteering-trips.json"><code>volunteering-trips.json</code></a></td></tr>
         <tr><td>VPNs</td><td class="t">77</td><td><a href="../../app/data/vpn.json"><code>vpn.json</code></a></td></tr>
         <tr><td>Washing machines</td><td class="t">15</td><td><a href="../../app/data/washing-machines.json"><code>washing-machines.json</code></a></td></tr>
         <tr><td>Yogurt</td><td class="t">381</td><td><a href="../../app/data/yogurt.json"><code>yogurt.json</code></a></td></tr>
@@ -487,15 +492,19 @@
   .fam a:hover .fam-name{text-decoration:underline}
   .fam-name{display:block;font-size:.86rem;font-weight:600;color:var(--accent,#1d7a5a)}
   .fam-desc{display:block;font-size:.75rem;line-height:1.4;color:var(--muted,#566560)}
+  .fam .fam-wrong{margin:1rem 0 0;font-family:inherit;font-size:.86rem;color:var(--muted,#566560)}
+  .fam .fam-wrong a{display:inline;text-decoration:underline;color:var(--accent,#1d7a5a)}
   .fam-you{display:inline-block;margin-top:.25rem;font-family:var(--font-mono,ui-monospace,monospace);font-size:.64rem;color:var(--ink,#18211d)}
 </style>
 <nav class="fam" aria-label="The Futurism Institute family">
   <p>The Futurism Institute family</p>
-  <div class="fam-cols"><div><p class="fam-head">Start here</p><ul><li><a href="https://futurisminstitute.org"><span class="fam-name">Futurism Institute</span><span class="fam-desc">How the projects fit together</span></a></li></ul></div><div><p class="fam-head">Research</p><ul><li><a href="https://bentleymoon.com"><span class="fam-name">Bentley Moon</span><span class="fam-desc">Research record and films</span></a></li></ul></div><div><p class="fam-head">Records</p><ul><li><a href="https://bentleymoon.com/research/checking-ai/"><span class="fam-name">Checking AI</span><span class="fam-desc">When one AI can check another</span></a></li><li><a href="https://valuescommons.org/app/"><span class="fam-name">Conscious Consuming</span><span class="fam-desc">Products and services, by what you care about</span></a></li><li><a href="https://dignityneeds.com"><span class="fam-name">Dignity Needs</span><span class="fam-desc">What every person should be able to expect</span></a></li><li><a href="https://kosplora.org"><span class="fam-name">Kosplora</span><span class="fam-desc">Learning and research tools</span></a></li><li><a href="https://legibleai.org"><span class="fam-name">Legible AI</span><span class="fam-desc">A first road into AI safety</span></a></li><li><a href="https://legibleai.org/searches/"><span class="fam-name">AI Searches</span><span class="fam-desc">A shared record of AI answers, with their sources</span></a></li></ul></div><div><p class="fam-head">Groups</p><ul><li><a href="https://socratichearth.org"><span class="fam-name">The Socratic Hearth</span><span class="fam-desc">Talk a question through, disagreements kept</span></a></li><li><a href="https://theworkparty.org"><span class="fam-name">The Work Party</span><span class="fam-desc">What a group agreed, as a file it keeps</span></a></li></ul></div><div><p class="fam-head">Places</p><ul><li><a href="https://earthenbeings.com"><span class="fam-name">Earthen Beings</span><span class="fam-desc">Communities and land projects in the Pacific Northwest</span></a></li><li><a href="https://basicdignity.com"><span class="fam-name">Basic Dignity</span><span class="fam-desc">Draft rules for whoever holds what a person needs, from a shared house to the companies that own AI.</span></a></li></ul></div></div>
+  <div class="fam-cols"><div><p class="fam-head">Start here</p><ul><li><a href="https://futurisminstitute.org"><span class="fam-name">Futurism Institute</span><span class="fam-desc">How the projects fit together</span></a></li></ul></div><div><p class="fam-head">Research</p><ul><li><a href="https://bentleymoon.com"><span class="fam-name">Bentley Moon</span><span class="fam-desc">Research record and films</span></a></li></ul></div><div><p class="fam-head">Records</p><ul><li><a href="https://bentleymoon.com/research/checking-ai/"><span class="fam-name">Checking AI</span><span class="fam-desc">When one AI can check another</span></a></li><li><a href="https://consciousconsuming.org"><span class="fam-name">Conscious Consuming</span><span class="fam-desc">Everyday choices ranked by what you care about</span></a></li><li><a href="https://dignityneeds.com"><span class="fam-name">Dignity Needs</span><span class="fam-desc">Start from what you need, not what to buy</span></a></li><li><a href="https://kosplora.org"><span class="fam-name">Kosplora</span><span class="fam-desc">Learning resources, simulations and tools for weighing evidence</span></a></li><li><a href="https://legibleai.org"><span class="fam-name">Legible AI</span><span class="fam-desc">What can be read of an AI system from outside</span></a></li><li><a href="https://legibleai.org/searches/"><span class="fam-name">AI Searches</span><span class="fam-desc">A planned record of AI answers, with their sources</span></a></li></ul></div><div><p class="fam-head">Groups</p><ul><li><a href="https://socratichearth.org"><span class="fam-name">The Socratic Hearth</span><span class="fam-desc">Say where you stand and what would change your mind</span></a></li><li><a href="https://theworkparty.org"><span class="fam-name">The Work Party</span><span class="fam-desc">What your group agreed, who does it, and by when</span></a></li></ul></div><div><p class="fam-head">Places</p><ul><li><a href="https://earthenbeings.com"><span class="fam-name">Earthen Beings</span><span class="fam-desc">Places to visit, live, work and gather</span></a></li><li><a href="https://basicdignity.com"><span class="fam-name">Basic Dignity</span><span class="fam-desc">Draft rules for whoever holds what a person needs</span></a></li></ul></div></div>
+  <p class="fam-wrong">Something wrong here? <a href="https://futurisminstitute.org/write/?wrong=https%3A%2F%2Fvaluescommons.org%2Fstandard%2Fdata%2F">Tell me</a> · <a href="https://bentleymoon.com/changes/">What I've changed</a></p>
 </nav>
 <!-- family:end -->
   </div>
 </footer>
+<script src="../kit.js"></script>
 <script src="../../app/theme.js"></script>
 </body>
 </html>

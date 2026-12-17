@@ -132,6 +132,34 @@ function summarizeAttestation(attestation) {
   };
 }
 
+/* What a reader's proposal about the structure points at (2026-11-16). A proposal names the file it
+   would change and that file's hash when it was written, so anyone can tell later whether the file has
+   moved on since. Where a list sits and what it is called live in content/ontology.json; what a list
+   measures lives in its lens file, when it has one. The app reads this to fill in a proposal's target. */
+function structureTargets() {
+  const ONTOLOGY = 'content/ontology.json';
+  const text = fs.readFileSync(path.join(ROOT, ONTOLOGY), 'utf8');
+  const ontology = JSON.parse(text);
+  const digest = sha256(text);
+  const places = {};
+  (ontology.domains || []).forEach((domain, di) => {
+    (domain.categories || []).forEach((category, ci) => {
+      if (category && category.cid && !places[category.cid]) places[category.cid] = `/domains/${di}/categories/${ci}`;
+    });
+  });
+  const lenses = {};
+  const lensDir = path.join(ROOT, 'content', 'lenses');
+  for (const file of fs.readdirSync(lensDir).filter(f => f.endsWith('.json')).sort()) {
+    lenses[file.slice(0, -5)] = sha256(fs.readFileSync(path.join(lensDir, file), 'utf8'));
+  }
+  return {
+    ontology: { path: ONTOLOGY, format: 'open-values-ontology', baseSha256: digest, baseHash: digest.slice(0, 8) },
+    places,
+    lensFormat: 'open-values-lens',
+    lenses
+  };
+}
+
 function buildGovernanceIndex() {
   const { sourceText, source } = readSource();
   const proposals = source.proposals || [];
@@ -184,6 +212,7 @@ function buildGovernanceIndex() {
       targetFormats: [...targetFormatSet].sort()
     },
     principles: clone(source.principles || []),
+    structure: structureTargets(),
     proposals: proposals.map(proposal => summarizeProposal(proposal, byProposal)),
     attestations: attestations.map(summarizeAttestation)
   };

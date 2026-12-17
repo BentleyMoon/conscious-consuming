@@ -29,7 +29,7 @@ function host(u) {
 
 const cats = [];
 const withheld = [];
-// Categories where every measure's source is "curated", which this page calls hand-checked. Counted over every
+// Categories where every measure's source is "curated", which this page labels by source. Counted over every
 // dataset, with or without a top mark, by the same rule pipeline/build_front_figures.js uses for llms.txt.
 let handAll = 0;
 for (const f of fs.readdirSync(DATA).sort()) {
@@ -54,9 +54,8 @@ for (const f of fs.readdirSync(DATA).sort()) {
     const holders = scored.filter(p => p.scores[cr.key] === top)
       .map(p => p.name).sort();
     const high = scored.filter(p => p.scores[cr.key] >= HIGH).length;
-    // Display-only rename: the dataset's "curated" source label means hand-checked by a
-    // person. Say that on the page; the data keeps its own vocabulary.
-    const srcLabel = cr.source === 'curated' ? 'hand-checked' : cr.source;
+    // The source field describes the data used to rate the option.
+    const srcLabel = cr.source === 'curated' ? 'individual source page' : cr.source;
     const first = scored.find(p => p.scores[cr.key] === top);
     const prov = (first && first.provenance && first.provenance[cr.key]) || null;
     cat.awards.push({
@@ -100,7 +99,6 @@ const bigEmpty = onlyWithheld.map(l => ({ label: l, n: withheldBy[l][0].n })).so
 const gotPct = totalMeasures ? (awarded / totalMeasures * 100).toFixed(1) : '0';
 const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const ROMAN = ['I', 'II', 'III', 'IV', 'V'];
 
 function holderLine(a) {
   const shown = a.holders.slice(0, 2).map(esc).join('; ');
@@ -180,10 +178,6 @@ function emptyDetails(labels) {
       table([], held, false) + '</details>';
   }).join('\n');
 }
-function plate(n, fig) {
-  return '<p class="plate-id"><span class="pn">Plate ' + ROMAN[n - 1] + '</span><span class="fig">Fig. ' + n + '. ' + fig +
-    '.</span></p>';
-}
 
 const html = `<!DOCTYPE html>
 <html lang="en">
@@ -237,16 +231,12 @@ const html = `<!DOCTYPE html>
   .exits a:hover{color:var(--ink)}
   .exits .go{color:var(--accent);font-weight:600}
 
-  .plate-id{display:flex;justify-content:space-between;align-items:baseline;gap:.3rem 1rem;flex-wrap:wrap;margin:0 0 1rem;padding-bottom:.4rem;border-bottom:1px solid color-mix(in srgb,var(--ink) 55%,transparent)}
-  .plate-id .pn{font-family:var(--font-mono);font-size:0.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
-  .plate-id .fig{font-style:italic;font-size:0.92rem;color:var(--muted)}
 
   .hero{padding:clamp(1.6rem,4vw,2.6rem) 0 clamp(1.6rem,4vw,2.4rem)}
   .hero h1{font-size:clamp(1.85rem,3.8vw,2.75rem);line-height:1.08;margin:0 0 .9rem;max-width:26ch}
   .lede{font-size:1.1rem;color:var(--muted);max-width:60ch;margin:0}
   .lede b{color:var(--ink);font-weight:650}
 
-  /* Fig. 1: every measure in the data, as one bar */
   .fig1{margin:1.6rem 0 0}
   .splitlab{display:flex;justify-content:space-between;gap:1rem;font-family:var(--font-mono);font-size:0.75rem;color:var(--muted);margin:0 0 .35rem}
   .splitlab b{color:var(--ink);font-size:1rem}
@@ -259,15 +249,15 @@ const html = `<!DOCTYPE html>
   .sw{display:inline-block;width:1.1rem;height:.75rem;border:1px solid color-mix(in srgb,var(--ink) 70%,transparent);vertical-align:-.05rem;margin-right:.4rem}
   .sw.s{background:color-mix(in srgb,var(--ink) 80%,transparent)}
   .sw.h{background:repeating-linear-gradient(-45deg,var(--hatch) 0 1px,transparent 1px 4px)}
-  .receipt{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;margin:1.1rem 0 0;padding:.45rem 0;border-top:1px solid color-mix(in srgb,var(--ink) 55%,transparent);border-bottom:1px dotted color-mix(in srgb,var(--ink) 55%,transparent);font-family:var(--font-mono);font-size:0.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
-  .hand{font-family:"Segoe Print","Ink Free","Bradley Hand","Chalkboard SE","Marker Felt",cursive;color:var(--graphite);font-size:0.98rem;line-height:1.4;transform:rotate(-1.4deg);transform-origin:left top;margin:1.2rem 0 0;max-width:40ch}
+  .receipt{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;margin:1.1rem 0 0;padding:.45rem 0;border-top:1px solid color-mix(in srgb,var(--ink) 55%,transparent);border-bottom:1px dotted color-mix(in srgb,var(--ink) 55%,transparent);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:0.75rem;color:var(--muted)}
+  .hand{font-family:inherit;font-style:normal;color:var(--muted);font-size:1rem;line-height:1.5;border-left:2px solid color-mix(in srgb,var(--ink) 25%,transparent);padding-left:.75rem;margin:1.2rem 0 0;max-width:40ch}
   .toc{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;margin:1.4rem 0 0;padding:0;list-style:none;font-family:var(--font-mono);font-size:0.75rem}
   .toc a{color:var(--muted);border-bottom:1px solid var(--line-strong)}
   .toc a:hover{color:var(--ink);text-decoration:none;border-bottom-color:var(--ink)}
 
   section.sec{padding:clamp(2rem,5vw,3.2rem) 0;border-top:1px solid var(--line);scroll-margin-top:1rem}
   section.sec.band{background:var(--band)}
-  .sec h2{font-size:clamp(1.45rem,2.5vw,1.9rem);font-style:italic;font-weight:500;margin:0 0 .5rem}
+  .sec h2{font-size:clamp(1.45rem,2.5vw,1.9rem);font-weight:600;margin:0 0 .5rem}
   .sec .lead{color:var(--muted);max-width:62ch;margin:0 0 1.4rem}
 
   /* how to read it */
@@ -361,7 +351,6 @@ const html = `<!DOCTYPE html>
 <main id="content" tabindex="-1">
   <header class="hero">
     <div class="wrap">
-      ${plate(1, 'Every measure in the data as one bar. The solid part is measures with a top mark, and the hatched part is measures withheld')}
       <h1>${awarded} top marks, and ${wCov + wN} measures withheld because the evidence is too thin</h1>
       <p class="lede">A top mark is the highest sourced score on one measure in one category, out of 100. I only give one where the category has <b>${MIN_N} or more entries</b> and <b>at least ${BAR}% of them</b> have a sourced score on that measure. Where the data falls short, the measure gets no mark. It stays on this page, hatched, with how much of it is scored.</p>
       <div class="fig1">
@@ -389,7 +378,7 @@ const html = `<!DOCTYPE html>
       <dl class="key">
         <div><dt>A top mark</dt><dd>The highest score on one measure in one category, from a source you can check. Ties share it. It is one fact about one option. Which option is best for you depends on your weights, and <a href="../app/index.html">the app</a> works that out.</dd></div>
         <div><dt>Withheld</dt><dd>Too few entries have a sourced score to say who is highest, so there is no mark. The small bar shows the scored share in solid, the unscored share hatched, and a tick at ${BAR}%.</dd></div>
-        <div><dt>A row</dt><dd>Measure, then who holds the top mark (&ldquo;+N co-holders&rdquo; counts the rest of a tie), then the score out of 100. Meet ${HIGH} counts the entries scoring ${HIGH} or more.</dd><dd>In the hand-checked tables, the line under a row is the source for the top score, in brown, with its date.</dd></div>
+        <div><dt>A row</dt><dd>Measure, then who holds the top mark (&ldquo;+N co-holders&rdquo; counts the rest of a tie), then the score out of 100. Meet ${HIGH} counts the entries scoring ${HIGH} or more.</dd><dd>In the tables for services, media and causes, the line under a row is the source for the top score, in brown, with its date.</dd></div>
       </dl>
       <div class="notes">
         <p><b>What's happening.</b> A script reads every dataset in the app, finds the highest sourced score on each measure, and gives it the top mark. It rewrites this page whenever the data changes, so nobody picks a winner by hand.</p>
@@ -402,25 +391,22 @@ const html = `<!DOCTYPE html>
 
   <section class="sec" id="hand-checked">
     <div class="wrap">
-      ${plate(2, 'Categories checked by hand, one table each')}
       <h2>Services, media, organizations and causes, checked by hand</h2>
-      <p class="lead">${handAll} categories are hand-checked on every measure. These ${handCats} are the services, media, organizations and causes among them that hold a top mark. Each top mark shows its source note and link.</p>
+      <p class="lead">${handAll} categories use individual source pages for every measure. These ${handCats} are the services, media, organizations and causes among them that hold a top mark. Each top mark shows its source note and link.</p>
       ${TYPE_ORDER.filter(t => t !== 'Products' && byType[t]).map(t => handSection(byType[t])).join('\n')}
     </div>
   </section>
 
   <section class="sec band" id="products">
     <div class="wrap">
-      ${plate(3, 'Product categories scored from open data')}
       <h2>Products, from the open food and care datasets</h2>
-      <p class="lead">${productCats} product categories hold a top mark. ${productCats - productHand} are scored from open data such as Green-Score, NOVA, Nutri-Score and certification labels, and ${productHand} are hand-checked on every measure. Open one for its table. Each solid square beside a name is a measure with a top mark, and each hatched square is a measure withheld.</p>
+      <p class="lead">${productCats} product categories hold a top mark. ${productCats - productHand} are scored from open data such as Green-Score, NOVA, Nutri-Score and certification labels, and ${productHand} use individual source pages for every measure. Open one for its table. Each solid square beside a name is a measure with a top mark, and each hatched square is a measure withheld.</p>
       ${byType.Products ? productDetails(byType.Products) : ''}
     </div>
   </section>
 
   ${onlyWithheld.length ? `<section class="sec" id="withheld">
     <div class="wrap">
-      ${plate(4, 'Categories where every measure is withheld')}
       <h2>Nothing awarded yet</h2>
       <p class="lead">In these ${onlyWithheld.length} categories no measure clears the bar, so there is no top mark at all. They are listed so you can see what is missing.</p>
       ${emptyDetails(onlyWithheld)}

@@ -26,13 +26,15 @@ PAD = 72
 # header
 d.ellipse([PAD, 58, PAD+26, 84], fill=GREEN)                 # leaf mark
 d.text((PAD+40, 58), 'THE OPEN VALUES STANDARD', font=semi(28), fill=GREEN)
-d.text((PAD, 100), 'Conscious Consuming  ·  grant brief  ·  private preview', font=reg(23), fill=MUTE)
+d.text((PAD, 100), 'Values Commons  ·  grant brief', font=reg(23), fill=MUTE)
 # headline
-d.text((PAD, 178), 'Vote with your money —', font=serifb(58), fill=INK)
-d.text((PAD, 250), 'on a tool no one can capture.', font=serifb(58), fill=GREEN)
+d.text((PAD, 178), 'Values Commons works.', font=serifb(58), fill=INK)
+d.text((PAD, 250), 'Nobody outside it has used it yet.', font=serifb(58), fill=GREEN)
 # sub (wrapped, max 3 lines)
-sub = ('A complete, privacy-first values guide: 80 categories ranked by your values on '
-       'sourced facts, never by who pays — no ads, no tracking, no brand money.')
+import json
+_ranked = len(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'app', 'data', 'index.json'), encoding='utf-8'))['categories'])
+sub = (f'Conscious Consuming ranks {_ranked} everyday decisions by what you care about, with a '
+       'source for every scored fact. No ads, no tracking, no brand money.')
 yy = 348; cur=''; lines=[]
 for w in sub.split():
     t=(cur+' '+w).strip()
@@ -41,14 +43,14 @@ for w in sub.split():
 if cur: lines.append(cur)
 for ln in lines[:3]:
     d.text((PAD, yy), ln, font=reg(28), fill=SUB); yy += 40
-# the ask — a small pill so it reads as the headline number
-ask = 'Requested  ·  $35,000  ·  a 6-month phase to first real use'
+# the plan, in a small pill
+ask = 'Six months to first real use, written up either way'
 d.rounded_rectangle([PAD, 486, PAD+int(d.textlength(ask, font=semi(25)))+44, 532], radius=12, fill=SOFT, outline=GREEN, width=2)
 d.text((PAD+22, 494), ask, font=semi(25), fill=GREEN)
 # footer band
 d.line([PAD, H-86, W-PAD, H-86], fill=LINE, width=2)
-d.text((PAD, H-66), 'value  →  know  →  decide  →  act', font=semi(25), fill=GREEN)
-d.text((W-PAD, H-64), 'static · local · uncapturable', font=reg(23), fill=MUTE, anchor='ra')
+d.text((PAD, H-66), 'valuescommons.org/funders', font=semi(25), fill=GREEN)
+d.text((W-PAD, H-64), 'static  ·  works offline  ·  no tracking', font=reg(23), fill=MUTE, anchor='ra')
 
 out = os.path.join(ROOT, 'funders', 'og-funders.png')
 os.makedirs(os.path.dirname(out), exist_ok=True)

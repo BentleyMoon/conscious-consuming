@@ -1,113 +1,71 @@
-# Conscious Consuming, and the Open Values Standard
+# Values Commons
 
-Rank everyday choices by your own values instead of by who paid for placement.
+[Values Commons](https://valuescommons.org/) ranks choices using the weights you give to price, working conditions, environmental effects and other criteria. This repository contains the scoring code, the data behind the rankings and the Open Values Standard.
 
-This repository holds the engine, the sourced data, the audits, and the standard behind
-[valuescommons.org](https://valuescommons.org). It exists so anyone can check the site's claims: that the ranking cannot be bought, that every fact
-carries a source, and that anyone who dislikes how it is run can take the whole thing and run their
-own.
+This snapshot uses data counted on 16 December 2026. The November snapshot counted distinct source domains. The current count excludes sites run by the maker and counts related domains from one publisher once. A change in that number alone cannot show whether coverage improved.
 
-## What is here
+## Where to start
 
-- **`app/engine.js`, `app/decision.js`** the scoring core. Facts and weights stay separate: the
-  facts are sourced and dated, the weights belong to the reader, and a score is the transparent
-  product of the two. Missing data is renormalised, never guessed. An option below a coverage floor
-  is withheld from the ranking. An axis you weight heavily that scores catastrophically
-  low caps the result, so a single dealbreaker cannot be averaged away. A certification axis cannot
-  cap, because a missing label only means no paperwork was found; it lowers the average and stops
-  there. `research/engine_score_test.js` pins each of these rules.
-- **`app/data/`** 179 category datasets, 41,846 entries, each rating carrying a source and an as-of date.
-- **`research/`** 96 audit scripts. They pin sentences,
-  gate claims on receipts, check contrast and accessibility, and fail the build when a number
-  drifts from the source it came from.
-- **`content/guides/`** 141 guides: how to choose in a category, and what leaving costs.
-- **`kosplora/`, `instances/`** the same unmodified engine running different subjects, which shows the
-  engine and formats work beyond one app.
-- **`docs/STANDARD-v0.md`** the standard itself.
-- **`mcp.js`** a read-only [Model Context Protocol](https://modelcontextprotocol.io) server, live at
-  `https://valuescommons.org/mcp`, so an AI agent can search the commons and fetch sourced facts
-  instead of scraping pages. Two tools, `search` and `fetch`; every fact returns with its source and
-  as-of date; no overall score is computed there, and no query is logged.
+- [Scoring engine](app/engine.js) and [decision rules](app/decision.js) show how the weights affect a ranking. Missing data pulls the score toward 50. An option with too little evidence drops out of the ranking. A very low score on a heavily weighted measure can cap the result. Missing certification alone cannot trigger a cap.
+- [Data](app/data/) cover 183 categories and 41,913 entries. The provenance audit found four entries without a source. [Methods](docs/METHODS.md) describes the November accuracy review and its limits.
+- The [guide collection](content/guides/) contains 142 guides on choosing or switching products and services.
+- [Standard](standard/) contains the schemas, engine and validator. Read the [version 0.1 specification](docs/STANDARD-v0.md) or browse the [current registry](https://valuescommons.org/standard/).
+- [Checks](research/) cover scoring rules, accessibility and agreement between published counts and the data. Start with the [scoring tests](research/engine_score_test.js).
+- [Other applications](instances/) show where the same engine can be used. [Kosplora](kosplora/) is an example for education.
+- The [Model Context Protocol server](mcp.js) supports read-only searches and retrieval at https://valuescommons.org/mcp. The reader’s browser calculates the overall score.
 
 ## Running it
 
-Everything is static. There is no server, no account, and no network call that leaves your machine.
+Use Node.js 22, Python 3.12 and Pillow. Install dependencies first. The ranking engine runs locally.
 
 ```bash
-npm install
-npm run verify:full        # the full audit suite
+npm ci
+python -m pip install Pillow
+npm run verify:full        # public source checks
 python pipeline/build_site.py --public --site-base https://example.org/app
 ```
 
-The same suite runs on every push and pull request (`.github/workflows/verify.yml`), with no
+For the package checks, run `npm run audit:release-modes`, then `npm run status:write` and `npm run verify:full`.
+GitHub runs the suite on pushes to main and on pull requests (`.github/workflows/verify.yml`), with no
 credentials and no deploy step. A handful of audits also check the working notes that this copy
 does not carry, such as that a runbook still names the commands it documents. Here those checks are
 skipped, and every skip names the document it needed; the list is in
 `research/public_copy.js`, and nothing outside it is excused.
 
-Two sets of files are generated on demand, to keep a clone small. Rebuild them if you
-want them:
+You can rebuild the comparison pages and awards ledger separately.
 
 ```bash
-node pipeline/build_cards.js     # the shareable comparison pages, 4,228 of them
+node pipeline/build_cards.js     # builds the 4,295 comparison pages
 node pipeline/build_awards.js    # the awards ledger
 ```
 
-## What it refuses to do
+## When the ranking withholds a result
 
-**424 measures are published as withheld.** Where fewer than nine in ten entries in a category
-carry a sourced score, no award is given and the gap is listed openly with no estimate in its place.
+**442 measures are published as withheld.** A category needs at least eight entries for an award. At least nine in ten entries must have a sourced score on the measure.
 
-## How good is the sourcing, exactly
+## Source coverage
 
-Counted on 9 November 2026, from the data in this repository:
+Counted on 16 December 2026, from the data in this repository.
 
 | Measure | Count | How to recount it |
 | --- | --- | --- |
-| Entries | 41,846 | every `products` entry in `app/data/*.json` |
-| Entries resting on more than one independent source domain | 6,554 | `provenanceSummary.sourceDomainCount > 1` |
-| Verdict pages built | 4,228 | `node pipeline/build_cards.js` |
-| Verdict pages offered to search engines | 811 | more than one source domain and a check dated to the month, `verdictIsIndexable` in `pipeline/build_cards.js` |
+| Entries | 41,913 | every `products` entry in `app/data/*.json` |
+| Entries resting on more than one independent source domain | 966 | `provenanceSummary.independentSourceCount > 1`. The maker's own site is not counted, and one publisher's domains count once |
+| Verdict pages built | 4,295 | `node pipeline/build_cards.js` |
+| Verdict pages offered to search engines | 565 | more than one source domain and a check dated to the month, `verdictIsIndexable` in `pipeline/build_cards.js` |
 
-The gap between the second row and the first is the real state of this corpus: only about one in six
-entries rests on more than one independent source, and the single source is often the seller's own website. Pages under
-the bar are still built and readable, and they carry `noindex` until their sourcing improves. The
-figures above are recounted from the data at each build; recompute them rather than trusting them.
+966 of the 41,913 entries rest on more than one independent source under this rule. The remaining entries include 39,043 with one qualifying publisher, 1,900 with links but no qualifying outside publisher, and four with no source. Two publishers can rely on the same evidence.
 
-Some further limits, recounted from the data at each build: 83 food and drink categories are scored from
-open-data proxies, where environment is a Green-Score letter and ethics is certification-label
-presence, so an absent label scores zero. That is a paperwork signal, not a moral
-measurement, and a small uncertified producer can score low for exactly that reason. 78
-categories are hand-checked on every measure, with a named citation for each fact, and are considerably stronger.
-There are no recorded outside users, and no group has run a real decision through the collective
-tools.
+83 food and drink categories are scored from open-data proxies. The environmental score uses Green-Score ratings. The ethics score uses certification labels. An absent label scores zero, which can disadvantage an uncertified producer.
 
-## If something here is wrong
+82 categories use individual source pages for every measure. Software proposes scores from those pages. The [methods report](docs/METHODS.md) explains how the scores are checked. The [source records](research/quoted/2026-11-28/checks.json) include the text, citation, check date and page hash for 76 quotations.
 
-That is the most useful thing you can send, and it does not need an account.
+## Send a correction
 
-- **Email**: **futurisminstitute@gmail.com**. Say which decision, category or page is affected,
-  attach the source, and name what should change.
-- **A patch file**: the fact-repair page at
-  [valuescommons.org/workshop/](https://valuescommons.org/workshop/) produces a small JSON patch in
-  your browser. Send the file to the same address. Nothing is uploaded from that page by itself.
-- **A pull request**: against this repository, for anything in the engine, the audits or the data.
-  [CONTRIBUTING.md](CONTRIBUTING.md) says what a good fact looks like and where each thing lives.
+Email **futurisminstitute@gmail.com** with the page, your source and the change you propose. The [workshop](https://valuescommons.org/workshop/) can produce a small JSON patch in your browser. Attach it to your email if you use it. To contribute a change to the code or data, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Corrections keep their history, including the ones that turn out to be wrong.
+## Scope and licences
 
-## About this repository
+This public copy includes the engine, data, audits, standard and selected documents. The individual assessments from the November accuracy review remain outside the export.
 
-This is a selected export of a larger private working repository, chosen file by file. It carries the engine, the data, the audits, the standard, and the documents
-already published on the website. It does not carry working notes, drafts, and planning material,
-which were written to think with and are not needed to verify anything here.
-
-## Licence
-
-Multi-licensed by asset type. Code under **AGPL-3.0-or-later**, data under **ODbL-1.0**, guides and
-documents under **CC BY-SA 4.0**. See `LICENSING.md`. Open Food Facts and Open Beauty Facts source
-data remains under its own ODbL terms.
-
-The AGPL is deliberate. Any fork, including one run only as a hosted service, must keep its source
-open to its users. The standard can spread by being forked and cannot be captured into a closed
-product.
+The code uses **AGPL-3.0-or-later**, the data **ODbL-1.0** and the guides and documents **CC BY-SA 4.0**. See [the licensing notes](LICENSING.md) for attribution and third-party data terms.

@@ -1,0 +1,944 @@
+{
+ "meta": {
+  "id": "heat-pumps",
+  "label": "Heat pumps",
+  "type": "Products",
+  "primaryAxis": "economical",
+  "tradeoff": [
+   "economical",
+   "environment"
+  ],
+  "tradeoffLabels": [
+   "more of the brand's certified models meet the ENERGY STAR Most Efficient bar (lower running cost)",
+   "more of the brand's certified models use a lower-warming refrigerant"
+  ],
+  "source": "Conscious Consuming",
+  "attribution": "Covers air-source heat pumps sold in the United States, by the outdoor unit brand name used in the ENERGY STAR Certified Air-Source Heat Pumps register, a public dataset the US EPA and Department of Energy publish and update (read November 2026). Each score is a share of that brand's certified outdoor and indoor unit combinations, so a brand with thousands of combinations is not necessarily selling more units; the register does not record sales. The economical score is the share meeting ENERGY STAR Most Efficient criteria, which is a proxy for lower running cost in a given climate and does not include purchase price or installation cost, neither of which a public register gives. The environment score is the share using R-32 or R-454B, which the register labels Lower GWP, instead of R-410A; it does not measure leakage, installer practice or the electricity grid. Brands owned by one company share a lineup, so Carrier, Trane and American Standard are not independent of their sister brands. Mini-splits from several makers are listed under the maker's brand. Not compared because no register scores them: keeping existing equipment, repairing it, ground-source heat pumps (a separate register), and UK or EU heat pump models. Check a model's rating, cold climate status and any tax credit eligibility in the register before buying. Suggest changes via Contribute. The reliability score is the share of certified combinations marked cold climate, which shows whether a brand sells equipment qualified for cold winters and does not measure breakdown rates.",
+  "allergens": false,
+  "presets": {
+   "Balanced": {
+    "w": {
+     "economical": 3,
+     "environment": 3,
+     "reliability": 3
+    },
+    "x": []
+   },
+   "Lowest running cost": {
+    "w": {
+     "economical": 5,
+     "environment": 1,
+     "reliability": 2
+    },
+    "x": []
+   },
+   "Lower-warming refrigerant": {
+    "w": {
+     "environment": 5,
+     "economical": 1,
+     "reliability": 2
+    },
+    "x": []
+   }
+  }
+ },
+ "criteria": [
+  {
+   "key": "economical",
+   "label": "Running cost: share of certified models meeting ENERGY STAR Most Efficient",
+   "source": "curated",
+   "tier": "measured"
+  },
+  {
+   "key": "environment",
+   "label": "Climate: share of certified models using a lower-GWP refrigerant",
+   "source": "curated",
+   "tier": "measured"
+  },
+  {
+   "key": "reliability",
+   "label": "Delivers heat in cold weather: share of certified models rated cold climate (COP of 1.75 or more at 5 F)",
+   "source": "curated",
+   "tier": "measured"
+  }
+ ],
+ "products": [
+  {
+   "code": "carrier",
+   "name": "Carrier",
+   "brand": "outdoor unit brand name in the ENERGY STAR list",
+   "allergens": [],
+   "allergensDeclared": true,
+   "description": "Outdoor unit brand listed in the ENERGY STAR certified air-source heat pump register with 10846 certified outdoor and indoor unit combinations, 57% of them cold climate rated and a best certified HSPF2 of 16.20.",
+   "scores": {
+    "economical": 38,
+    "environment": 98,
+    "reliability": 57
+   },
+   "provenance": {
+    "economical": {
+     "note": "4161 of 10846 certified combinations listed under this outdoor unit brand (38%) carry the ENERGY STAR Most Efficient designation (meets_most_efficient_criteria = Yes); the number counts model combinations in the register, not units sold.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Carrier%27+and+meets_most_efficient_criteria%3D%27Yes%27",
+     "asof": "2026-11"
+    },
+    "environment": {
+     "note": "10610 of 10846 certified combinations listed under this outdoor unit brand (98%) use a refrigerant the register labels Lower GWP (R-32 at 675 or R-454B at 470) rather than R-410A at 2088.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Carrier%27+and+refrigerant_with_gwp+like+%27%25Lower+GWP%25%27",
+     "asof": "2026-11"
+    },
+    "reliability": {
+     "note": "6191 of 10846 certified combinations under this outdoor unit brand (57%) are marked cold climate in the register. ENERGY STAR's key product criteria page sets the cold climate bar at a coefficient of performance of at least 1.75 at 5 F and at least 70% of 47 F heating capacity kept at 5 F.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Carrier%27+and+cold_climate%3D%27Yes%27",
+     "asof": "2026-11"
+    }
+   },
+   "links": [
+    {
+     "label": "ENERGY STAR certified air-source heat pump register",
+     "url": "https://data.energystar.gov/dataset/ENERGY-STAR-Certified-Air-Source-Heat-Pumps/w7cv-9xjt"
+    },
+    {
+     "label": "ENERGY STAR key product criteria",
+     "url": "https://www.energystar.gov/products/air_source_heat_pumps/key-product-criteria"
+    }
+   ],
+   "region": [
+    "US"
+   ],
+   "focuses": [
+    "ENERGY STAR certified",
+    "Market leader"
+   ]
+  },
+  {
+   "code": "trane",
+   "name": "Trane",
+   "brand": "outdoor unit brand name in the ENERGY STAR list",
+   "allergens": [],
+   "allergensDeclared": true,
+   "description": "Outdoor unit brand listed in the ENERGY STAR certified air-source heat pump register with 8897 certified outdoor and indoor unit combinations, 31% of them cold climate rated and a best certified HSPF2 of 11.00.",
+   "scores": {
+    "economical": 50,
+    "environment": 85,
+    "reliability": 31
+   },
+   "provenance": {
+    "economical": {
+     "note": "4487 of 8897 certified combinations listed under this outdoor unit brand (50%) carry the ENERGY STAR Most Efficient designation (meets_most_efficient_criteria = Yes); the number counts model combinations in the register, not units sold.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Trane%27+and+meets_most_efficient_criteria%3D%27Yes%27",
+     "asof": "2026-11"
+    },
+    "environment": {
+     "note": "7582 of 8897 certified combinations listed under this outdoor unit brand (85%) use a refrigerant the register labels Lower GWP (R-32 at 675 or R-454B at 470) rather than R-410A at 2088.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Trane%27+and+refrigerant_with_gwp+like+%27%25Lower+GWP%25%27",
+     "asof": "2026-11"
+    },
+    "reliability": {
+     "note": "2774 of 8897 certified combinations under this outdoor unit brand (31%) are marked cold climate in the register. ENERGY STAR's key product criteria page sets the cold climate bar at a coefficient of performance of at least 1.75 at 5 F and at least 70% of 47 F heating capacity kept at 5 F.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Trane%27+and+cold_climate%3D%27Yes%27",
+     "asof": "2026-11"
+    }
+   },
+   "links": [
+    {
+     "label": "ENERGY STAR certified air-source heat pump register",
+     "url": "https://data.energystar.gov/dataset/ENERGY-STAR-Certified-Air-Source-Heat-Pumps/w7cv-9xjt"
+    },
+    {
+     "label": "ENERGY STAR key product criteria",
+     "url": "https://www.energystar.gov/products/air_source_heat_pumps/key-product-criteria"
+    }
+   ],
+   "region": [
+    "US"
+   ],
+   "focuses": [
+    "ENERGY STAR certified",
+    "Market leader"
+   ]
+  },
+  {
+   "code": "american-standard",
+   "name": "American Standard",
+   "brand": "outdoor unit brand name in the ENERGY STAR list",
+   "allergens": [],
+   "allergensDeclared": true,
+   "description": "Outdoor unit brand listed in the ENERGY STAR certified air-source heat pump register with 6017 certified outdoor and indoor unit combinations, 32% of them cold climate rated and a best certified HSPF2 of 11.00. ",
+   "scores": {
+    "economical": 54,
+    "environment": 77,
+    "reliability": 32
+   },
+   "provenance": {
+    "economical": {
+     "note": "3231 of 6017 certified combinations listed under this outdoor unit brand (54%) carry the ENERGY STAR Most Efficient designation (meets_most_efficient_criteria = Yes); the number counts model combinations in the register, not units sold.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27American+Standard%27+and+meets_most_efficient_criteria%3D%27Yes%27",
+     "asof": "2026-11"
+    },
+    "environment": {
+     "note": "4616 of 6017 certified combinations listed under this outdoor unit brand (77%) use a refrigerant the register labels Lower GWP (R-32 at 675 or R-454B at 470) rather than R-410A at 2088.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27American+Standard%27+and+refrigerant_with_gwp+like+%27%25Lower+GWP%25%27",
+     "asof": "2026-11"
+    },
+    "reliability": {
+     "note": "1908 of 6017 certified combinations under this outdoor unit brand (32%) are marked cold climate in the register. ENERGY STAR's key product criteria page sets the cold climate bar at a coefficient of performance of at least 1.75 at 5 F and at least 70% of 47 F heating capacity kept at 5 F.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27American+Standard%27+and+cold_climate%3D%27Yes%27",
+     "asof": "2026-11"
+    }
+   },
+   "links": [
+    {
+     "label": "ENERGY STAR certified air-source heat pump register",
+     "url": "https://data.energystar.gov/dataset/ENERGY-STAR-Certified-Air-Source-Heat-Pumps/w7cv-9xjt"
+    },
+    {
+     "label": "ENERGY STAR key product criteria",
+     "url": "https://www.energystar.gov/products/air_source_heat_pumps/key-product-criteria"
+    }
+   ],
+   "region": [
+    "US"
+   ],
+   "focuses": [
+    "ENERGY STAR certified"
+   ]
+  },
+  {
+   "code": "lennox",
+   "name": "Lennox",
+   "brand": "outdoor unit brand name in the ENERGY STAR list",
+   "allergens": [],
+   "allergensDeclared": true,
+   "description": "Outdoor unit brand listed in the ENERGY STAR certified air-source heat pump register with 9223 certified outdoor and indoor unit combinations, 22% of them cold climate rated and a best certified HSPF2 of 13.60.",
+   "scores": {
+    "economical": 28,
+    "environment": 45,
+    "reliability": 22
+   },
+   "provenance": {
+    "economical": {
+     "note": "2582 of 9223 certified combinations listed under this outdoor unit brand (28%) carry the ENERGY STAR Most Efficient designation (meets_most_efficient_criteria = Yes); the number counts model combinations in the register, not units sold.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Lennox%27+and+meets_most_efficient_criteria%3D%27Yes%27",
+     "asof": "2026-11"
+    },
+    "environment": {
+     "note": "4187 of 9223 certified combinations listed under this outdoor unit brand (45%) use a refrigerant the register labels Lower GWP (R-32 at 675 or R-454B at 470) rather than R-410A at 2088.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Lennox%27+and+refrigerant_with_gwp+like+%27%25Lower+GWP%25%27",
+     "asof": "2026-11"
+    },
+    "reliability": {
+     "note": "1985 of 9223 certified combinations under this outdoor unit brand (22%) are marked cold climate in the register. ENERGY STAR's key product criteria page sets the cold climate bar at a coefficient of performance of at least 1.75 at 5 F and at least 70% of 47 F heating capacity kept at 5 F.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Lennox%27+and+cold_climate%3D%27Yes%27",
+     "asof": "2026-11"
+    }
+   },
+   "links": [
+    {
+     "label": "ENERGY STAR certified air-source heat pump register",
+     "url": "https://data.energystar.gov/dataset/ENERGY-STAR-Certified-Air-Source-Heat-Pumps/w7cv-9xjt"
+    },
+    {
+     "label": "ENERGY STAR key product criteria",
+     "url": "https://www.energystar.gov/products/air_source_heat_pumps/key-product-criteria"
+    }
+   ],
+   "region": [
+    "US"
+   ],
+   "focuses": [
+    "ENERGY STAR certified",
+    "Market leader"
+   ]
+  },
+  {
+   "code": "rheem",
+   "name": "Rheem",
+   "brand": "outdoor unit brand name in the ENERGY STAR list",
+   "allergens": [],
+   "allergensDeclared": true,
+   "description": "Outdoor unit brand listed in the ENERGY STAR certified air-source heat pump register with 1628 certified outdoor and indoor unit combinations, 71% of them cold climate rated and a best certified HSPF2 of 11.00. ",
+   "scores": {
+    "economical": 51,
+    "environment": 82,
+    "reliability": 71
+   },
+   "provenance": {
+    "economical": {
+     "note": "829 of 1628 certified combinations listed under this outdoor unit brand (51%) carry the ENERGY STAR Most Efficient designation (meets_most_efficient_criteria = Yes); the number counts model combinations in the register, not units sold.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Rheem%27+and+meets_most_efficient_criteria%3D%27Yes%27",
+     "asof": "2026-11"
+    },
+    "environment": {
+     "note": "1336 of 1628 certified combinations listed under this outdoor unit brand (82%) use a refrigerant the register labels Lower GWP (R-32 at 675 or R-454B at 470) rather than R-410A at 2088.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Rheem%27+and+refrigerant_with_gwp+like+%27%25Lower+GWP%25%27",
+     "asof": "2026-11"
+    },
+    "reliability": {
+     "note": "1163 of 1628 certified combinations under this outdoor unit brand (71%) are marked cold climate in the register. ENERGY STAR's key product criteria page sets the cold climate bar at a coefficient of performance of at least 1.75 at 5 F and at least 70% of 47 F heating capacity kept at 5 F.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Rheem%27+and+cold_climate%3D%27Yes%27",
+     "asof": "2026-11"
+    }
+   },
+   "links": [
+    {
+     "label": "ENERGY STAR certified air-source heat pump register",
+     "url": "https://data.energystar.gov/dataset/ENERGY-STAR-Certified-Air-Source-Heat-Pumps/w7cv-9xjt"
+    },
+    {
+     "label": "ENERGY STAR key product criteria",
+     "url": "https://www.energystar.gov/products/air_source_heat_pumps/key-product-criteria"
+    }
+   ],
+   "region": [
+    "US"
+   ],
+   "focuses": [
+    "ENERGY STAR certified"
+   ]
+  },
+  {
+   "code": "ruud",
+   "name": "Ruud",
+   "brand": "outdoor unit brand name in the ENERGY STAR list",
+   "allergens": [],
+   "allergensDeclared": true,
+   "description": "Outdoor unit brand listed in the ENERGY STAR certified air-source heat pump register with 1610 certified outdoor and indoor unit combinations, 72% of them cold climate rated and a best certified HSPF2 of 11.00. ",
+   "scores": {
+    "economical": 50,
+    "environment": 84,
+    "reliability": 72
+   },
+   "provenance": {
+    "economical": {
+     "note": "808 of 1610 certified combinations listed under this outdoor unit brand (50%) carry the ENERGY STAR Most Efficient designation (meets_most_efficient_criteria = Yes); the number counts model combinations in the register, not units sold.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Ruud%27+and+meets_most_efficient_criteria%3D%27Yes%27",
+     "asof": "2026-11"
+    },
+    "environment": {
+     "note": "1347 of 1610 certified combinations listed under this outdoor unit brand (84%) use a refrigerant the register labels Lower GWP (R-32 at 675 or R-454B at 470) rather than R-410A at 2088.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Ruud%27+and+refrigerant_with_gwp+like+%27%25Lower+GWP%25%27",
+     "asof": "2026-11"
+    },
+    "reliability": {
+     "note": "1153 of 1610 certified combinations under this outdoor unit brand (72%) are marked cold climate in the register. ENERGY STAR's key product criteria page sets the cold climate bar at a coefficient of performance of at least 1.75 at 5 F and at least 70% of 47 F heating capacity kept at 5 F.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Ruud%27+and+cold_climate%3D%27Yes%27",
+     "asof": "2026-11"
+    }
+   },
+   "links": [
+    {
+     "label": "ENERGY STAR certified air-source heat pump register",
+     "url": "https://data.energystar.gov/dataset/ENERGY-STAR-Certified-Air-Source-Heat-Pumps/w7cv-9xjt"
+    },
+    {
+     "label": "ENERGY STAR key product criteria",
+     "url": "https://www.energystar.gov/products/air_source_heat_pumps/key-product-criteria"
+    }
+   ],
+   "region": [
+    "US"
+   ],
+   "focuses": [
+    "ENERGY STAR certified"
+   ]
+  },
+  {
+   "code": "york",
+   "name": "York",
+   "brand": "outdoor unit brand name in the ENERGY STAR list",
+   "allergens": [],
+   "allergensDeclared": true,
+   "description": "Outdoor unit brand listed in the ENERGY STAR certified air-source heat pump register with 9237 certified outdoor and indoor unit combinations, 36% of them cold climate rated and a best certified HSPF2 of 12.20. ",
+   "scores": {
+    "economical": 56,
+    "environment": 74,
+    "reliability": 36
+   },
+   "provenance": {
+    "economical": {
+     "note": "5174 of 9237 certified combinations listed under this outdoor unit brand (56%) carry the ENERGY STAR Most Efficient designation (meets_most_efficient_criteria = Yes); the number counts model combinations in the register, not units sold.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27York%27+and+meets_most_efficient_criteria%3D%27Yes%27",
+     "asof": "2026-11"
+    },
+    "environment": {
+     "note": "6820 of 9237 certified combinations listed under this outdoor unit brand (74%) use a refrigerant the register labels Lower GWP (R-32 at 675 or R-454B at 470) rather than R-410A at 2088.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27York%27+and+refrigerant_with_gwp+like+%27%25Lower+GWP%25%27",
+     "asof": "2026-11"
+    },
+    "reliability": {
+     "note": "3313 of 9237 certified combinations under this outdoor unit brand (36%) are marked cold climate in the register. ENERGY STAR's key product criteria page sets the cold climate bar at a coefficient of performance of at least 1.75 at 5 F and at least 70% of 47 F heating capacity kept at 5 F.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27York%27+and+cold_climate%3D%27Yes%27",
+     "asof": "2026-11"
+    }
+   },
+   "links": [
+    {
+     "label": "ENERGY STAR certified air-source heat pump register",
+     "url": "https://data.energystar.gov/dataset/ENERGY-STAR-Certified-Air-Source-Heat-Pumps/w7cv-9xjt"
+    },
+    {
+     "label": "ENERGY STAR key product criteria",
+     "url": "https://www.energystar.gov/products/air_source_heat_pumps/key-product-criteria"
+    }
+   ],
+   "region": [
+    "US"
+   ],
+   "focuses": [
+    "ENERGY STAR certified"
+   ]
+  },
+  {
+   "code": "goodman",
+   "name": "Goodman",
+   "brand": "outdoor unit brand name in the ENERGY STAR list",
+   "allergens": [],
+   "allergensDeclared": true,
+   "description": "Outdoor unit brand listed in the ENERGY STAR certified air-source heat pump register with 686 certified outdoor and indoor unit combinations, 85% of them cold climate rated and a best certified HSPF2 of 14.50. ",
+   "scores": {
+    "economical": 79,
+    "environment": 82,
+    "reliability": 85
+   },
+   "provenance": {
+    "economical": {
+     "note": "545 of 686 certified combinations listed under this outdoor unit brand (79%) carry the ENERGY STAR Most Efficient designation (meets_most_efficient_criteria = Yes); the number counts model combinations in the register, not units sold.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Goodman%27+and+meets_most_efficient_criteria%3D%27Yes%27",
+     "asof": "2026-11"
+    },
+    "environment": {
+     "note": "564 of 686 certified combinations listed under this outdoor unit brand (82%) use a refrigerant the register labels Lower GWP (R-32 at 675 or R-454B at 470) rather than R-410A at 2088.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Goodman%27+and+refrigerant_with_gwp+like+%27%25Lower+GWP%25%27",
+     "asof": "2026-11"
+    },
+    "reliability": {
+     "note": "581 of 686 certified combinations under this outdoor unit brand (85%) are marked cold climate in the register. ENERGY STAR's key product criteria page sets the cold climate bar at a coefficient of performance of at least 1.75 at 5 F and at least 70% of 47 F heating capacity kept at 5 F.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Goodman%27+and+cold_climate%3D%27Yes%27",
+     "asof": "2026-11"
+    }
+   },
+   "links": [
+    {
+     "label": "ENERGY STAR certified air-source heat pump register",
+     "url": "https://data.energystar.gov/dataset/ENERGY-STAR-Certified-Air-Source-Heat-Pumps/w7cv-9xjt"
+    },
+    {
+     "label": "ENERGY STAR key product criteria",
+     "url": "https://www.energystar.gov/products/air_source_heat_pumps/key-product-criteria"
+    }
+   ],
+   "region": [
+    "US"
+   ],
+   "focuses": [
+    "ENERGY STAR certified"
+   ]
+  },
+  {
+   "code": "mitsubishi-electric",
+   "name": "Mitsubishi Electric",
+   "brand": "outdoor unit brand name in the ENERGY STAR list",
+   "allergens": [],
+   "allergensDeclared": true,
+   "description": "Outdoor unit brand listed in the ENERGY STAR certified air-source heat pump register with 718 certified outdoor and indoor unit combinations, 64% of them cold climate rated and a best certified HSPF2 of 13.30.",
+   "scores": {
+    "economical": 74,
+    "environment": 63,
+    "reliability": 64
+   },
+   "provenance": {
+    "economical": {
+     "note": "528 of 718 certified combinations listed under this outdoor unit brand (74%) carry the ENERGY STAR Most Efficient designation (meets_most_efficient_criteria = Yes); the number counts model combinations in the register, not units sold.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Mitsubishi+Electric%27+and+meets_most_efficient_criteria%3D%27Yes%27",
+     "asof": "2026-11"
+    },
+    "environment": {
+     "note": "450 of 718 certified combinations listed under this outdoor unit brand (63%) use a refrigerant the register labels Lower GWP (R-32 at 675 or R-454B at 470) rather than R-410A at 2088.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Mitsubishi+Electric%27+and+refrigerant_with_gwp+like+%27%25Lower+GWP%25%27",
+     "asof": "2026-11"
+    },
+    "reliability": {
+     "note": "463 of 718 certified combinations under this outdoor unit brand (64%) are marked cold climate in the register. ENERGY STAR's key product criteria page sets the cold climate bar at a coefficient of performance of at least 1.75 at 5 F and at least 70% of 47 F heating capacity kept at 5 F.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Mitsubishi+Electric%27+and+cold_climate%3D%27Yes%27",
+     "asof": "2026-11"
+    }
+   },
+   "links": [
+    {
+     "label": "ENERGY STAR certified air-source heat pump register",
+     "url": "https://data.energystar.gov/dataset/ENERGY-STAR-Certified-Air-Source-Heat-Pumps/w7cv-9xjt"
+    },
+    {
+     "label": "ENERGY STAR key product criteria",
+     "url": "https://www.energystar.gov/products/air_source_heat_pumps/key-product-criteria"
+    }
+   ],
+   "region": [
+    "US"
+   ],
+   "focuses": [
+    "ENERGY STAR certified"
+   ]
+  },
+  {
+   "code": "daikin",
+   "name": "Daikin",
+   "brand": "outdoor unit brand name in the ENERGY STAR list",
+   "allergens": [],
+   "allergensDeclared": true,
+   "description": "Outdoor unit brand listed in the ENERGY STAR certified air-source heat pump register with 877 certified outdoor and indoor unit combinations, 87% of them cold climate rated and a best certified HSPF2 of 10.70.",
+   "scores": {
+    "economical": 82,
+    "environment": 70,
+    "reliability": 87
+   },
+   "provenance": {
+    "economical": {
+     "note": "720 of 877 certified combinations listed under this outdoor unit brand (82%) carry the ENERGY STAR Most Efficient designation (meets_most_efficient_criteria = Yes); the number counts model combinations in the register, not units sold.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Daikin%27+and+meets_most_efficient_criteria%3D%27Yes%27",
+     "asof": "2026-11"
+    },
+    "environment": {
+     "note": "610 of 877 certified combinations listed under this outdoor unit brand (70%) use a refrigerant the register labels Lower GWP (R-32 at 675 or R-454B at 470) rather than R-410A at 2088.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Daikin%27+and+refrigerant_with_gwp+like+%27%25Lower+GWP%25%27",
+     "asof": "2026-11"
+    },
+    "reliability": {
+     "note": "764 of 877 certified combinations under this outdoor unit brand (87%) are marked cold climate in the register. ENERGY STAR's key product criteria page sets the cold climate bar at a coefficient of performance of at least 1.75 at 5 F and at least 70% of 47 F heating capacity kept at 5 F.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Daikin%27+and+cold_climate%3D%27Yes%27",
+     "asof": "2026-11"
+    }
+   },
+   "links": [
+    {
+     "label": "ENERGY STAR certified air-source heat pump register",
+     "url": "https://data.energystar.gov/dataset/ENERGY-STAR-Certified-Air-Source-Heat-Pumps/w7cv-9xjt"
+    },
+    {
+     "label": "ENERGY STAR key product criteria",
+     "url": "https://www.energystar.gov/products/air_source_heat_pumps/key-product-criteria"
+    }
+   ],
+   "region": [
+    "US"
+   ],
+   "focuses": [
+    "ENERGY STAR certified"
+   ]
+  },
+  {
+   "code": "fujitsu",
+   "name": "Fujitsu",
+   "brand": "outdoor unit brand name in the ENERGY STAR list",
+   "allergens": [],
+   "allergensDeclared": true,
+   "description": "Outdoor unit brand listed in the ENERGY STAR certified air-source heat pump register with 433 certified outdoor and indoor unit combinations, 81% of them cold climate rated and a best certified HSPF2 of 14.00. ",
+   "scores": {
+    "economical": 47,
+    "environment": 70,
+    "reliability": 81
+   },
+   "provenance": {
+    "economical": {
+     "note": "203 of 433 certified combinations listed under this outdoor unit brand (47%) carry the ENERGY STAR Most Efficient designation (meets_most_efficient_criteria = Yes); the number counts model combinations in the register, not units sold.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Fujitsu%27+and+meets_most_efficient_criteria%3D%27Yes%27",
+     "asof": "2026-11"
+    },
+    "environment": {
+     "note": "301 of 433 certified combinations listed under this outdoor unit brand (70%) use a refrigerant the register labels Lower GWP (R-32 at 675 or R-454B at 470) rather than R-410A at 2088.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Fujitsu%27+and+refrigerant_with_gwp+like+%27%25Lower+GWP%25%27",
+     "asof": "2026-11"
+    },
+    "reliability": {
+     "note": "352 of 433 certified combinations under this outdoor unit brand (81%) are marked cold climate in the register. ENERGY STAR's key product criteria page sets the cold climate bar at a coefficient of performance of at least 1.75 at 5 F and at least 70% of 47 F heating capacity kept at 5 F.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Fujitsu%27+and+cold_climate%3D%27Yes%27",
+     "asof": "2026-11"
+    }
+   },
+   "links": [
+    {
+     "label": "ENERGY STAR certified air-source heat pump register",
+     "url": "https://data.energystar.gov/dataset/ENERGY-STAR-Certified-Air-Source-Heat-Pumps/w7cv-9xjt"
+    },
+    {
+     "label": "ENERGY STAR key product criteria",
+     "url": "https://www.energystar.gov/products/air_source_heat_pumps/key-product-criteria"
+    }
+   ],
+   "region": [
+    "US"
+   ],
+   "focuses": [
+    "ENERGY STAR certified"
+   ]
+  },
+  {
+   "code": "lg",
+   "name": "LG",
+   "brand": "outdoor unit brand name in the ENERGY STAR list",
+   "allergens": [],
+   "allergensDeclared": true,
+   "description": "Outdoor unit brand listed in the ENERGY STAR certified air-source heat pump register with 317 certified outdoor and indoor unit combinations, 82% of them cold climate rated and a best certified HSPF2 of 13.50. ",
+   "scores": {
+    "economical": 87,
+    "environment": 69,
+    "reliability": 82
+   },
+   "provenance": {
+    "economical": {
+     "note": "277 of 317 certified combinations listed under this outdoor unit brand (87%) carry the ENERGY STAR Most Efficient designation (meets_most_efficient_criteria = Yes); the number counts model combinations in the register, not units sold.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27LG%27+and+meets_most_efficient_criteria%3D%27Yes%27",
+     "asof": "2026-11"
+    },
+    "environment": {
+     "note": "218 of 317 certified combinations listed under this outdoor unit brand (69%) use a refrigerant the register labels Lower GWP (R-32 at 675 or R-454B at 470) rather than R-410A at 2088.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27LG%27+and+refrigerant_with_gwp+like+%27%25Lower+GWP%25%27",
+     "asof": "2026-11"
+    },
+    "reliability": {
+     "note": "260 of 317 certified combinations under this outdoor unit brand (82%) are marked cold climate in the register. ENERGY STAR's key product criteria page sets the cold climate bar at a coefficient of performance of at least 1.75 at 5 F and at least 70% of 47 F heating capacity kept at 5 F.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27LG%27+and+cold_climate%3D%27Yes%27",
+     "asof": "2026-11"
+    }
+   },
+   "links": [
+    {
+     "label": "ENERGY STAR certified air-source heat pump register",
+     "url": "https://data.energystar.gov/dataset/ENERGY-STAR-Certified-Air-Source-Heat-Pumps/w7cv-9xjt"
+    },
+    {
+     "label": "ENERGY STAR key product criteria",
+     "url": "https://www.energystar.gov/products/air_source_heat_pumps/key-product-criteria"
+    }
+   ],
+   "region": [
+    "US"
+   ],
+   "focuses": [
+    "ENERGY STAR certified"
+   ]
+  },
+  {
+   "code": "samsung",
+   "name": "Samsung",
+   "brand": "outdoor unit brand name in the ENERGY STAR list",
+   "allergens": [],
+   "allergensDeclared": true,
+   "description": "Outdoor unit brand listed in the ENERGY STAR certified air-source heat pump register with 191 certified outdoor and indoor unit combinations, 86% of them cold climate rated and a best certified HSPF2 of 11.20. ",
+   "scores": {
+    "economical": 85,
+    "environment": 94,
+    "reliability": 86
+   },
+   "provenance": {
+    "economical": {
+     "note": "163 of 191 certified combinations listed under this outdoor unit brand (85%) carry the ENERGY STAR Most Efficient designation (meets_most_efficient_criteria = Yes); the number counts model combinations in the register, not units sold.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Samsung%27+and+meets_most_efficient_criteria%3D%27Yes%27",
+     "asof": "2026-11"
+    },
+    "environment": {
+     "note": "180 of 191 certified combinations listed under this outdoor unit brand (94%) use a refrigerant the register labels Lower GWP (R-32 at 675 or R-454B at 470) rather than R-410A at 2088.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Samsung%27+and+refrigerant_with_gwp+like+%27%25Lower+GWP%25%27",
+     "asof": "2026-11"
+    },
+    "reliability": {
+     "note": "164 of 191 certified combinations under this outdoor unit brand (86%) are marked cold climate in the register. ENERGY STAR's key product criteria page sets the cold climate bar at a coefficient of performance of at least 1.75 at 5 F and at least 70% of 47 F heating capacity kept at 5 F.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Samsung%27+and+cold_climate%3D%27Yes%27",
+     "asof": "2026-11"
+    }
+   },
+   "links": [
+    {
+     "label": "ENERGY STAR certified air-source heat pump register",
+     "url": "https://data.energystar.gov/dataset/ENERGY-STAR-Certified-Air-Source-Heat-Pumps/w7cv-9xjt"
+    },
+    {
+     "label": "ENERGY STAR key product criteria",
+     "url": "https://www.energystar.gov/products/air_source_heat_pumps/key-product-criteria"
+    }
+   ],
+   "region": [
+    "US"
+   ],
+   "focuses": [
+    "ENERGY STAR certified"
+   ]
+  },
+  {
+   "code": "midea",
+   "name": "Midea",
+   "brand": "outdoor unit brand name in the ENERGY STAR list",
+   "allergens": [],
+   "allergensDeclared": true,
+   "description": "Outdoor unit brand listed in the ENERGY STAR certified air-source heat pump register with 2455 certified outdoor and indoor unit combinations, 88% of them cold climate rated and a best certified HSPF2 of 16.20. ",
+   "scores": {
+    "economical": 64,
+    "environment": 86,
+    "reliability": 88
+   },
+   "provenance": {
+    "economical": {
+     "note": "1574 of 2455 certified combinations listed under this outdoor unit brand (64%) carry the ENERGY STAR Most Efficient designation (meets_most_efficient_criteria = Yes); the number counts model combinations in the register, not units sold.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Midea%27+and+meets_most_efficient_criteria%3D%27Yes%27",
+     "asof": "2026-11"
+    },
+    "environment": {
+     "note": "2118 of 2455 certified combinations listed under this outdoor unit brand (86%) use a refrigerant the register labels Lower GWP (R-32 at 675 or R-454B at 470) rather than R-410A at 2088.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Midea%27+and+refrigerant_with_gwp+like+%27%25Lower+GWP%25%27",
+     "asof": "2026-11"
+    },
+    "reliability": {
+     "note": "2160 of 2455 certified combinations under this outdoor unit brand (88%) are marked cold climate in the register. ENERGY STAR's key product criteria page sets the cold climate bar at a coefficient of performance of at least 1.75 at 5 F and at least 70% of 47 F heating capacity kept at 5 F.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Midea%27+and+cold_climate%3D%27Yes%27",
+     "asof": "2026-11"
+    }
+   },
+   "links": [
+    {
+     "label": "ENERGY STAR certified air-source heat pump register",
+     "url": "https://data.energystar.gov/dataset/ENERGY-STAR-Certified-Air-Source-Heat-Pumps/w7cv-9xjt"
+    },
+    {
+     "label": "ENERGY STAR key product criteria",
+     "url": "https://www.energystar.gov/products/air_source_heat_pumps/key-product-criteria"
+    }
+   ],
+   "region": [
+    "US"
+   ],
+   "focuses": [
+    "ENERGY STAR certified"
+   ]
+  },
+  {
+   "code": "ge-appliances",
+   "name": "GE Appliances",
+   "brand": "outdoor unit brand name in the ENERGY STAR list",
+   "allergens": [],
+   "allergensDeclared": true,
+   "description": "Outdoor unit brand listed in the ENERGY STAR certified air-source heat pump register with 1343 certified outdoor and indoor unit combinations, 98% of them cold climate rated and a best certified HSPF2 of 14.00. ",
+   "scores": {
+    "economical": 77,
+    "environment": 97,
+    "reliability": 98
+   },
+   "provenance": {
+    "economical": {
+     "note": "1035 of 1343 certified combinations listed under this outdoor unit brand (77%) carry the ENERGY STAR Most Efficient designation (meets_most_efficient_criteria = Yes); the number counts model combinations in the register, not units sold.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27GE+Appliances%27+and+meets_most_efficient_criteria%3D%27Yes%27",
+     "asof": "2026-11"
+    },
+    "environment": {
+     "note": "1296 of 1343 certified combinations listed under this outdoor unit brand (97%) use a refrigerant the register labels Lower GWP (R-32 at 675 or R-454B at 470) rather than R-410A at 2088.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27GE+Appliances%27+and+refrigerant_with_gwp+like+%27%25Lower+GWP%25%27",
+     "asof": "2026-11"
+    },
+    "reliability": {
+     "note": "1311 of 1343 certified combinations under this outdoor unit brand (98%) are marked cold climate in the register. ENERGY STAR's key product criteria page sets the cold climate bar at a coefficient of performance of at least 1.75 at 5 F and at least 70% of 47 F heating capacity kept at 5 F.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27GE+Appliances%27+and+cold_climate%3D%27Yes%27",
+     "asof": "2026-11"
+    }
+   },
+   "links": [
+    {
+     "label": "ENERGY STAR certified air-source heat pump register",
+     "url": "https://data.energystar.gov/dataset/ENERGY-STAR-Certified-Air-Source-Heat-Pumps/w7cv-9xjt"
+    },
+    {
+     "label": "ENERGY STAR key product criteria",
+     "url": "https://www.energystar.gov/products/air_source_heat_pumps/key-product-criteria"
+    }
+   ],
+   "region": [
+    "US"
+   ],
+   "focuses": [
+    "ENERGY STAR certified"
+   ]
+  },
+  {
+   "code": "bosch",
+   "name": "Bosch",
+   "brand": "outdoor unit brand name in the ENERGY STAR list",
+   "allergens": [],
+   "allergensDeclared": true,
+   "description": "Outdoor unit brand listed in the ENERGY STAR certified air-source heat pump register with 550 certified outdoor and indoor unit combinations, 94% of them cold climate rated and a best certified HSPF2 of 13.60. ",
+   "scores": {
+    "economical": 84,
+    "environment": 86,
+    "reliability": 94
+   },
+   "provenance": {
+    "economical": {
+     "note": "462 of 550 certified combinations listed under this outdoor unit brand (84%) carry the ENERGY STAR Most Efficient designation (meets_most_efficient_criteria = Yes); the number counts model combinations in the register, not units sold.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Bosch%27+and+meets_most_efficient_criteria%3D%27Yes%27",
+     "asof": "2026-11"
+    },
+    "environment": {
+     "note": "475 of 550 certified combinations listed under this outdoor unit brand (86%) use a refrigerant the register labels Lower GWP (R-32 at 675 or R-454B at 470) rather than R-410A at 2088.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Bosch%27+and+refrigerant_with_gwp+like+%27%25Lower+GWP%25%27",
+     "asof": "2026-11"
+    },
+    "reliability": {
+     "note": "516 of 550 certified combinations under this outdoor unit brand (94%) are marked cold climate in the register. ENERGY STAR's key product criteria page sets the cold climate bar at a coefficient of performance of at least 1.75 at 5 F and at least 70% of 47 F heating capacity kept at 5 F.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Bosch%27+and+cold_climate%3D%27Yes%27",
+     "asof": "2026-11"
+    }
+   },
+   "links": [
+    {
+     "label": "ENERGY STAR certified air-source heat pump register",
+     "url": "https://data.energystar.gov/dataset/ENERGY-STAR-Certified-Air-Source-Heat-Pumps/w7cv-9xjt"
+    },
+    {
+     "label": "ENERGY STAR key product criteria",
+     "url": "https://www.energystar.gov/products/air_source_heat_pumps/key-product-criteria"
+    }
+   ],
+   "region": [
+    "US"
+   ],
+   "focuses": [
+    "ENERGY STAR certified"
+   ]
+  },
+  {
+   "code": "friedrich",
+   "name": "Friedrich",
+   "brand": "outdoor unit brand name in the ENERGY STAR list",
+   "allergens": [],
+   "allergensDeclared": true,
+   "description": "Outdoor unit brand listed in the ENERGY STAR certified air-source heat pump register with 2908 certified outdoor and indoor unit combinations, 68% of them cold climate rated and a best certified HSPF2 of 11.00. ",
+   "scores": {
+    "economical": 58,
+    "environment": 82,
+    "reliability": 68
+   },
+   "provenance": {
+    "economical": {
+     "note": "1676 of 2908 certified combinations listed under this outdoor unit brand (58%) carry the ENERGY STAR Most Efficient designation (meets_most_efficient_criteria = Yes); the number counts model combinations in the register, not units sold.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Friedrich%27+and+meets_most_efficient_criteria%3D%27Yes%27",
+     "asof": "2026-11"
+    },
+    "environment": {
+     "note": "2376 of 2908 certified combinations listed under this outdoor unit brand (82%) use a refrigerant the register labels Lower GWP (R-32 at 675 or R-454B at 470) rather than R-410A at 2088.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Friedrich%27+and+refrigerant_with_gwp+like+%27%25Lower+GWP%25%27",
+     "asof": "2026-11"
+    },
+    "reliability": {
+     "note": "1970 of 2908 certified combinations under this outdoor unit brand (68%) are marked cold climate in the register. ENERGY STAR's key product criteria page sets the cold climate bar at a coefficient of performance of at least 1.75 at 5 F and at least 70% of 47 F heating capacity kept at 5 F.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Friedrich%27+and+cold_climate%3D%27Yes%27",
+     "asof": "2026-11"
+    }
+   },
+   "links": [
+    {
+     "label": "ENERGY STAR certified air-source heat pump register",
+     "url": "https://data.energystar.gov/dataset/ENERGY-STAR-Certified-Air-Source-Heat-Pumps/w7cv-9xjt"
+    },
+    {
+     "label": "ENERGY STAR key product criteria",
+     "url": "https://www.energystar.gov/products/air_source_heat_pumps/key-product-criteria"
+    }
+   ],
+   "region": [
+    "US"
+   ],
+   "focuses": [
+    "ENERGY STAR certified"
+   ]
+  },
+  {
+   "code": "gree",
+   "name": "GREE",
+   "brand": "outdoor unit brand name in the ENERGY STAR list",
+   "allergens": [],
+   "allergensDeclared": true,
+   "description": "Outdoor unit brand listed in the ENERGY STAR certified air-source heat pump register with 679 certified outdoor and indoor unit combinations, 92% of them cold climate rated and a best certified HSPF2 of 11.20. ",
+   "scores": {
+    "economical": 85,
+    "environment": 77,
+    "reliability": 92
+   },
+   "provenance": {
+    "economical": {
+     "note": "577 of 679 certified combinations listed under this outdoor unit brand (85%) carry the ENERGY STAR Most Efficient designation (meets_most_efficient_criteria = Yes); the number counts model combinations in the register, not units sold.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27GREE%27+and+meets_most_efficient_criteria%3D%27Yes%27",
+     "asof": "2026-11"
+    },
+    "environment": {
+     "note": "523 of 679 certified combinations listed under this outdoor unit brand (77%) use a refrigerant the register labels Lower GWP (R-32 at 675 or R-454B at 470) rather than R-410A at 2088.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27GREE%27+and+refrigerant_with_gwp+like+%27%25Lower+GWP%25%27",
+     "asof": "2026-11"
+    },
+    "reliability": {
+     "note": "626 of 679 certified combinations under this outdoor unit brand (92%) are marked cold climate in the register. ENERGY STAR's key product criteria page sets the cold climate bar at a coefficient of performance of at least 1.75 at 5 F and at least 70% of 47 F heating capacity kept at 5 F.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27GREE%27+and+cold_climate%3D%27Yes%27",
+     "asof": "2026-11"
+    }
+   },
+   "links": [
+    {
+     "label": "ENERGY STAR certified air-source heat pump register",
+     "url": "https://data.energystar.gov/dataset/ENERGY-STAR-Certified-Air-Source-Heat-Pumps/w7cv-9xjt"
+    },
+    {
+     "label": "ENERGY STAR key product criteria",
+     "url": "https://www.energystar.gov/products/air_source_heat_pumps/key-product-criteria"
+    }
+   ],
+   "region": [
+    "US"
+   ],
+   "focuses": [
+    "ENERGY STAR certified"
+   ]
+  },
+  {
+   "code": "amana",
+   "name": "Amana",
+   "brand": "outdoor unit brand name in the ENERGY STAR list",
+   "allergens": [],
+   "allergensDeclared": true,
+   "description": "Outdoor unit brand listed in the ENERGY STAR certified air-source heat pump register with 831 certified outdoor and indoor unit combinations, 88% of them cold climate rated and a best certified HSPF2 of 10.00. ",
+   "scores": {
+    "economical": 84,
+    "environment": 67,
+    "reliability": 88
+   },
+   "provenance": {
+    "economical": {
+     "note": "694 of 831 certified combinations listed under this outdoor unit brand (84%) carry the ENERGY STAR Most Efficient designation (meets_most_efficient_criteria = Yes); the number counts model combinations in the register, not units sold.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Amana%27+and+meets_most_efficient_criteria%3D%27Yes%27",
+     "asof": "2026-11"
+    },
+    "environment": {
+     "note": "555 of 831 certified combinations listed under this outdoor unit brand (67%) use a refrigerant the register labels Lower GWP (R-32 at 675 or R-454B at 470) rather than R-410A at 2088.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Amana%27+and+refrigerant_with_gwp+like+%27%25Lower+GWP%25%27",
+     "asof": "2026-11"
+    },
+    "reliability": {
+     "note": "733 of 831 certified combinations under this outdoor unit brand (88%) are marked cold climate in the register. ENERGY STAR's key product criteria page sets the cold climate bar at a coefficient of performance of at least 1.75 at 5 F and at least 70% of 47 F heating capacity kept at 5 F.",
+     "source": "https://data.energystar.gov/resource/w7cv-9xjt.json?%24select=count%28%2A%29+as+n&%24where=outdoor_unit_brand_name%3D%27Amana%27+and+cold_climate%3D%27Yes%27",
+     "asof": "2026-11"
+    }
+   },
+   "links": [
+    {
+     "label": "ENERGY STAR certified air-source heat pump register",
+     "url": "https://data.energystar.gov/dataset/ENERGY-STAR-Certified-Air-Source-Heat-Pumps/w7cv-9xjt"
+    },
+    {
+     "label": "ENERGY STAR key product criteria",
+     "url": "https://www.energystar.gov/products/air_source_heat_pumps/key-product-criteria"
+    }
+   ],
+   "region": [
+    "US"
+   ],
+   "focuses": [
+    "ENERGY STAR certified"
+   ]
+  }
+ ]
+}

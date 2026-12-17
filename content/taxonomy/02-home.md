@@ -50,7 +50,7 @@ edge: The place itself, what it runs on, what is in it, and what keeps it standi
 ### Generating and storing power | type: P | mode: buy | cadence: once
 - Solar panels | hold: two real per-model registers exist, the UK's MCS Product Directory and California's CEC Solar Equipment List, but neither could be read with the tools available. MCS's search interface returns HTTP 403 to automated requests. The CEC list renders manufacturer, wattage, efficiency and PTC data through client-side JavaScript after the page loads, so a URL fetch retrieves only the empty filter form; its bulk data export exists only as a binary spreadsheet that no available tool can parse into rows. TUV Rheinland's Certipedia requires the same kind of interactive search. Building this decision honestly needs either browser automation that can drive one of those search interfaces to completion, or a spreadsheet reader for the CEC export; manufacturer datasheets alone, with no register to check them against, would not clear this lane's bar for a second, independent axis.
 - Home batteries | aka: battery storage
-- Heat pumps
+- Heat pumps | cid: heat-pumps
 - Wood stoves and biomass heating
 - Small wind turbines
 - Solar water heating
@@ -78,9 +78,9 @@ edge: The place itself, what it runs on, what is in it, and what keeps it standi
 - Radiator controls and valves
 
 ### Water
-- Water suppliers | aka: water companies
+- Water suppliers | aka: water companies | hold: A household in England, Wales or Scotland cannot choose its water supplier, because each company holds a regional monopoly, so a ranking would compare options nobody can pick between. Ofwat, the Environment Agency and the Consumer Council for Water publish performance data by company, but it belongs on a page that tells a household which company serves it and how to complain, and it would become a decision only for the few business customers who can switch retailer.
 - Water filters | type: P | mode: buy | aka: water filter jugs, under-sink filters
-- Water-saving fittings | type: P | mode: buy | aka: low-flow showerheads
+- Water-saving fittings | type: P | mode: buy | aka: low-flow showerheads | hold: The EPA WaterSense register is the right source, but its product search runs in the browser and its full list downloads only through an endpoint that needs an API key, so a reader cannot open one page and confirm one model. This can be built when EPA publishes the list as a plain file or a stable page per model, or when a researcher can cite a dated export of the whole list.
 - Rainwater harvesting | type: P | mode: buy
 - Greywater systems | type: P | mode: buy
 

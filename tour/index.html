@@ -23,9 +23,6 @@
 <link rel="icon" href="/app/icon.svg" type="image/svg+xml"><link rel="alternate icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64"><link rel="apple-touch-icon" href="/app/apple-touch-icon.png">
 <title>Values Commons in two minutes</title>
 <style>
-  /* The tour, in the front page's lab-notebook register: four plates in the order a decision
-     runs, a rail that says which step you are on, and one experiment per step in pencil.
-     Green is the reader's values; ochre is a fact's source and nothing else. */
   :root{--bg:#f8f5ee;--surface:#ffffff;--sunk:#eef1ef;--ink:#18211d;--muted:#566560;--hint:#607068;
     --line:#e3e7e5;--line-strong:#cfd8d3;--accent:#1d7a5a;--accent-bright:#17936a;--accent-soft:#e9f3ee;
     --track:#eef1ef;--warn:#a8432f;--ochre:#8a5514;--band:#eef2f0;--on-accent:#ffffff;--graphite:#4d5357;--hatch:rgba(24,33,29,.36);
@@ -76,16 +73,14 @@
   .hero .lede{font-size:1.12rem;color:var(--muted);max-width:56ch;margin:0}
   .hero .lede b{color:var(--ink)}
 
-  .plate-id{display:flex;justify-content:space-between;align-items:baseline;gap:.3rem 1rem;flex-wrap:wrap;margin:0 0 1rem;padding-bottom:.4rem;border-bottom:1px solid color-mix(in srgb,var(--ink) 55%,transparent)}
-  .plate-id .pn{font-family:var(--font-mono);font-size:0.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
-  .plate-id .fig{font-style:italic;font-size:0.92rem;color:var(--muted)}
+  .caption{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.86rem;line-height:1.5;color:var(--muted);margin:0 0 1rem;max-width:68ch}.caption b{color:var(--ink);font-weight:600}
   .step{padding:clamp(2.2rem,5vw,3.4rem) 0;border-top:1px solid var(--line);scroll-margin-top:3.4rem}
   .step:nth-of-type(even){background:var(--band)}
-  .step h2{font-size:clamp(1.45rem,2.5vw,1.9rem);font-style:italic;font-weight:500;margin:0 0 .4rem}
+  .step h2{font-size:clamp(1.45rem,2.5vw,1.9rem);font-weight:600;margin:0 0 .4rem}
   .step .lead{color:var(--muted);max-width:60ch;margin:0 0 1.4rem}
   .two{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(1.4rem,4vw,2.8rem);align-items:start}
   .card{background:var(--surface);border:1px solid var(--line-strong);border-radius:4px;box-shadow:var(--e1);padding:1rem 1.1rem}
-  .hand{font-family:"Segoe Print","Ink Free","Bradley Hand","Chalkboard SE","Marker Felt",cursive;color:var(--graphite);font-size:0.98rem;line-height:1.4;transform:rotate(-1.4deg);transform-origin:left top;margin:1.2rem 0 0;max-width:34ch}
+  .hand{font-family:inherit;font-style:normal;color:var(--muted);font-size:1rem;line-height:1.5;border-left:2px solid color-mix(in srgb,var(--ink) 25%,transparent);padding-left:.75rem;margin:1.2rem 0 0;max-width:34ch}
   .result{font-family:var(--font-mono);font-size:0.75rem;color:var(--ink);margin:.5rem 0 0;min-height:1.2em}
   .cap{font-size:0.9rem;color:var(--muted);margin:1.2rem 0 0;max-width:62ch}
   .cap a{font-weight:600}
@@ -141,7 +136,7 @@
   .legend i.h{background:repeating-linear-gradient(-45deg,var(--hatch) 0 1px,transparent 1px 4px)}
 
   /* step 4: the plan */
-  .plan h3{font-size:1.1rem;font-style:italic;font-weight:500;margin:0 0 .3rem}
+  .plan h3{font-size:1.1rem;font-weight:600;margin:0 0 .3rem}
   .plan ul{list-style:none;margin:0 0 1.2rem;padding:0}
   .plan li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1rem .8rem;padding:.55rem 0;border-top:1px solid var(--line)}
   .plan li:first-child{border-top:0}
@@ -152,8 +147,8 @@
 
   /* the end: what just happened, stamped, and where to go */
   .end{padding:clamp(2.2rem,5vw,3.4rem) 0 3rem;border-top:1px solid var(--line)}
-  .end h2{font-size:clamp(1.45rem,2.5vw,1.9rem);font-style:italic;font-weight:500;margin:0 0 .6rem}
-  .receipt{display:flex;flex-wrap:wrap;gap:.2rem 1.3rem;margin:0 0 1.6rem;padding:.5rem 0;border-top:1px solid color-mix(in srgb,var(--ink) 55%,transparent);border-bottom:1px dotted color-mix(in srgb,var(--ink) 55%,transparent);font-family:var(--font-mono);font-size:0.75rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .end h2{font-size:clamp(1.45rem,2.5vw,1.9rem);font-weight:600;margin:0 0 .6rem}
+  .receipt{display:flex;flex-wrap:wrap;gap:.2rem 1.3rem;margin:0 0 1.6rem;padding:.5rem 0;border-top:1px solid color-mix(in srgb,var(--ink) 55%,transparent);border-bottom:1px dotted color-mix(in srgb,var(--ink) 55%,transparent);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:0.75rem;color:var(--muted)}
   .moves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem 1.6rem;margin:0}
   .moves a{display:block;padding:.2rem 0 .2rem .9rem;border-left:2px solid var(--line-strong);color:var(--ink)}
   .moves a:hover{border-left-color:var(--accent);text-decoration:none}
@@ -182,11 +177,13 @@
 <header class="masthead">
   <div class="wrap">
     <a class="brand" href="../index.html">&#9671; Values Commons</a>
-    <nav class="exits" aria-label="Tour exits">
-      <a href="../app/index.html">Open the app</a>
+    <nav class="exits sitemenu" aria-label="Values Commons">
+      <a href="../passport/index.html">Your values file</a>
+      <a href="../app/g/index.html">Guides</a>
+      <a href="../about/index.html">How it works</a>
       <a href="../standard/index.html">For builders</a>
-      <a class="skipit" href="../index.html">Skip the tour &rarr;</a>
-    </nav>
+      <a class="open" href="../app/index.html">Open the app &rarr;</a>
+    </nav><style>.masthead nav.sitemenu{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.masthead nav.sitemenu a{font-family:inherit;font-size:1rem;letter-spacing:0;text-transform:none}.masthead nav.sitemenu a.open,.masthead nav.sitemenu a.go{color:var(--accent);font-weight:600}@media (max-width:40rem){.masthead nav.sitemenu a{font-size:.86rem}}</style>
   </div>
 </header>
 
@@ -202,7 +199,6 @@
 <main id="main" tabindex="-1">
   <header class="hero">
     <div class="wrap">
-      <p class="plate-id"><span class="pn">The tour</span><span class="fig">Four steps, about two minutes. Everything runs in your browser.</span></p>
       <h1>Follow one choice from what you care about to a group's plan.</h1>
       <p class="lede">The question: <b>which messenger should four friends use?</b> The options and facts come from the app's real messaging comparison, which covers <span id="n-options">19</span> apps and gives a source for every fact. Nothing you do here is uploaded.</p>
     </div>
@@ -210,7 +206,7 @@
 
   <section class="step" id="s1">
     <div class="wrap">
-      <p class="plate-id"><span class="pn">Step 1 of 4 &middot; Value</span><span class="fig">Fig. 1. Your weights, and the order they make.</span></p>
+      <p class="caption">Step 1 of 4</p>
       <h2>Say what matters to you</h2>
       <p class="lead">Four things people weigh when they pick a messenger. Move a slider and the order on the right changes. Nobody paid for a place in it.</p>
       <div class="two">
@@ -230,7 +226,7 @@
 
   <section class="step" id="s2">
     <div class="wrap">
-      <p class="plate-id"><span class="pn">Step 2 of 4 &middot; Know</span><span class="fig">Fig. 2. The facts behind your first place, each with its source.</span></p>
+      <p class="caption">Step 2 of 4</p>
       <h2>Check why it came first</h2>
       <p class="lead">Every fact is a sentence someone wrote down from a page you can open. The ones that counted most for you come first.</p>
       <div class="card" id="know"><p class="cap">Loading the facts&hellip;</p></div>
@@ -241,7 +237,7 @@
 
   <section class="step" id="s3">
     <div class="wrap">
-      <p class="plate-id"><span class="pn">Step 3 of 4 &middot; Decide</span><span class="fig">Fig. 3. Four values files, side by side.</span></p>
+      <p class="caption">Step 3 of 4</p>
       <h2>See where four friends agree, and where they split</h2>
       <p class="lead">Ada, Ben, Cy and Dee each made a file like yours and handed them round. The table adds them up. Nobody's file was uploaded anywhere, and anyone with the same four files gets the same table.</p>
       <div class="card">
@@ -255,7 +251,7 @@
 
   <section class="step" id="s4">
     <div class="wrap">
-      <p class="plate-id"><span class="pn">Step 4 of 4 &middot; Act</span><span class="fig">Fig. 4. What the four of them would do, with the reason for each line.</span></p>
+      <p class="caption">Step 4 of 4</p>
       <h2>Turn it into a plan</h2>
       <p class="lead">Their shared weights, applied to the same facts. What they split on counts as neutral, so nobody's strongest view quietly wins.</p>
       <div class="two plan" id="plan"></div>
@@ -268,9 +264,9 @@
     <div class="wrap">
       <h2>That is all four steps</h2>
       <p class="receipt" id="receipt"><span>Your weights</span><span>Facts with sources</span><span>Four files merged</span><span>One plan</span></p>
-      <h3 class="mono" style="font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--hint);font-weight:700;margin:0 0 .8rem">Choose your next move</h3>
+      <h3 style="font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:1rem;color:var(--ink);font-weight:600;margin:0 0 .75rem">Choose your next move</h3>
       <div class="moves" aria-label="Choose your next move">
-        <a href="../app/index.html"><b>Use it for real</b><span><span data-fig="ranked">179</span> everyday decisions in the app, from banks to bread.</span></a>
+        <a href="../app/index.html"><b>Use it for real</b><span><span data-fig="ranked">183</span> everyday decisions in the app, from banks to bread.</span></a>
         <a href="../workshop/index.html"><b>Correct a claim</b><span>Send a fix with its source. Once checked, it changes for everyone.</span></a>
         <a href="../assembly/index.html"><b>Decide with others</b><span>Put your group's files side by side, as in step 3.</span></a>
         <a href="../weave/index.html"><b>Trace relationships</b><span>Who owns which brand, with the receipt for each link.</span></a>
@@ -297,11 +293,14 @@
   .fam a:hover .fam-name{text-decoration:underline}
   .fam-name{display:block;font-size:.86rem;font-weight:600;color:var(--accent,#1d7a5a)}
   .fam-desc{display:block;font-size:.75rem;line-height:1.4;color:var(--muted,#566560)}
+  .fam .fam-wrong{margin:1rem 0 0;font-family:inherit;font-size:.86rem;color:var(--muted,#566560)}
+  .fam .fam-wrong a{display:inline;text-decoration:underline;color:var(--accent,#1d7a5a)}
   .fam-you{display:inline-block;margin-top:.25rem;font-family:var(--font-mono,ui-monospace,monospace);font-size:.64rem;color:var(--ink,#18211d)}
 </style>
 <nav class="fam" aria-label="The Futurism Institute family">
   <p>The Futurism Institute family</p>
-  <div class="fam-cols"><div><p class="fam-head">Start here</p><ul><li><a href="https://futurisminstitute.org"><span class="fam-name">Futurism Institute</span><span class="fam-desc">How the projects fit together</span></a></li></ul></div><div><p class="fam-head">Research</p><ul><li><a href="https://bentleymoon.com"><span class="fam-name">Bentley Moon</span><span class="fam-desc">Research record and films</span></a></li></ul></div><div><p class="fam-head">Records</p><ul><li><a href="https://bentleymoon.com/research/checking-ai/"><span class="fam-name">Checking AI</span><span class="fam-desc">When one AI can check another</span></a></li><li class="fam-here"><a href="https://valuescommons.org/app/"><span class="fam-name">Conscious Consuming</span><span class="fam-desc">Products and services, by what you care about</span><span class="fam-you">You are here</span></a></li><li><a href="https://dignityneeds.com"><span class="fam-name">Dignity Needs</span><span class="fam-desc">What every person should be able to expect</span></a></li><li><a href="https://kosplora.org"><span class="fam-name">Kosplora</span><span class="fam-desc">Learning and research tools</span></a></li><li><a href="https://legibleai.org"><span class="fam-name">Legible AI</span><span class="fam-desc">A first road into AI safety</span></a></li><li><a href="https://legibleai.org/searches/"><span class="fam-name">AI Searches</span><span class="fam-desc">A shared record of AI answers, with their sources</span></a></li></ul></div><div><p class="fam-head">Groups</p><ul><li><a href="https://socratichearth.org"><span class="fam-name">The Socratic Hearth</span><span class="fam-desc">Talk a question through, disagreements kept</span></a></li><li><a href="https://theworkparty.org"><span class="fam-name">The Work Party</span><span class="fam-desc">What a group agreed, as a file it keeps</span></a></li></ul></div><div><p class="fam-head">Places</p><ul><li><a href="https://earthenbeings.com"><span class="fam-name">Earthen Beings</span><span class="fam-desc">Communities and land projects in the Pacific Northwest</span></a></li><li><a href="https://basicdignity.com"><span class="fam-name">Basic Dignity</span><span class="fam-desc">Draft rules for whoever holds what a person needs, from a shared house to the companies that own AI.</span></a></li></ul></div></div>
+  <div class="fam-cols"><div><p class="fam-head">Start here</p><ul><li><a href="https://futurisminstitute.org"><span class="fam-name">Futurism Institute</span><span class="fam-desc">How the projects fit together</span></a></li></ul></div><div><p class="fam-head">Research</p><ul><li><a href="https://bentleymoon.com"><span class="fam-name">Bentley Moon</span><span class="fam-desc">Research record and films</span></a></li></ul></div><div><p class="fam-head">Records</p><ul><li><a href="https://bentleymoon.com/research/checking-ai/"><span class="fam-name">Checking AI</span><span class="fam-desc">When one AI can check another</span></a></li><li class="fam-here"><a href="https://consciousconsuming.org"><span class="fam-name">Conscious Consuming</span><span class="fam-desc">Everyday choices ranked by what you care about</span><span class="fam-you">You are here</span></a></li><li><a href="https://dignityneeds.com"><span class="fam-name">Dignity Needs</span><span class="fam-desc">Start from what you need, not what to buy</span></a></li><li><a href="https://kosplora.org"><span class="fam-name">Kosplora</span><span class="fam-desc">Learning resources, simulations and tools for weighing evidence</span></a></li><li><a href="https://legibleai.org"><span class="fam-name">Legible AI</span><span class="fam-desc">What can be read of an AI system from outside</span></a></li><li><a href="https://legibleai.org/searches/"><span class="fam-name">AI Searches</span><span class="fam-desc">A planned record of AI answers, with their sources</span></a></li></ul></div><div><p class="fam-head">Groups</p><ul><li><a href="https://socratichearth.org"><span class="fam-name">The Socratic Hearth</span><span class="fam-desc">Say where you stand and what would change your mind</span></a></li><li><a href="https://theworkparty.org"><span class="fam-name">The Work Party</span><span class="fam-desc">What your group agreed, who does it, and by when</span></a></li></ul></div><div><p class="fam-head">Places</p><ul><li><a href="https://earthenbeings.com"><span class="fam-name">Earthen Beings</span><span class="fam-desc">Places to visit, live, work and gather</span></a></li><li><a href="https://basicdignity.com"><span class="fam-name">Basic Dignity</span><span class="fam-desc">Draft rules for whoever holds what a person needs</span></a></li></ul></div></div>
+  <p class="fam-wrong">Something wrong here? <a href="https://futurisminstitute.org/write/?wrong=https%3A%2F%2Fvaluescommons.org%2Ftour%2F">Tell me</a> · <a href="https://bentleymoon.com/changes/">What I've changed</a></p>
 </nav>
 <!-- family:end --></div></footer>
 

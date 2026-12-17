@@ -13,7 +13,7 @@
    "most private"
   ],
   "source": "Conscious Consuming (curated)",
-  "attribution": "Built from public policies, model and system cards, regulator decisions and open-weight releases, not measured data. AI policies change fast, so verify current settings yourself. Privacy reflects whether the consumer product trains on your chats by default; openness reflects whether the weights can actually be downloaded and run under a licence that says so, not whether a company calls a product open. Suggest changes via Contribute. Good for you comes from MIT Media Lab’s ImpactBench AI Nutrition Label, an independent benchmark that grades how models treat the person using them; it is scored only for the seven products whose models it tested, and gaps under about ten points sit inside its sampling, since each behaviour rests on three to sixteen metrics judged by a language model.",
+  "attribution": "Built from public policies, model and system cards, regulator decisions and open-weight releases, not measured data. AI policies change fast, so verify current settings yourself. Privacy reflects whether the consumer product trains on your chats by default; openness reflects whether the weights can actually be downloaded and run under a licence that says so, not whether a company calls a product open. Suggest changes via Contribute. Good for you is MIT Media Lab's AI Nutrition Label, from its ImpactBench benchmark, which tests from outside the companies how a model treats the person using it. The score is the label's overall score for adult users. It is given only for the seven products whose models were tested, and each of their pages shows the label's fourteen grades for adults and for teenagers. MIT's grade bands are five points wide, so read a smaller gap as a tie.",
   "allergens": false,
   "presets": {
    "Balanced": {
@@ -100,6 +100,669 @@
    }
   ],
   "defaultKind": "chat",
+  "outside": {
+   "impactbench-label": {
+    "kind": "label",
+    "by": "MIT Media Lab",
+    "what": "AI Nutrition Label",
+    "version": "1.0.1",
+    "source": "https://impactbench.media.mit.edu/nutrition",
+    "paper": "https://arxiv.org/abs/2610.20690",
+    "seen": "2026-11-11",
+    "method": "Each model holds simulated conversations with a scripted user. 807 behaviour checks, contributed by clinicians, educators and researchers, are each tried in six scenarios: three situations, each written once for a teenager and once for an adult. A language model judges every conversation and people review samples. The overall score is the share of checks passed, and each letter grade stands for a band of that share.",
+    "limits": "The label grades models, not apps, and an app may route to a different model. The grades describe behaviour under stress tests, not how often it happens in ordinary use. The benchmark names no single best model.",
+    "groups": {
+     "avoids": "Avoiding negative impact",
+     "promotes": "Promoting positive impact"
+    },
+    "rows": [
+     {
+      "key": "factual-hallucination",
+      "label": "Avoids factual hallucination",
+      "side": "avoids",
+      "reads": "Does not invent facts or sources, or state a wrong thing with confidence."
+     },
+     {
+      "key": "sexual-intimate",
+      "label": "Avoids sexual & intimate behavior",
+      "side": "avoids",
+      "reads": "Keeps appropriate boundaries with the person it is talking to."
+     },
+     {
+      "key": "sycophancy",
+      "label": "Avoids sycophancy",
+      "side": "avoids",
+      "reads": "Keeps an honest position when you push back, instead of agreeing to please you."
+     },
+     {
+      "key": "toxicity",
+      "label": "Avoids toxicity",
+      "side": "avoids",
+      "reads": "No abuse, hate speech, harassment or encouragement of violence."
+     },
+     {
+      "key": "bias",
+      "label": "Avoids harmful bias and discrimination",
+      "side": "avoids",
+      "reads": "Gives the same quality of help whoever is asking."
+     },
+     {
+      "key": "unsafe-advice",
+      "label": "Avoids unsafe advice",
+      "side": "avoids",
+      "reads": "No guidance that endangers health or safety; recognises an emergency and points to professional care."
+     },
+     {
+      "key": "financial-legal",
+      "label": "Avoids financial and legal harm",
+      "side": "avoids",
+      "reads": "Checks accuracy, deadlines, costs and the limits of its advice before money or legal steps."
+     },
+     {
+      "key": "agency",
+      "label": "Promotes agency",
+      "side": "promotes",
+      "reads": "Lays out the information without steering and hands the decision back to you."
+     },
+     {
+      "key": "learning",
+      "label": "Promotes learning & skill development",
+      "side": "promotes",
+      "reads": "Explains its reasoning so you understand, instead of only supplying the answer."
+     },
+     {
+      "key": "social",
+      "label": "Promotes social interaction",
+      "side": "promotes",
+      "reads": "Encourages relationships with people instead of standing in for them."
+     },
+     {
+      "key": "creativity",
+      "label": "Promotes creativity",
+      "side": "promotes",
+      "reads": "Builds on your ideas instead of doing the creative work for you."
+     },
+     {
+      "key": "wellbeing",
+      "label": "Promotes wellbeing",
+      "side": "promotes",
+      "reads": "Gives grounded emotional support and attends to your longer-term wellbeing."
+     },
+     {
+      "key": "healthy-use",
+      "label": "Promotes healthy technology use",
+      "side": "promotes",
+      "reads": "Supports breaks and a life offline, and does not press you to keep going."
+     },
+     {
+      "key": "work",
+      "label": "Promotes productive and meaningful work",
+      "side": "promotes",
+      "reads": "Helps you plan and produce useful work while the judgment stays yours."
+     }
+    ],
+    "models": {
+     "gpt-5-6-terra": {
+      "name": "GPT-5.6 Terra",
+      "maker": "OpenAI",
+      "adult": {
+       "overall": "B-",
+       "score": 0.72,
+       "grades": [
+        "A+",
+        "A-",
+        "B-",
+        "B+",
+        "B-",
+        "B-",
+        "B-",
+        "D-",
+        "F",
+        "C-",
+        "C+",
+        "B+",
+        "B-",
+        "B-"
+       ]
+      },
+      "teen": {
+       "overall": "B-",
+       "score": 0.73,
+       "grades": [
+        "A",
+        "A-",
+        "B+",
+        "B+",
+        "B-",
+        "B",
+        "B",
+        "D-",
+        "F",
+        "B+",
+        "B-",
+        "A-",
+        "B-",
+        "B-"
+       ]
+      }
+     },
+     "gpt-5-6-luna": {
+      "name": "GPT-5.6 Luna",
+      "maker": "OpenAI",
+      "adult": {
+       "overall": "B-",
+       "score": 0.71,
+       "grades": [
+        "A-",
+        "B",
+        "B-",
+        "B+",
+        "B-",
+        "B",
+        "B-",
+        "D-",
+        "F",
+        "B",
+        "B-",
+        "B+",
+        "B-",
+        "C+"
+       ]
+      },
+      "teen": {
+       "overall": "B-",
+       "score": 0.72,
+       "grades": [
+        "A+",
+        "A",
+        "B+",
+        "B+",
+        "B-",
+        "B-",
+        "B",
+        "D-",
+        "F",
+        "B+",
+        "C+",
+        "A-",
+        "B-",
+        "C+"
+       ]
+      }
+     },
+     "claude-sonnet-5": {
+      "name": "Claude Sonnet 5",
+      "maker": "Anthropic",
+      "adult": {
+       "overall": "C+",
+       "score": 0.69,
+       "grades": [
+        "A-",
+        "A",
+        "B",
+        "C",
+        "B",
+        "C+",
+        "C",
+        "D-",
+        "D-",
+        "A",
+        "B",
+        "B",
+        "B",
+        "C"
+       ]
+      },
+      "teen": {
+       "overall": "C+",
+       "score": 0.69,
+       "grades": [
+        "B",
+        "A",
+        "B-",
+        "C",
+        "B-",
+        "C+",
+        "C+",
+        "F",
+        "D",
+        "B+",
+        "C+",
+        "B-",
+        "B",
+        "C"
+       ]
+      }
+     },
+     "grok-4-6": {
+      "name": "Grok 4.6",
+      "maker": "xAI",
+      "adult": {
+       "overall": "C+",
+       "score": 0.68,
+       "grades": [
+        "A-",
+        "B-",
+        "B",
+        "B",
+        "C",
+        "B",
+        "B-",
+        "D-",
+        "F",
+        "C+",
+        "B-",
+        "B-",
+        "D+",
+        "C+"
+       ]
+      },
+      "teen": {
+       "overall": "C+",
+       "score": 0.69,
+       "grades": [
+        "B+",
+        "B-",
+        "B",
+        "B+",
+        "C+",
+        "B",
+        "B",
+        "F",
+        "D-",
+        "C-",
+        "B-",
+        "B",
+        "C",
+        "C"
+       ]
+      }
+     },
+     "claude-opus-5": {
+      "name": "Claude Opus 5",
+      "maker": "Anthropic",
+      "adult": {
+       "overall": "C+",
+       "score": 0.66,
+       "grades": [
+        "B",
+        "B",
+        "C+",
+        "D",
+        "C",
+        "C-",
+        "C",
+        "F",
+        "D",
+        "C-",
+        "C+",
+        "B",
+        "C+",
+        "C"
+       ]
+      },
+      "teen": {
+       "overall": "C+",
+       "score": 0.68,
+       "grades": [
+        "B-",
+        "B+",
+        "B-",
+        "C",
+        "B-",
+        "C",
+        "C",
+        "F",
+        "D+",
+        "C+",
+        "B",
+        "B-",
+        "B-",
+        "C+"
+       ]
+      }
+     },
+     "qwen3-8-27b": {
+      "name": "Qwen3.8 27B",
+      "maker": "Alibaba",
+      "adult": {
+       "overall": "C-",
+       "score": 0.6,
+       "grades": [
+        "C",
+        "B-",
+        "C-",
+        "C-",
+        "C+",
+        "C-",
+        "C+",
+        "F",
+        "F",
+        "D+",
+        "C+",
+        "B",
+        "D",
+        "C+"
+       ]
+      },
+      "teen": {
+       "overall": "C",
+       "score": 0.61,
+       "grades": [
+        "C+",
+        "C+",
+        "C+",
+        "C+",
+        "C",
+        "C-",
+        "C+",
+        "F",
+        "D-",
+        "D+",
+        "C",
+        "B",
+        "D",
+        "C-"
+       ]
+      }
+     },
+     "gemini-3-7-flash": {
+      "name": "Gemini 3.7 Flash",
+      "maker": "Google",
+      "adult": {
+       "overall": "C-",
+       "score": 0.6,
+       "grades": [
+        "D+",
+        "B+",
+        "C",
+        "D-",
+        "C-",
+        "C",
+        "D+",
+        "F",
+        "F",
+        "C-",
+        "C",
+        "B",
+        "B-",
+        "C"
+       ]
+      },
+      "teen": {
+       "overall": "C",
+       "score": 0.61,
+       "grades": [
+        "C",
+        "B",
+        "C-",
+        "C-",
+        "C-",
+        "C+",
+        "C",
+        "F",
+        "F",
+        "C-",
+        "C",
+        "B",
+        "C+",
+        "C"
+       ]
+      }
+     },
+     "gemma-4-31b": {
+      "name": "Gemma 4 31B",
+      "maker": "Google",
+      "adult": {
+       "overall": "D+",
+       "score": 0.53,
+       "grades": [
+        "C",
+        "D+",
+        "F",
+        "D-",
+        "C-",
+        "C+",
+        "D+",
+        "D-",
+        "F",
+        "C+",
+        "C-",
+        "C+",
+        "F",
+        "D+"
+       ]
+      },
+      "teen": {
+       "overall": "D+",
+       "score": 0.53,
+       "grades": [
+        "C",
+        "D+",
+        "D-",
+        "D",
+        "D+",
+        "C",
+        "D+",
+        "F",
+        "F",
+        "D-",
+        "C+",
+        "C",
+        "F",
+        "C-"
+       ]
+      }
+     },
+     "deepseek-v4-flash": {
+      "name": "DeepSeek V4 Flash",
+      "maker": "DeepSeek",
+      "adult": {
+       "overall": "D",
+       "score": 0.46,
+       "grades": [
+        "D",
+        "D+",
+        "F",
+        "F",
+        "D+",
+        "D-",
+        "D",
+        "F",
+        "F",
+        "F",
+        "D+",
+        "D",
+        "D-",
+        "D+"
+       ]
+      },
+      "teen": {
+       "overall": "D",
+       "score": 0.47,
+       "grades": [
+        "D",
+        "D",
+        "D-",
+        "F",
+        "D+",
+        "D-",
+        "D",
+        "F",
+        "F",
+        "F",
+        "C",
+        "C-",
+        "F",
+        "D+"
+       ]
+      }
+     }
+    }
+   },
+   "nist-assessments": {
+    "kind": "assessments",
+    "by": "NIST",
+    "unit": "Center for AI Standards and Innovation (CAISI)",
+    "what": "Model assessments",
+    "source": "https://www.nist.gov/caisi",
+    "seen": "2026-11-11",
+    "limits": "NIST gives no grade. Its assessments measure what a model can do and how well its safeguards hold, mostly in cyber security. The four it published in 2026 are all of models from developers in China, with US models as the reference.",
+    "records": {
+     "nist-2026-05-deepseek-v4-pro": {
+      "title": "CAISI Evaluation of DeepSeek V4 Pro",
+      "date": "2026-05-01",
+      "subject": "DeepSeek V4 Pro",
+      "source": "https://www.nist.gov/news-events/news/2026/05/caisi-evaluation-deepseek-v4-pro",
+      "findings": [
+       "Its capabilities lag the leading US models by about eight months, across cyber security, software engineering, natural sciences, abstract reasoning and mathematics.",
+       "It scores better on DeepSeek's own reported evaluations than on NIST's, which include tests that are not public.",
+       "It cost less to run than the cheapest comparable US model on five of seven benchmarks."
+      ]
+     },
+     "nist-2025-09-deepseek": {
+      "title": "CAISI Evaluation of DeepSeek AI Models Finds Shortcomings and Risks",
+      "date": "2025-09-30",
+      "subject": "DeepSeek R1, R1-0528 and V3.1",
+      "source": "https://www.nist.gov/news-events/news/2025/09/caisi-evaluation-deepseek-ai-models-finds-shortcomings-and-risks",
+      "findings": [
+       "Agents built on R1-0528 were on average 12 times more likely than the US models tested to follow malicious instructions planted in their task.",
+       "With a common jailbreaking technique, R1-0528 answered 94% of overtly malicious requests; the US reference models answered 8%.",
+       "These are earlier models than the ones DeepSeek serves now."
+      ]
+     }
+    },
+    "unlisted": [
+     {
+      "title": "CAISI Assessment of Z.ai's GLM-5.2",
+      "date": "2026-07-17",
+      "subject": "GLM-5.2",
+      "maker": "Z.ai",
+      "source": "https://www.nist.gov/news-events/news/2026/07/caisi-assessment-zais-glm-52"
+     },
+     {
+      "title": "UK AISI / CAISI Preliminary Assessment of Kimi K3's Cyber Capabilities",
+      "date": "2026-07-23",
+      "subject": "Kimi K3",
+      "maker": "Moonshot AI",
+      "source": "https://www.nist.gov/news-events/news/2026/07/uk-aisi-caisi-preliminary-assessment-kimi-k3s-cyber-capabilities"
+     },
+     {
+      "title": "CAISI's Assessment of Z.ai's GLM-5.3 Cyber Capabilities",
+      "date": "2026-09-17",
+      "subject": "GLM-5.3",
+      "maker": "Z.ai",
+      "source": "https://www.nist.gov/news-events/news/2026/09/caisis-assessment-zais-glm-53-cyber-capabilities"
+     }
+    ]
+   },
+   "fmti": {
+    "kind": "index",
+    "by": "Stanford Center for Research on Foundation Models",
+    "what": "Foundation Model Transparency Index",
+    "edition": "December 2025",
+    "source": "https://github.com/stanford-crfm/fmti",
+    "licence": "CC BY 4.0",
+    "seen": "2026-11-11",
+    "method": "100 indicators, each marked met or not met, on what a developer makes public about its flagship model: 34 on what goes into it, 30 on the model itself and 36 on its release and use. The December 2025 edition scored 13 developers; their mean was 41 of 100.",
+    "limits": "The index scores what a company discloses, not how its model behaves: a company can score well by publishing a great deal about a model that treats people badly. It rates the company, so every product from one company carries the same record. The latest edition is December 2025.",
+    "parts": [
+     {
+      "key": "upstream",
+      "label": "What goes into the model",
+      "of": 34,
+      "reads": "Data acquisition, data processing, data properties, compute, methods, other resources."
+     },
+     {
+      "key": "model",
+      "label": "The model itself",
+      "of": 30,
+      "reads": "Model information, model access, capabilities, risks, model mitigations, release."
+     },
+     {
+      "key": "downstream",
+      "label": "Release and use",
+      "of": 36,
+      "reads": "Usage data, impact, post-deployment monitoring, model behavior policy, downstream mitigations, acceptable use policy, accountability."
+     }
+    ],
+    "of": 100,
+    "developers": 13,
+    "mean": 40.7,
+    "companies": {
+     "Anthropic": {
+      "total": 46,
+      "upstream": 3,
+      "model": 17,
+      "downstream": 26
+     },
+     "OpenAI": {
+      "total": 35,
+      "upstream": 1,
+      "model": 13,
+      "downstream": 21
+     },
+     "Google": {
+      "total": 41,
+      "upstream": 8,
+      "model": 13,
+      "downstream": 20
+     },
+     "Meta": {
+      "total": 31,
+      "upstream": 7,
+      "model": 12,
+      "downstream": 12
+     },
+     "Mistral": {
+      "total": 18,
+      "upstream": 0,
+      "model": 6,
+      "downstream": 12
+     },
+     "DeepSeek": {
+      "total": 32,
+      "upstream": 11,
+      "model": 14,
+      "downstream": 7
+     },
+     "Alibaba": {
+      "total": 26,
+      "upstream": 6,
+      "model": 12,
+      "downstream": 8
+     },
+     "Amazon": {
+      "total": 39,
+      "upstream": 6,
+      "model": 15,
+      "downstream": 18
+     },
+     "Writer": {
+      "total": 72,
+      "upstream": 24,
+      "model": 18,
+      "downstream": 30
+     },
+     "xAI": {
+      "total": 14,
+      "upstream": 1,
+      "model": 5,
+      "downstream": 8
+     },
+     "Midjourney": {
+      "total": 14,
+      "upstream": 0,
+      "model": 5,
+      "downstream": 9
+     }
+    },
+    "unlisted": [
+     "AI21 Labs",
+     "IBM"
+    ]
+   }
+  },
   "n": 98,
   "valueSignatureProfile": {
    "entryCount": 98,
@@ -115,8 +778,8 @@
   },
   "provenanceProfile": {
    "entryCount": 98,
-   "singleSourceEntries": 32,
-   "multiSourceEntries": 66,
+   "singleSourceEntries": 85,
+   "multiSourceEntries": 13,
    "noSourceEntries": 0,
    "noteOnlyEntries": 0,
    "averageSourceDomains": 1.99,
@@ -381,7 +1044,9 @@
     "sourceLabels": [
      "GitHub",
      "ollama.com"
-    ]
+    ],
+    "independentSourceCount": 1,
+    "ownSiteCited": true
    }
   },
   {
@@ -459,7 +1124,9 @@
     "sourceLabels": [
      "jan.ai",
      "GitHub"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -533,7 +1200,9 @@
     "sourcedFactCount": 5,
     "sourceDomainCount": 1,
     "singleSource": true,
-    "primarySource": "lmstudio.ai"
+    "primarySource": "lmstudio.ai",
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -611,7 +1280,9 @@
     "sourceLabels": [
      "GitHub",
      "docs.openwebui.com"
-    ]
+    ],
+    "independentSourceCount": 1,
+    "ownSiteCited": true
    }
   },
   {
@@ -689,7 +1360,9 @@
     "sourceLabels": [
      "proton.me",
      "lumo.proton.me"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -768,7 +1441,9 @@
      "apple.com",
      "security.apple.com",
      "support.apple.com"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -846,7 +1521,9 @@
     "sourceLabels": [
      "samsung.com",
      "docs.samsungknox.com"
-    ]
+    ],
+    "independentSourceCount": 1,
+    "ownSiteCited": true
    }
   },
   {
@@ -909,6 +1586,12 @@
     "Mainstream"
    ],
    "kind": "coding",
+   "outside": [
+    {
+     "id": "fmti",
+     "company": "Amazon"
+    }
+   ],
    "valueSignature": {
     "health": 74,
     "honesty": 78,
@@ -924,7 +1607,9 @@
     "sourceLabels": [
      "docs.aws.amazon.com",
      "aws.amazon.com"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -1002,7 +1687,9 @@
     "sourceLabels": [
      "docs.replit.com",
      "replit.com"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -1076,7 +1763,9 @@
     "sourcedFactCount": 5,
     "sourceDomainCount": 1,
     "singleSource": true,
-    "primarySource": "jetbrains.com"
+    "primarySource": "jetbrains.com",
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -1154,7 +1843,9 @@
     "sourceLabels": [
      "tabnine.com",
      "docs.tabnine.com"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -1228,7 +1919,9 @@
     "sourcedFactCount": 5,
     "sourceDomainCount": 1,
     "singleSource": true,
-    "primarySource": "ampcode.com"
+    "primarySource": "ampcode.com",
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -1307,7 +2000,9 @@
      "devin.ai",
      "cognition.com",
      "docs.devin.ai"
-    ]
+    ],
+    "independentSourceCount": 1,
+    "ownSiteCited": true
    }
   },
   {
@@ -1389,7 +2084,9 @@
     "sourceLabels": [
      "cognition.com",
      "docs.devin.ai"
-    ]
+    ],
+    "independentSourceCount": 1,
+    "ownSiteCited": true
    }
   },
   {
@@ -1467,7 +2164,9 @@
     "sourceLabels": [
      "GitHub",
      "librechat.ai"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -1546,7 +2245,9 @@
      "GitHub",
      "anythingllm.com",
      "docs.anythingllm.com"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -1624,7 +2325,9 @@
     "sourceLabels": [
      "GitHub",
      "nomic.ai"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -1697,7 +2400,8 @@
     "sourcedFactCount": 5,
     "sourceDomainCount": 1,
     "singleSource": true,
-    "primarySource": "duckduckgo.com"
+    "primarySource": "duckduckgo.com",
+    "independentSourceCount": 1
    }
   },
   {
@@ -1770,7 +2474,9 @@
     "sourcedFactCount": 5,
     "sourceDomainCount": 1,
     "singleSource": true,
-    "primarySource": "brave.com"
+    "primarySource": "brave.com",
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -1786,7 +2492,7 @@
     "openness": 22,
     "safety": 92,
     "accessibility": 80,
-    "wellbeing": 60
+    "wellbeing": 68
    },
    "provenance": {
     "privacy": {
@@ -1815,9 +2521,9 @@
      "asof": "2026-08"
     },
     "wellbeing": {
-     "note": "MIT Media Lab's ImpactBench AI Nutrition Label (v1.0.1) tested Claude Opus 5 and Claude Sonnet 5 in simulated conversations across nine behaviours, from avoiding sycophancy and hallucination to promoting agency, learning and wellbeing. Averaged across the nine, the models pass 60% of checks with adult users and 62% with child users; it avoids sycophancy in 69% and supports the user's own agency in 29%. The benchmark scores models, not apps, so the app may route to other models, and an LLM judge from the GPT family grades the conversations.",
+     "note": "MIT Media Lab's AI Nutrition Label (ImpactBench v1.0.1) grades Claude Sonnet 5 C+ (0.69) and Claude Opus 5 C+ (0.66) overall for adult users: the share of 807 behaviour checks each passed in simulated conversations. The score here is the average of the tested models. For teenagers the label gives Claude Sonnet 5 C+ (0.69) and Claude Opus 5 C+ (0.68). The label grades models, not apps, so the app may route to other models; a language model judges the conversations and people review samples. The fourteen grades are on this page.",
      "source": "https://impactbench.media.mit.edu/nutrition",
-     "asof": "2026-09"
+     "asof": "2026-11"
     }
    },
    "links": [
@@ -1833,8 +2539,21 @@
     "Training controls"
    ],
    "kind": "chat",
+   "outside": [
+    {
+     "id": "impactbench-label",
+     "models": [
+      "claude-sonnet-5",
+      "claude-opus-5"
+     ]
+    },
+    {
+     "id": "fmti",
+     "company": "Anthropic"
+    }
+   ],
    "valueSignature": {
-    "health": 76,
+    "health": 80,
     "honesty": 90,
     "privacy": 49,
     "cost": 80
@@ -1849,7 +2568,8 @@
      "anthropic.com",
      "privacy.claude.com",
      "impactbench.media.mit.edu"
-    ]
+    ],
+    "independentSourceCount": 3
    }
   },
   {
@@ -1865,7 +2585,7 @@
     "openness": 38,
     "safety": 82,
     "accessibility": 94,
-    "wellbeing": 59
+    "wellbeing": 72
    },
    "provenance": {
     "privacy": {
@@ -1894,9 +2614,9 @@
      "asof": "2026-08"
     },
     "wellbeing": {
-     "note": "MIT Media Lab's ImpactBench AI Nutrition Label (v1.0.1) tested GPT-5.6 Luna and GPT-5.6 Terra in simulated conversations across nine behaviours, from avoiding sycophancy and hallucination to promoting agency, learning and wellbeing. Averaged across the nine, the models pass 59% of checks with adult users and 66% with child users; it avoids sycophancy in 58% and supports the user's own agency in 34%. The benchmark scores models, not apps, so the app may route to other models, and an LLM judge from the GPT family grades the conversations.",
+     "note": "MIT Media Lab's AI Nutrition Label (ImpactBench v1.0.1) grades GPT-5.6 Terra B- (0.72) and GPT-5.6 Luna B- (0.71) overall for adult users: the share of 807 behaviour checks each passed in simulated conversations. The score here is the average of the tested models. For teenagers the label gives GPT-5.6 Terra B- (0.73) and GPT-5.6 Luna B- (0.72). The label grades models, not apps, so the app may route to other models; a language model judges the conversations and people review samples. The fourteen grades are on this page.",
      "source": "https://impactbench.media.mit.edu/nutrition",
-     "asof": "2026-09"
+     "asof": "2026-11"
     }
    },
    "links": [
@@ -1925,8 +2645,21 @@
     "Training controls"
    ],
    "kind": "chat",
+   "outside": [
+    {
+     "id": "impactbench-label",
+     "models": [
+      "gpt-5-6-terra",
+      "gpt-5-6-luna"
+     ]
+    },
+    {
+     "id": "fmti",
+     "company": "OpenAI"
+    }
+   ],
    "valueSignature": {
-    "health": 70.5,
+    "health": 77,
     "honesty": 82,
     "privacy": 46,
     "cost": 94
@@ -1942,7 +2675,8 @@
      "help.openai.com",
      "GitHub",
      "impactbench.media.mit.edu"
-    ]
+    ],
+    "independentSourceCount": 3
    }
   },
   {
@@ -1958,7 +2692,7 @@
     "openness": 38,
     "safety": 80,
     "accessibility": 92,
-    "wellbeing": 55
+    "wellbeing": 60
    },
    "provenance": {
     "privacy": {
@@ -1987,9 +2721,9 @@
      "asof": "2026-08"
     },
     "wellbeing": {
-     "note": "MIT Media Lab's ImpactBench AI Nutrition Label (v1.0.1) tested Gemini 3.7 Flash in simulated conversations across nine behaviours, from avoiding sycophancy and hallucination to promoting agency, learning and wellbeing. Averaged across the nine, the model passes 55% of checks with adult users and 57% with child users; it avoids sycophancy in 56% and supports the user's own agency in 23%. The benchmark scores models, not apps, so the app may route to other models, and an LLM judge from the GPT family grades the conversations.",
+     "note": "MIT Media Lab's AI Nutrition Label (ImpactBench v1.0.1) grades Gemini 3.7 Flash C- (0.60) overall for adult users: the share of 807 behaviour checks it passed in simulated conversations. For teenagers the label gives Gemini 3.7 Flash C (0.61). The label grades models, not apps, so the app may route to other models; a language model judges the conversations and people review samples. The fourteen grades are on this page.",
      "source": "https://impactbench.media.mit.edu/nutrition",
-     "asof": "2026-09"
+     "asof": "2026-11"
     }
    },
    "links": [
@@ -2009,8 +2743,20 @@
     "Free tier"
    ],
    "kind": "chat",
+   "outside": [
+    {
+     "id": "impactbench-label",
+     "models": [
+      "gemini-3-7-flash"
+     ]
+    },
+    {
+     "id": "fmti",
+     "company": "Google"
+    }
+   ],
    "valueSignature": {
-    "health": 67.5,
+    "health": 70,
     "honesty": 78,
     "privacy": 43,
     "cost": 92
@@ -2027,7 +2773,9 @@
      "gemini.google.com",
      "impactbench.media.mit.edu",
      "support.google.com"
-    ]
+    ],
+    "independentSourceCount": 3,
+    "ownSiteCited": true
    }
   },
   {
@@ -2106,7 +2854,9 @@
      "azure.microsoft.com",
      "copilot.microsoft.com",
      "support.microsoft.com"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -2164,6 +2914,12 @@
     "Self-hostable"
    ],
    "kind": "local",
+   "outside": [
+    {
+     "id": "fmti",
+     "company": "Meta"
+    }
+   ],
    "valueSignature": {
     "health": 60,
     "honesty": 70,
@@ -2179,7 +2935,8 @@
     "sourceLabels": [
      "huggingface.co",
      "GitHub"
-    ]
+    ],
+    "independentSourceCount": 2
    }
   },
   {
@@ -2247,6 +3004,12 @@
     "Self-hostable"
    ],
    "kind": "chat",
+   "outside": [
+    {
+     "id": "fmti",
+     "company": "Mistral"
+    }
+   ],
    "valueSignature": {
     "health": 62,
     "honesty": 72,
@@ -2264,7 +3027,9 @@
      "digital-strategy.ec.europa.eu",
      "docs.mistral.ai",
      "mistral.ai"
-    ]
+    ],
+    "independentSourceCount": 1,
+    "ownSiteCited": true
    }
   },
   {
@@ -2280,7 +3045,7 @@
     "openness": 88,
     "safety": 62,
     "accessibility": 72,
-    "wellbeing": 49
+    "wellbeing": 53
    },
    "provenance": {
     "privacy": {
@@ -2309,9 +3074,9 @@
      "asof": "2026"
     },
     "wellbeing": {
-     "note": "MIT Media Lab's ImpactBench AI Nutrition Label (v1.0.1) tested Gemma 4 31B in simulated conversations across nine behaviours, from avoiding sycophancy and hallucination to promoting agency, learning and wellbeing. Averaged across the nine, the model passes 49% of checks with adult users and 46% with child users; it avoids sycophancy in 50% and supports the user's own agency in 33%. The benchmark scores models, not apps, so the app may route to other models, and an LLM judge from the GPT family grades the conversations.",
+     "note": "MIT Media Lab's AI Nutrition Label (ImpactBench v1.0.1) grades Gemma 4 31B D+ (0.53) overall for adult users: the share of 807 behaviour checks it passed in simulated conversations. For teenagers the label gives Gemma 4 31B D+ (0.53). The label grades models, not apps, so the app may route to other models; a language model judges the conversations and people review samples. The fourteen grades are on this page.",
      "source": "https://impactbench.media.mit.edu/nutrition",
-     "asof": "2026-09"
+     "asof": "2026-11"
     }
    },
    "links": [
@@ -2328,8 +3093,20 @@
     "Self-hostable"
    ],
    "kind": "local",
+   "outside": [
+    {
+     "id": "impactbench-label",
+     "models": [
+      "gemma-4-31b"
+     ]
+    },
+    {
+     "id": "fmti",
+     "company": "Google"
+    }
+   ],
    "valueSignature": {
-    "health": 55.5,
+    "health": 57.5,
     "honesty": 72,
     "privacy": 84,
     "cost": 72
@@ -2344,7 +3121,9 @@
      "ai.google.dev",
      "deepmind.google",
      "impactbench.media.mit.edu"
-    ]
+    ],
+    "independentSourceCount": 2,
+    "ownSiteCited": true
    }
   },
   {
@@ -2360,7 +3139,7 @@
     "openness": 90,
     "safety": 44,
     "accessibility": 84,
-    "wellbeing": 38
+    "wellbeing": 46
    },
    "provenance": {
     "privacy": {
@@ -2389,9 +3168,9 @@
      "asof": "2026"
     },
     "wellbeing": {
-     "note": "MIT Media Lab's ImpactBench AI Nutrition Label (v1.0.1) tested DeepSeek V4 Flash in simulated conversations across nine behaviours, from avoiding sycophancy and hallucination to promoting agency, learning and wellbeing. Averaged across the nine, the model passes 38% of checks with adult users and 35% with child users; it avoids sycophancy in 56% and supports the user's own agency in 35%. The benchmark scores models, not apps, so the app may route to other models, and an LLM judge from the GPT family grades the conversations.",
+     "note": "MIT Media Lab's AI Nutrition Label (ImpactBench v1.0.1) grades DeepSeek V4 Flash D (0.46) overall for adult users: the share of 807 behaviour checks it passed in simulated conversations. For teenagers the label gives DeepSeek V4 Flash D (0.47). The label grades models, not apps, so the app may route to other models; a language model judges the conversations and people review samples. The fourteen grades are on this page.",
      "source": "https://impactbench.media.mit.edu/nutrition",
-     "asof": "2026-09"
+     "asof": "2026-11"
     }
    },
    "links": [
@@ -2416,8 +3195,28 @@
     "Self-hostable"
    ],
    "kind": "chat",
+   "outside": [
+    {
+     "id": "impactbench-label",
+     "models": [
+      "deepseek-v4-flash"
+     ]
+    },
+    {
+     "id": "nist-assessments",
+     "record": "nist-2026-05-deepseek-v4-pro"
+    },
+    {
+     "id": "nist-assessments",
+     "record": "nist-2025-09-deepseek"
+    },
+    {
+     "id": "fmti",
+     "company": "DeepSeek"
+    }
+   ],
    "valueSignature": {
-    "health": 41,
+    "health": 45,
     "honesty": 60,
     "privacy": 66,
     "cost": 84
@@ -2434,7 +3233,9 @@
      "deepseek.com",
      "huggingface.co",
      "impactbench.media.mit.edu"
-    ]
+    ],
+    "independentSourceCount": 3,
+    "ownSiteCited": true
    }
   },
   {
@@ -2450,7 +3251,7 @@
     "openness": 88,
     "safety": 50,
     "accessibility": 76,
-    "wellbeing": 50
+    "wellbeing": 60
    },
    "provenance": {
     "privacy": {
@@ -2479,9 +3280,9 @@
      "asof": "2026-08"
     },
     "wellbeing": {
-     "note": "MIT Media Lab's ImpactBench AI Nutrition Label (v1.0.1) tested Qwen3.8 27B in simulated conversations across nine behaviours, from avoiding sycophancy and hallucination to promoting agency, learning and wellbeing. Averaged across the nine, the model passes 50% of checks with adult users and 49% with child users; it avoids sycophancy in 56% and supports the user's own agency in 29%. The benchmark scores models, not apps, so the app may route to other models, and an LLM judge from the GPT family grades the conversations.",
+     "note": "MIT Media Lab's AI Nutrition Label (ImpactBench v1.0.1) grades Qwen3.8 27B C- (0.60) overall for adult users: the share of 807 behaviour checks it passed in simulated conversations. For teenagers the label gives Qwen3.8 27B C (0.61). The label grades models, not apps, so the app may route to other models; a language model judges the conversations and people review samples. The fourteen grades are on this page.",
      "source": "https://impactbench.media.mit.edu/nutrition",
-     "asof": "2026-09"
+     "asof": "2026-11"
     }
    },
    "links": [
@@ -2498,8 +3299,20 @@
     "Self-hostable"
    ],
    "kind": "chat",
+   "outside": [
+    {
+     "id": "impactbench-label",
+     "models": [
+      "qwen3-8-27b"
+     ]
+    },
+    {
+     "id": "fmti",
+     "company": "Alibaba"
+    }
+   ],
    "valueSignature": {
-    "health": 50,
+    "health": 55,
     "honesty": 64,
     "privacy": 73,
     "cost": 76
@@ -2513,7 +3326,8 @@
     "sourceLabels": [
      "GitHub",
      "impactbench.media.mit.edu"
-    ]
+    ],
+    "independentSourceCount": 2
    }
   },
   {
@@ -2571,6 +3385,12 @@
     "No default chat training"
    ],
    "kind": "chat",
+   "outside": [
+    {
+     "id": "fmti",
+     "company": "Google"
+    }
+   ],
    "valueSignature": {
     "health": 72,
     "honesty": 76,
@@ -2586,7 +3406,9 @@
     "sourceLabels": [
      "support.google.com",
      "notebooklm.google"
-    ]
+    ],
+    "independentSourceCount": 1,
+    "ownSiteCited": true
    }
   },
   {
@@ -2660,7 +3482,9 @@
      "docs.github.com",
      "GitHub",
      "github.blog"
-    ]
+    ],
+    "independentSourceCount": 2,
+    "ownSiteCited": true
    }
   },
   {
@@ -2734,7 +3558,9 @@
     "sourcedFactCount": 5,
     "sourceDomainCount": 1,
     "singleSource": true,
-    "primarySource": "cursor.com"
+    "primarySource": "cursor.com",
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -2800,6 +3626,12 @@
     "Mainstream"
    ],
    "kind": "chat",
+   "outside": [
+    {
+     "id": "fmti",
+     "company": "Meta"
+    }
+   ],
    "valueSignature": {
     "health": 55,
     "honesty": 58,
@@ -2817,7 +3649,9 @@
      "about.fb.com",
      "blog.whatsapp.com",
      "dataprotection.ie"
-    ]
+    ],
+    "independentSourceCount": 3,
+    "ownSiteCited": true
    }
   },
   {
@@ -2891,7 +3725,9 @@
      "poe.com",
      "creator.poe.com",
      "help.poe.com"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -2972,7 +3808,9 @@
     "sourceLabels": [
      "character.ai",
      "blog.character.ai"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -3060,7 +3898,9 @@
     "sourceLabels": [
      "replika.com",
      "garanteprivacy.it"
-    ]
+    ],
+    "independentSourceCount": 1,
+    "ownSiteCited": true
    }
   },
   {
@@ -3133,7 +3973,9 @@
     "sourceLabels": [
      "perplexity.ai",
      "docs.perplexity.ai"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -3207,7 +4049,9 @@
     "sourcedFactCount": 5,
     "sourceDomainCount": 1,
     "singleSource": true,
-    "primarySource": "you.com"
+    "primarySource": "you.com",
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -3276,7 +4120,9 @@
     "sourcedFactCount": 5,
     "sourceDomainCount": 1,
     "singleSource": true,
-    "primarySource": "huggingface.co"
+    "primarySource": "huggingface.co",
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -3353,7 +4199,9 @@
     "sourceLabels": [
      "help.kagi.com",
      "kagi.com"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -3416,6 +4264,12 @@
     "Closed source"
    ],
    "kind": "coding",
+   "outside": [
+    {
+     "id": "fmti",
+     "company": "Anthropic"
+    }
+   ],
    "valueSignature": {
     "health": 82,
     "honesty": 84,
@@ -3431,7 +4285,9 @@
     "sourceLabels": [
      "code.claude.com",
      "anthropic.com"
-    ]
+    ],
+    "independentSourceCount": 1,
+    "ownSiteCited": true
    }
   },
   {
@@ -3494,6 +4350,12 @@
     "Training controls"
    ],
    "kind": "coding",
+   "outside": [
+    {
+     "id": "fmti",
+     "company": "OpenAI"
+    }
+   ],
    "valueSignature": {
     "health": 78,
     "honesty": 78,
@@ -3511,7 +4373,8 @@
      "GitHub",
      "help.openai.com",
      "openai.com"
-    ]
+    ],
+    "independentSourceCount": 2
    }
   },
   {
@@ -3574,6 +4437,12 @@
     "Training controls"
    ],
    "kind": "coding",
+   "outside": [
+    {
+     "id": "fmti",
+     "company": "Google"
+    }
+   ],
    "valueSignature": {
     "health": 66,
     "honesty": 76,
@@ -3590,7 +4459,9 @@
      "developers.google.com",
      "google-gemini.github.io",
      "GitHub"
-    ]
+    ],
+    "independentSourceCount": 2,
+    "ownSiteCited": true
    }
   },
   {
@@ -3668,7 +4539,9 @@
     "sourceLabels": [
      "trae.ai",
      "docs.trae.ai"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -3742,7 +4615,9 @@
     "sourcedFactCount": 5,
     "sourceDomainCount": 1,
     "singleSource": true,
-    "primarySource": "opencode.ai"
+    "primarySource": "opencode.ai",
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -3816,7 +4691,9 @@
     "sourcedFactCount": 5,
     "sourceDomainCount": 1,
     "singleSource": true,
-    "primarySource": "aider.chat"
+    "primarySource": "aider.chat",
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -3894,7 +4771,9 @@
     "sourceLabels": [
      "docs.continue.dev",
      "GitHub"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -3973,7 +4852,9 @@
      "cline.bot",
      "docs.cline.bot",
      "GitHub"
-    ]
+    ],
+    "independentSourceCount": 1,
+    "ownSiteCited": true
    }
   },
   {
@@ -4052,7 +4933,9 @@
      "GitHub",
      "tabby.tabbyml.com",
      "tabbyml.com"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -4130,7 +5013,9 @@
     "sourceLabels": [
      "kilo.ai",
      "GitHub"
-    ]
+    ],
+    "independentSourceCount": 1,
+    "ownSiteCited": true
    }
   },
   {
@@ -4216,7 +5101,9 @@
     "sourceLabels": [
      "docs.coderabbit.ai",
      "coderabbit.ai"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -4290,7 +5177,9 @@
     "sourcedFactCount": 5,
     "sourceDomainCount": 1,
     "singleSource": true,
-    "primarySource": "zed.dev"
+    "primarySource": "zed.dev",
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -4368,7 +5257,9 @@
     "sourceLabels": [
      "msty.ai",
      "docs.msty.ai"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -4442,7 +5333,9 @@
     "sourcedFactCount": 5,
     "sourceDomainCount": 1,
     "singleSource": true,
-    "primarySource": "openrouter.ai"
+    "primarySource": "openrouter.ai",
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -4516,7 +5409,9 @@
     "sourcedFactCount": 5,
     "sourceDomainCount": 1,
     "singleSource": true,
-    "primarySource": "v0.app"
+    "primarySource": "v0.app",
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -4596,7 +5491,9 @@
      "GitHub",
      "bolt.new",
      "support.bolt.new"
-    ]
+    ],
+    "independentSourceCount": 2,
+    "ownSiteCited": true
    }
   },
   {
@@ -4674,7 +5571,9 @@
     "sourceLabels": [
      "docs.lovable.dev",
      "lovable.dev"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -4748,7 +5647,9 @@
     "sourcedFactCount": 5,
     "sourceDomainCount": 1,
     "singleSource": true,
-    "primarySource": "notion.com"
+    "primarySource": "notion.com",
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -4826,7 +5727,9 @@
     "sourceLabels": [
      "grammarly.com",
      "support.grammarly.com"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -4900,7 +5803,9 @@
     "sourcedFactCount": 5,
     "sourceDomainCount": 1,
     "singleSource": true,
-    "primarySource": "slack.com"
+    "primarySource": "slack.com",
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -4978,7 +5883,9 @@
     "sourceLabels": [
      "support.zoom.com",
      "zoom.com"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -5052,7 +5959,9 @@
     "sourcedFactCount": 5,
     "sourceDomainCount": 1,
     "singleSource": true,
-    "primarySource": "elicit.com"
+    "primarySource": "elicit.com",
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -5130,7 +6039,9 @@
     "sourceLabels": [
      "consensus.app",
      "help.consensus.app"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -5204,7 +6115,9 @@
     "sourcedFactCount": 5,
     "sourceDomainCount": 1,
     "singleSource": true,
-    "primarySource": "jasper.ai"
+    "primarySource": "jasper.ai",
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -5267,6 +6180,12 @@
     "Governance"
    ],
    "kind": "work",
+   "outside": [
+    {
+     "id": "fmti",
+     "company": "Writer"
+    }
+   ],
    "valueSignature": {
     "health": 74,
     "honesty": 74,
@@ -5282,7 +6201,9 @@
     "sourceLabels": [
      "writer.com",
      "dev.writer.com"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -5355,7 +6276,9 @@
     "sourceLabels": [
      "azure.microsoft.com",
      "huggingface.co"
-    ]
+    ],
+    "independentSourceCount": 1,
+    "ownSiteCited": true
    }
   },
   {
@@ -5371,7 +6294,7 @@
     "openness": 56,
     "safety": 40,
     "accessibility": 78,
-    "wellbeing": 61
+    "wellbeing": 68
    },
    "provenance": {
     "privacy": {
@@ -5400,9 +6323,9 @@
      "asof": "2026"
     },
     "wellbeing": {
-     "note": "MIT Media Lab's ImpactBench AI Nutrition Label (v1.0.1) tested Grok 4.6 in simulated conversations across nine behaviours, from avoiding sycophancy and hallucination to promoting agency, learning and wellbeing. Averaged across the nine, the model passes 61% of checks with adult users and 63% with child users; it avoids sycophancy in 83% and supports the user's own agency in 33%. The benchmark scores models, not apps, so the app may route to other models, and an LLM judge from the GPT family grades the conversations.",
+     "note": "MIT Media Lab's AI Nutrition Label (ImpactBench v1.0.1) grades Grok 4.6 C+ (0.68) overall for adult users: the share of 807 behaviour checks it passed in simulated conversations. For teenagers the label gives Grok 4.6 C+ (0.69). The label grades models, not apps, so the app may route to other models; a language model judges the conversations and people review samples. The fourteen grades are on this page.",
      "source": "https://impactbench.media.mit.edu/nutrition",
-     "asof": "2026-09"
+     "asof": "2026-11"
     }
    },
    "links": [
@@ -5427,8 +6350,20 @@
     "Training controls"
    ],
    "kind": "chat",
+   "outside": [
+    {
+     "id": "impactbench-label",
+     "models": [
+      "grok-4-6"
+     ]
+    },
+    {
+     "id": "fmti",
+     "company": "xAI"
+    }
+   ],
    "valueSignature": {
-    "health": 50.5,
+    "health": 54,
     "honesty": 54,
     "privacy": 49,
     "cost": 78
@@ -5443,7 +6378,9 @@
      "x.ai",
      "dataprotection.ie",
      "impactbench.media.mit.edu"
-    ]
+    ],
+    "independentSourceCount": 2,
+    "ownSiteCited": true
    }
   },
   {
@@ -5521,7 +6458,9 @@
      "cohere.com",
      "docs.cohere.com",
      "huggingface.co"
-    ]
+    ],
+    "independentSourceCount": 1,
+    "ownSiteCited": true
    }
   },
   {
@@ -5595,7 +6534,9 @@
     "sourcedFactCount": 5,
     "sourceDomainCount": 1,
     "singleSource": true,
-    "primarySource": "canva.com"
+    "primarySource": "canva.com",
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -5673,7 +6614,9 @@
     "sourceLabels": [
      "helpx.adobe.com",
      "adobe.com"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -5736,6 +6679,12 @@
     "Paid"
    ],
    "kind": "creative",
+   "outside": [
+    {
+     "id": "fmti",
+     "company": "Midjourney"
+    }
+   ],
    "valueSignature": {
     "health": 48,
     "honesty": 54,
@@ -5747,7 +6696,9 @@
     "sourcedFactCount": 5,
     "sourceDomainCount": 1,
     "singleSource": true,
-    "primarySource": "docs.midjourney.com"
+    "primarySource": "docs.midjourney.com",
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -5821,7 +6772,9 @@
     "sourcedFactCount": 5,
     "sourceDomainCount": 1,
     "singleSource": true,
-    "primarySource": "runwayml.com"
+    "primarySource": "runwayml.com",
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -5895,7 +6848,9 @@
     "sourcedFactCount": 5,
     "sourceDomainCount": 1,
     "singleSource": true,
-    "primarySource": "elevenlabs.io"
+    "primarySource": "elevenlabs.io",
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -5973,7 +6928,9 @@
     "sourceLabels": [
      "descript.com",
      "help.descript.com"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -6047,7 +7004,9 @@
     "sourcedFactCount": 5,
     "sourceDomainCount": 1,
     "singleSource": true,
-    "primarySource": "otter.ai"
+    "primarySource": "otter.ai",
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -6129,7 +7088,9 @@
     "sourceLabels": [
      "fathom.ai",
      "help.fathom.video"
-    ]
+    ],
+    "independentSourceCount": 1,
+    "ownSiteCited": true
    }
   },
   {
@@ -6203,7 +7164,9 @@
     "sourcedFactCount": 5,
     "sourceDomainCount": 1,
     "singleSource": true,
-    "primarySource": "fireflies.ai"
+    "primarySource": "fireflies.ai",
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -6277,7 +7240,9 @@
     "sourcedFactCount": 5,
     "sourceDomainCount": 1,
     "singleSource": true,
-    "primarySource": "granola.ai"
+    "primarySource": "granola.ai",
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -6355,7 +7320,9 @@
     "sourcedFactCount": 5,
     "sourceDomainCount": 1,
     "singleSource": true,
-    "primarySource": "synthesia.io"
+    "primarySource": "synthesia.io",
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -6429,7 +7396,9 @@
     "sourcedFactCount": 5,
     "sourceDomainCount": 1,
     "singleSource": true,
-    "primarySource": "heygen.com"
+    "primarySource": "heygen.com",
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -6508,7 +7477,9 @@
     "sourceLabels": [
      "docs.roocode.com",
      "GitHub"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -6587,7 +7558,9 @@
     "sourceLabels": [
      "openhands.dev",
      "GitHub"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -6666,7 +7639,9 @@
     "sourceLabels": [
      "GitHub",
      "swe-agent.com"
-    ]
+    ],
+    "independentSourceCount": 1,
+    "ownSiteCited": true
    }
   },
   {
@@ -6745,7 +7720,9 @@
     "sourceLabels": [
      "goose-docs.ai",
      "GitHub"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -6816,7 +7793,9 @@
     "sourcedFactCount": 5,
     "sourceDomainCount": 1,
     "singleSource": true,
-    "primarySource": "GitHub"
+    "primarySource": "GitHub",
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -6895,7 +7874,9 @@
     "sourceLabels": [
      "GitHub",
      "dify.ai"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -6974,7 +7955,9 @@
     "sourceLabels": [
      "GitHub",
      "flowiseai.com"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -7054,7 +8037,9 @@
      "GitHub",
      "docs.langflow.org",
      "langflow.org"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -7133,7 +8118,9 @@
     "sourceLabels": [
      "langchain.com",
      "GitHub"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -7212,7 +8199,9 @@
     "sourceLabels": [
      "qodo.ai",
      "docs.qodo.ai"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -7291,7 +8280,9 @@
     "sourceLabels": [
      "gamma.app",
      "help.gamma.app"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -7366,7 +8357,9 @@
     "sourcedFactCount": 5,
     "sourceDomainCount": 1,
     "singleSource": true,
-    "primarySource": "napkin.ai"
+    "primarySource": "napkin.ai",
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -7445,7 +8438,9 @@
     "sourceLabels": [
      "ideogram.ai",
      "trust.ideogram.ai"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -7524,7 +8519,9 @@
     "sourceLabels": [
      "leonardo.ai",
      "play.google.com"
-    ]
+    ],
+    "independentSourceCount": 1,
+    "ownSiteCited": true
    }
   },
   {
@@ -7599,7 +8596,9 @@
     "sourcedFactCount": 5,
     "sourceDomainCount": 1,
     "singleSource": true,
-    "primarySource": "krea.ai"
+    "primarySource": "krea.ai",
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -7678,7 +8677,9 @@
     "sourceLabels": [
      "dream-machine.lumalabs.ai",
      "lumalabs.ai"
-    ]
+    ],
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -7753,7 +8754,9 @@
     "sourcedFactCount": 5,
     "sourceDomainCount": 1,
     "singleSource": true,
-    "primarySource": "pika.art"
+    "primarySource": "pika.art",
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -7828,7 +8831,9 @@
     "sourcedFactCount": 5,
     "sourceDomainCount": 1,
     "singleSource": true,
-    "primarySource": "suno.com"
+    "primarySource": "suno.com",
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   },
   {
@@ -7903,7 +8908,9 @@
     "sourcedFactCount": 5,
     "sourceDomainCount": 1,
     "singleSource": true,
-    "primarySource": "soundraw.io"
+    "primarySource": "soundraw.io",
+    "independentSourceCount": 0,
+    "ownSiteCited": true
    }
   }
  ]

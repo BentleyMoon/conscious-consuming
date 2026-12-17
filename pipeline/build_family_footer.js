@@ -67,13 +67,27 @@ const block = `${START}
   .fam a:hover .fam-name{text-decoration:underline}
   .fam-name{display:block;font-size:.86rem;font-weight:600;color:var(--accent,#1d7a5a)}
   .fam-desc{display:block;font-size:.75rem;line-height:1.4;color:var(--muted,#566560)}
+  .fam .fam-wrong{margin:1rem 0 0;font-family:inherit;font-size:.86rem;color:var(--muted,#566560)}
+  .fam .fam-wrong a{display:inline;text-decoration:underline;color:var(--accent,#1d7a5a)}
   .fam-you{display:inline-block;margin-top:.25rem;font-family:var(--font-mono,ui-monospace,monospace);font-size:.64rem;color:var(--ink,#18211d)}
 </style>
 <nav class="fam" aria-label="The Futurism Institute family">
   <p>The Futurism Institute family</p>
   <div class="fam-cols">${cols}</div>
+  __WRONG__
 </nav>
 ${END}`;
+
+// SOMETHING WRONG HERE? (Bentley, 2026-11-16, "fix everything you can"; the same line ends every footer on
+// bentleymoon.com and futurisminstitute.org.) It opens the Institute's write page with this page named, and
+// links to the record of what has changed because someone pointed it out. The page is named by its
+// canonical address, or by its path on valuescommons.org when it has none.
+function wrongLine(rel, html) {
+  const m = html.match(/<link rel="canonical" href="([^"]+)"/);
+  const page = m ? m[1] : `https://valuescommons.org/${rel.replace(/index\.html$/, '')}`;
+  const href = `https://futurisminstitute.org/write/?wrong=${encodeURIComponent(page)}`;
+  return `<p class="fam-wrong">Something wrong here? <a href="${esc(href)}">Tell me</a> · <a href="https://bentleymoon.com/changes/">What I've changed</a></p>`;
+}
 
 let drift = 0;
 for (const rel of PAGES) {
@@ -84,7 +98,7 @@ for (const rel of PAGES) {
   if (a < 0 || b < a) { console.error(`build_family_footer: ${rel} has no family markers`); process.exit(1); }
   // The builders' kit is the standard's own site, not Conscious Consuming, so it marks no project as "here".
   const own = rel.startsWith('standard/') ? block.split('<span class="fam-you">You are here</span>').join('').split(' class="fam-here"').join('') : block;
-  const after = before.slice(0, a) + own + before.slice(b + END.length);
+  const after = before.slice(0, a) + own.replace('__WRONG__', wrongLine(rel, before)) + before.slice(b + END.length);
   if (after !== before) {
     drift++;
     if (CHECK) console.error(`  FAIL ${rel}: its family footer differs from content/family.json; run node pipeline/build_family_footer.js`);

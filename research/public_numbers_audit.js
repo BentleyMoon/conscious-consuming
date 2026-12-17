@@ -36,7 +36,7 @@ function derive() {
     if (crit.some(x => x.source === 'Green-Score')) proxyFood++;
     for (const p of data.products || []) {
       entries++;
-      const n = p.provenanceSummary && p.provenanceSummary.sourceDomainCount;
+      const n = p.provenanceSummary && p.provenanceSummary.independentSourceCount;
       if (n > 1) multi++; else single++;
     }
   }
@@ -59,8 +59,8 @@ function derive() {
 
 const facts = derive();
 const RULES = [
-  { what: 'categories', re: /(\d[\d,]*)(\+?)\s+(?:decision\s+)?categories(?!\s+are\s+hand-checked)/g, actual: () => [facts.categories] },
-  { what: 'hand-checked categories', re: /(\d[\d,]*)(\+?)\s+categories\s+are\s+hand-checked/g, actual: () => [facts.handChecked] },
+  { what: 'categories', re: /(\d[\d,]*)(\+?)\s+(?:decision\s+)?categories(?!\s+(?:are\s+hand-checked|use\s+individual\s+source\s+pages))/g, actual: () => [facts.categories] },
+  { what: 'categories using individual source pages', re: /(\d[\d,]*)(\+?)\s+categories\s+(?:are\s+hand-checked|use\s+individual\s+source\s+pages)/g, actual: () => [facts.handChecked] },
   { what: 'open-data proxy categories', re: /(\d[\d,]*)(\+?)\s+food and drink categories are scored from open-data proxies/g, actual: () => [facts.proxyFood] },
   // Multi-source entries. Until 2026-11-08 /funders/ said "about a quarter" under a 31 Oct count stamp while the data
   // said one in six; a fraction in words matched no rule. The sentence check below covers that case.
@@ -72,6 +72,35 @@ const RULES = [
   { what: 'top marks', re: /(\d[\d,]*)(\+?)\s+top marks/g, actual: () => [facts.awarded] },
   { what: 'comparison pages', re: /(\d[\d,]*)(\+?)\s+(?:shareable\s+)?(?:comparison|verdict)\s+pages/g, actual: () => (facts.pages == null ? null : [facts.pages]) },
 ];
+
+// --fix (run by scripts/build.mjs after build_front_figures.js, from 2026-11-28): in the plain-text documents
+// (llms.txt, the public README, the grant notes) an exact figure that disagrees with the data is rewritten to
+// the data's figure by the same rules this audit checks with, so a new list no longer means editing them by hand.
+// Floors and approximate figures are left alone, and HTML pages keep their data-fig spans (build_front_figures.js).
+if (process.argv.includes('--fix')) {
+  const fmt = (n) => Number(n).toLocaleString('en-GB');
+  let rewrote = 0;
+  for (const rel of CLAIM_FILES.filter((f) => /\.(md|txt)$/.test(f))) {
+    const before = read(rel);
+    let s = before;
+    for (const rule of RULES) {
+      const actual = rule.actual();
+      if (!actual || actual[0] == null) continue;
+      const target = rule.what === 'entries' ? facts.total : actual[0];
+      s = s.replace(rule.re, (m, n, plus, offset, whole) => {
+        const stated = Number(n.replace(/,/g, ''));
+        const lead = whole.slice(Math.max(0, offset - 16), offset).toLowerCase();
+        if (plus === '+' || /(more than|over|at least|about|around|roughly|~)\s*$/.test(lead)) return m;
+        if (actual.includes(stated)) return m;
+        rewrote++;
+        return fmt(target) + m.slice(n.length);
+      });
+    }
+    if (s !== before) { fs.writeFileSync(path.join(ROOT, rel), s); console.log(`  wrote ${rel}`); }
+  }
+  console.log(`PUBLIC NUMBERS FIX: ${rewrote} figure(s) rewritten from the data`);
+  process.exit(0);
+}
 
 const seen = new Set();
 let checked = 0, skipped = 0;
@@ -132,7 +161,7 @@ for (const rel of CLAIM_FILES) {
 }
 
 console.log('Public numbers audit');
-console.log(`  derived: ${facts.categories} categories (${facts.handChecked} hand-checked on every measure, ${facts.proxyFood} on open-data proxies), ${facts.entries[0]} entries (${facts.entries[1]} multi-source, one in ${ratio}), ${facts.guides} guides, ${facts.withheld} withheld, ${facts.awarded} awarded, ${facts.pages == null ? 'pages not built' : facts.pages + ' pages'}`);
+console.log(`  derived: ${facts.categories} categories (${facts.handChecked} using individual source pages on every measure, ${facts.proxyFood} on open-data proxies), ${facts.entries[0]} entries (${facts.entries[1]} multi-source, one in ${ratio}), ${facts.guides} guides, ${facts.withheld} withheld, ${facts.awarded} awarded, ${facts.pages == null ? 'pages not built' : facts.pages + ' pages'}`);
 console.log(`  claims checked: ${checked} in ${CLAIM_FILES.length} public files, ${sentences} multi-source sentence(s) read${skipped ? `; ${skipped} page count(s) not checked because the verdict pages are not built` : ''}`);
 if (failures.length) {
   console.log(`  failures: ${failures.length}`);

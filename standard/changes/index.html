@@ -5,7 +5,7 @@
 <script>try{var t=localStorage.getItem('cc.theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Changes - Open Values Standard</title>
-<meta name="description" content="How Open Values formats are versioned and listed, every dated change to the formats and the engine, and the version of each of the 73 formats.">
+<meta name="description" content="How Open Values formats are versioned and listed, every dated change to the formats and the engine, and the version of each of the 77 formats.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#1d7a5a">
 <link rel="icon" href="/app/icon.svg" type="image/svg+xml">
@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://valuescommons.org/standard/changes/">
 <meta property="og:site_name" content="Open Values Standard">
 <meta property="og:title" content="Changes - Open Values Standard">
-<meta property="og:description" content="How Open Values formats are versioned and listed, every dated change to the formats and the engine, and the version of each of the 73 formats.">
+<meta property="og:description" content="How Open Values formats are versioned and listed, every dated change to the formats and the engine, and the version of each of the 77 formats.">
 <meta property="og:image" content="https://valuescommons.org/og-ovs.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -59,7 +59,7 @@
   section{border-top:1px solid var(--line)}
   main>section:nth-of-type(even){background:var(--band)}
   section>.wrap{padding-top:clamp(2.4rem,5vw,3.8rem);padding-bottom:clamp(2.4rem,5vw,3.8rem)}
-  .sh{font-size:clamp(1.5rem,2.5vw,1.95rem);font-style:italic;font-weight:500;margin:0 0 .5rem}
+  .sh{font-size:clamp(1.5rem,2.5vw,1.95rem);font-weight:600;margin:0 0 .5rem}
   /* One drawn line glyph per idea, in the app's icon language. Green only on the values file. */
   .glyph{width:1.7rem;height:1.7rem;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;color:var(--muted);flex:none}
   .glyph.v{color:var(--accent)}
@@ -92,11 +92,10 @@
   .join path{fill:none;stroke:var(--muted);stroke-width:1.2}
   .join polygon{fill:var(--muted)}
 
-  /* specimens: real files, annotated like plates in a field guide */
   .plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem;margin-top:1.4rem}
   .plate{background:var(--surface);border:1px solid var(--line-strong);border-radius:4px;box-shadow:var(--e1);display:flex;flex-direction:column;min-width:0}
   .plate header{padding:.9rem 1.05rem .6rem}
-  .plate h3{font-size:1.15rem;font-style:italic;font-weight:500;margin:0}
+  .plate h3{font-size:1.15rem;font-weight:600;margin:0}
   .plate header p{margin:.2rem 0 0;font-size:0.9rem;color:var(--muted)}
   .plate pre{margin:0;padding:.85rem 1.05rem;background:var(--code);border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:0.78rem;line-height:1.6;overflow-x:auto;color:var(--ink)}
   .plate pre .k{color:var(--muted)}
@@ -108,15 +107,11 @@
   .plate ol li::marker{font-family:var(--font-mono);font-size:0.75rem;font-weight:700;color:var(--ink)}
   .plate ol b{color:var(--ink);font-weight:600}
 
-  /* The lab-plate register, shared with the front page: plates name themselves, the rules are
-     experiments a reader can run, and one note sits in the maker's hand, in graphite. */
   :root{--graphite:#4d5357}
   @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--graphite:#b6bcc0}}
   :root[data-theme="dark"]{--graphite:#b6bcc0}
-  .plate-id{display:flex;justify-content:space-between;align-items:baseline;gap:.3rem 1rem;flex-wrap:wrap;margin:0 0 1.2rem;padding-bottom:.4rem;border-bottom:1px solid color-mix(in srgb,var(--ink) 55%,transparent)}
-  .plate-id .pn{font-family:var(--font-mono);font-size:0.75rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ink)}
-  .plate-id .fig{font-style:italic;font-size:0.92rem;color:var(--muted)}
-  .hand{font-family:"Segoe Print","Ink Free","Bradley Hand","Chalkboard SE","Marker Felt",cursive;color:var(--graphite);font-size:0.98rem;line-height:1.4;transform:rotate(-1.6deg);transform-origin:left top;margin:1.4rem 0 0;max-width:34ch}
+  .caption{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.86rem;line-height:1.5;color:var(--muted);margin:0 0 1rem;max-width:68ch}.caption b{color:var(--ink);font-weight:600}
+  .hand{font-family:inherit;font-style:normal;color:var(--muted);font-size:1rem;line-height:1.5;border-left:2px solid color-mix(in srgb,var(--ink) 25%,transparent);padding-left:.75rem;margin:1.4rem 0 0;max-width:34ch}
   .try{margin-top:.6rem;font-family:var(--font-mono);font-size:0.75rem;font-weight:600;min-height:2.4rem;padding:.3rem .85rem;border:1px solid var(--accent);border-radius:3px;background:transparent;color:var(--accent);cursor:pointer}
   .try:hover,.try:focus-visible{background:var(--accent-soft)}
 
@@ -166,7 +161,7 @@
   /* conformance: rule, meaning, how it is checked */
   .conf{width:100%;border-collapse:collapse;margin-top:1rem;font-size:0.95rem}
   .conf th,.conf td{text-align:left;vertical-align:baseline;padding:.7rem 1rem .7rem 0;border-bottom:1px solid var(--line)}
-  .conf thead th{font-family:var(--font-mono);font-size:0.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--hint);font-weight:600}
+  .conf thead th{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:0.75rem;color:var(--hint);font-weight:600}
   .conf tbody th{font-weight:650;width:22%}
   .conf td{color:var(--muted);font-size:0.92rem}
   .conf td.how{font-family:var(--font-mono);font-size:0.75rem;color:var(--muted);width:30%}
@@ -177,7 +172,7 @@
   .stand{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(1.6rem,4vw,3rem);align-items:start}
   .uses{width:100%;border-collapse:collapse;font-size:0.95rem}
   .uses th,.uses td{text-align:left;padding:.55rem .8rem .55rem 0;border-bottom:1px solid var(--line);vertical-align:baseline}
-  .uses thead th{font-family:var(--font-mono);font-size:0.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--hint);font-weight:600}
+  .uses thead th{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:0.75rem;color:var(--hint);font-weight:600}
   .uses td{color:var(--muted);font-size:0.9rem}
   .reg{display:flex;height:1.1rem;border-radius:3px;overflow:hidden;margin:.6rem 0 .45rem;border:1px solid var(--line-strong)}
   .reg i{display:block;height:100%}
@@ -191,7 +186,7 @@
   .steps li::before{content:"";position:absolute;left:-4px;top:.5rem;width:7px;height:7px;border-radius:50%;background:var(--bg);border:1px solid var(--muted)}
   .steps li.now::before{background:var(--muted)}
   .steps b{display:block;font-family:var(--font-mono);font-size:0.75rem;color:var(--muted);letter-spacing:.04em}
-  h3.sub{font-size:1.2rem;font-style:italic;font-weight:500;margin:0 0 .4rem}
+  h3.sub{font-size:1.2rem;font-weight:600;margin:0 0 .4rem}
   .fine{font-size:0.9rem;color:var(--muted);margin:.8rem 0 0}
 
   footer{border-top:1px solid var(--line-strong);background:var(--sunk)}
@@ -251,6 +246,17 @@
   .regtable code{font-size:.75rem}
   .tablewrap{overflow-x:auto}
   .yours{border-left:3px solid var(--accent);padding:.5rem 0 .5rem 1rem;margin:1.5rem 0;max-width:68ch}
+  .kit-main h2 .hl{margin-left:.5rem;font-size:.86rem;font-weight:400;color:var(--hint);text-decoration:none;opacity:0}
+  .kit-main h2:hover .hl,.kit-main h2 .hl:focus{opacity:1}
+  .kit-main h2{scroll-margin-top:1rem}
+  .onpage{margin:0 0 1.5rem;padding:.75rem 1rem;border:1px solid var(--line);border-radius:5px;max-width:68ch}
+  .onpage p{margin:0 0 .25rem;font-size:.75rem;font-family:var(--font-mono);color:var(--hint)}
+  .onpage ul{margin:0;padding:0;list-style:none;columns:2 14rem;column-gap:1.5rem;font-size:.86rem}
+  .onpage li{margin:.25rem 0;break-inside:avoid}
+  .kit-main p code,.kit-main li code,.kit-main td code{overflow-wrap:anywhere}
+  .exwrap{position:relative}
+  .copy{position:absolute;top:.5rem;right:.5rem;font:inherit;font-size:.75rem;padding:.25rem .5rem;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--muted);cursor:pointer}
+  .copy:hover,.copy:focus{color:var(--ink);border-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -259,16 +265,11 @@
   <div class="wrap">
     <a class="brand" href="../index.html">&#9671; Open Values Standard<small>for builders</small></a>
     <nav class="links" aria-label="The builders' kit">
-      <a href="../index.html">Overview</a>
       <a href="../spec/index.html">Spec</a>
-      <a href="../registry/index.html">Registry</a>
       <a href="../engine/index.html">Engine</a>
       <a href="../data/index.html">Data</a>
-      <a href="../conformance/index.html">Conformance</a>
       <a href="../build/index.html">Build with it</a>
-      <a href="../changes/index.html">Changes</a>
-      <a href="../ns/index.html">Namespace</a>
-      <a href="https://valuescommons.org/schema/index.json">Schemas</a>
+      <a href="../changes/index.html" aria-current="page">Changes</a>
       <a class="home" href="https://valuescommons.org/">Values Commons &rarr;</a>
     </nav>
   </div>
@@ -278,7 +279,8 @@
     <h1>Changes</h1>
     <p class="lede">How the formats change, how a new one is listed, and every change so far with its date.</p>
     <p class="why">The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as described in <a href="https://www.rfc-editor.org/rfc/rfc2119">RFC 2119</a> and <a href="https://www.rfc-editor.org/rfc/rfc8174">RFC 8174</a> when, and only when, they appear in capitals.</p>
-    <h2>The versioning rule</h2>
+    <nav class="onpage" aria-label="On this page"><p>On this page</p><ul><li><a href="#the-versioning-rule">The versioning rule</a></li><li><a href="#how-a-format-is-listed">How a format is listed</a></li><li><a href="#what-changed">What changed</a></li><li><a href="#every-formats-version">Every format's version</a></li><li><a href="#standards-it-builds-on">Standards it builds on</a></li></ul></nav>
+    <h2 id="the-versioning-rule">The versioning rule<a class="hl" href="#the-versioning-rule" aria-label="Link to this section">#</a></h2>
     <p>Every format has a version of the form major.minor.patch, as in <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>. The standard as a whole is at <b>1.0.0-draft.1</b>.</p>
     <ol>
       <li>A change that makes existing files invalid, or changes what a field means, MUST raise the major version.</li>
@@ -288,7 +290,7 @@
       <li>A format people write SHOULD have a schema, or a written reason it has none. Today every listed format has one.</li>
     </ol>
     <p>A <b>draft</b> format may still change before it is called stable. A <b>stable</b> one changes only by these rules. Older files stay readable: where a format once wrote a short version such as <code>0.1</code>, no version at all, or another name, the table below says so, and a reader MUST accept those files.</p>
-    <h2>How a format is listed</h2>
+    <h2 id="how-a-format-is-listed">How a format is listed<a class="hl" href="#how-a-format-is-listed" aria-label="Link to this section">#</a></h2>
     <p>A format enters <a href="../registry/index.html">the registry</a> when all of these exist:</p>
     <ol>
       <li>a written description of what the format is for and who writes and reads it;</li>
@@ -298,10 +300,26 @@
       <li>its date in the history this page is built from.</li>
     </ol>
     <p>The standard's audit fails when any file names an <code>open-values-</code> or <code>ovs-</code> format that the registry does not list, so a format cannot be used before it is listed.</p>
-    <h2>What changed</h2>
+    <h2 id="what-changed">What changed<a class="hl" href="#what-changed" aria-label="Link to this section">#</a></h2>
     <div class="tablewrap"><table class="fields">
       <thead><tr><th scope="col">Date</th><th scope="col">What</th><th scope="col">Change</th></tr></thead>
       <tbody>
+        <tr><td class="t">10 Dec 2026</td><td><a href="../spec/open-values-decision-contracts/index.html"><code>open-values-decision-contracts</code></a></td><td>The consumer notes may carry page, the note naming the shared decision page. The builder has written it since July and the schema refused it, so every category file and the category index failed the validator. Files without it stay valid, so no version moved.</td></tr>
+        <tr><td class="t">10 Dec 2026</td><td><a href="../spec/ovs-ask-core-index/index.html"><code>ovs-ask-core-index</code></a></td><td>budget.maxBytes may be any positive integer, where the schema had required exactly 700,000; the app sets 780,000. Files that say 700,000 stay valid, so no version moved.</td></tr>
+        <tr><td class="t">10 Dec 2026</td><td><a href="../spec/ovs-ask-index/index.html"><code>ovs-ask-index</code></a></td><td>A target id may hold more than one slash, as item ids do (ovs:item/milk/6130433000019). The schema allowed one, so 120,166 of 125,125 token targets failed the validator. Every id it accepted before is still accepted, so no version moved.</td></tr>
+        <tr><td class="t">10 Dec 2026</td><td><a href="../spec/open-values-challenge-set/index.html"><code>open-values-challenge-set</code></a></td><td>asof accepts a year and month such as 2026-08, as its description always said; the pattern allowed only a year. No version moved.</td></tr>
+        <tr><td class="t">10 Dec 2026</td><td><a href="../spec/open-values-challenge-index/index.html"><code>open-values-challenge-index</code></a></td><td>asof accepts a year and month such as 2026-08, as its description always said; the pattern allowed only a year. No version moved.</td></tr>
+        <tr><td class="t">10 Dec 2026</td><td><a href="../spec/ovs-additive-rules/index.html"><code>ovs-additive-rules</code></a></td><td>usName may be null when no US rule lists the additive, as for azorubine and Ponceau 4R, which are not permitted in US food. The file already said so and the schema refused it. No version moved.</td></tr>
+        <tr><td class="t">10 Dec 2026</td><td><a href="../spec/open-values-register-shelf/index.html"><code>open-values-register-shelf</code></a></td><td>The shelf may carry candidates and candidatesNote: registers checked and waiting for a first citation. The shelf has carried them since 12 October and the schema refused them. No version moved.</td></tr>
+        <tr><td class="t">1 Dec 2026</td><td><a href="../spec/open-values-proposal/index.html"><code>open-values-proposal</code></a></td><td>A new operation, add-entry: an entry a reader found missing from a list, with its name, its own website, an optional town, and one outside source, a page by someone other than the maker. A source on the entry's own website is refused. The governance ledger and its index accept the same operation.</td></tr>
+        <tr><td class="t">1 Dec 2026</td><td><a href="../spec/open-values-position/index.html"><code>open-values-position</code></a> 0.3.0</td><td>Version 0.3: five optional fields. card_id is a random string made per card, so a reply can point at the card it answers, and answering may carry it. writer is what the person chose to write about themselves; it is not an account and nothing checks it. source says where a statement the person started from came from, such as a Polis conversation, and question_from where the question was first asked and in what words. line says where the line a card is about is published: its set, the set's version, its id and its page. Files that say 0.1 or 0.2 stay valid. The 0.3 schema has its own address; the 0.2 schema stays at its address, unchanged.</td></tr>
+        <tr><td class="t">1 Dec 2026</td><td><a href="../spec/open-values-exchange/index.html"><code>open-values-exchange</code></a></td><td>Listed: a back-and-forth of position cards in one file, the first card and every card written in reply, oldest first, each one a whole position, unchanged. Cards are checked against position 0.3, which accepts every 0.1 and 0.2 card. The Socratic Hearth writes it from the cards that arrived by link and the reader's own reply. Cards carry no names.</td></tr>
+        <tr><td class="t">1 Dec 2026</td><td><a href="../spec/open-values-passport/index.html"><code>open-values-passport</code></a> 0.2.0</td><td>Version 0.2: the rules a person chose (allergies, diets, labels they require, companies they avoid) are described as an optional block, lines, which Conscious Consuming has written in every values file since 14 July 2026. A value set to Leave out is written as 0, where earlier files wrote 3. A reader of 0.1 reads 0.2 files and ignores lines, and a reader of 0.2 reads 0.1 files. Conscious Consuming now checks a file’s format and version before reading it and turns away a group’s file by name.</td></tr>
+        <tr><td class="t">28 Nov 2026</td><td><a href="../spec/ovs-places/index.html"><code>ovs-places</code></a></td><td>Listed: places below the country from one public register, by state and town, with the facts the register records about each one. The first register in it is HRSA's list of health center sites, for the primary care decision.</td></tr>
+        <tr><td class="t">28 Nov 2026</td><td><a href="../spec/open-values-source/index.html"><code>open-values-source</code></a></td><td>A citation may carry quote (the passage the note rests on, copied exactly from the cited page), quoteChecked (the day a program found it on a saved copy) and kind (quoted, evaluation or register). All three are optional; the banking and electricity supplier lists are the first to carry them.</td></tr>
+        <tr><td class="t">28 Nov 2026</td><td><a href="../spec/ovs-places/index.html"><code>ovs-places</code></a></td><td>A second register in the same shape: the public libraries each state reported to the Institute of Museum and Library Services' Public Libraries Survey for fiscal year 2024, central libraries and branches, for the public libraries decision.</td></tr>
+        <tr><td class="t">28 Nov 2026</td><td><a href="../spec/ovs-additive-rules/index.html"><code>ovs-additive-rules</code></a></td><td>Listed: food additives whose rules differ between the EU and the US (16, from Regulation (EC) No 1333/2008 and Title 21 of the US Code of Federal Regulations), each rule with its official record and a passage from it, and the food entries that list them.</td></tr>
+        <tr><td class="t">16 Nov 2026</td><td><a href="../spec/ovs-public-proposals/index.html"><code>ovs-public-proposals</code></a></td><td>Listed: the proposals readers have posted as issues on the open repository to change where a list sits, what it is called or what it measures, with each one's thumbs-up count, read at release. The app reads this file because it may not ask GitHub itself.</td></tr>
         <tr><td class="t">26 Oct 2026</td><td><a href="../spec/open-values-position/index.html"><code>open-values-position</code></a> 0.2.0</td><td>Version 0.2: the three fields of 23 Oct, and reasons, a list of what the writer knew before choosing a side, each marked for, against or unsure. The Hearth writes 0.2 from today. Files that say 0.1 stay valid.</td></tr>
         <tr><td class="t">26 Oct 2026</td><td><a href="../spec/open-values-learning-work/index.html"><code>open-values-learning-work</code></a></td><td>Listed: a learner's saved work from a Kosplora activity, which the same activity opens again. Kosplora has written it since 14 Oct; it was missing from the registry until today.</td></tr>
         <tr><td class="t">23 Oct 2026</td><td><a href="../spec/open-values-position/index.html"><code>open-values-position</code></a></td><td>Three optional fields for a card written in answer to one sent by link: answering, their_case_for_you and how_you_would_put_it. Files without them stay valid. The version was raised for them on 26 Oct.</td></tr>
@@ -318,8 +336,8 @@
         <tr><td class="t">2 July 2026</td><td><a href="../engine/index.html">The engine</a> 0.10</td><td>The first published engine: a weighted average of the facts an option has, pulled toward 50 by the missing share, no score below 25% coverage, and a cap at 49 when a criterion weighted 4 or 5 has a fact of 20 or less.</td></tr>
       </tbody>
     </table></div>
-    <h2>Every format's version</h2>
-    <p>73 formats. "Listed" is the day the format entered the registry; * marks the five first published in version 0 of the standard, before the registry began.</p>
+    <h2 id="every-formats-version">Every format's version<a class="hl" href="#every-formats-version" aria-label="Link to this section">#</a></h2>
+    <p>77 formats. "Listed" is the day the format entered the registry; * marks the five first published in version 0 of the standard, before the registry began.</p>
     <div class="tablewrap"><table class="regtable">
       <thead><tr><th scope="col">Format</th><th scope="col">Version</th><th scope="col">Status</th><th scope="col">Listed</th><th scope="col">Older files a reader accepts</th></tr></thead>
       <tbody>
@@ -341,6 +359,7 @@
         <tr><td><a href="../spec/open-values-door/index.html"><code>open-values-door</code></a></td><td class="t">0.1.0</td><td class="t">stable</td><td class="t">8 July 2026</td><td>files may write <code>0.1</code></td></tr>
         <tr><td><a href="../spec/open-values-edges/index.html"><code>open-values-edges</code></a></td><td class="t">0.1.0</td><td class="t">stable</td><td class="t">8 July 2026</td><td>files may write <code>0.1</code></td></tr>
         <tr><td><a href="../spec/open-values-entity/index.html"><code>open-values-entity</code></a></td><td class="t">0.1.0</td><td class="t">stable</td><td class="t">2 July 2026*</td><td>files with no version</td></tr>
+        <tr><td><a href="../spec/open-values-exchange/index.html"><code>open-values-exchange</code></a></td><td class="t">0.1.0</td><td class="t">draft</td><td class="t">1 Dec 2026</td><td>files may write <code>0.1</code></td></tr>
         <tr><td><a href="../spec/open-values-format-registry/index.html"><code>open-values-format-registry</code></a></td><td class="t">0.1.0</td><td class="t">draft</td><td class="t">8 July 2026</td><td></td></tr>
         <tr><td><a href="../spec/open-values-governance-index/index.html"><code>open-values-governance-index</code></a></td><td class="t">0.1.0</td><td class="t">draft</td><td class="t">8 July 2026</td><td></td></tr>
         <tr><td><a href="../spec/open-values-governance-ledger/index.html"><code>open-values-governance-ledger</code></a></td><td class="t">0.1.0</td><td class="t">draft</td><td class="t">8 July 2026</td><td></td></tr>
@@ -350,8 +369,8 @@
         <tr><td><a href="../spec/open-values-lines/index.html"><code>open-values-lines</code></a></td><td class="t">0.2.0</td><td class="t">stable</td><td class="t">8 July 2026</td><td>files may write <code>0.2</code></td></tr>
         <tr><td><a href="../spec/open-values-map/index.html"><code>open-values-map</code></a></td><td class="t">1.0.0</td><td class="t">draft</td><td class="t">15 Aug 2026</td><td></td></tr>
         <tr><td><a href="../spec/open-values-ontology/index.html"><code>open-values-ontology</code></a></td><td class="t">0.4.0</td><td class="t">stable</td><td class="t">8 July 2026</td><td>files with no version</td></tr>
-        <tr><td><a href="../spec/open-values-passport/index.html"><code>open-values-passport</code></a></td><td class="t">0.1.0</td><td class="t">stable</td><td class="t">2 July 2026*</td><td>files may write <code>0.1</code></td></tr>
-        <tr><td><a href="../spec/open-values-position/index.html"><code>open-values-position</code></a></td><td class="t">0.2.0</td><td class="t">draft</td><td class="t">12 Oct 2026</td><td>files may write <code>0.2</code>; the old name <code>hearth-position</code></td></tr>
+        <tr><td><a href="../spec/open-values-passport/index.html"><code>open-values-passport</code></a></td><td class="t">0.2.0</td><td class="t">stable</td><td class="t">2 July 2026*</td><td>files may write <code>0.2</code></td></tr>
+        <tr><td><a href="../spec/open-values-position/index.html"><code>open-values-position</code></a></td><td class="t">0.3.0</td><td class="t">draft</td><td class="t">12 Oct 2026</td><td>files may write <code>0.3</code>; the old name <code>hearth-position</code></td></tr>
         <tr><td><a href="../spec/open-values-presentation-fixtures/index.html"><code>open-values-presentation-fixtures</code></a></td><td class="t">1.0.0</td><td class="t">draft</td><td class="t">20 July 2026</td><td></td></tr>
         <tr><td><a href="../spec/open-values-presentation-package/index.html"><code>open-values-presentation-package</code></a></td><td class="t">1.0.0</td><td class="t">draft</td><td class="t">20 July 2026</td><td></td></tr>
         <tr><td><a href="../spec/open-values-presentation-page-kinds/index.html"><code>open-values-presentation-page-kinds</code></a></td><td class="t">1.0.0</td><td class="t">draft</td><td class="t">20 July 2026</td><td></td></tr>
@@ -373,6 +392,7 @@
         <tr><td><a href="../spec/open-values-stack-index/index.html"><code>open-values-stack-index</code></a></td><td class="t">0.1.0</td><td class="t">stable</td><td class="t">8 July 2026</td><td>files may write <code>0.1</code></td></tr>
         <tr><td><a href="../spec/open-values-taxonomy/index.html"><code>open-values-taxonomy</code></a></td><td class="t">1.0.0</td><td class="t">draft</td><td class="t">12 Aug 2026</td><td></td></tr>
         <tr><td><a href="../spec/open-values-value-editorial/index.html"><code>open-values-value-editorial</code></a></td><td class="t">0.4.0</td><td class="t">draft</td><td class="t">18 July 2026</td><td></td></tr>
+        <tr><td><a href="../spec/ovs-additive-rules/index.html"><code>ovs-additive-rules</code></a></td><td class="t">0.1.0</td><td class="t">draft</td><td class="t">28 Nov 2026</td><td></td></tr>
         <tr><td><a href="../spec/ovs-ask-core-index/index.html"><code>ovs-ask-core-index</code></a></td><td class="t">0.1.0</td><td class="t">stable</td><td class="t">8 July 2026</td><td>files may write <code>0.1</code></td></tr>
         <tr><td><a href="../spec/ovs-ask-fixtures/index.html"><code>ovs-ask-fixtures</code></a></td><td class="t">0.1.0</td><td class="t">dev-contract</td><td class="t">8 July 2026</td><td>files may write <code>0.1</code></td></tr>
         <tr><td><a href="../spec/ovs-ask-index/index.html"><code>ovs-ask-index</code></a></td><td class="t">0.1.0</td><td class="t">stable</td><td class="t">8 July 2026</td><td>files may write <code>0.1</code></td></tr>
@@ -392,13 +412,15 @@
         <tr><td><a href="../spec/ovs-node-runtime-states/index.html"><code>ovs-node-runtime-states</code></a></td><td class="t">0.1.0</td><td class="t">dev-contract</td><td class="t">8 July 2026</td><td>files may write <code>0.1</code></td></tr>
         <tr><td><a href="../spec/ovs-node-walkthroughs/index.html"><code>ovs-node-walkthroughs</code></a></td><td class="t">0.1.0</td><td class="t">dev-contract</td><td class="t">8 July 2026</td><td>files may write <code>0.1</code></td></tr>
         <tr><td><a href="../spec/ovs-non-brand-values/index.html"><code>ovs-non-brand-values</code></a></td><td class="t">1.0.0</td><td class="t">draft</td><td class="t">23 Sept 2026</td><td></td></tr>
+        <tr><td><a href="../spec/ovs-places/index.html"><code>ovs-places</code></a></td><td class="t">0.1.0</td><td class="t">draft</td><td class="t">28 Nov 2026</td><td></td></tr>
+        <tr><td><a href="../spec/ovs-public-proposals/index.html"><code>ovs-public-proposals</code></a></td><td class="t">0.1.0</td><td class="t">experimental</td><td class="t">16 Nov 2026</td><td></td></tr>
         <tr><td><a href="../spec/ovs-pulse/index.html"><code>ovs-pulse</code></a></td><td class="t">0.1.0</td><td class="t">stable</td><td class="t">8 July 2026</td><td>files may write <code>0.1</code></td></tr>
         <tr><td><a href="../spec/ovs-synonym-index/index.html"><code>ovs-synonym-index</code></a></td><td class="t">0.1.0</td><td class="t">stable</td><td class="t">8 July 2026</td><td>files may write <code>0.1</code></td></tr>
         <tr><td><a href="../spec/ovs-synonym-registry/index.html"><code>ovs-synonym-registry</code></a></td><td class="t">0.1.0</td><td class="t">stable</td><td class="t">8 July 2026</td><td>files may write <code>0.1</code></td></tr>
         <tr><td><a href="../spec/ovs-tag-registry/index.html"><code>ovs-tag-registry</code></a></td><td class="t">0.1.0</td><td class="t">stable</td><td class="t">8 July 2026</td><td>files may write <code>0.1</code></td></tr>
       </tbody>
     </table></div>
-    <h2>Standards it builds on</h2>
+    <h2 id="standards-it-builds-on">Standards it builds on<a class="hl" href="#standards-it-builds-on" aria-label="Link to this section">#</a></h2>
     <ul>
       <li><a href="https://json-schema.org/draft/2020-12">JSON Schema 2020-12</a>. Every schema is written in it.</li>
       <li><a href="https://www.w3.org/TR/json-ld11/">JSON-LD 1.1</a>. The linked data on the comparison pages.</li>
@@ -427,15 +449,19 @@
   .fam a:hover .fam-name{text-decoration:underline}
   .fam-name{display:block;font-size:.86rem;font-weight:600;color:var(--accent,#1d7a5a)}
   .fam-desc{display:block;font-size:.75rem;line-height:1.4;color:var(--muted,#566560)}
+  .fam .fam-wrong{margin:1rem 0 0;font-family:inherit;font-size:.86rem;color:var(--muted,#566560)}
+  .fam .fam-wrong a{display:inline;text-decoration:underline;color:var(--accent,#1d7a5a)}
   .fam-you{display:inline-block;margin-top:.25rem;font-family:var(--font-mono,ui-monospace,monospace);font-size:.64rem;color:var(--ink,#18211d)}
 </style>
 <nav class="fam" aria-label="The Futurism Institute family">
   <p>The Futurism Institute family</p>
-  <div class="fam-cols"><div><p class="fam-head">Start here</p><ul><li><a href="https://futurisminstitute.org"><span class="fam-name">Futurism Institute</span><span class="fam-desc">How the projects fit together</span></a></li></ul></div><div><p class="fam-head">Research</p><ul><li><a href="https://bentleymoon.com"><span class="fam-name">Bentley Moon</span><span class="fam-desc">Research record and films</span></a></li></ul></div><div><p class="fam-head">Records</p><ul><li><a href="https://bentleymoon.com/research/checking-ai/"><span class="fam-name">Checking AI</span><span class="fam-desc">When one AI can check another</span></a></li><li><a href="https://valuescommons.org/app/"><span class="fam-name">Conscious Consuming</span><span class="fam-desc">Products and services, by what you care about</span></a></li><li><a href="https://dignityneeds.com"><span class="fam-name">Dignity Needs</span><span class="fam-desc">What every person should be able to expect</span></a></li><li><a href="https://kosplora.org"><span class="fam-name">Kosplora</span><span class="fam-desc">Learning and research tools</span></a></li><li><a href="https://legibleai.org"><span class="fam-name">Legible AI</span><span class="fam-desc">A first road into AI safety</span></a></li><li><a href="https://legibleai.org/searches/"><span class="fam-name">AI Searches</span><span class="fam-desc">A shared record of AI answers, with their sources</span></a></li></ul></div><div><p class="fam-head">Groups</p><ul><li><a href="https://socratichearth.org"><span class="fam-name">The Socratic Hearth</span><span class="fam-desc">Talk a question through, disagreements kept</span></a></li><li><a href="https://theworkparty.org"><span class="fam-name">The Work Party</span><span class="fam-desc">What a group agreed, as a file it keeps</span></a></li></ul></div><div><p class="fam-head">Places</p><ul><li><a href="https://earthenbeings.com"><span class="fam-name">Earthen Beings</span><span class="fam-desc">Communities and land projects in the Pacific Northwest</span></a></li><li><a href="https://basicdignity.com"><span class="fam-name">Basic Dignity</span><span class="fam-desc">Draft rules for whoever holds what a person needs, from a shared house to the companies that own AI.</span></a></li></ul></div></div>
+  <div class="fam-cols"><div><p class="fam-head">Start here</p><ul><li><a href="https://futurisminstitute.org"><span class="fam-name">Futurism Institute</span><span class="fam-desc">How the projects fit together</span></a></li></ul></div><div><p class="fam-head">Research</p><ul><li><a href="https://bentleymoon.com"><span class="fam-name">Bentley Moon</span><span class="fam-desc">Research record and films</span></a></li></ul></div><div><p class="fam-head">Records</p><ul><li><a href="https://bentleymoon.com/research/checking-ai/"><span class="fam-name">Checking AI</span><span class="fam-desc">When one AI can check another</span></a></li><li><a href="https://consciousconsuming.org"><span class="fam-name">Conscious Consuming</span><span class="fam-desc">Everyday choices ranked by what you care about</span></a></li><li><a href="https://dignityneeds.com"><span class="fam-name">Dignity Needs</span><span class="fam-desc">Start from what you need, not what to buy</span></a></li><li><a href="https://kosplora.org"><span class="fam-name">Kosplora</span><span class="fam-desc">Learning resources, simulations and tools for weighing evidence</span></a></li><li><a href="https://legibleai.org"><span class="fam-name">Legible AI</span><span class="fam-desc">What can be read of an AI system from outside</span></a></li><li><a href="https://legibleai.org/searches/"><span class="fam-name">AI Searches</span><span class="fam-desc">A planned record of AI answers, with their sources</span></a></li></ul></div><div><p class="fam-head">Groups</p><ul><li><a href="https://socratichearth.org"><span class="fam-name">The Socratic Hearth</span><span class="fam-desc">Say where you stand and what would change your mind</span></a></li><li><a href="https://theworkparty.org"><span class="fam-name">The Work Party</span><span class="fam-desc">What your group agreed, who does it, and by when</span></a></li></ul></div><div><p class="fam-head">Places</p><ul><li><a href="https://earthenbeings.com"><span class="fam-name">Earthen Beings</span><span class="fam-desc">Places to visit, live, work and gather</span></a></li><li><a href="https://basicdignity.com"><span class="fam-name">Basic Dignity</span><span class="fam-desc">Draft rules for whoever holds what a person needs</span></a></li></ul></div></div>
+  <p class="fam-wrong">Something wrong here? <a href="https://futurisminstitute.org/write/?wrong=https%3A%2F%2Fvaluescommons.org%2Fstandard%2Fchanges%2F">Tell me</a> · <a href="https://bentleymoon.com/changes/">What I've changed</a></p>
 </nav>
 <!-- family:end -->
   </div>
 </footer>
+<script src="../kit.js"></script>
 <script src="../../app/theme.js"></script>
 </body>
 </html>

@@ -11,6 +11,7 @@
     "audit:challenge": "node research/challenge_audit.js",
     "audit:design-tokens": "node research/design_tokens_audit.js",
     "audit:contrast": "node research/contrast_audit.js",
+    "audit:type-scale": "node research/type_scale_audit.js",
     "audit:a11y": "node research/a11y_audit.js",
     "audit:guide-voice": "node research/guide_voice_audit.js",
     "audit:product-voice": "node research/product_voice_audit.js",
@@ -54,6 +55,11 @@
     "audit:map": "node research/map_audit.js",
     "audit:relations": "node research/relation_audit.js",
     "refresh:impactbench": "python pipeline/refresh_impactbench.py",
+    "refresh:bank-offices": "python pipeline/fetch_fdic_offices.py",
+    "refresh:credit-union-offices": "python pipeline/fetch_ncua_branches.py",
+    "refresh:cdfi-list": "python pipeline/fetch_cdfi_list.py",
+    "refresh:health-centers": "python pipeline/fetch_hrsa_sites.py --write",
+    "refresh:libraries": "python pipeline/fetch_imls_libraries.py --write",
     "audit:lenses": "node research/lens_check.js --all",
     "audit:interface-words": "node research/interface_vocabulary_audit.js",
     "lens:check": "node research/lens_check.js",
@@ -121,6 +127,8 @@
     "wrangler": "^4.137.0"
   },
   "overrides": {
-    "undici": "7.29.1"
+    "undici": "7.30.2",
+    "sharp": "0.35.5",
+    "ws": "8.23.0"
   }
 }

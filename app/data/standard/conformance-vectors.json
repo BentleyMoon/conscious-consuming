@@ -311,6 +311,50 @@
       }
     },
     {
+      "id": "passport-lines-pass",
+      "formatUnderTest": "open-values-passport",
+      "expect": "pass",
+      "reason": "Version 0.2 carries the optional lines block, the rules a person chose; a value set to Leave out is 0.",
+      "value": {
+        "format": "open-values-passport",
+        "version": "0.2",
+        "source": "conscious-consuming",
+        "values": {
+          "planet": 5,
+          "people": 3,
+          "access": 0
+        },
+        "lines": {
+          "format": "open-values-line-selection",
+          "version": "0.1",
+          "registryVersion": "0.2",
+          "ids": [
+            "allergy:peanut",
+            "diet:vegetarian"
+          ],
+          "custom": []
+        }
+      }
+    },
+    {
+      "id": "passport-lines-wrong-format-fail",
+      "formatUnderTest": "open-values-passport",
+      "expect": "fail",
+      "reason": "When lines is present it must say it is a line selection.",
+      "value": {
+        "format": "open-values-passport",
+        "version": "0.2",
+        "values": {
+          "planet": 5
+        },
+        "lines": {
+          "format": "open-values-collective",
+          "version": "0.1",
+          "ids": []
+        }
+      }
+    },
+    {
       "id": "ontology-pass",
       "formatUnderTest": "open-values-ontology",
       "expect": "pass",
@@ -8161,6 +8205,362 @@
           ]
         },
         "score": 9
+      }
+    },
+    {
+      "id": "exchange-0-1-two-cards-pass",
+      "formatUnderTest": "open-values-exchange",
+      "expect": "pass",
+      "reason": "A card and the card written in reply to it, oldest first. The reply names the card it answers and says the first card's version of its side was not fair.",
+      "value": {
+        "format": "open-values-exchange",
+        "version": "0.1",
+        "recorded": "2026-12-01",
+        "question": "Do we close the street on Sundays?",
+        "cards": [
+          {
+            "format": "open-values-position",
+            "version": "0.2",
+            "recorded": "2026-11-29",
+            "question": "Do we close the street on Sundays?",
+            "position": "Yes, on a trial basis.",
+            "confidence": 70,
+            "strongest_case_against": "Some people cannot walk far.",
+            "would_change_my_mind": "Counting households with no other access."
+          },
+          {
+            "format": "open-values-position",
+            "version": "0.2",
+            "recorded": "2026-12-01",
+            "question": "Do we close the street on Sundays?",
+            "position": "No, one Sunday a month first.",
+            "confidence": 60,
+            "strongest_case_against": "Yes, on a trial basis.",
+            "would_change_my_mind": "If twenty families use the first one.",
+            "answering": {
+              "question": "Do we close the street on Sundays?",
+              "position": "Yes, on a trial basis.",
+              "recorded": "2026-11-29"
+            },
+            "their_case_for_you": "not fair",
+            "how_you_would_put_it": "Closing it needs a plan for the people who cannot walk far."
+          }
+        ]
+      }
+    },
+    {
+      "id": "exchange-0-1-three-cards-pass",
+      "formatUnderTest": "open-values-exchange",
+      "expect": "pass",
+      "reason": "Three cards, the first written under position 0.1 and the others under 0.2. Cards of both versions may sit in one exchange.",
+      "value": {
+        "format": "open-values-exchange",
+        "version": "0.1",
+        "recorded": "2026-12-03",
+        "question": "Should the town library lend tools?",
+        "cards": [
+          {
+            "format": "open-values-position",
+            "version": "0.1",
+            "recorded": "2026-10-20",
+            "question": "Should the town library lend tools?",
+            "position": "Yes, starting with ladders, drills and garden tools.",
+            "confidence": 80,
+            "strongest_case_against": "Tools break and hurt people, and the library would carry the cost.",
+            "would_change_my_mind": "If the insurer will not cover lending at a price the library can pay."
+          },
+          {
+            "format": "open-values-position",
+            "version": "0.2",
+            "recorded": "2026-11-02",
+            "question": "Should the town library lend tools?",
+            "reasons": [
+              {
+                "text": "Most drills are used for a few minutes in their life",
+                "side": "for"
+              },
+              {
+                "text": "Staff would need training to check returned tools",
+                "side": "against"
+              },
+              {
+                "text": "The hardware shop on Main Street rents some of these",
+                "side": "unsure"
+              }
+            ],
+            "position": "Not yet: a tool library run by volunteers first, with the library hosting it.",
+            "confidence": 65,
+            "confidence_after_case_against": 55,
+            "strongest_case_against": "Yes, starting with ladders, drills and garden tools.",
+            "would_change_my_mind": "If a volunteer tool library in a town our size closed for lack of volunteers.",
+            "answering": {
+              "question": "Should the town library lend tools?",
+              "position": "Yes, starting with ladders, drills and garden tools.",
+              "recorded": "2026-10-20"
+            },
+            "their_case_for_you": "fair"
+          },
+          {
+            "format": "open-values-position",
+            "version": "0.2",
+            "recorded": "2026-12-03",
+            "question": "Should the town library lend tools?",
+            "position": "Volunteers run it for a year in the library's meeting room, then the board decides.",
+            "confidence": 75,
+            "strongest_case_against": "Not yet: a tool library run by volunteers first, with the library hosting it.",
+            "would_change_my_mind": "If fewer than ten people borrow in the first three months.",
+            "proposed_wording": "The library hosts a volunteer tool library for one year and reports what was borrowed.",
+            "look_again_on": "2027-12-03",
+            "answering": {
+              "question": "Should the town library lend tools?",
+              "position": "Not yet: a tool library run by volunteers first, with the library hosting it.",
+              "recorded": "2026-11-02"
+            },
+            "their_case_for_you": "fair"
+          }
+        ]
+      }
+    },
+    {
+      "id": "exchange-0-1-position-0-3-card-pass",
+      "formatUnderTest": "open-values-exchange",
+      "expect": "pass",
+      "reason": "Cards are checked against position 0.3, which accepts every 0.1 and 0.2 card, so a 0.2 card and a 0.3 reply that points at it by question, position and date may sit in one exchange.",
+      "value": {
+        "format": "open-values-exchange",
+        "version": "0.1",
+        "recorded": "2026-12-03",
+        "question": "Should the town library open on Sundays?",
+        "cards": [
+          {
+            "format": "open-values-position",
+            "version": "0.2",
+            "recorded": "2026-12-01",
+            "question": "Should the town library open on Sundays?",
+            "position": "No, keep the hours as they are.",
+            "confidence": 60,
+            "strongest_case_against": "Students have nowhere quiet to work on weekends.",
+            "would_change_my_mind": "If the two libraries nearby that already open on Sundays are full."
+          },
+          {
+            "format": "open-values-position",
+            "version": "0.3",
+            "recorded": "2026-12-03",
+            "card_id": "h-7q3m2k9x4c",
+            "writer": "Rosa, the Tuesday circle",
+            "question": "Should the town library open on Sundays?",
+            "question_from": {
+              "name": "The Riverside Hearth",
+              "kept_by": "Riverside Library Friends",
+              "address": "https://riverside.example/hearth/",
+              "words": "Should the library open on Sundays?"
+            },
+            "source": {
+              "kind": "polis",
+              "name": "Riverside library conversation",
+              "address": "https://pol.is/xyz",
+              "statement_id": "42"
+            },
+            "position": "Yes, for four hours in the afternoon.",
+            "confidence": 70,
+            "confidence_after_case_against": 55,
+            "strongest_case_against": "Sunday staffing costs time and a half, and the money would come from weekday children's hours.",
+            "would_change_my_mind": "Sunday door counts from the two libraries nearby that already open.",
+            "reasons": [
+              {
+                "text": "Students have nowhere quiet to work on weekends.",
+                "side": "for"
+              },
+              {
+                "text": "Sunday staffing costs time and a half.",
+                "side": "against"
+              }
+            ],
+            "answering": {
+              "question": "Should the town library open on Sundays?",
+              "position": "No, keep the hours as they are.",
+              "recorded": "2026-12-01"
+            },
+            "their_case_for_you": "fair"
+          }
+        ]
+      }
+    },
+    {
+      "id": "exchange-0-1-empty-cards-fail",
+      "formatUnderTest": "open-values-exchange",
+      "expect": "fail",
+      "reason": "An exchange holds at least one card.",
+      "value": {
+        "format": "open-values-exchange",
+        "version": "0.1",
+        "recorded": "2026-12-01",
+        "question": "Do we close the street on Sundays?",
+        "cards": []
+      }
+    },
+    {
+      "id": "exchange-0-1-other-format-card-fail",
+      "formatUnderTest": "open-values-exchange",
+      "expect": "fail",
+      "reason": "Every card is an open-values-position record. A record of another format is refused.",
+      "value": {
+        "format": "open-values-exchange",
+        "version": "0.1",
+        "recorded": "2026-12-01",
+        "cards": [
+          {
+            "format": "open-values-agreement",
+            "version": "0.1",
+            "recorded": "2026-12-01",
+            "position": "Yes, on a trial basis."
+          }
+        ]
+      }
+    },
+    {
+      "id": "exchange-0-1-bare-position-fail",
+      "formatUnderTest": "open-values-exchange",
+      "expect": "fail",
+      "reason": "A single position card on its own is not an exchange: it has no cards list and names another format.",
+      "value": {
+        "format": "open-values-position",
+        "version": "0.2",
+        "recorded": "2026-11-29",
+        "question": "Do we close the street on Sundays?",
+        "position": "Yes, on a trial basis.",
+        "confidence": 70,
+        "strongest_case_against": "Some people cannot walk far.",
+        "would_change_my_mind": "Counting households with no other access."
+      }
+    },
+    {
+      "id": "position-0-3-fields-pass",
+      "formatUnderTest": "open-values-position",
+      "expect": "pass",
+      "reason": "A 0.3 card may carry its own card_id, what the writer chose to say about themselves, where the question was first asked, the statement the writer started from, and the card_id of the card it answers.",
+      "value": {
+        "format": "open-values-position",
+        "version": "0.3",
+        "recorded": "2026-12-03",
+        "card_id": "h-7q3m2k9x4c",
+        "writer": "Rosa, the Tuesday circle",
+        "question": "Should the town library open on Sundays?",
+        "question_from": {
+          "name": "The Riverside Hearth",
+          "kept_by": "Riverside Library Friends",
+          "address": "https://riverside.example/hearth/",
+          "words": "Should the library open on Sundays?"
+        },
+        "source": {
+          "kind": "polis",
+          "name": "Riverside library conversation",
+          "address": "https://pol.is/xyz",
+          "statement_id": "42"
+        },
+        "position": "Yes, for four hours in the afternoon.",
+        "confidence": 70,
+        "confidence_after_case_against": 55,
+        "strongest_case_against": "Sunday staffing costs time and a half, and the money would come from weekday children's hours.",
+        "would_change_my_mind": "Sunday door counts from the two libraries nearby that already open.",
+        "reasons": [
+          {
+            "text": "Students have nowhere quiet to work on weekends.",
+            "side": "for"
+          },
+          {
+            "text": "Sunday staffing costs time and a half.",
+            "side": "against"
+          }
+        ],
+        "answering": {
+          "question": "Should the town library open on Sundays?",
+          "position": "No, keep the hours as they are.",
+          "recorded": "2026-12-01",
+          "card_id": "h-2b8d5n1w7t"
+        },
+        "their_case_for_you": "fair"
+      }
+    },
+    {
+      "id": "position-0-3-line-pass",
+      "formatUnderTest": "open-values-position",
+      "expect": "pass",
+      "reason": "A 0.3 card about a published line may say where the line is: its set, the set's version, its id and its page, beside the words copied into about_line.",
+      "value": {
+        "format": "open-values-position",
+        "version": "0.3",
+        "recorded": "2026-12-03",
+        "card_id": "h-5r9t2v6y1p",
+        "question": "Should the library's opening hours rule change?",
+        "about_line": "The library is open Monday to Saturday, at hours the board sets each spring.",
+        "line": {
+          "set": "riverside-library-rules",
+          "version": "2.1",
+          "id": "14",
+          "page": "https://riverside.example/library/rules/"
+        },
+        "position": "Yes, to add Sunday afternoons.",
+        "confidence": 60,
+        "strongest_case_against": "A fixed Sunday in the rule takes the choice away from next year's board.",
+        "would_change_my_mind": "If the board says it would add Sundays without the rule changing.",
+        "proposed_wording": "The library is open every day, at hours the board sets each spring."
+      }
+    },
+    {
+      "id": "position-0-3-card-id-short-fail",
+      "formatUnderTest": "open-values-position",
+      "expect": "fail",
+      "reason": "A card_id is 8 to 64 characters, so a short id that two cards could share by chance is refused.",
+      "value": {
+        "format": "open-values-position",
+        "version": "0.3",
+        "recorded": "2026-12-03",
+        "card_id": "h-1",
+        "position": "Yes, for four hours in the afternoon."
+      }
+    },
+    {
+      "id": "position-0-3-writer-long-fail",
+      "formatUnderTest": "open-values-position",
+      "expect": "fail",
+      "reason": "writer holds at most 80 characters: a name, a role or a nickname, not a profile.",
+      "value": {
+        "format": "open-values-position",
+        "version": "0.3",
+        "recorded": "2026-12-03",
+        "writer": "Rosa, who has lived on Elm Street for twenty years, chairs the Tuesday circle and works at the school",
+        "position": "Yes, for four hours in the afternoon."
+      }
+    },
+    {
+      "id": "position-0-3-answering-card-id-short-fail",
+      "formatUnderTest": "open-values-position",
+      "expect": "fail",
+      "reason": "The card_id that answering carries follows the same rule as a card's own: 8 to 64 characters.",
+      "value": {
+        "format": "open-values-position",
+        "version": "0.3",
+        "recorded": "2026-12-03",
+        "position": "No, keep the hours as they are.",
+        "answering": {
+          "question": "Should the town library open on Sundays?",
+          "position": "Yes, for four hours in the afternoon.",
+          "recorded": "2026-12-01",
+          "card_id": "x"
+        }
+      }
+    },
+    {
+      "id": "position-0-4-version-fail",
+      "formatUnderTest": "open-values-position",
+      "expect": "fail",
+      "reason": "A reader of 0.3 reads 0.1, 0.2 and 0.3 files. A file that says a later version is refused rather than read as if it were 0.3.",
+      "value": {
+        "format": "open-values-position",
+        "version": "0.4",
+        "recorded": "2026-12-03",
+        "position": "Yes, for four hours in the afternoon."
       }
     }
   ]

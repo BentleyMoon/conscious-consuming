@@ -30,7 +30,7 @@ const PROPOSAL_STATUSES = new Set(['template', 'draft', 'submitted', 'withdrawn'
 const SEED_PROPOSAL_STATUSES = new Set(['template', 'draft']);
 const ATTESTATION_STATUSES = new Set(['template', 'submitted', 'withdrawn', 'archived']);
 const STANCES = new Set(['support', 'concern', 'needs-work', 'oppose', 'abstain']);
-const OPS = new Set(['add-item', 'remove-item', 'edit-field', 'set-field', 'note']);
+const OPS = new Set(['add-item', 'remove-item', 'edit-field', 'set-field', 'note', 'add-entry']);
 
 function rel(file) {
   return path.relative(ROOT, file).replace(/\\/g, '/');

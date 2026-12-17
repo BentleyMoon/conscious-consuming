@@ -22,6 +22,7 @@ const jsSyntaxFiles = [
   "app/decision.js",
   "app/lines.js",
   "app/presentation.js",
+  "app/proposal.js",
   "app/presentation-data.js",
   "app/i18n.js",
   "app/reveal.js",
@@ -38,8 +39,10 @@ const jsSyntaxFiles = [
   "pipeline/build_presentation.js",
   "pipeline/build_front_figures.js",
   "pipeline/build_family_footer.js",
+  "pipeline/build_site_menu.js",
   "pipeline/build_kit.js",
   "pipeline/build_proposals.js",
+  "pipeline/fetch_public_proposals.js",
   "pipeline/build_initiatives.js",
   "pipeline/build_nodes.js",
   "pipeline/build_pulse.js",
@@ -50,6 +53,8 @@ const jsSyntaxFiles = [
   "research/visit_notes_audit.js",
   "research/working_matches_audit.js",
   "research/ochre_ratchet_audit.js",
+  "research/type_scale_audit.js",
+  "research/app_copy_audit.js",
   "research/cache_bust_audit.js",
   "research/route_protocol_audit.js",
   "research/contrast_audit.js",
@@ -88,6 +93,10 @@ const jsSyntaxFiles = [
   "research/guide_chart_audit.js",
   "research/guide_voice_audit.js",
   "research/product_voice_audit.js",
+  "research/product_names_audit.js",
+  "research/proposal_audit.js",
+  "research/suggest_entry_audit.js",
+  "research/own_site.js",
   "research/initiatives_audit.js",
   "research/linked_data_audit.js",
   "research/lines_audit.js",
@@ -190,12 +199,12 @@ function run(command, args, options = {}) {
   return true;
 }
 
-function runPython(script) {
+function runPython(script, args = []) {
   const candidates = process.platform === "win32"
     ? [["py", ["-3"]], ["python", []], ["python3", []]]
     : [["python3", []], ["python", []]];
   for (const [command, baseArgs] of candidates) {
-    if (run(command, [...baseArgs, script])) return;
+    if (run(command, [...baseArgs, script, ...args])) return;
   }
   console.error("No Python 3 executable found. Install Python or set PATH before verifying.");
   process.exit(1);
@@ -285,6 +294,15 @@ for (const file of jsSyntaxFiles) {
 }
 
 if (exists("pipeline/test_scoring.py")) runPython("pipeline/test_scoring.py");
+// Records copied from outside publishers must still match the files they were written from.
+if (exists("pipeline/refresh_impactbench.py")) runPython("pipeline/refresh_impactbench.py", ["--check", "--offline"]);
+if (exists("pipeline/fetch_fdic_offices.py")) runPython("pipeline/fetch_fdic_offices.py", ["--check", "--offline"]);
+if (exists("pipeline/fetch_ncua_branches.py")) runPython("pipeline/fetch_ncua_branches.py", ["--check", "--offline"]);
+if (exists("pipeline/fetch_cdfi_list.py")) runPython("pipeline/fetch_cdfi_list.py", ["--check", "--offline"]);
+if (exists("pipeline/fetch_hrsa_sites.py")) runPython("pipeline/fetch_hrsa_sites.py", ["--check", "--offline"]);
+if (exists("pipeline/build_additive_rules.py")) runPython("pipeline/build_additive_rules.py", ["--check"]);
+if (exists("pipeline/fetch_imls_libraries.py")) runPython("pipeline/fetch_imls_libraries.py", ["--check", "--offline"]);
+if (exists("pipeline/fetch_usda_markets.py")) runPython("pipeline/fetch_usda_markets.py", ["--check", "--offline"]);
 for (const test of nodeTests) {
   if (exists(test)) run("node", [test]);
 }
@@ -295,6 +313,10 @@ const coreAudits = [
   ["research/provenance_summary_audit.js"],
   ["research/public_numbers_audit.js"],
   ["research/schema_ids_audit.js"],
+  // The validator the builders' kit publishes, run over every file the registry points at. On 2026-12-10 it
+  // failed 189 of 474 files while every audit here passed, because seven schemas were stricter than the files
+  // their own builders write; the standard audit checks the registry and its own rules, not each file's schema.
+  ["scripts/ovs-validate.mjs", "--all"],
   ["research/value_theme_map_audit.js"],
   ["research/value_signature_audit.js"],
   ["research/value_editorial_audit.js"],
@@ -324,6 +346,7 @@ const coreAudits = [
   ["pipeline/build_presentation.js", "--check"],
   ["pipeline/build_front_figures.js", "--check"],
   ["pipeline/build_family_footer.js", "--check"],
+  ["pipeline/build_site_menu.js", "--check"],
   ["pipeline/build_kit.js", "--check"],
   ["research/presentation_package_audit.js"],
   ["research/presentation_acceptance_audit.js", "--contract"],
@@ -336,11 +359,17 @@ const coreAudits = [
   ["research/personal_precedence_audit.js"],
   ["research/guide_voice_audit.js"],
   ["research/product_voice_audit.js"],
+  ["research/product_names_audit.js"],
+  ["research/proposal_audit.js"],
+  ["research/suggest_entry_audit.js"],
+  ["research/second_source_form_audit.js"],
   ["research/guide_chart_audit.js"],
   ["research/passport_roundtrip_audit.js"],
   ["research/theme_coverage_audit.js"],
   ["research/contrast_audit.js"],
   ["research/ochre_ratchet_audit.js"],
+  ["research/type_scale_audit.js"],
+  ["research/app_copy_audit.js"],
   ["research/contribution_handoff_audit.js"],
   ["pipeline/build_decisions.js", "--check"],
 ];
@@ -364,6 +393,14 @@ const fullOnlyAudits = [
 
 for (const audit of coreAudits) run("node", audit);
 if (full) for (const audit of fullOnlyAudits) run("node", audit);
+
+// Every change to the structure of the index (the map, the navigation, the four ways in) made after this check arrived names its reason:
+// a Reason: or Why: line, a proposal id, or a vote round (research/structure-reasons/, 2026-12-01). The floor is the
+// commit the check was added on; changes before it stay as they were, and no reason is written back into history.
+// The public copy does not carry this repository's history, so there the check is reported as skipped by name.
+const STRUCTURE_REASONS_FLOOR = "ef9be0fbb";
+if (PUBLIC_COPY) console.log("\n> research/structure-reasons/count.mjs skipped: the public copy does not carry the history it reads");
+else run("node", ["research/structure-reasons/count.mjs", "--check", STRUCTURE_REASONS_FLOOR]);
 if (full) {
   run("node", ["scripts/register-pass-check.mjs"]);
   run("node", ["research/content_readiness_audit.js"]);
@@ -382,7 +419,7 @@ if (full) {
 
 // Last, because it reads the release receipts: run before a preflight, it fails and would hide every audit
 // after it, which is how the full-only audits went unrun on 2026-10-23.
-run("node", ["research/release_observability_audit.mjs"]);
+run("node", ["research/release_observability_audit.mjs", ...(full ? [] : ["--skip-without-dist"])]);
 
 checkLocalLinks(linkCheckFiles);
 

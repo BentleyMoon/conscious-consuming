@@ -85,28 +85,65 @@ const KIT_CSS = `<style>
   .regtable code{font-size:.75rem}
   .tablewrap{overflow-x:auto}
   .yours{border-left:3px solid var(--accent);padding:.5rem 0 .5rem 1rem;margin:1.5rem 0;max-width:68ch}
+  .kit-main h2 .hl{margin-left:.5rem;font-size:.86rem;font-weight:400;color:var(--hint);text-decoration:none;opacity:0}
+  .kit-main h2:hover .hl,.kit-main h2 .hl:focus{opacity:1}
+  .kit-main h2{scroll-margin-top:1rem}
+  .onpage{margin:0 0 1.5rem;padding:.75rem 1rem;border:1px solid var(--line);border-radius:5px;max-width:68ch}
+  .onpage p{margin:0 0 .25rem;font-size:.75rem;font-family:var(--font-mono);color:var(--hint)}
+  .onpage ul{margin:0;padding:0;list-style:none;columns:2 14rem;column-gap:1.5rem;font-size:.86rem}
+  .onpage li{margin:.25rem 0;break-inside:avoid}
+  .kit-main p code,.kit-main li code,.kit-main td code{overflow-wrap:anywhere}
+  .exwrap{position:relative}
+  .copy{position:absolute;top:.5rem;right:.5rem;font:inherit;font-size:.75rem;padding:.25rem .5rem;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--muted);cursor:pointer}
+  .copy:hover,.copy:focus{color:var(--ink);border-color:var(--accent)}
 </style>`;
 
-function nav(depth) {
+// 2026-11-24 (design audit of 31 Oct, option B): five links, so the menu fits one line on a phone. The
+// registry, the namespace and the schemas are reached from the spec; conformance from Build with it.
+// The same menu is written into the hand-made front page (standard/index.html) inside its nav marked data-kit="nav".
+const SECTIONS = [
+  ['spec', 'Spec', ['spec/', 'registry/', 'ns/']],
+  ['engine', 'Engine', ['engine/']],
+  ['data', 'Data', ['data/']],
+  ['build', 'Build with it', ['build/', 'conformance/']],
+  ['changes', 'Changes', ['changes/']],
+];
+function navLinks(up, canonicalPath) {
+  const here = (SECTIONS.find(([, , owns]) => owns.some((o) => String(canonicalPath || '').startsWith(o))) || [])[0];
+  return SECTIONS.map(([dir, label]) => `      <a href="${up}${dir}/index.html"${dir === here ? ' aria-current="page"' : ''}>${label}</a>`).join('\n')
+    + `\n      <a class="home" href="https://valuescommons.org/">Values Commons &rarr;</a>`;
+}
+function nav(depth, canonicalPath) {
   const up = '../'.repeat(depth);
   return `<header class="masthead">
   <div class="wrap">
     <a class="brand" href="${up}index.html">&#9671; Open Values Standard<small>for builders</small></a>
     <nav class="links" aria-label="The builders' kit">
-      <a href="${up}index.html">Overview</a>
-      <a href="${up}spec/index.html">Spec</a>
-      <a href="${up}registry/index.html">Registry</a>
-      <a href="${up}engine/index.html">Engine</a>
-      <a href="${up}data/index.html">Data</a>
-      <a href="${up}conformance/index.html">Conformance</a>
-      <a href="${up}build/index.html">Build with it</a>
-      <a href="${up}changes/index.html">Changes</a>
-      <a href="${up}ns/index.html">Namespace</a>
-      <a href="${SCHEMA_INDEX}">Schemas</a>
-      <a class="home" href="https://valuescommons.org/">Values Commons &rarr;</a>
+${navLinks(up, canonicalPath)}
     </nav>
   </div>
 </header>`;
+}
+// Every second-level heading gets an id and a link mark, so a section can be cited; a page with four or
+// more sections opens with a list of them.
+function headingSlug(s) {
+  return String(s).replace(/<[^>]+>/g, '').replace(/&#39;|&rsquo;|'/g, '').replace(/&[a-z#0-9]+;/gi, ' ').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'section';
+}
+function anchorHeadings(body) {
+  const seen = new Map();
+  const toc = [];
+  const out = body.replace(/<h2>([\s\S]*?)<\/h2>/g, (m, inner) => {
+    let id = headingSlug(inner);
+    const n = (seen.get(id) || 0) + 1; seen.set(id, n);
+    if (n > 1) id += '-' + n;
+    toc.push([id, inner.replace(/<a\b[^>]*>|<\/a>/g, '')]);
+    return `<h2 id="${id}">${inner}<a class="hl" href="#${id}" aria-label="Link to this section">#</a></h2>`;
+  });
+  if (toc.length < 4) return out;
+  const list = `    <nav class="onpage" aria-label="On this page"><p>On this page</p><ul>${toc.map(([id, txt]) => `<li><a href="#${id}">${txt}</a></li>`).join('')}</ul></nav>\n`;
+  const at = out.indexOf('<h2 id=');
+  const lineStart = out.lastIndexOf('\n', at) + 1;
+  return out.slice(0, lineStart) + list + out.slice(lineStart);
 }
 function page({ depth, title, description, canonicalPath, body, scripts = '' }) {
   const url = 'https://valuescommons.org/standard/' + canonicalPath;
@@ -137,10 +174,10 @@ ${KIT_CSS}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-${nav(depth)}
+${nav(depth, canonicalPath)}
 <main id="main" class="kit-main" tabindex="-1">
   <div class="wrap">
-${body}
+${anchorHeadings(body)}
   </div>
 </main>
 <footer>
@@ -149,7 +186,8 @@ ${body}
     <!-- family:start --><!-- family:end -->
   </div>
 </footer>
-${scripts}<script src="${'../'.repeat(depth + 1)}app/theme.js"></script>
+${scripts}<script src="${'../'.repeat(depth)}kit.js"></script>
+<script src="${'../'.repeat(depth + 1)}app/theme.js"></script>
 </body>
 </html>
 `;
@@ -248,6 +286,7 @@ ${list.map(li).join('\n')}
     description: 'Every Open Values file format, one page each: what it is for, who writes and reads it, every field and what it means, and an example that passes and one that fails.',
     body: `    <h1>The spec</h1>
     <p class="lede">Every file format in the standard, one page each. Each page says what the format is for, who writes and reads it, what every field means, and shows a file that passes and one that must be rejected.</p>
+    <p>Also part of the spec: <a href="../registry/index.html">the registry</a>, a table of every format with its status and version; <a href="../ns/index.html">the ovs: namespace</a>, for terms schema.org does not have; and <a href="${SCHEMA_INDEX}">the JSON schemas</a>, listed in one index.</p>
     <p class="why">The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as described in <a href="https://www.rfc-editor.org/rfc/rfc2119">RFC 2119</a> and <a href="https://www.rfc-editor.org/rfc/rfc8174">RFC 8174</a> when, and only when, they appear in capitals.</p>
 ${groups}`,
   }));
@@ -279,6 +318,22 @@ ${rows}
 // ======== part two (2026-10-13): the engine, the data, conformance ========
 const CONV = `<p class="why">The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as described in <a href="https://www.rfc-editor.org/rfc/rfc2119">RFC 2119</a> and <a href="https://www.rfc-editor.org/rfc/rfc8174">RFC 8174</a> when, and only when, they appear in capitals.</p>`;
 const code = (s) => `<pre class="ex"><code>${esc(s)}</code></pre>`;
+pages.set('standard/kit.js', `// Builders' kit pages: a Copy button on every code example. Generated by pipeline/build_kit.js.
+(function () {
+  if (!navigator.clipboard) return;
+  document.querySelectorAll('pre.ex').forEach(function (pre) {
+    var wrap = document.createElement('div'); wrap.className = 'exwrap';
+    pre.parentNode.insertBefore(wrap, pre); wrap.appendChild(pre);
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'copy'; b.textContent = 'Copy';
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(pre.innerText).then(function () {
+        b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500);
+      }, function () { b.textContent = 'Select and copy'; });
+    });
+    wrap.appendChild(b);
+  });
+})();
+`);
 
 // The engine as an importable module: app/engine.js unchanged, wrapped so `import` works. A copy is kept
 // per version, so an app can pin the exact engine it was built against.
@@ -553,6 +608,7 @@ for case in json.load(open("cases.json", encoding="utf-8")):
       <li>Python: <b>3</b>, standard library only</li>
       <li>Nothing to install</li>
     </ul>
+    <p>To check that an app or a file keeps the standard, use <a href="../conformance/index.html">the conformance tests</a>.</p>
     <h2>The files</h2>
     <p>Put these in one folder: ${exFiles.map((f) => dl(f)).join(', ')}, the engine ${`<a href="../engine/open-values-engine.mjs"><code>open-values-engine.mjs</code></a>`}, and one comparison, <a href="../../app/data/banking.json"><code>banking.json</code></a>. Every comparison is listed on <a href="../data/index.html">the data page</a>.</p>
     <h2>Read a values file</h2>
@@ -689,6 +745,23 @@ if (fs.existsSync(specDir)) for (const d of fs.readdirSync(specDir)) {
     drift++;
     if (CHECK) console.error(`  FAIL ${rel}: its format is no longer in the registry`);
     else fs.rmSync(path.join(specDir, d), { recursive: true });
+  }
+}
+// The kit's front page is written by hand; its menu and its version line come from here, so they cannot
+// fall behind the generated pages again (design audit, 31 Oct 2026).
+{
+  const rel = 'standard/index.html';
+  const file = path.join(ROOT, rel);
+  const before = fs.readFileSync(file, 'utf8');
+  const after = before
+    .replace(/(<nav [^>]*data-kit="nav"[^>]*>)[\s\S]*?(<\/nav>)/, (m, open, close) => `${open}\n${navLinks('', '')}\n    ${close}`)
+    .replace(/<b data-kit="version">[^<]*<\/b>/, () => `<b data-kit="version">${esc(registry.standardVersion)}</b>`);
+  if (!after.includes('data-kit="nav"') || !after.includes('data-kit="version"')) {
+    drift++; console.error(`  FAIL ${rel}: the data-kit="nav" or data-kit="version" mark is missing`);
+  } else if (after !== before) {
+    drift++;
+    if (CHECK) console.error(`  FAIL ${rel}: its menu or version line differs from the registry; run node pipeline/build_kit.js`);
+    else fs.writeFileSync(file, after);
   }
 }
 if (CHECK) {

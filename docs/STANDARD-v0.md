@@ -1,6 +1,6 @@
 # The Open Values Standard, v0.1
 
-*The formal protocol beneath **Values Commons**: the data contract at the heart of [the Values Layer](THE-VALUES-LAYER.md). This is the **written, versioned specification of what Conscious Consuming already implies**, so a second site can share it. It is not a new design. CC's `content/lenses/*.json`, the `app/engine.js` library, and the "You" export are the **reference implementation**. Protocol status: v0.1 (draft-but-shipping). Reference engine: `app/engine.js` v0.10. 2026-06-20; naming canon updated 2026-07-02.*
+*The formal protocol beneath **Values Commons**: the data contract at the heart of [the Values Layer](THE-VALUES-LAYER.md). This is the **written, versioned specification of what Conscious Consuming already implies**, so a second site can share it. It is not a new design. CC's `content/lenses/*.json`, the `app/engine.js` library, and the "You" export are the **reference implementation**. Protocol status: v0.1 (draft-but-shipping). Reference engine: `app/engine.js` v0.11. 2026-06-20; naming canon updated 2026-07-02.*
 
 > **Naming.** **Values Commons** is the public ecosystem. **The Open Values Standard** is this protocol. **Conscious Consuming** is the first real instance.
 

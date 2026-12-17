@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "standard": "open-values-standard",
   "standardVersion": "1.0.0-draft.1",
-  "updated": "2026-10-26",
+  "updated": "2026-12-01",
   "entries": [
     {
       "id": "open-values-format-registry",
@@ -351,8 +351,8 @@
     },
     {
       "id": "open-values-passport",
-      "version": "0.1.0",
-      "declaredVersion": "0.1",
+      "version": "0.2.0",
+      "declaredVersion": "0.2",
       "status": "stable",
       "kind": "source",
       "purpose": "Portable nameless value weights that can be projected into local criteria.",
@@ -360,13 +360,14 @@
         "mode": "explicit-format",
         "format": "open-values-passport"
       },
-      "schema": "app/data/standard/schemas/passport.schema.json",
+      "schema": "app/data/standard/schemas/passport-v0.2.schema.json",
       "sourceOfTruth": [
         "docs/STANDARD-v0.md",
-        "research/schema/passport.schema.json"
+        "app/data/standard/schemas/passport-v0.2.schema.json",
+        "app/data/standard/schemas/passport.schema.json"
       ],
       "generatedOutputs": [],
-      "builders": [],
+      "builders": ["app/engine.js", "app/app.js"],
       "audits": [
         "npm run audit:conformance",
         "node research/federation_test.js",
@@ -380,7 +381,7 @@
       ],
       "compatibility": {
         "acceptsBareVersion": true,
-        "notes": "Current passport files use bare version 0.1; registry normalizes it as 0.1.0."
+        "notes": "Passport files from before 0.2 use bare version 0.1; the registry normalizes it as 0.1.0. Version 0.2 (2026-12-01) describes the optional lines block, the rules a person chose, which Conscious Consuming has written in every file it exports since 14 July 2026; a reader of 0.2 reads 0.1 files, and a reader of 0.1 reads 0.2 files and ignores lines. A value set to Leave out is written as 0 from 0.2 on; earlier files from Conscious Consuming wrote it as 3."
       }
     },
     {
@@ -2058,12 +2059,14 @@
       "runtimeConsumers": [
         "governance ledger",
         "generated governance index",
-        "future dumb relays"
+        "future dumb relays",
+        "app/proposal.js, which writes a reader's proposal to change a list or to add an entry missing from it"
       ],
       "compatibility": {
         "acceptsLegacyVersion": false,
         "notes": "C15 begins as a new file-based governance format; no legacy proposal records are grandfathered."
-      }
+      },
+      "schemaNote": "Since 2026-12-01 an operation may be add-entry: an entry a reader found missing from a list, with its name, its own website, an optional town, and one outside source. The schema requires both fields; research/suggest_entry_audit.js checks that a source on the entry's own website is refused."
     },
     {
       "id": "open-values-attestation",
@@ -2183,6 +2186,44 @@
         "open-values-governance-ledger",
         "open-values-proposal",
         "open-values-attestation"
+      ]
+    },
+    {
+      "id": "ovs-public-proposals",
+      "version": "0.1.0",
+      "declaredVersion": "0.1.0",
+      "status": "experimental",
+      "kind": "generated",
+      "purpose": "Snapshot of the structure proposals readers posted as issues on the open repository, with each one's thumbs-up backing, read at release so the app never asks GitHub itself.",
+      "marker": {
+        "mode": "explicit-format",
+        "format": "ovs-public-proposals",
+        "pathPattern": "app/data/public-proposals.json"
+      },
+      "schema": "app/data/standard/schemas/public-proposals.schema.json",
+      "sourceOfTruth": [
+        "https://github.com/BentleyMoon/conscious-consuming/issues (titles starting \"Proposal:\")"
+      ],
+      "generatedOutputs": [
+        "app/data/public-proposals.json"
+      ],
+      "builders": [
+        "pipeline/fetch_public_proposals.js"
+      ],
+      "audits": [
+        "node research/proposal_audit.js",
+        "npm run audit:standard"
+      ],
+      "ownerLane": "generated",
+      "runtimeConsumers": [
+        "Proposals page (#proposals)"
+      ],
+      "compatibility": {
+        "acceptsLegacyVersion": false,
+        "notes": "New in November 2026; a snapshot, not a ledger. Backing here is not a binding vote."
+      },
+      "dependencies": [
+        "open-values-proposal"
       ]
     },
     {
@@ -2678,7 +2719,7 @@
         "app/data/standard/schemas/collective.schema.json"
       ],
       "generatedOutputs": [],
-      "builders": [],
+      "builders": ["app/engine.js", "assembly/index.html"],
       "audits": [
         "node research/federation_test.js",
         "node research/schema_ids_audit.js"
@@ -2710,7 +2751,7 @@
         "app/data/standard/schemas/slate.schema.json"
       ],
       "generatedOutputs": [],
-      "builders": [],
+      "builders": ["app/engine.js", "slate/index.html"],
       "audits": [
         "node research/slate_test.js",
         "node research/schema_ids_audit.js"
@@ -2727,8 +2768,8 @@
     },
     {
       "id": "open-values-position",
-      "version": "0.2.0",
-      "declaredVersion": "0.2",
+      "version": "0.3.0",
+      "declaredVersion": "0.3",
       "status": "draft",
       "kind": "source",
       "purpose": "A position a person could be talked out of: where they stand, how firmly, the strongest case against it in its holder's own terms, and what would change their mind.",
@@ -2736,9 +2777,10 @@
         "mode": "explicit-format",
         "format": "open-values-position"
       },
-      "schema": "app/data/standard/schemas/position.schema.json",
+      "schema": "app/data/standard/schemas/position-v0.3.schema.json",
       "sourceOfTruth": [
         "websites:sites/futurism-institute/public/js/hearth.js",
+        "app/data/standard/schemas/position-v0.3.schema.json",
         "app/data/standard/schemas/position.schema.json"
       ],
       "generatedOutputs": [],
@@ -2758,7 +2800,38 @@
       ],
       "compatibility": {
         "acceptsBareVersion": true,
-        "notes": "Shipped for one day as hearth-position; a reader treats that name as an alias. Built in the Futurism Institute websites repository; registered here on 2026-10-12 so this registry is the single list, and websites formats.json is generated from it. Version 0.2 (2026-10-26) adds four optional fields: answering, their_case_for_you and how_you_would_put_it for a card written in answer to another, and reasons. A reader of 0.2 also reads 0.1 files."
+        "notes": "Shipped for one day as hearth-position; a reader treats that name as an alias. Built in the Futurism Institute websites repository; registered here on 2026-10-12 so this registry is the single list, and websites formats.json is generated from it. Version 0.2 (2026-10-26) adds four optional fields: answering, their_case_for_you and how_you_would_put_it for a card written in answer to another, and reasons. A reader of 0.2 also reads 0.1 files. Version 0.3 (2026-12-01) adds five optional fields: card_id (random, made per card, never per person), writer (what the person chose to write about themselves, never an account), source and question_from (where a statement or the question came from, as the writer claims), and line (where the line a card is about is published); answering may carry the card_id of the card it answers. A reader of 0.3 also reads 0.1 and 0.2 files. The 0.3 schema has its own address, position-v0.3.schema.json; position.schema.json keeps the 0.2 schema at position-v0.2.schema.json unchanged, because validators outside this repository may name it."
+      }
+    },
+    {
+      "id": "open-values-exchange",
+      "version": "0.1.0",
+      "declaredVersion": "0.1",
+      "status": "draft",
+      "kind": "source",
+      "purpose": "A back-and-forth of position cards in one file: the first card and every card written in reply, oldest first, each one a whole position.",
+      "marker": {
+        "mode": "explicit-format",
+        "format": "open-values-exchange"
+      },
+      "schema": "app/data/standard/schemas/exchange.schema.json",
+      "sourceOfTruth": [
+        "websites:sites/futurism-institute/public/js/hearth.js",
+        "app/data/standard/schemas/exchange.schema.json"
+      ],
+      "generatedOutputs": [],
+      "builders": [
+        "websites:sites/futurism-institute/public/js/hearth.js"
+      ],
+      "audits": [
+        "websites: node scripts/roundtrip-audit.mjs",
+        "node research/schema_ids_audit.js"
+      ],
+      "ownerLane": "external",
+      "runtimeConsumers": [],
+      "compatibility": {
+        "acceptsBareVersion": true,
+        "notes": "Built in the Futurism Institute websites repository. Each card is an open-values-position record (0.1, 0.2 or 0.3), unchanged, so a reader of positions reads every card. Cards are checked against position 0.3, which accepts every 0.1 and 0.2 card. Cards carry no names."
       }
     },
     {
@@ -2848,7 +2921,7 @@
         "app/data/standard/schemas/lens-patch.schema.json"
       ],
       "generatedOutputs": [],
-      "builders": [],
+      "builders": ["app/app.js", "workshop/index.html"],
       "audits": [
         "node research/schema_ids_audit.js"
       ],
@@ -2860,6 +2933,88 @@
       "compatibility": {
         "acceptsBareVersion": true,
         "notes": "Files are written with bare version 0.1. Registered 2026-10-13, when the builders' kit found fact repair writing a format the registry did not list."
+      }
+    },
+    {
+      "id": "ovs-places",
+      "version": "0.1.0",
+      "declaredVersion": "0.1.0",
+      "status": "draft",
+      "kind": "generated",
+      "purpose": "Places below the country from one public register, by state and town, with the facts the register records about each place; read on the reader's device for decisions whose options are places.",
+      "marker": {
+        "mode": "explicit-format",
+        "format": "ovs-places",
+        "pathPatterns": [
+          "app/data/places/us-health-centers/*.json",
+          "app/data/places/us-public-libraries/*.json"
+        ]
+      },
+      "schema": "app/data/standard/schemas/places.schema.json",
+      "schemaNote": "Shape is schema-backed; pipeline/fetch_hrsa_sites.py and fetch_imls_libraries.py --check prove the state files add up to the index and declare only listed facts. The banking registers (FDIC, NCUA, CDFI) keep their earlier shape until they move to this one.",
+      "sourceOfTruth": [
+        "content/places/us-health-centers.json",
+        "HRSA health center and look-alike sites file",
+        "content/places/us-public-libraries.json",
+        "IMLS Public Libraries Survey outlet file"
+      ],
+      "generatedOutputs": [
+        "app/data/places/us-health-centers/index.json",
+        "app/data/places/us-health-centers/<state>.json",
+        "app/data/places/us-public-libraries/index.json",
+        "app/data/places/us-public-libraries/<state>.json"
+      ],
+      "builders": [
+        "pipeline/fetch_hrsa_sites.py",
+        "pipeline/fetch_imls_libraries.py"
+      ],
+      "audits": [
+        "python pipeline/fetch_hrsa_sites.py --check --offline",
+        "python pipeline/fetch_imls_libraries.py --check --offline"
+      ],
+      "ownerLane": "data-lane",
+      "runtimeConsumers": [
+        "app/app.js near-you page (#near/<decision>)"
+      ],
+      "compatibility": {
+        "acceptsLegacyVersion": false,
+        "notes": "Draft. A register is added by writing its index and state files in this shape and naming its decision."
+      }
+    },
+    {
+      "id": "ovs-additive-rules",
+      "version": "0.1.0",
+      "declaredVersion": "0.1.0",
+      "status": "draft",
+      "kind": "generated",
+      "purpose": "Food additives whose rules differ between the EU and the US, each rule with its official record, and the food entries that list them; read by a food entry's page.",
+      "marker": {
+        "mode": "explicit-format",
+        "format": "ovs-additive-rules",
+        "pathPattern": "app/data/additives/*.json"
+      },
+      "schema": "app/data/standard/schemas/additive-rules.schema.json",
+      "schemaNote": "Shape is schema-backed; pipeline/build_additive_rules.py --check proves the file matches the dated research files, names only entries on the site, and fails once a dated rule change has passed.",
+      "sourceOfTruth": [
+        "research/additives/status-2026-11-28.json",
+        "research/additives/products-2026-11-28.json"
+      ],
+      "generatedOutputs": [
+        "app/data/additives/eu-us-rules.json"
+      ],
+      "builders": [
+        "pipeline/build_additive_rules.py"
+      ],
+      "audits": [
+        "python pipeline/build_additive_rules.py --check"
+      ],
+      "ownerLane": "data-lane",
+      "runtimeConsumers": [
+        "app/app.js food entry breakdown (fillAdditiveRules)"
+      ],
+      "compatibility": {
+        "acceptsLegacyVersion": false,
+        "notes": "Draft. EU and federal US rules only; state laws are not included until checked at an official source."
       }
     }
   ]

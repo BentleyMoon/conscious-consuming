@@ -10,6 +10,7 @@
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
+const PINS = require('../research/pins.js');  // the counts these checks expect, research/pins.json
 
 const ROOT = path.resolve(__dirname, '..');
 const STRINGS_SOURCE = path.join(ROOT, 'content', 'presentation', 'strings.json');
@@ -134,6 +135,27 @@ function valueAtPath(value, dotted) {
   return String(dotted || '').split('.').filter(Boolean).reduce((current, key) => current && current[key], value);
 }
 
+// A fixture that reads a rolling window (app/data/pulse.json keeps 90 days) fails the day its last matching
+// entry ages out, as changes-rich-banking did on 2026-11-12. Say so three weeks ahead, with candidates.
+const LEAVING_WARN_DAYS = 21;
+function newestNodes(collection, field, count = 3) {
+  const latest = new Map();
+  for (const item of collection) {
+    if (!item || typeof item.date !== 'string' || item[field] == null) continue;
+    if (!latest.has(item[field]) || item.date > latest.get(item[field])) latest.set(item[field], item.date);
+  }
+  return [...latest].sort((a, b) => b[1].localeCompare(a[1])).slice(0, count).map(([node, date]) => `${node} (${date})`);
+}
+function warnIfLeavingWindow(found, collection, ref, windowDays, fixtureId) {
+  const newest = found.map((item) => item.date).filter((d) => typeof d === 'string').sort().pop();
+  if (!newest) return;
+  const leaves = new Date(`${newest}T00:00:00Z`);
+  leaves.setUTCDate(leaves.getUTCDate() + windowDays);
+  const daysLeft = Math.floor((leaves - Date.now()) / 86400000);
+  if (daysLeft > LEAVING_WARN_DAYS) return;
+  console.warn(`WARN ${fixtureId}: the last ${ref.match.field}=${ref.match.equals} entry in ${ref.path} (${newest}) leaves the ${windowDays}-day window on ${leaves.toISOString().slice(0, 10)}, in ${daysLeft} days. Move the fixture to one of: ${newestNodes(collection, ref.match.field).join(', ')}`);
+}
+
 function validateSourceRef(ref, fixtureId) {
   assert(ref && typeof ref.path === 'string' && ref.path.trim(), `${fixtureId}: source ref path missing`);
   const absolute = path.resolve(ROOT, ref.path);
@@ -153,7 +175,11 @@ function validateSourceRef(ref, fixtureId) {
     } else {
       assert(Array.isArray(collection), `${fixtureId}: ${ref.path} ${ref.collection} must be an array`);
       assert(ref.match && typeof ref.match.field === 'string', `${fixtureId}: collection match missing`);
-      assert(collection.some((item) => item && item[ref.match.field] === ref.match.equals), `${fixtureId}: ${ref.path} ${ref.collection} has no ${ref.match.field}=${ref.match.equals}`);
+      const found = collection.filter((item) => item && item[ref.match.field] === ref.match.equals);
+      const windowDays = Number.isInteger(data.windowDays) ? data.windowDays : null;
+      assert(found.length, `${fixtureId}: ${ref.path} ${ref.collection} has no ${ref.match.field}=${ref.match.equals}` +
+        (windowDays ? `; if it had one, it has left the ${windowDays}-day window. Nodes with the newest entries: ${newestNodes(collection, ref.match.field).join(', ')}` : ''));
+      if (windowDays) warnIfLeavingWindow(found, collection, ref, windowDays, fixtureId);
     }
   }
 }
@@ -318,28 +344,30 @@ function resolvedTaxonomy(ontology, index) {
   assert(needs.reduce((sum, need) => sum + need.categories.length, 0) === 18, 'taxonomy: expected 18 categories');
   // Moved 2026-09-29, the ten-cid promotion: clothing repair, family and care, and health.
   // 40 with the new Care at home and in later life group under Health & wellness.
-  assert(needs.flatMap((need) => need.categories).reduce((sum, category) => sum + category.subcategories.length, 0) === 40, 'taxonomy: expected 40 subcategories');
+  assert(PINS.pin('subcategories', needs.flatMap((need) => need.categories).reduce((sum, category) => sum + category.subcategories.length, 0)), `taxonomy: expected ${PINS.get('subcategories')} subcategories`);
   // 2026-08-13, the content waves of 13 August. Two rows added, Reusable nappies and Clothing rental, both being the reuse route beside the thing it replaces, which is the comparison this catalogue exists to make. Ten decisions promoted from gap to live across health, transport, travel, money, home, family and clothing. 206 -> 208 rows, 96 -> 110 live paths, 88 -> 102 datasets, 110 -> 98 gaps.
   // 2026-08-14, Phase 10 serial promotion. Four built decisions added four source rows;
   // no existing row moved and the not-yet-covered count stayed at 87.
   // 223: six new rows joined in the ten-cid promotion, every row reachable through a subcategory.
   // 259 on 2026-10-23: 34 rows for the Open Food Facts and Open Beauty Facts decisions from the search service.
-  assert(decisions.length === 259, `taxonomy: expected 259 decisions, found ${decisions.length}`);
+  assert(PINS.pin('taxonomyRows', decisions.length), `taxonomy: expected ${PINS.get('taxonomyRows')} decisions, found ${decisions.length}`);
   // 140 on 2026-09-29: the ten-cid promotion.
   // 141 on 2026-09-29: the parent digital-services dataset stays live on its own transitional row.
   // 142 on 2026-10-12: electric-vehicles, the first decision built by a register adapter (pipeline/sources).
   // 144 on 2026-10-13: new-cars and hybrid-and-plug-in-hybrid-cars from the same adapter; the hybrid row is new (225 rows).
+  // 181 on 2026-11-17: Heat pumps (ENERGY STAR register) and Trade unions (Certification Officer register).
   // 179 on 2026-10-23: 33 food and 2 personal-care decisions from Open Food Facts and Open Beauty Facts.
-  assert(live.length === 179, `taxonomy: expected 179 live paths, found ${live.length}`);
+  assert(PINS.pin('livePaths', live.length), `taxonomy: expected ${PINS.get('livePaths')} live paths, found ${live.length}`);
   // 124 on 2026-08-26: messaging and browsers left the shared digital-services dataset and
   // gained their own, the first two of the nine-way split in docs/ONTOLOGY-RESEARCH.md 4.1.
   // 126 on 2026-09-23: email and search left the shared digital-services dataset in the same
   // split, the next two of the nine-way division.
   // 128 on 2026-09-29: cloud storage and notes, wave two of the digital-services split.
-  assert(liveIds.size === 179, `taxonomy: expected 179 live datasets, found ${liveIds.size}`);
+  assert(PINS.pin('liveDecisions', liveIds.size), `taxonomy: expected ${PINS.get('liveDecisions')} live datasets, found ${liveIds.size}`);
   // 83: four old gap rows gained their datasets in the promotion.
+  // 79 on 2026-11-17: the waiting Heat pumps row gained its dataset; Trade unions is a new live row.
   // 80 on 2026-10-23: the waiting Meat & poultry row gained its dataset.
-  assert(gaps.length === 80, `taxonomy: expected 80 gaps, found ${gaps.length}`);
+  assert(PINS.pin('gaps', gaps.length), `taxonomy: expected ${PINS.get('gaps')} gaps, found ${gaps.length}`);
   assert(duplicateValues(decisions.map((decision) => decision.id)).length === 0, 'taxonomy: duplicate decision id');
   assert(duplicateValues(decisions.map((decision) => decision.route)).length === 0, 'taxonomy: duplicate decision route');
   assert([...liveIds].every((id) => generatedIds.has(id)) && [...generatedIds].every((id) => liveIds.has(id)), 'taxonomy: generated category set disagrees with resolved live datasets');

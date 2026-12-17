@@ -56,6 +56,10 @@ runPython("pipeline/build_guides.py");
 // so the HTML a crawler reads carries the same numbers the page script draws (outside review, 2026-10-12).
 run("node", ["pipeline/build_awards.js"]);
 run("node", ["pipeline/build_front_figures.js"]);
+// The plain-text documents that state counts (llms.txt, the public README, the grant notes) take them
+// from the data by the public numbers rules, so a new list is not followed by hand edits (2026-11-28).
+run("node", ["research/public_numbers_audit.js", "--fix"]);
 run("node", ["pipeline/build_kit.js"]);
 run("node", ["pipeline/build_family_footer.js"]);
+run("node", ["pipeline/build_site_menu.js"]);
 runPython("pipeline/build_site.py", [preview ? "--preview" : "--public", "--site-base", siteBase]);

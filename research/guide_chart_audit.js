@@ -16,7 +16,8 @@ const GUIDES_DIR = path.join(ROOT, 'content', 'guides');
 const DATA_DIR = path.join(ROOT, 'app', 'data');
 const RENDERED_DIR = path.join(ROOT, 'app', 'g');
 const CHART_RE = /^\{\{chart:([a-z0-9-]+):([a-z_]+)(?::(\d+))?\}\}$/;
-const EXPECTED_UNCHARTED = new Set(['how-scores-work', 'the-anti-app']);
+// work-parties (2026-11-23) compares three ways to get a job done; no dataset holds scores for them.
+const EXPECTED_UNCHARTED = new Set(['how-scores-work', 'the-anti-app', 'work-parties']);
 const failures = [];
 
 function read(file) {

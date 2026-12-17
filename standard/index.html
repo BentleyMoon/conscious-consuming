@@ -61,7 +61,7 @@
   section{border-top:1px solid var(--line)}
   main>section:nth-of-type(even){background:var(--band)}
   section>.wrap{padding-top:clamp(2.4rem,5vw,3.8rem);padding-bottom:clamp(2.4rem,5vw,3.8rem)}
-  .sh{font-size:clamp(1.5rem,2.5vw,1.95rem);font-style:italic;font-weight:500;margin:0 0 .5rem}
+  .sh{font-size:clamp(1.5rem,2.5vw,1.95rem);font-weight:600;margin:0 0 .5rem}
   /* One drawn line glyph per idea, in the app's icon language. Green only on the values file. */
   .glyph{width:1.7rem;height:1.7rem;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;color:var(--muted);flex:none}
   .glyph.v{color:var(--accent)}
@@ -94,11 +94,10 @@
   .join path{fill:none;stroke:var(--muted);stroke-width:1.2}
   .join polygon{fill:var(--muted)}
 
-  /* specimens: real files, annotated like plates in a field guide */
   .plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem;margin-top:1.4rem}
   .plate{background:var(--surface);border:1px solid var(--line-strong);border-radius:4px;box-shadow:var(--e1);display:flex;flex-direction:column;min-width:0}
   .plate header{padding:.9rem 1.05rem .6rem}
-  .plate h3{font-size:1.15rem;font-style:italic;font-weight:500;margin:0}
+  .plate h3{font-size:1.15rem;font-weight:600;margin:0}
   .plate header p{margin:.2rem 0 0;font-size:0.9rem;color:var(--muted)}
   .plate pre{margin:0;padding:.85rem 1.05rem;background:var(--code);border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:0.78rem;line-height:1.6;overflow-x:auto;color:var(--ink)}
   .plate pre .k{color:var(--muted)}
@@ -110,15 +109,11 @@
   .plate ol li::marker{font-family:var(--font-mono);font-size:0.75rem;font-weight:700;color:var(--ink)}
   .plate ol b{color:var(--ink);font-weight:600}
 
-  /* The lab-plate register, shared with the front page: plates name themselves, the rules are
-     experiments a reader can run, and one note sits in the maker's hand, in graphite. */
   :root{--graphite:#4d5357}
   @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--graphite:#b6bcc0}}
   :root[data-theme="dark"]{--graphite:#b6bcc0}
-  .plate-id{display:flex;justify-content:space-between;align-items:baseline;gap:.3rem 1rem;flex-wrap:wrap;margin:0 0 1.2rem;padding-bottom:.4rem;border-bottom:1px solid color-mix(in srgb,var(--ink) 55%,transparent)}
-  .plate-id .pn{font-family:var(--font-mono);font-size:0.75rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ink)}
-  .plate-id .fig{font-style:italic;font-size:0.92rem;color:var(--muted)}
-  .hand{font-family:"Segoe Print","Ink Free","Bradley Hand","Chalkboard SE","Marker Felt",cursive;color:var(--graphite);font-size:0.98rem;line-height:1.4;transform:rotate(-1.6deg);transform-origin:left top;margin:1.4rem 0 0;max-width:34ch}
+  .caption{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.86rem;line-height:1.5;color:var(--muted);margin:0 0 1rem;max-width:68ch}.caption b{color:var(--ink);font-weight:600}
+  .hand{font-family:inherit;font-style:normal;color:var(--muted);font-size:1rem;line-height:1.5;border-left:2px solid color-mix(in srgb,var(--ink) 25%,transparent);padding-left:.75rem;margin:1.4rem 0 0;max-width:34ch}
   .try{margin-top:.6rem;font-family:var(--font-mono);font-size:0.75rem;font-weight:600;min-height:2.4rem;padding:.3rem .85rem;border:1px solid var(--accent);border-radius:3px;background:transparent;color:var(--accent);cursor:pointer}
   .try:hover,.try:focus-visible{background:var(--accent-soft)}
 
@@ -168,7 +163,7 @@
   /* conformance: rule, meaning, how it is checked */
   .conf{width:100%;border-collapse:collapse;margin-top:1rem;font-size:0.95rem}
   .conf th,.conf td{text-align:left;vertical-align:baseline;padding:.7rem 1rem .7rem 0;border-bottom:1px solid var(--line)}
-  .conf thead th{font-family:var(--font-mono);font-size:0.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--hint);font-weight:600}
+  .conf thead th{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:0.75rem;color:var(--hint);font-weight:600}
   .conf tbody th{font-weight:650;width:22%}
   .conf td{color:var(--muted);font-size:0.92rem}
   .conf td.how{font-family:var(--font-mono);font-size:0.75rem;color:var(--muted);width:30%}
@@ -179,7 +174,7 @@
   .stand{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(1.6rem,4vw,3rem);align-items:start}
   .uses{width:100%;border-collapse:collapse;font-size:0.95rem}
   .uses th,.uses td{text-align:left;padding:.55rem .8rem .55rem 0;border-bottom:1px solid var(--line);vertical-align:baseline}
-  .uses thead th{font-family:var(--font-mono);font-size:0.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--hint);font-weight:600}
+  .uses thead th{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:0.75rem;color:var(--hint);font-weight:600}
   .uses td{color:var(--muted);font-size:0.9rem}
   .reg{display:flex;height:1.1rem;border-radius:3px;overflow:hidden;margin:.6rem 0 .45rem;border:1px solid var(--line-strong)}
   .reg i{display:block;height:100%}
@@ -193,7 +188,7 @@
   .steps li::before{content:"";position:absolute;left:-4px;top:.5rem;width:7px;height:7px;border-radius:50%;background:var(--bg);border:1px solid var(--muted)}
   .steps li.now::before{background:var(--muted)}
   .steps b{display:block;font-family:var(--font-mono);font-size:0.75rem;color:var(--muted);letter-spacing:.04em}
-  h3.sub{font-size:1.2rem;font-style:italic;font-weight:500;margin:0 0 .4rem}
+  h3.sub{font-size:1.2rem;font-weight:600;margin:0 0 .4rem}
   .fine{font-size:0.9rem;color:var(--muted);margin:.8rem 0 0}
 
   footer{border-top:1px solid var(--line-strong);background:var(--sunk)}
@@ -229,15 +224,12 @@
 <header class="masthead">
   <div class="wrap">
     <a class="brand" href="#main">&#9671; Open Values Standard<small>for builders</small></a>
-    <nav class="links" aria-label="The builders' kit">
-      <a href="index.html" aria-current="page">Overview</a>
+    <nav class="links" aria-label="The builders' kit" data-kit="nav">
       <a href="spec/index.html">Spec</a>
-      <a href="registry/index.html">Registry</a>
       <a href="engine/index.html">Engine</a>
       <a href="data/index.html">Data</a>
-      <a href="conformance/index.html">Conformance</a>
-      <a href="https://valuescommons.org/schema/index.json">Schemas</a>
-      <a href="#formula">The formula</a>
+      <a href="build/index.html">Build with it</a>
+      <a href="changes/index.html">Changes</a>
       <a class="home" href="https://valuescommons.org/">Values Commons &rarr;</a>
     </nav>
   </div>
@@ -248,13 +240,13 @@
     <div class="wrap">
       <h1>The Open Values Standard</h1>
       <p class="lede">A few small files and one formula, written down so any app can rank choices by a person's own values, and anyone can rerun the result to check it.</p>
-      <p class="state"><span>Version <b>0.1</b>, a working draft</span><span>Reference engine <b id="eng-v">v0.11</b></span><span>Used in full by <b>1</b> app, in demos by <b>2</b></span></p>
+      <p class="state"><span>Version <b data-kit="version">1.0.0-draft.1</b>, a working draft</span><span>Reference engine <b id="eng-v">v0.11</b></span><span>Used in full by <b>1</b> app, in demos by <b>2</b></span></p>
       <div class="actions">
         <a class="btn primary" href="spec/index.html">Read the spec</a>
         <a class="btn" href="https://valuescommons.org/schema/index.json">Get the schemas</a>
         <a class="btn" href="conformance/index.html">Check your app</a>
       </div>
-      <p class="hand">Fig. 2 runs the real engine on this page, so every number in it is computed, not typed.</p>
+      <p class="hand">The scoring formula further down runs the real engine on this page, so every number in it is computed, not typed.</p>
 
       <div class="wiring" aria-label="How the parts connect: a values file and a lens go into the engine, which returns a ranking">
         <div class="wires-in">
@@ -271,7 +263,6 @@
 
   <section id="parts">
     <div class="wrap">
-      <p class="plate-id"><span class="pn">Plate I</span><span class="fig">Fig. 1. Four example files from the spec.</span></p>
       <h2 class="sh">The four files, with examples</h2>
       <p class="sd">The numbered marks point at the parts builders most often get wrong.</p>
       <div class="plates">
@@ -339,7 +330,6 @@
 
   <section id="formula">
     <div class="wrap">
-      <p class="plate-id"><span class="pn">Plate II</span><span class="fig">Fig. 2. The scoring formula, running the reference engine.</span></p>
       <h2 class="sh">The formula, worked</h2>
       <p class="sd">This runs the reference engine, the same <code>engine.js</code> file the app uses. One option, three axes. Change a weight, change a fact, or mark a fact as unknown, and see which of the three rules below applies.</p>
       <div class="formula-grid">
@@ -384,7 +374,7 @@
         <p><b>What's happening.</b> One option, three axes, and the reference engine itself, the same file the app runs. Each Try it button sets the inputs so that one rule applies.</p>
         <p><b>Why it matters.</b> An average is the obvious way to combine what someone cares about, and it misleads in two predictable ways: it treats a missing fact as a zero, and it lets a disaster on one axis hide behind good marks on the others. The first two rules answer the first; the cap answers the second.</p>
         <p><b>Devil's advocate.</b> The cap is crude on purpose. It is a flat 49, whatever the rest says. It used to fire on certifications too, where a 0 only means no label was found. On the open-data food comparisons that was 10,702 of 14,945 ethics scores in September 2026, so version 0.11 stopped treating missing paperwork as a verdict.</p>
-        <p><b>Rabbit hole.</b> The engine is one plain file. Its <code>score()</code> function is 27 lines, six of them comments explaining the rules. <a href="https://github.com/BentleyMoon/conscious-consuming/blob/main/app/engine.js">Read it on GitHub</a>.</p>
+        <p><b>Rabbit hole.</b> The engine is one plain file. Its <code>score()</code> function is 27 lines, eight of them comments explaining the rules. <a href="https://github.com/BentleyMoon/conscious-consuming/blob/main/app/engine.js">Read it on GitHub</a>.</p>
       </div>
     </div>
   </section>
@@ -417,15 +407,15 @@
           <table class="uses">
             <thead><tr><th scope="col">App</th><th scope="col">How far</th></tr></thead>
             <tbody>
-              <tr><th scope="row"><a href="../app/index.html">Conscious Consuming</a></th><td>In full. The reference implementation, ranking <span data-fig="ranked">179</span> everyday decisions.</td></tr>
+              <tr><th scope="row"><a href="../app/index.html">Conscious Consuming</a></th><td>In full. The reference implementation, ranking <span data-fig="ranked">183</span> everyday decisions.</td></tr>
               <tr><th scope="row"><a href="../kosplora/index.html">Kosplora</a></th><td>Demo. The second app. It needed its own value names, which is why version 0.1 exists.</td></tr>
               <tr><th scope="row"><a href="../instances/messages/index.html">Where to Message</a></th><td>Demo. Messengers ranked on privacy, openness and reach.</td></tr>
             </tbody>
           </table>
           <h3 class="sub" style="margin-top:1.8rem">Registered file formats</h3>
-          <p class="fine" id="reg-say" style="margin-top:0"><b class="tnum">73</b> formats are registered: <b class="tnum">24</b> stable, <b class="tnum">37</b> drafts and <b class="tnum">12</b> internal contracts used while building.</p>
-          <div class="reg" id="reg-bar" aria-hidden="true"><i class="s" style="width:32.9%"></i><i class="d" style="width:50.7%"></i><i class="c" style="width:16.4%"></i></div>
-          <p class="regkey"><span><i class="s" style="background:color-mix(in srgb,var(--ink) 72%,var(--surface))"></i>stable</span><span><i style="background:color-mix(in srgb,var(--ink) 30%,var(--surface))"></i>draft</span><span><i></i>internal</span><span><a href="../app/data/standard/registry.json">The registry, as JSON &rarr;</a></span></p>
+          <p class="fine" id="reg-say" style="margin-top:0"><b class="tnum">77</b> formats are registered: <b class="tnum">24</b> stable, <b class="tnum">40</b> drafts, <b class="tnum">12</b> internal contracts used while building and <b class="tnum">1</b> experimental.</p>
+          <div class="reg" id="reg-bar" aria-hidden="true"><i class="s" style="width:31.2%"></i><i class="d" style="width:51.9%"></i><i class="c" style="width:16.9%"></i></div>
+          <p class="regkey"><span><i class="s" style="background:color-mix(in srgb,var(--ink) 72%,var(--surface))"></i>stable</span><span><i style="background:color-mix(in srgb,var(--ink) 30%,var(--surface))"></i>draft</span><span><i></i>internal or experimental</span><span><a href="../app/data/standard/registry.json">The registry, as JSON &rarr;</a></span></p>
         </div>
         <div>
           <h3 class="sub">How it changes</h3>
@@ -470,11 +460,14 @@
   .fam a:hover .fam-name{text-decoration:underline}
   .fam-name{display:block;font-size:.86rem;font-weight:600;color:var(--accent,#1d7a5a)}
   .fam-desc{display:block;font-size:.75rem;line-height:1.4;color:var(--muted,#566560)}
+  .fam .fam-wrong{margin:1rem 0 0;font-family:inherit;font-size:.86rem;color:var(--muted,#566560)}
+  .fam .fam-wrong a{display:inline;text-decoration:underline;color:var(--accent,#1d7a5a)}
   .fam-you{display:inline-block;margin-top:.25rem;font-family:var(--font-mono,ui-monospace,monospace);font-size:.64rem;color:var(--ink,#18211d)}
 </style>
 <nav class="fam" aria-label="The Futurism Institute family">
   <p>The Futurism Institute family</p>
-  <div class="fam-cols"><div><p class="fam-head">Start here</p><ul><li><a href="https://futurisminstitute.org"><span class="fam-name">Futurism Institute</span><span class="fam-desc">How the projects fit together</span></a></li></ul></div><div><p class="fam-head">Research</p><ul><li><a href="https://bentleymoon.com"><span class="fam-name">Bentley Moon</span><span class="fam-desc">Research record and films</span></a></li></ul></div><div><p class="fam-head">Records</p><ul><li><a href="https://bentleymoon.com/research/checking-ai/"><span class="fam-name">Checking AI</span><span class="fam-desc">When one AI can check another</span></a></li><li><a href="https://valuescommons.org/app/"><span class="fam-name">Conscious Consuming</span><span class="fam-desc">Products and services, by what you care about</span></a></li><li><a href="https://dignityneeds.com"><span class="fam-name">Dignity Needs</span><span class="fam-desc">What every person should be able to expect</span></a></li><li><a href="https://kosplora.org"><span class="fam-name">Kosplora</span><span class="fam-desc">Learning and research tools</span></a></li><li><a href="https://legibleai.org"><span class="fam-name">Legible AI</span><span class="fam-desc">A first road into AI safety</span></a></li><li><a href="https://legibleai.org/searches/"><span class="fam-name">AI Searches</span><span class="fam-desc">A shared record of AI answers, with their sources</span></a></li></ul></div><div><p class="fam-head">Groups</p><ul><li><a href="https://socratichearth.org"><span class="fam-name">The Socratic Hearth</span><span class="fam-desc">Talk a question through, disagreements kept</span></a></li><li><a href="https://theworkparty.org"><span class="fam-name">The Work Party</span><span class="fam-desc">What a group agreed, as a file it keeps</span></a></li></ul></div><div><p class="fam-head">Places</p><ul><li><a href="https://earthenbeings.com"><span class="fam-name">Earthen Beings</span><span class="fam-desc">Communities and land projects in the Pacific Northwest</span></a></li><li><a href="https://basicdignity.com"><span class="fam-name">Basic Dignity</span><span class="fam-desc">Draft rules for whoever holds what a person needs, from a shared house to the companies that own AI.</span></a></li></ul></div></div>
+  <div class="fam-cols"><div><p class="fam-head">Start here</p><ul><li><a href="https://futurisminstitute.org"><span class="fam-name">Futurism Institute</span><span class="fam-desc">How the projects fit together</span></a></li></ul></div><div><p class="fam-head">Research</p><ul><li><a href="https://bentleymoon.com"><span class="fam-name">Bentley Moon</span><span class="fam-desc">Research record and films</span></a></li></ul></div><div><p class="fam-head">Records</p><ul><li><a href="https://bentleymoon.com/research/checking-ai/"><span class="fam-name">Checking AI</span><span class="fam-desc">When one AI can check another</span></a></li><li><a href="https://consciousconsuming.org"><span class="fam-name">Conscious Consuming</span><span class="fam-desc">Everyday choices ranked by what you care about</span></a></li><li><a href="https://dignityneeds.com"><span class="fam-name">Dignity Needs</span><span class="fam-desc">Start from what you need, not what to buy</span></a></li><li><a href="https://kosplora.org"><span class="fam-name">Kosplora</span><span class="fam-desc">Learning resources, simulations and tools for weighing evidence</span></a></li><li><a href="https://legibleai.org"><span class="fam-name">Legible AI</span><span class="fam-desc">What can be read of an AI system from outside</span></a></li><li><a href="https://legibleai.org/searches/"><span class="fam-name">AI Searches</span><span class="fam-desc">A planned record of AI answers, with their sources</span></a></li></ul></div><div><p class="fam-head">Groups</p><ul><li><a href="https://socratichearth.org"><span class="fam-name">The Socratic Hearth</span><span class="fam-desc">Say where you stand and what would change your mind</span></a></li><li><a href="https://theworkparty.org"><span class="fam-name">The Work Party</span><span class="fam-desc">What your group agreed, who does it, and by when</span></a></li></ul></div><div><p class="fam-head">Places</p><ul><li><a href="https://earthenbeings.com"><span class="fam-name">Earthen Beings</span><span class="fam-desc">Places to visit, live, work and gather</span></a></li><li><a href="https://basicdignity.com"><span class="fam-name">Basic Dignity</span><span class="fam-desc">Draft rules for whoever holds what a person needs</span></a></li></ul></div></div>
+  <p class="fam-wrong">Something wrong here? <a href="https://futurisminstitute.org/write/?wrong=https%3A%2F%2Fvaluescommons.org%2Fstandard%2F">Tell me</a> · <a href="https://bentleymoon.com/changes/">What I've changed</a></p>
 </nav>
 <!-- family:end -->
   </div>
@@ -559,10 +552,10 @@
   (function(){
     fetch("../app/data/standard/registry.json").then(function(r){return r.ok?r.json():null;}).then(function(j){
       if(!j||!j.entries) return;
-      var n=j.entries.length, c={stable:0,draft:0,other:0};
-      j.entries.forEach(function(e){ if(e.status==="stable")c.stable++; else if(e.status==="draft")c.draft++; else c.other++; });
+      var n=j.entries.length, c={stable:0,draft:0,other:0,exp:0};
+      j.entries.forEach(function(e){ if(e.status==="stable")c.stable++; else if(e.status==="draft")c.draft++; else c.other++; if(e.status==="experimental")c.exp++; });
       var say=document.getElementById("reg-say"), bar=document.getElementById("reg-bar");
-      if(say) say.innerHTML='<b class="tnum">'+n+'</b> formats are registered: <b class="tnum">'+c.stable+'</b> stable, <b class="tnum">'+c.draft+'</b> drafts and <b class="tnum">'+c.other+'</b> internal contracts used while building.';
+      if(say) say.innerHTML='<b class="tnum">'+n+'</b> formats are registered: <b class="tnum">'+c.stable+'</b> stable, <b class="tnum">'+c.draft+'</b> '+(c.exp?'drafts, <b class="tnum">'+(c.other-c.exp)+'</b> internal contracts used while building and <b class="tnum">'+c.exp+'</b> experimental':'drafts and <b class="tnum">'+c.other+'</b> internal contracts used while building')+'.';
       if(bar){ var is=bar.querySelectorAll("i"); is[0].style.width=(c.stable/n*100)+"%"; is[1].style.width=(c.draft/n*100)+"%"; is[2].style.width=(c.other/n*100)+"%"; }
     }).catch(function(){});
   })();

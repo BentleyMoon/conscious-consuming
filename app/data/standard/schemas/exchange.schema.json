@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openvaluesstandard.org/schema/exchange-v0.1.schema.json",
+  "title": "Open Values Exchange v0.1",
+  "description": "A back-and-forth of position cards in one file: the first card and every card written in reply, oldest first. The Socratic Hearth page assembles it in the browser from the cards that arrived by link and the reader's own reply; the person keeps it; the Work Party can read it.",
+  "type": "object",
+  "required": ["format", "version", "recorded", "cards"],
+  "additionalProperties": true,
+  "properties": {
+    "format": { "const": "open-values-exchange", "description": "Always \"open-values-exchange\". Tells a reader that this file holds several position cards written in answer to each other." },
+    "version": { "type": "string", "pattern": "^0\\.1(?:\\.0)?(?:[-+].*)?$", "description": "The version of the exchange format this file follows, 0.1." },
+    "recorded": { "type": "string", "description": "The date the browser saved the file, YYYY-MM-DD." },
+    "question": { "type": "string", "description": "The question of the first card, copied so a reader can show it before opening the cards. Present only when the first card has one." },
+    "cards": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Every card in the exchange, oldest first. Each is a whole open-values-position record, unchanged, so a reader of positions can read each one. A card after the first normally carries answering, which names the card it answers by its question, position and recorded date. Cards carry no names: who wrote which card is not recorded. Cards are checked against position 0.3, which accepts every 0.1 and 0.2 card.",
+      "items": { "$ref": "https://openvaluesstandard.org/schema/position-v0.3.schema.json" }
+    }
+  }
+}

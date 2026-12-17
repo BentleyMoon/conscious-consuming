@@ -10,6 +10,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const PINS = require('./pins.js');  // the counts these checks expect, research/pins.json
 const engine = require('../app/engine.js');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -345,7 +346,7 @@ function main() {
   // Moved 2026-09-29: cloud storage and notes flipped from digital-services facets to their
   // own datasets, wave two of the nine-way split; video calls, maps and social networks remain.
   // 179 on 2026-10-23: 33 food and 2 personal-care decisions from Open Food Facts and Open Beauty Facts.
-  expect(live.length === 179, `app/data/index.json: expected 179 live categories, found ${live.length}`);
+  expect(PINS.pin('liveDecisions', live.length), `app/data/index.json: expected ${PINS.get('liveDecisions')} live categories, found ${live.length}`);
   const contractCategories = contracts.map((contract) => contract.category);
   const contractCategorySet = new Set(contractCategories);
   expect(contractCategorySet.size === contractCategories.length, 'content/decisions.json: rollout categories must be unique');
@@ -435,7 +436,7 @@ function main() {
     }
   }
 
-  expect(receipt.categories === 179, `rollout: tested ${receipt.categories}/179 generated categories`);
+  expect(PINS.pin('liveDecisions', receipt.categories), `rollout: tested ${receipt.categories}/${PINS.get('liveDecisions')} generated categories`);
   expect(receipt.pilotRoutes === 2, `rollout: expected 2 founder-approved pilot routes, found ${receipt.pilotRoutes}`);
   // 122 on 2026-08-26: messaging and browsers joined the approved batch with their own
   // contracts when the digital-services split gave them datasets.
@@ -446,8 +447,9 @@ function main() {
   // 140 on 2026-10-12: electric-vehicles joined with its own contract, built from the
   // fueleconomy.gov register by pipeline/sources. 142 on 2026-10-13: new-cars and
   // hybrid-and-plug-in-hybrid-cars from the same adapter.
+  // 179 on 2026-11-17: heat-pumps (ENERGY STAR) and trade-unions (Certification Officer).
   // 177 on 2026-10-23: 33 food and 2 personal-care decisions from Open Food Facts and Open Beauty Facts.
-  expect(receipt.batchRoutes === 177, `rollout: expected 177 approved batch routes, found ${receipt.batchRoutes}`);
+  expect(PINS.pin('batchRoutes', receipt.batchRoutes), `rollout: expected ${PINS.get('batchRoutes')} approved batch routes, found ${receipt.batchRoutes}`);
   expect(receipt.certificationPilots === 3, `rollout: expected 3 S8 certification pilots, found ${receipt.certificationPilots}`);
   expect(receipt.categoryAssignmentPaths === 24, `rollout: expected 24 category-assignment ranking paths, found ${receipt.categoryAssignmentPaths}`);
   // 30 on 2026-09-29: the two default floor lines scoped to digital services now cover the nine split

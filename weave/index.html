@@ -23,10 +23,6 @@
 <meta name="twitter:description" content="Who owns a brand, and what you could pick instead. Each link names both sides and carries the source that says so.">
 <meta name="twitter:image" content="https://valuescommons.org/og-standard.png">
 <style>
-  /* The ownership map, in the lab-notebook register of the front page, the standard and the tour.
-     Links between companies are ink: they are facts about the world, not the reader's values.
-     Ochre is provenance and nothing else: the source line under a link, and the source in a record.
-     Hatching marks a kind of link that is named here and not built yet. */
   :root{--bg:#f8f5ee;--surface:#ffffff;--sunk:#eef1ef;--ink:#18211d;--muted:#566560;--hint:#607068;
     --line:#e3e7e5;--line-strong:#cfd8d3;--accent:#1d7a5a;--accent-bright:#17936a;--accent-soft:#e9f3ee;
     --track:#eef1ef;--warn:#a8432f;--ochre:#8a5514;--band:#eef2f0;--code:#f3f5f3;--on-accent:#ffffff;--graphite:#4d5357;--hatch:rgba(24,33,29,.36);
@@ -63,7 +59,7 @@
   .hero{padding:clamp(2rem,4.5vw,3.2rem) 0 clamp(1.8rem,4vw,2.6rem);background:radial-gradient(52rem 26rem at 10% -20%,color-mix(in srgb,var(--ink) 5%,transparent),transparent 60%)}
   .hero h1{font-size:clamp(1.95rem,3.8vw,2.75rem);line-height:1.08;margin:0 0 .9rem;max-width:22ch}
   .lede{font-size:1.12rem;color:var(--muted);max-width:58ch;margin:0}
-  .receipt{display:flex;flex-wrap:wrap;gap:.2rem 1.3rem;margin:1.4rem 0 0;padding:.45rem 0;border-top:1px solid color-mix(in srgb,var(--ink) 55%,transparent);border-bottom:1px dotted color-mix(in srgb,var(--ink) 55%,transparent);font-family:var(--font-mono);font-size:0.75rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .receipt{display:flex;flex-wrap:wrap;gap:.2rem 1.3rem;margin:1.4rem 0 0;padding:.45rem 0;border-top:1px solid color-mix(in srgb,var(--ink) 55%,transparent);border-bottom:1px dotted color-mix(in srgb,var(--ink) 55%,transparent);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:0.75rem;color:var(--muted)}
   .receipt a{color:inherit;border-bottom:1px dotted currentColor}
   .receipt a:hover{text-decoration:none;color:var(--ink)}
   .actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.4rem}
@@ -72,15 +68,13 @@
   .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
   .btn.primary:hover{background:var(--accent-bright);color:var(--on-accent)}
 
-  .plate-id{display:flex;justify-content:space-between;align-items:baseline;gap:.3rem 1rem;flex-wrap:wrap;margin:0 0 1rem;padding-bottom:.4rem;border-bottom:1px solid color-mix(in srgb,var(--ink) 55%,transparent)}
-  .plate-id .pn{font-family:var(--font-mono);font-size:0.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
-  .plate-id .fig{font-style:italic;font-size:0.92rem;color:var(--muted)}
+  .caption{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.86rem;line-height:1.5;color:var(--muted);margin:0 0 1rem;max-width:68ch}.caption b{color:var(--ink);font-weight:600}
   .plate{padding:clamp(2.2rem,5vw,3.4rem) 0;border-top:1px solid var(--line)}
   .plate:nth-of-type(odd){background:var(--band)}
-  .plate h2{font-size:clamp(1.45rem,2.5vw,1.9rem);font-style:italic;font-weight:500;margin:0 0 .4rem}
+  .plate h2{font-size:clamp(1.45rem,2.5vw,1.9rem);font-weight:600;margin:0 0 .4rem}
   .lead{color:var(--muted);max-width:62ch;margin:0 0 1.4rem}
   .two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(1.4rem,4vw,2.6rem);align-items:start}
-  .hand{font-family:"Segoe Print","Ink Free","Bradley Hand","Chalkboard SE","Marker Felt",cursive;color:var(--graphite);font-size:0.98rem;line-height:1.4;transform:rotate(-1.4deg);transform-origin:left top;margin:1.4rem 0 0;max-width:30ch}
+  .hand{font-family:inherit;font-style:normal;color:var(--muted);font-size:1rem;line-height:1.5;border-left:2px solid color-mix(in srgb,var(--ink) 25%,transparent);padding-left:.75rem;margin:1.4rem 0 0;max-width:30ch}
 
   /* The edge inspector: three real names, and every line between them opens its claim */
   .edgemap{border:1px solid var(--line-strong);border-radius:4px;background:var(--surface);box-shadow:var(--e1);overflow:hidden;min-width:0}
@@ -97,7 +91,7 @@
   .edgemap .edge:focus-visible .ln{stroke-width:3.2}
   .edgemap .edge.active text,.edgemap .edge:focus-visible text{fill:var(--ink);font-weight:700}
   .edgemap-note{border-top:1px solid var(--line);padding:.75rem 1rem .85rem;font-size:0.95rem;color:var(--ink);min-height:6.4rem;margin:0}
-  .edgemap-note .kindlabel{display:block;font-family:var(--font-mono);font-size:0.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.2rem}
+  .edgemap-note .kindlabel{display:block;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:0.75rem;font-weight:700;color:var(--muted);margin-bottom:.2rem}
   .edgemap-note .src{display:block;margin-top:.35rem;font-family:var(--font-mono);font-size:0.75rem;line-height:1.5;color:var(--ochre)}
   .edgemap-note .src a{color:inherit;border-bottom:1px dotted currentColor}
   .edgemap-note .src a:hover{text-decoration:none}
@@ -106,7 +100,7 @@
   .key i{display:inline-block;width:1.4rem;height:0;border-top:2px solid var(--ink);vertical-align:.2rem;margin-right:.4rem}
   .key i.c{border-top:2px dashed var(--hint)}
 
-  h3.sub{font-size:1.2rem;font-style:italic;font-weight:500;margin:0 0 .7rem}
+  h3.sub{font-size:1.2rem;font-weight:600;margin:0 0 .7rem}
   .rules{list-style:none;margin:0;padding:0;counter-reset:r}
   .rules li{counter-increment:r;padding:.7rem 0 .75rem 2rem;border-top:1px solid var(--line);position:relative;font-size:0.95rem;color:var(--muted)}
   .rules li:first-child{border-top:0;padding-top:0}
@@ -121,7 +115,7 @@
   /* what the map holds: solid is in the data, hatched is named and not built */
   .kinds{width:100%;border-collapse:collapse;font-size:0.95rem}
   .kinds th,.kinds td{text-align:left;vertical-align:baseline;padding:.75rem 1rem .75rem 0;border-bottom:1px solid var(--line)}
-  .kinds thead th{font-family:var(--font-mono);font-size:0.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--hint);font-weight:600;padding-top:0}
+  .kinds thead th{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:0.75rem;color:var(--hint);font-weight:600;padding-top:0}
   .kinds tbody th{font-weight:650;width:18%}
   .kinds td{color:var(--muted);font-size:0.92rem}
   .kinds td.now{width:38%;font-size:0.9rem;padding-left:.7rem;border-left:3px solid var(--ink)}
@@ -170,19 +164,19 @@
 <header class="masthead">
   <div class="wrap">
     <a class="brand" href="../index.html">&#9671; Values Commons</a>
-    <nav class="topnav" aria-label="Explore the map">
+    <nav class="topnav sitemenu" aria-label="Values Commons">
       <a href="../passport/index.html">Your values file</a>
-      <a href="../instances/index.html">Apps</a>
-      <a aria-current="page" href="../weave/index.html">Ownership map</a>
-      <a href="#edge-file">Relationship file</a>
-    </nav>
+      <a href="../app/g/index.html">Guides</a>
+      <a href="../about/index.html">How it works</a>
+      <a href="../standard/index.html">For builders</a>
+      <a class="open" href="../app/index.html">Open the app &rarr;</a>
+    </nav><style>.masthead nav.sitemenu{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.masthead nav.sitemenu a{font-family:inherit;font-size:1rem;letter-spacing:0;text-transform:none}.masthead nav.sitemenu a.open,.masthead nav.sitemenu a.go{color:var(--accent);font-weight:600}@media (max-width:40rem){.masthead nav.sitemenu a{font-size:.86rem}}</style>
   </div>
 </header>
 
 <main id="main" tabindex="-1">
   <header class="hero">
     <div class="wrap">
-      <p class="plate-id"><span class="pn">Ownership map</span><span class="fig">Who owns what, with the receipt for each link.</span></p>
       <h1>See what a choice is connected to</h1>
       <p class="lede">Who owns the brand in front of you, and what else do they own? What could you pick instead? The map keeps each answer as one link between two named things, with the source that says so and the year it was recorded. The app uses these links for the rules you set, such as nothing from Nestl&eacute;.</p>
       <div class="actions">
@@ -196,7 +190,6 @@
 
   <section class="plate" id="rules">
     <div class="wrap">
-      <p class="plate-id"><span class="pn">Plate I</span><span class="fig">Fig. 1. Trust rules, and one parent company with two rival brands.</span></p>
       <h2>Two rival VPNs with the same owner</h2>
       <p class="lead">ExpressVPN and Private Internet Access compete for the same customers, and Kape Technologies owns both. Click or tab to a line to read the claim behind it.</p>
       <div class="two">
@@ -262,7 +255,6 @@
 
   <section class="plate" id="kinds">
     <div class="wrap">
-      <p class="plate-id"><span class="pn">Plate II</span><span class="fig">What the map should do, and how much of it the data holds today.</span></p>
       <h2>Four kinds of link, two of them built</h2>
       <p class="lead">Ownership is most of the map. The rest is either small or still a plan, and the table says which.</p>
       <table class="kinds">
@@ -280,7 +272,6 @@
 
   <section class="plate" id="edge-file">
     <div class="wrap">
-      <p class="plate-id"><span class="pn">Plate III</span><span class="fig">Fig. 2. The ExpressVPN record, exactly as it appears in the data file.</span></p>
       <h2>A link is a small record with a source</h2>
       <p class="lead">Two names, the relation between them, a source, and the year it was recorded. A correction to a link looks the same as a correction to any other fact.</p>
       <div class="two edgefile">
@@ -338,11 +329,14 @@
   .fam a:hover .fam-name{text-decoration:underline}
   .fam-name{display:block;font-size:.86rem;font-weight:600;color:var(--accent,#1d7a5a)}
   .fam-desc{display:block;font-size:.75rem;line-height:1.4;color:var(--muted,#566560)}
+  .fam .fam-wrong{margin:1rem 0 0;font-family:inherit;font-size:.86rem;color:var(--muted,#566560)}
+  .fam .fam-wrong a{display:inline;text-decoration:underline;color:var(--accent,#1d7a5a)}
   .fam-you{display:inline-block;margin-top:.25rem;font-family:var(--font-mono,ui-monospace,monospace);font-size:.64rem;color:var(--ink,#18211d)}
 </style>
 <nav class="fam" aria-label="The Futurism Institute family">
   <p>The Futurism Institute family</p>
-  <div class="fam-cols"><div><p class="fam-head">Start here</p><ul><li><a href="https://futurisminstitute.org"><span class="fam-name">Futurism Institute</span><span class="fam-desc">How the projects fit together</span></a></li></ul></div><div><p class="fam-head">Research</p><ul><li><a href="https://bentleymoon.com"><span class="fam-name">Bentley Moon</span><span class="fam-desc">Research record and films</span></a></li></ul></div><div><p class="fam-head">Records</p><ul><li><a href="https://bentleymoon.com/research/checking-ai/"><span class="fam-name">Checking AI</span><span class="fam-desc">When one AI can check another</span></a></li><li class="fam-here"><a href="https://valuescommons.org/app/"><span class="fam-name">Conscious Consuming</span><span class="fam-desc">Products and services, by what you care about</span><span class="fam-you">You are here</span></a></li><li><a href="https://dignityneeds.com"><span class="fam-name">Dignity Needs</span><span class="fam-desc">What every person should be able to expect</span></a></li><li><a href="https://kosplora.org"><span class="fam-name">Kosplora</span><span class="fam-desc">Learning and research tools</span></a></li><li><a href="https://legibleai.org"><span class="fam-name">Legible AI</span><span class="fam-desc">A first road into AI safety</span></a></li><li><a href="https://legibleai.org/searches/"><span class="fam-name">AI Searches</span><span class="fam-desc">A shared record of AI answers, with their sources</span></a></li></ul></div><div><p class="fam-head">Groups</p><ul><li><a href="https://socratichearth.org"><span class="fam-name">The Socratic Hearth</span><span class="fam-desc">Talk a question through, disagreements kept</span></a></li><li><a href="https://theworkparty.org"><span class="fam-name">The Work Party</span><span class="fam-desc">What a group agreed, as a file it keeps</span></a></li></ul></div><div><p class="fam-head">Places</p><ul><li><a href="https://earthenbeings.com"><span class="fam-name">Earthen Beings</span><span class="fam-desc">Communities and land projects in the Pacific Northwest</span></a></li><li><a href="https://basicdignity.com"><span class="fam-name">Basic Dignity</span><span class="fam-desc">Draft rules for whoever holds what a person needs, from a shared house to the companies that own AI.</span></a></li></ul></div></div>
+  <div class="fam-cols"><div><p class="fam-head">Start here</p><ul><li><a href="https://futurisminstitute.org"><span class="fam-name">Futurism Institute</span><span class="fam-desc">How the projects fit together</span></a></li></ul></div><div><p class="fam-head">Research</p><ul><li><a href="https://bentleymoon.com"><span class="fam-name">Bentley Moon</span><span class="fam-desc">Research record and films</span></a></li></ul></div><div><p class="fam-head">Records</p><ul><li><a href="https://bentleymoon.com/research/checking-ai/"><span class="fam-name">Checking AI</span><span class="fam-desc">When one AI can check another</span></a></li><li class="fam-here"><a href="https://consciousconsuming.org"><span class="fam-name">Conscious Consuming</span><span class="fam-desc">Everyday choices ranked by what you care about</span><span class="fam-you">You are here</span></a></li><li><a href="https://dignityneeds.com"><span class="fam-name">Dignity Needs</span><span class="fam-desc">Start from what you need, not what to buy</span></a></li><li><a href="https://kosplora.org"><span class="fam-name">Kosplora</span><span class="fam-desc">Learning resources, simulations and tools for weighing evidence</span></a></li><li><a href="https://legibleai.org"><span class="fam-name">Legible AI</span><span class="fam-desc">What can be read of an AI system from outside</span></a></li><li><a href="https://legibleai.org/searches/"><span class="fam-name">AI Searches</span><span class="fam-desc">A planned record of AI answers, with their sources</span></a></li></ul></div><div><p class="fam-head">Groups</p><ul><li><a href="https://socratichearth.org"><span class="fam-name">The Socratic Hearth</span><span class="fam-desc">Say where you stand and what would change your mind</span></a></li><li><a href="https://theworkparty.org"><span class="fam-name">The Work Party</span><span class="fam-desc">What your group agreed, who does it, and by when</span></a></li></ul></div><div><p class="fam-head">Places</p><ul><li><a href="https://earthenbeings.com"><span class="fam-name">Earthen Beings</span><span class="fam-desc">Places to visit, live, work and gather</span></a></li><li><a href="https://basicdignity.com"><span class="fam-name">Basic Dignity</span><span class="fam-desc">Draft rules for whoever holds what a person needs</span></a></li></ul></div></div>
+  <p class="fam-wrong">Something wrong here? <a href="https://futurisminstitute.org/write/?wrong=https%3A%2F%2Fvaluescommons.org%2Fweave%2F">Tell me</a> · <a href="https://bentleymoon.com/changes/">What I've changed</a></p>
 </nav>
 <!-- family:end -->
   </div>

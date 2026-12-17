@@ -1,7 +1,7 @@
 {
   "format": "ovs-non-brand-values",
   "version": "1.0.0",
-  "updated": "2026-09-23",
+  "updated": "2026-12-02",
   "purpose": "Values found in a product's brand field that are not a brand. pipeline/build_nodes.js makes no brand node from them, so no card claims to be made by them. The product keeps the text; only the brand node and its made-by edge are withheld.",
   "matching": "Each value is compared after the same normalization the builder applies to brand text: accents stripped, & read as 'and', apostrophes dropped, every other run of non-alphanumerics read as one space, lowercase. 'open-source coding agent' and 'open source coding agent' are the same entry.",
   "why": "The hand-built datasets often put the kind of thing in the brand field ('private messenger', 'mainstream earbuds', 'repair-first route'). Naming each product's real maker instead would add a made-by claim nobody has sourced, so the builder withholds the node rather than guessing. research/descriptor_brand_audit.js fails when a descriptor reaches the brand index, including one this list has not met yet.",
@@ -10,6 +10,9 @@
       "generic", "local", "mainstream", "none", "not applicable", "unknown", "various", "commercial"
     ],
     "kinds of software and service": [
+      "community exchange", "home swap", "hospitality exchange", "hospitality exchange for cyclists",
+      "house and pet sitting", "house sitting", "placement agency", "placement charity",
+      "work-for-bed network", "work-for-bed platform",
       "2fa authenticator", "ai app builder", "ai code review", "ai music generator", "ai video avatar platform",
       "android email client", "android local vault", "app platform", "app store", "assistant", "breach alerts",
       "browser", "browser defense", "browser subscription", "browsing", "built-in screen time controls",

@@ -33,6 +33,26 @@
       "type": "array",
       "minItems": 1,
       "items": { "$ref": "#/$defs/refusal" }
+    },
+    "candidatesNote": {
+      "description": "Optional. What the candidates list is and why its registers are not on the shelf yet.",
+      "type": "string",
+      "minLength": 1
+    },
+    "candidates": {
+      "description": "Optional. Registers checked and waiting for a first citation before they join the shelf. Each names its id, name, publisher and landing page; the other fields record what was checked. Written in content/registers.json since 2026-10-12; the schema left them out until 2026-12-10.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "publisher", "landing"],
+        "additionalProperties": true,
+        "properties": {
+          "id": { "description": "A short lowercase id, unique among candidates and on the shelf.", "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+          "name": { "description": "The register's name as its publisher gives it.", "type": "string", "minLength": 1 },
+          "publisher": { "description": "Who publishes the register.", "type": "string", "minLength": 1 },
+          "landing": { "description": "The publisher's page for the register.", "$ref": "#/$defs/httpUrl" }
+        }
+      }
     }
   },
   "$defs": {

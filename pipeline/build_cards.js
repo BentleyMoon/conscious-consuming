@@ -91,8 +91,10 @@ function cardData(p, ds) {
   return { s, t, r };
 }
 
+// Publishers other than the maker (2026-11-16). A source on the maker's own website is shown but not
+// counted as independent; pipeline/own_site.py decides which that is, from the entry's own links.
 function provenanceSourceCount(ps) {
-  const n = ps && Number(ps.sourceDomainCount);
+  const n = ps && Number(Number.isFinite(ps.independentSourceCount) ? ps.independentSourceCount : ps.sourceDomainCount);
   return Number.isFinite(n) ? Math.max(0, n) : 0;
 }
 
@@ -100,11 +102,17 @@ function provenanceParts(p) {
   const ps = p && p.provenanceSummary;
   if (!ps) return null;
   const n = provenanceSourceCount(ps);
+  const own = Boolean(ps.ownSiteCited);
   const labels = (ps.sourceLabels || []).filter(Boolean).map(String);
   if (n > 1) return {
     mode: 'multi',
-    text: n + ' independent sources',
+    text: own ? (n + 1) + ' sources, ' + n + ' independent of the maker' : n + ' independent sources',
     sources: labels
+  };
+  if (own) return {
+    mode: 'held',
+    text: n ? '2 sources, 1 independent of the maker' : 'One source: the maker\u2019s own site',
+    sources: labels.length ? labels : [ps.primarySource || 'the maker\u2019s own site']
   };
   const src = ps.primarySource || labels[0] || 'source listed';
   if (n === 1 || ps.singleSource) return {

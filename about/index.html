@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Values Commons works</title>
+<meta name="description" content="A ranking you can change, the steps behind every ranking, what the site can answer today, what it will not do and how to check, why it matters for security, and how to run your own copy.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1d7a5a">
+<script>try{var t=localStorage.getItem('cc.theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="stylesheet" href="../sky/sky.css">
+<link rel="icon" href="/app/icon.svg" type="image/svg+xml"><link rel="alternate icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64"><link rel="apple-touch-icon" href="/app/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How Values Commons works">
+<meta property="og:description" content="Choose by your values, check the sources, and make group plans without accounts, ads, or pay-to-rank.">
+<meta property="og:image" content="https://valuescommons.org/og-standard.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How Values Commons works">
+<meta name="twitter:description" content="Choose by your values, check the sources, and make group plans without accounts, ads, or pay-to-rank.">
+<meta name="twitter:image" content="https://valuescommons.org/og-standard.png">
+<style>
+  /* Field-guide register: serif carries the human argument, mono carries the
+     machine-checkable evidence (scores, weights, sources, labels). One accent
+     (green) for your values; one citation color (ochre) for sources only. */
+  :root{--shadow-sm:0 1px 2px rgba(40,34,24,.07),0 1px 1px rgba(40,34,24,.05);--shadow-md:0 2px 6px rgba(40,34,24,.09),0 10px 26px rgba(40,34,24,.07);--shadow-lg:0 6px 16px rgba(40,34,24,.12),0 22px 48px rgba(40,34,24,.10);
+    --bg:#f8f5ee; --surface:#ffffff; --sunk:#eef1ef; --ink:#18211d; --muted:#566560; --hint:#607068;
+    --line:#e3e7e5; --line-strong:#cfd8d3; --accent:#1d7a5a; --accent-bright:#17936a;
+    --accent-soft:#e9f3ee; --track:#eef1ef; --warn:#a8432f; --ochre:#8a5514; --hl:#bfe3d3; --band:#eef2f0; --on-accent:#ffffff;
+    --glow:0 0 14px rgba(29,122,90,.2);
+    --font-display:"Iowan Old Style","Palatino Linotype",Palatino,"Hoefler Text",Georgia,ui-serif,serif;
+    --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --max:1120px; --e1:0 1px 2px rgba(24,38,30,.05),0 3px 10px rgba(24,38,30,.05);
+    --e2:0 4px 16px rgba(24,38,30,.09),0 14px 36px rgba(24,38,30,.08); --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  @media (prefers-color-scheme:dark){ :root{
+    --bg:#11140f; --surface:#161d18; --sunk:#0b100d; --ink:#e6ece8; --muted:#9aa8a1; --hint:#87968e;
+    --line:rgba(255,255,255,.10); --line-strong:rgba(255,255,255,.17); --accent:#5dcaa5; --accent-bright:#6ad9ab;
+    --accent-soft:#16241d; --track:#1b241f; --warn:#e3a594; --ochre:#cc9c5e; --hl:#1e3f30; --band:#131b16; --on-accent:#0b100d;
+    --glow:0 0 16px rgba(93,202,165,.28);
+    --e1:0 1px 2px rgba(0,0,0,.3),0 3px 10px rgba(0,0,0,.3); --e2:0 6px 22px rgba(0,0,0,.5); } }
+  /* Explicit theme override, so the masthead switch (cc.theme) wins over the OS */
+  :root[data-theme="dark"]{--bg:#11140f;--surface:#161d18;--sunk:#0b100d;--ink:#e6ece8;--muted:#9aa8a1;--hint:#87968e;--line:rgba(255,255,255,.10);--line-strong:rgba(255,255,255,.17);--accent:#5dcaa5;--accent-bright:#6ad9ab;--accent-soft:#16241d;--track:#1b241f;--warn:#e3a594;--ochre:#cc9c5e;--hl:#1e3f30;--band:#131b16;--on-accent:#0b100d;--glow:0 0 16px rgba(93,202,165,.28);--e1:0 1px 2px rgba(0,0,0,.3),0 3px 10px rgba(0,0,0,.3);--e2:0 6px 22px rgba(0,0,0,.5);color-scheme:dark}
+  :root[data-theme="light"]{--bg:#f8f5ee;--surface:#ffffff;--sunk:#eef1ef;--ink:#18211d;--muted:#566560;--hint:#607068;--line:#e3e7e5;--line-strong:#cfd8d3;--accent:#1d7a5a;--accent-bright:#17936a;--accent-soft:#e9f3ee;--track:#eef1ef;--warn:#a8432f;--ochre:#8a5514;--hl:#bfe3d3;--band:#eef2f0;--on-accent:#ffffff;--glow:0 0 14px rgba(29,122,90,.2);--e1:0 1px 2px rgba(24,38,30,.05),0 3px 10px rgba(24,38,30,.05);--e2:0 4px 16px rgba(24,38,30,.09),0 14px 36px rgba(24,38,30,.08);color-scheme:light}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-display);font-size:1.12rem;line-height:1.58;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:"kern" 1}
+  html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--accent) 45%,var(--track)) transparent}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+  .skip{position:absolute;left:-999px;top:0;background:var(--accent);color:#fff;padding:.55rem .9rem;border-radius:0 0 4px 0;z-index:20}
+  .skip:focus{left:0}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important;animation:none!important}}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(1.1rem,4vw,2.2rem)}
+  h1,h2,h3{font-family:var(--font-display);font-weight:550;text-wrap:balance;letter-spacing:-.01em}
+  .tnum{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+  .sh{font-size:clamp(1.5rem,2.5vw,1.95rem);font-weight:600;margin:0 0 .5rem}
+  /* One drawn line glyph per idea, in the app's icon language. Green only on the values file. */
+  .glyph{width:1.7rem;height:1.7rem;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;color:var(--muted);flex:none}
+  .glyph.v{color:var(--accent)}
+
+  .sd{color:var(--muted);max-width:60ch;margin:0 0 1.4rem}
+  .mono{font-family:var(--font-mono)}
+  ::selection{background:color-mix(in srgb,var(--accent) 24%,transparent)}
+
+  /* masthead */
+  .masthead{border-bottom:1px solid var(--line-strong)}
+  .masthead .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem 1rem;flex-wrap:wrap;padding-top:1.2rem;padding-bottom:1rem}
+  .nameplate{font-weight:700;font-size:1.35rem;letter-spacing:-.015em;color:var(--ink)}
+  .topnav{display:flex;align-items:center;gap:.45rem 1.1rem;flex-wrap:wrap;font-family:var(--font-mono);font-size:0.75rem}
+  .topnav a{color:var(--muted);padding:.35rem 0;border-bottom:1px solid transparent}
+  .topnav a:hover{color:var(--ink);border-bottom-color:var(--accent);text-decoration:none}
+  .topnav .open{color:var(--accent);font-weight:600}
+
+  /* What is happening, in one line under the masthead. It reads the dated change feed, so it
+     is never older than the data it describes. */
+  .now{border-bottom:1px solid var(--line)}
+  .now{border-bottom:1px dotted color-mix(in srgb,var(--ink) 45%,transparent)}
+  .now .wrap{display:flex;align-items:baseline;gap:.4rem .8rem;flex-wrap:wrap;padding-top:.5rem;padding-bottom:.5rem;font-family:var(--font-mono);font-size:0.75rem;letter-spacing:.02em;line-height:1.5;color:var(--muted)}
+  .now .stage{flex:none;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:0.75rem;font-weight:700;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:2px;padding:.05rem .4rem}
+  .now a{font-family:var(--font-mono);font-size:0.75rem}
+  .now-links{display:inline-flex;flex-wrap:wrap;gap:.2rem 1rem;margin-left:auto}
+  .reading{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.4rem 2rem;margin-top:1.2rem}
+  .reading h3{font-size:1rem;margin:0 0 .5rem}
+  .reading ul{margin:0;padding:0;list-style:none}
+  .reading li{margin:0 0 .8rem;font-size:0.95rem;line-height:1.5;color:var(--muted)}
+  .reading li a{font-weight:600}
+
+  /* THE SKY (2026-09-29). The opening sits under the real sky over the reader's time zone at the moment the page is
+     open, drawn by sky/ (copied unchanged from the family's design system). sky.js marks the opening
+     day or night by how bright the drawn sky is, and the words on it take matching inks. Green stays
+     the reader's values and ochre stays provenance; the coffee sample keeps its own paper. */
+  :root{--fi-font-mono:var(--font-mono);--fi-text-xs:.75rem;--fi-text-sm:.86rem;--fi-ink-muted:var(--muted);--fi-accent:var(--accent);
+    --fi-text:var(--ink);--fi-bg:var(--bg);--fi-bg-sunk:var(--sunk);--fi-line:var(--line-strong);
+    --fi-space-2:.5rem;--fi-space-3:.75rem;--fi-space-4:1rem;--fi-space-5:1.5rem}
+  [data-skyfield="night"] .hero-copy{--ink:#f1ede1;--muted:#cfd2e8;--hint:#cfd2e8;--accent:#8fdcab;--accent-bright:#a6e6bd;--on-accent:#0d1130;
+    --line:rgba(241,237,225,.22);--line-strong:rgba(241,237,225,.32);--surface:#151a40;--graphite:#e2e4ef;
+    --fi-ink-muted:#cfd2e8;--fi-accent:#8fdcab;--fi-text:#f1ede1;--fi-bg:#0d1130;--fi-bg-sunk:#080b22;--fi-line:rgba(241,237,225,.22);color:var(--ink)}
+  [data-skyfield="day"] .hero-copy{--ink:#141836;--muted:#262b52;--hint:#262b52;--accent:#1d4d33;--accent-bright:#163d28;--on-accent:#eef0f8;
+    --line:rgba(20,24,54,.22);--line-strong:rgba(20,24,54,.32);--surface:#eef0f8;--graphite:#262b52;
+    --fi-ink-muted:#262b52;--fi-accent:#1d4d33;--fi-text:#141836;--fi-bg:#e4e7f1;--fi-bg-sunk:#d8dcec;--fi-line:rgba(20,24,54,.22);color:var(--ink)}
+  [data-skyfield] .rank{text-shadow:none}
+  [data-skyfield] .rank :where(h1,h2,h3,p,li,a,span,small){text-shadow:none}
+  .hero-copy .sky-receipt{margin:1.2rem 0 0}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(1.6rem,4vw,3.2rem);align-items:start;padding-top:clamp(2rem,4.5vw,3.2rem);padding-bottom:clamp(2rem,4.5vw,3rem)}
+  .hero h1{font-size:clamp(2rem,3.6vw,2.75rem);line-height:1.08;margin:0 0 1rem}
+  .hero h1 .u{color:var(--accent)}
+  .lede{font-size:1.12rem;color:var(--muted);max-width:38ch;margin:0 0 1.4rem}
+  .cta{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.2rem}
+  .btn{font-family:var(--font-mono);font-size:0.75rem;font-weight:600;letter-spacing:.02em;display:inline-flex;align-items:center;min-height:2.75rem;padding:.55rem 1rem;border-radius:3px;border:1px solid var(--line-strong);background:transparent;color:var(--muted);cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+  .btn:hover{border-color:var(--accent);color:var(--accent);background:var(--surface);text-decoration:none}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .btn.primary:hover{background:var(--accent-bright);border-color:var(--accent-bright);color:var(--on-accent)}
+  .tourline{font-size:0.86rem;color:var(--muted);margin:0;max-width:40ch}
+
+  /* the working sample */
+  .rank{background:var(--surface);border:1px solid var(--line-strong);border-radius:4px;overflow:hidden;box-shadow:var(--e1)}
+  .rank-head{padding:.95rem 1.1rem .9rem;border-bottom:1px solid var(--line)}
+  .rank-head .row1{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem}
+  .rank-head .cat{font-weight:700;font-size:1.12rem}
+  .rank-head .livechip{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:0.75rem;color:var(--accent);display:flex;align-items:center;gap:.4rem}
+  .livechip .dot{width:6px;height:6px;border-radius:50%;background:var(--accent-bright)}
+  .rank-head .sub{margin:.3rem 0 0;font-size:0.86rem;color:var(--muted)}
+  .trunks{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0}
+  .trunk{border-right:1px solid var(--line);padding:.7rem .9rem .8rem;min-width:0}
+  .trunk:last-child{border-right:0}
+  .trunk .slider label{color:var(--accent);font-size:0.75rem;letter-spacing:.11em}
+  .slider .thint{grid-column:1/-1;grid-row:3;font-family:var(--font-mono);font-size:0.75rem;color:var(--hint);letter-spacing:.02em;margin-top:.15rem}
+  .finetune{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .finetune summary{cursor:pointer;padding:.55rem 1.1rem;font-family:var(--font-mono);font-size:0.75rem;letter-spacing:.05em;color:var(--muted);list-style:none}
+  .finetune summary::-webkit-details-marker{display:none}
+  .finetune summary::before{content:"+ ";color:var(--accent)}
+  .finetune[open] summary::before{content:"\2212 ";color:var(--accent)}
+  .finetune summary:hover{color:var(--accent)}
+  .leaves{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--line)}
+  .leaf-group{border:0;border-right:1px solid var(--line);margin:0;padding:.5rem .9rem .65rem;min-width:0}
+  .leaf-group:last-child{border-right:0}
+  .leaf-group legend{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:0.75rem;font-weight:600;color:var(--hint);padding:0}
+  .slider{display:grid;grid-template-columns:auto auto 1fr;align-items:baseline;gap:0 .4rem;margin-top:.5rem;position:relative}
+  .whatis{grid-row:1;grid-column:2;width:1.5rem;height:1.5rem;border-radius:50%;border:1px solid var(--line-strong);background:var(--surface);color:var(--hint);font-family:var(--font-mono);font-size:0.75rem;line-height:1;cursor:pointer;padding:0;align-self:center}
+  .whatis:hover,.slider.open .whatis{border-color:var(--accent);color:var(--accent);box-shadow:0 0 6px color-mix(in srgb,var(--accent) 40%,transparent)}
+  .slider .pop{display:none;position:absolute;top:2rem;left:0;right:0;z-index:6;background:var(--surface);border:1px solid var(--line-strong);border-radius:4px;box-shadow:var(--e2);padding:.6rem .7rem;font-size:0.75rem;line-height:1.45}
+  .whatis:hover ~ .pop,.whatis:focus-visible ~ .pop,.slider .pop:hover,.slider.open .pop{display:block}
+  .pop .popt{display:block;color:var(--muted);text-transform:none;letter-spacing:0;font-family:var(--font-display);font-weight:400}
+  .pop .popsrc{display:block;font-family:var(--font-mono);font-size:0.75rem;color:var(--ochre);margin-top:.35rem;text-transform:none;letter-spacing:.02em}
+  .pop .poplearn{display:block;font-family:var(--font-mono);font-size:0.75rem;color:var(--accent);margin-top:.3rem}
+  .learnline{margin:0;padding:.55rem 1.1rem .7rem;font-size:0.75rem;color:var(--hint);border-top:1px solid var(--line)}
+  .learnline b{font-family:var(--font-mono);color:var(--accent)}
+  .learnline a{font-family:var(--font-mono);font-size:0.75rem}
+  .slider label{grid-column:1;grid-row:1;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:0.75rem;color:var(--muted);font-weight:600}
+  .slider .val{grid-column:3;grid-row:1;justify-self:end;font-family:var(--font-mono);font-size:0.75rem;color:var(--hint)}
+  .slider input[type=range]{grid-column:1/-1;grid-row:2;width:100%;height:1.9rem;margin:.05rem 0 0;cursor:pointer;accent-color:var(--accent-bright);background:transparent}
+  .rows{list-style:none;margin:0;padding:.3rem}
+  .entry{position:relative;display:grid;grid-template-columns:1.35rem 1fr auto;gap:.1rem .65rem;align-items:baseline;padding:.56rem .65rem .6rem;border-radius:3px;will-change:transform}
+  .entry + .entry{border-top:1px solid var(--line)}
+  .entry .rk{font-family:var(--font-mono);font-size:0.75rem;color:var(--hint);grid-row:1;grid-column:1;justify-self:end}
+  .entry .nm{grid-row:1;grid-column:2;font-weight:700;font-size:1rem;line-height:1.25}
+  .entry .sc{grid-row:1;grid-column:3;font-family:var(--font-mono);font-weight:600;font-size:1rem;text-align:right}
+  .entry .why{grid-row:2;grid-column:2/-1;font-size:0.86rem;color:var(--muted);margin:.08rem 0 .3rem;line-height:1.35}
+  .src{color:var(--ochre);font-family:var(--font-mono);font-size:0.75rem}
+  .entry .src{border-bottom:1px dotted var(--ochre);padding-bottom:1px}
+  .entry .bar{grid-row:3;grid-column:2/-1;height:4px;border-radius:3px;background:var(--sunk);overflow:hidden}
+  .entry .fill{display:block;height:100%;border-radius:3px;background:var(--accent);transition:width .5s var(--ease)}
+  .entry.lead{background:var(--accent-soft)}
+  .entry.lead .fill{background:var(--accent-bright)}
+  .rank-foot{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;flex-wrap:wrap;padding:.65rem 1.1rem .8rem;border-top:1px solid var(--line);font-family:var(--font-mono);font-size:0.75rem;color:var(--hint)}
+  .reset{background:none;border:none;cursor:pointer;font-family:var(--font-mono);font-size:0.75rem;color:var(--muted);text-decoration:underline;text-underline-offset:2px;padding:.4rem 0}
+  .reset:hover{color:var(--accent)}
+
+  /* sections: one rule between each, bands alternate */
+  section{border-top:1px solid var(--line)}
+  main>section:nth-of-type(even){background:var(--band)}
+  section>.wrap{padding-top:clamp(2.6rem,5.5vw,4.2rem);padding-bottom:clamp(2.6rem,5.5vw,4.2rem)}
+  h3.sub{font-size:1.2rem;font-weight:600;margin:0 0 .4rem}
+
+  .stations{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.2rem;margin-top:1.8rem;align-items:start}
+  .station{position:relative;background:var(--surface);border:1px solid var(--line-strong);border-radius:4px;padding:1rem 1.05rem .95rem;display:flex;flex-direction:column;min-width:0;box-shadow:var(--e1)}
+  .station + .station::before{content:"";position:absolute;left:-1.85rem;top:2.05rem;width:1.45rem;height:1px;background:var(--muted)}
+  .station + .station::after{content:"";position:absolute;left:-.55rem;top:calc(2.05rem - 4px);border:4.5px solid transparent;border-left:7px solid var(--muted);border-right:0}
+  .st-top{display:flex;align-items:flex-start;gap:.55rem;margin:0 0 .75rem;padding-right:2.1rem}
+  .station>.glyph{position:absolute;top:.85rem;right:.9rem}
+  .st-n{flex:none;display:inline-grid;place-items:center;width:1.55rem;height:1.55rem;border-radius:50%;border:1px solid var(--line-strong);font-family:var(--font-mono);font-size:0.75rem;font-weight:700;color:var(--ink);transform:translateY(-.1rem)}
+  .st-h{font-size:1.06rem;font-weight:650;line-height:1.2;margin:0}
+  .st-body{font-family:var(--font-mono);font-size:0.75rem;color:var(--ink);margin-bottom:.8rem}
+  .st-cap{font-size:0.86rem;color:var(--muted);line-height:1.45;margin:0 0 .5rem}
+  .st-go{font-family:var(--font-mono);font-size:0.75rem;font-weight:600}
+  .wrow{display:grid;grid-template-columns:5.6rem 1fr 1.8rem;align-items:center;gap:.5rem;margin:.35rem 0}
+  .wrow .wl{color:var(--accent);font-weight:600;white-space:nowrap}
+  .wrow .wb{height:6px;background:var(--track);border-radius:3px;overflow:hidden}
+  .wrow .wb i{display:block;height:100%;background:var(--accent);border-radius:3px;transition:width .4s var(--ease)}
+  .wrow .wv{text-align:right;color:var(--muted)}
+  .who{font-family:var(--font-display);font-size:0.86rem;color:var(--muted);margin:0 0 .45rem}
+  .who b{color:var(--ink)}
+  .frow{display:grid;grid-template-columns:1fr auto;gap:0 .5rem;padding:.3rem 0;border-top:1px solid var(--line)}
+  .frow:first-of-type{border-top:0}
+  .frow .fv{font-weight:700;text-align:right}
+  .arow{display:grid;grid-template-columns:4.6rem 1fr auto;gap:.4rem;padding:.24rem 0;border-top:1px solid var(--line);color:var(--muted)}
+  .arow:first-of-type{border-top:0}
+  .arow .an{color:var(--hint)}
+  .arow .aw{color:var(--accent)}
+  .arow b{color:var(--ink);font-weight:600}
+  .atotal{display:grid;grid-template-columns:1fr auto;padding-top:.45rem;margin-top:.2rem;border-top:2px solid var(--line-strong);font-weight:700;font-size:0.86rem}
+  .lrow{display:grid;grid-template-columns:1rem 1fr auto;gap:.1rem .5rem;padding:.35rem 0;border-top:1px solid var(--line);align-items:baseline}
+  .lrow:first-of-type{border-top:0}
+  .lrow .lk{color:var(--hint)}
+  .lrow .ln{font-family:var(--font-display);font-size:0.86rem;font-weight:650;line-height:1.25}
+  .lrow .ls{font-weight:700}
+  .lrow .lb{grid-column:2/-1;height:4px;background:var(--track);border-radius:2px;overflow:hidden}
+  .lrow .lb i{display:block;height:100%;background:var(--accent);transition:width .4s var(--ease)}
+  .lrow.first .ln{color:var(--accent)}
+
+  /* WHERE IT STANDS. Coverage is a table with a bar column: one row per area of life, bar length
+     is how many decisions the map names there, the solid part is how many can be answered today. */
+  .stands{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(1.8rem,5vw,3.6rem);align-items:start}
+  .cover{width:100%;border-collapse:collapse;font-size:0.86rem;margin-top:.4rem}
+  .cover th{text-align:left;font-weight:600;padding:.34rem .7rem .34rem 0;white-space:nowrap;border-bottom:1px solid var(--line)}
+  .cover th a{color:var(--ink)}
+  .cover th a:hover{color:var(--accent)}
+  .cover td{padding:.34rem 0;border-bottom:1px solid var(--line);vertical-align:middle}
+  .cover td.cb{width:100%}
+  .cbar{display:block;height:.62rem;border:1px solid var(--line-strong);border-radius:2px;background:repeating-linear-gradient(-45deg,var(--hatch) 0 1px,transparent 1px 5px);overflow:hidden;min-width:2px}
+  .cdone{display:block;height:100%;background:var(--ink);opacity:.72}
+  .cover td.cn{font-family:var(--font-mono);font-size:0.75rem;color:var(--muted);text-align:right;padding-left:.7rem;white-space:nowrap}
+  .legend{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;font-family:var(--font-mono);font-size:0.75rem;color:var(--hint);margin:.75rem 0 0}
+  .legend i{display:inline-block;width:1.1rem;height:.62rem;border:1px solid var(--line-strong);border-radius:2px;vertical-align:-.05rem;margin-right:.35rem;background:var(--surface)}
+  .legend i.k{background:color-mix(in srgb,var(--ink) 72%,var(--surface));border-color:transparent}
+  .legend i.h{background:repeating-linear-gradient(-45deg,var(--hatch) 0 1px,transparent 1px 4px)}
+  .changes{list-style:none;margin:.4rem 0 0;padding:0;border-left:1px solid var(--line-strong)}
+  .changes li{position:relative;padding:0 0 1rem 1.1rem}
+  .changes li::before{content:"";position:absolute;left:-4px;top:.45rem;width:7px;height:7px;border-radius:50%;background:var(--bg);border:1px solid var(--muted)}
+  .changes li:first-child::before{background:var(--muted)}
+  .changes time{display:block;font-family:var(--font-mono);font-size:0.75rem;font-weight:600;color:var(--muted);letter-spacing:.04em}
+  .changes p{margin:.1rem 0 0;font-size:0.86rem;line-height:1.45}
+  .fine{font-size:0.86rem;color:var(--hint);margin:.6rem 0 0}
+
+  /* LEARN. A route of four stops, in reading order, then the whole library. */
+  .route{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem;position:relative}
+  .route::before{content:"";position:absolute;left:.8rem;right:.8rem;top:.8rem;border-top:1px dashed var(--line-strong)}
+  .route li{position:relative;padding-top:2.3rem}
+  .route .rn{position:absolute;top:0;left:0;width:1.6rem;height:1.6rem;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--muted);font-family:var(--font-mono);font-size:0.75rem;font-weight:700}
+  main>section:nth-of-type(even) .route .rn{background:var(--band)}
+  .route h3{font-size:1.02rem;margin:0 0 .3rem;font-weight:650;line-height:1.25}
+  .route p{font-size:0.86rem;color:var(--muted);margin:0;line-height:1.45}
+  .more{margin:1.6rem 0 0;font-size:0.95rem}
+
+  .said{margin:1.5rem 0 0;max-width:64ch;font-size:0.95rem;color:var(--muted)}
+  .maker{margin:0 0 1.6rem;max-width:40ch;font-family:var(--font-display);font-style:italic;font-size:1.05rem;line-height:1.5;color:var(--ink);border-left:2px solid var(--line);padding-left:.9rem}
+  .maker .by{display:block;margin-top:.3rem;font-family:var(--font-mono);font-style:normal;font-size:.72rem;letter-spacing:.06em;color:var(--muted)}
+
+  /* PROMISES, each with the way a reader can check it. */
+  .checks{width:100%;border-collapse:collapse;margin-top:1.2rem;font-size:0.95rem}
+  .checks th,.checks td{text-align:left;vertical-align:baseline;padding:.65rem 1rem .65rem 0;border-bottom:1px solid var(--line)}
+  .checks thead th{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:0.75rem;color:var(--hint);font-weight:600}
+  .checks tbody th{font-weight:650;width:32%}
+  .checks td{color:var(--muted);font-size:0.9rem}
+  .bb{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem}
+
+  :root{--graphite:#4d5357;--hatch:rgba(24,33,29,.36)}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--graphite:#b6bcc0;--hatch:rgba(230,236,232,.32)}}
+  :root[data-theme="dark"]{--graphite:#b6bcc0;--hatch:rgba(230,236,232,.32)}
+  .caption{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.86rem;line-height:1.5;color:var(--muted);margin:0 0 1rem;max-width:68ch}.caption b{color:var(--ink);font-weight:600}
+  .hand{font-family:inherit;font-style:normal;color:var(--muted);font-size:1rem;line-height:1.5;border-left:2px solid color-mix(in srgb,var(--ink) 25%,transparent);padding-left:.75rem}
+  .hero-hand{display:flex;gap:.55rem;align-items:flex-start;margin:1.5rem 0 0;max-width:32ch}
+  .hero-hand svg{flex:none;width:2.7rem;height:1.7rem;fill:none;stroke:var(--graphite);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+  .gap-hand{margin:1rem 0 0 .3rem;max-width:36ch}
+  .st-v{margin:-.5rem 0 .8rem 2.1rem;font-family:var(--font-mono);font-size:0.75rem;letter-spacing:.05em;color:var(--hint)}
+
+  .bench{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(1.6rem,4vw,3.2rem);margin-top:2.6rem;padding-top:1.7rem;border-top:1px dashed color-mix(in srgb,var(--ink) 35%,transparent)}
+  .bench h3{font-size:1.25rem;font-weight:600;margin:0 0 .3rem}
+  .bench .guess{margin:0 0 .6rem;font-size:0.9rem;color:var(--muted)}
+  .exps{list-style:none;margin:0;padding:0}
+  .exps li{display:grid;grid-template-columns:3.3rem minmax(0,1fr) auto;gap:.15rem .7rem;align-items:center;padding:.7rem 0;border-top:1px solid var(--line)}
+  .exps li:first-child{border-top:0}
+  .exp-n{font-family:var(--font-mono);font-size:0.75rem;font-weight:700;color:var(--hint)}
+  .exp-q{font-weight:600;font-size:1rem;line-height:1.3}
+  .run{font-family:var(--font-mono);font-size:0.75rem;font-weight:600;min-height:2.4rem;padding:.3rem .85rem;border:1px solid var(--accent);border-radius:3px;background:transparent;color:var(--accent);cursor:pointer}
+  .run:hover,.run:focus-visible{background:var(--accent-soft)}
+  .exp-r{grid-column:2/-1;margin:.2rem 0 0;font-family:var(--font-mono);font-size:0.75rem;line-height:1.5;color:var(--ink)}
+  .exp-r:empty{display:none}
+  .bench .reset{margin-top:.5rem}
+  .key{margin:.6rem 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 1.4rem}
+  .key dt{font-weight:650;font-size:1rem}
+  .key dt span{display:block;font-family:var(--font-mono);font-size:0.75rem;font-weight:400;letter-spacing:.05em;color:var(--hint)}
+  .key dd{margin:.25rem 0 0;font-size:0.86rem;color:var(--muted);line-height:1.45}
+  .key-foot{margin:1.1rem 0 0;font-size:0.86rem;color:var(--muted)}
+
+  /* The survey's receipt, a stamp between a solid rule and a dotted one. */
+  .receipt{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;margin:1rem 0 0;padding:.45rem 0;border-top:1px solid color-mix(in srgb,var(--ink) 55%,transparent);border-bottom:1px dotted color-mix(in srgb,var(--ink) 55%,transparent);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:0.75rem;color:var(--muted)}
+
+  /* THE CROSS-SECTION. Three strata, drawn as strata: the apps on top, what they share, the rules
+     at the bottom. One figure instead of seven cards. */
+  .strata{margin-top:1.3rem;border:1px solid color-mix(in srgb,var(--ink) 45%,transparent);border-radius:3px;overflow:hidden}
+  .stratum{display:grid;grid-template-columns:11.5rem minmax(0,1fr);gap:1rem;padding:1rem 1.15rem;border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent);background:var(--surface)}
+  .stratum:first-child{border-top:0}
+  .stratum.mid{background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
+  .stratum.base{background:var(--sunk)}
+  .stratum .sl{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:0.75rem;font-weight:700;color:var(--hint);padding-top:.25rem}
+  .stratum .si{margin:0;font-size:0.95rem;color:var(--muted);line-height:1.7}
+  .stratum .si b{color:var(--ink);font-weight:650}
+  .stratum .si a b{color:inherit}
+  .stratum .glyph{width:1.15rem;height:1.15rem;vertical-align:-.2rem;margin-right:.2rem}
+  .stratum .dot{color:var(--line-strong);margin:0 .45rem}
+
+
+  /* THE FOUR NOTES, from the Institute's /windows/ page, the one Bentley wrote himself: what you are
+     looking at, why it matters, where it misleads, and where to go next. Used once per figure. */
+  .notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem 2.2rem;margin:2rem 0 0;padding-top:1.1rem;border-top:1px dashed color-mix(in srgb,var(--ink) 30%,transparent)}
+  .notes p{margin:0;font-size:0.95rem;line-height:1.55;color:var(--muted)}
+  .notes b{color:var(--ink);font-weight:650}
+  @media (max-width:640px){.notes{grid-template-columns:1fr}}
+
+  /* colophon */
+  footer{border-top:1px solid var(--line-strong);background:var(--sunk)}
+  footer .wrap{padding:clamp(1.7rem,4vw,2.4rem) clamp(1.1rem,4vw,2.2rem);display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1.3rem 2rem}
+  footer h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:0.75rem;color:var(--muted);margin:0 0 .55rem;font-weight:600}
+  footer p,footer li{font-size:0.86rem;color:var(--muted);margin:.2rem 0;line-height:1.5}
+  footer ul{list-style:none;margin:0;padding:0}
+  footer ul.cols{columns:2;column-gap:1.6rem}
+  footer a{color:var(--muted);border-bottom:1px dotted var(--line-strong)}
+  footer a:hover{text-decoration:none;color:var(--accent);border-bottom-color:var(--accent)}
+  footer .sign{grid-column:1/-1;border-top:1px solid var(--line);padding-top:.95rem;font-family:var(--font-mono);font-size:0.75rem;color:var(--hint);display:flex;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap}
+
+  @media (max-width:960px){
+    .stations{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .station:nth-child(3)::before,.station:nth-child(3)::after{display:none}
+    .route{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .route::before{display:none}
+  }
+  @media (max-width:860px){
+    .hero .wrap,.stands,.bench{grid-template-columns:1fr}
+    .hero-hand svg{transform:rotate(80deg)}
+  }
+  @media (max-width:640px){
+    body{font-size:1rem}
+    .trunks,.leaves{grid-template-columns:1fr}
+    .trunk,.leaf-group{border-right:0;border-bottom:1px solid var(--line)}
+    .trunk:last-child,.leaf-group:last-child{border-bottom:0}
+    /* On a phone the steps run downward, and each arrow points down to the next step. */
+    .stations,.route,.key{grid-template-columns:1fr}
+    .stations{gap:1.9rem}
+    .station + .station::before,.station:nth-child(3)::before{display:block;left:1.8rem;top:-1.55rem;width:1px;height:1.2rem}
+    .station + .station::after,.station:nth-child(3)::after{display:block;left:calc(1.8rem - 4px);top:-.45rem;border:4.5px solid transparent;border-top:7px solid var(--muted);border-bottom:0}
+    .stratum{grid-template-columns:1fr;gap:.3rem}
+    .checks thead{display:none}
+    .checks tr{display:block;border-bottom:1px solid var(--line);padding:.6rem 0}
+    .checks th,.checks td{display:block;border:0;padding:0;width:auto}
+    .checks td{margin-top:.2rem}
+    .cover th{white-space:normal}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="nameplate" href="../index.html">&#9671; Values Commons</a>
+    <nav class="topnav sitemenu" aria-label="Values Commons">
+      <a href="../passport/index.html">Your values file</a>
+      <a href="../app/g/index.html">Guides</a>
+      <a href="../about/index.html" aria-current="page">How it works</a>
+      <a href="../standard/index.html">For builders</a>
+      <a class="open" href="../app/index.html">Open the app &rarr;</a>
+    </nav><style>.masthead nav.sitemenu{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.masthead nav.sitemenu a{font-family:inherit;font-size:1rem;letter-spacing:0;text-transform:none}.masthead nav.sitemenu a.open,.masthead nav.sitemenu a.go{color:var(--accent);font-weight:600}@media (max-width:40rem){.masthead nav.sitemenu a{font-size:.86rem}}</style>
+  </div>
+</header>
+<aside class="now devnotice" aria-label="Where this site stands">
+  <div class="wrap">
+    <span class="stage">Draft</span>
+    <span id="now-line">Made by one person and still changing.</span>
+    <span class="now-links"><a href="#changes">What changed</a><a href="mailto:futurisminstitute@gmail.com?subject=Values%20Commons%3A%20a%20problem">Report a problem</a><a href="https://github.com/BentleyMoon/conscious-consuming">Source code</a></span>
+  </div>
+</aside>
+
+<main id="content" tabindex="-1">
+
+  <section class="hero" style="border-top:none" data-sky-mast>
+    <canvas class="sky-canvas" data-sky-canvas aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1>How Values Commons <span class="u">works</span></h1>
+        <p class="lede">The sample on the right is a ranking you can change. Below it are the steps behind every ranking, what the site can answer today, what it will not do, and how to check each of those.</p>
+        <div class="cta">
+          <a class="btn primary" href="../app/index.html">Open the app &rarr;</a>
+          <a class="btn" href="#how">How a ranking is made</a>
+        </div>
+        <p class="tourline">Rather be walked through it? Take the <a href="../tour/index.html">two-minute tour</a>.</p>
+        <p class="hand hero-hand"><svg viewBox="0 0 44 28" aria-hidden="true"><path d="M3 22c10 3 22 0 32-14M35 8l-7 1M35 8l-.5 7"/></svg><span>Want to kick the tires? Drag a slider. Nothing breaks.</span></p>
+        <p class="sky-receipt" data-sky-receipt>Behind this is the sky over your part of the world right now, computed in your browser from the clock.</p>
+      </div>
+
+      <div class="rank" id="rank" aria-label="A working sample: everyday coffee, ranked by your priorities">
+        <div class="rank-head">
+          <div class="row1">
+            <span class="cat">Everyday coffee, a working sample</span>
+            <span class="livechip"><span class="dot" aria-hidden="true"></span>Live</span>
+          </div>
+          <p class="sub">Adjust a priority and the list reorders at once, computed in your browser.</p>
+        </div>
+        <div class="trunks" id="trunks">
+          <div class="trunk" data-tslider="you"></div>
+          <div class="trunk" data-tslider="world"></div>
+          <div class="trunk" data-tslider="cost"></div>
+        </div>
+        <details class="finetune">
+          <summary>See every factor, weigh each one, and read what it measures</summary>
+          <div class="leaves">
+            <fieldset class="leaf-group" data-trunk="you"><legend>You</legend></fieldset>
+            <fieldset class="leaf-group" data-trunk="world"><legend>The world</legend></fieldset>
+            <fieldset class="leaf-group" data-trunk="cost"><legend>Cost</legend></fieldset>
+          </div>
+          <p class="learnline">Each <b>?</b> says what a factor measures and how to weigh it wisely. The guides go deeper: <a href="../app/g/index.html">open the guides library &rarr;</a></p>
+        </details>
+        <ul class="rows" id="rows">
+          <li class="entry lead"><span class="rk tnum">1</span><span class="nm">Local roaster co-op</span><span class="sc tnum">79</span><span class="why"><span class="src">member disclosure</span> &middot; strong on fair pay</span><span class="bar"><span class="fill" style="width:79%"></span></span></li>
+          <li class="entry"><span class="rk tnum">2</span><span class="nm">Fairtrade supermarket line</span><span class="sc tnum">78</span><span class="why"><span class="src">Fairtrade Intl.</span> &middot; strong on fair pay</span><span class="bar"><span class="fill" style="width:78%"></span></span></li>
+          <li class="entry"><span class="rk tnum">3</span><span class="nm">Single-origin specialty</span><span class="sc tnum">71</span><span class="why"><span class="src">Open Food Facts</span> &middot; strong on gentle processing</span><span class="bar"><span class="fill" style="width:71%"></span></span></li>
+          <li class="entry"><span class="rk tnum">4</span><span class="nm">Global brand, house blend</span><span class="sc tnum">56</span><span class="why"><span class="src">company filing</span> &middot; strong on price</span><span class="bar"><span class="fill" style="width:56%"></span></span></li>
+          <li class="entry"><span class="rk tnum">5</span><span class="nm">Budget instant</span><span class="sc tnum">44</span><span class="why"><span class="src">Open Food Facts</span> &middot; strong on price</span><span class="bar"><span class="fill" style="width:44%"></span></span></li>
+        </ul>
+        <div class="rank-foot">
+          <span>These five are made-up types of coffee, for the demo. The live app ranks <span data-fig="entries">41,913</span> entries across <span data-fig="ranked">183</span> decisions.</span>
+          <button class="reset" id="reset" type="button">reset to balanced</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2 class="sh">How a ranking is made</h2>
+      <p class="sd">The coffee sample above, split into the four steps that produce its order. Change a slider in the sample and these numbers change with it.</p>
+
+      <div class="stations">
+        <div class="station">
+          <svg class="glyph v" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C7 16.7 4 13.7 4 10.3 4 8 5.9 6.2 8.2 6.2c1.5 0 2.9.8 3.8 2 .9-1.2 2.3-2 3.8-2C20 6.2 20 8 20 10.3 20 13.7 17 16.7 12 20Z"/></svg>
+          <p class="st-top"><span class="st-n">1</span><span class="st-h">What you care about</span></p>
+          <div class="st-body" id="st-weights">
+            <div class="wrow"><span class="wl">You</span><span class="wb"><i style="width:50%"></i></span><span class="wv tnum">50</span></div>
+            <div class="wrow"><span class="wl">The world</span><span class="wb"><i style="width:50%"></i></span><span class="wv tnum">50</span></div>
+            <div class="wrow"><span class="wl">Cost</span><span class="wb"><i style="width:50%"></i></span><span class="wv tnum">50</span></div>
+          </div>
+          <p class="st-cap">Saved as a small file on your device that holds your weights and hard lines. No identity, no account.</p>
+          <a class="st-go" href="../passport/index.html">Your values file &rarr;</a>
+        </div>
+        <div class="station">
+          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17l-1.8-1.2-1.9 1.2-1.8-1.2-1.8 1.2-1.9-1.2-1.8 1.2zM9.2 8.2h5.6M9.2 11.4h5.6M9.2 14.6h3.4"/></svg>
+          <p class="st-top"><span class="st-n">2</span><span class="st-h">What is known about each option</span></p>
+          <div class="st-body">
+            <p class="who">Facts about <b id="st-who">Local roaster co-op</b>, from its <span class="src" id="st-src">member disclosure</span></p>
+            <div id="st-facts">
+              <div class="frow"><span>Gentle processing</span><span class="fv tnum">88</span></div>
+              <div class="frow"><span>Clean label</span><span class="fv tnum">92</span></div>
+              <div class="frow"><span>Climate</span><span class="fv tnum">84</span></div>
+              <div class="frow"><span>Fair pay</span><span class="fv tnum">92</span></div>
+              <div class="frow"><span>Price</span><span class="fv tnum">38</span></div>
+            </div>
+          </div>
+          <p class="st-cap">Every fact names its source and the date it was checked.</p>
+          <a class="st-go" href="../app/c/index.html">Where facts come from &rarr;</a>
+        </div>
+        <div class="station">
+          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5V19M8 19h8M6 7.5h12M6 7.5 3.5 13a2.5 2.5 0 0 0 5 0zM18 7.5 15.5 13a2.5 2.5 0 0 0 5 0zM9 6l3-1.5L15 6"/></svg>
+          <p class="st-top"><span class="st-n">3</span><span class="st-h">The arithmetic</span></p>
+          <div class="st-body">
+            <div id="st-sum">
+              <div class="arow"><span class="an">processing</span><span><b>88</b> &times; <span class="aw">20%</span></span><span class="tnum">17.6</span></div>
+              <div class="arow"><span class="an">label</span><span><b>92</b> &times; <span class="aw">20%</span></span><span class="tnum">18.4</span></div>
+              <div class="arow"><span class="an">climate</span><span><b>84</b> &times; <span class="aw">20%</span></span><span class="tnum">16.8</span></div>
+              <div class="arow"><span class="an">fair pay</span><span><b>92</b> &times; <span class="aw">20%</span></span><span class="tnum">18.4</span></div>
+              <div class="arow"><span class="an">price</span><span><b>38</b> &times; <span class="aw">20%</span></span><span class="tnum">7.6</span></div>
+            </div>
+            <div class="atotal"><span>Score</span><span class="tnum" id="st-total">79</span></div>
+          </div>
+          <p class="st-cap">Each fact times the share you gave it, added up. A missing fact counts as a neutral 50 and is never guessed.</p>
+          <a class="st-go" href="../app/g/how-scores-work.html">The method in plain words &rarr;</a>
+        </div>
+        <div class="station">
+          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h1.2M4.5 12h1.2M4.5 17.5h1.2M8.5 6.5h11M8.5 12h7.5M8.5 17.5h4.5"/></svg>
+          <p class="st-top"><span class="st-n">4</span><span class="st-h">Your ranking</span></p>
+          <div class="st-body" id="st-list">
+            <div class="lrow first"><span class="lk">1</span><span class="ln">Local roaster co-op</span><span class="ls tnum">79</span><span class="lb"><i style="width:79%"></i></span></div>
+            <div class="lrow"><span class="lk">2</span><span class="ln">Fairtrade supermarket line</span><span class="ls tnum">78</span><span class="lb"><i style="width:78%"></i></span></div>
+            <div class="lrow"><span class="lk">3</span><span class="ln">Single-origin specialty</span><span class="ls tnum">71</span><span class="lb"><i style="width:71%"></i></span></div>
+          </div>
+          <p class="st-cap">Anyone who checks gets the same order from the same inputs, and nobody can pay to change it.</p>
+          <a class="st-go" href="../app/index.html">Try it on a real decision &rarr;</a>
+        </div>
+      </div>
+
+      <div class="notes">
+        <p><b>What's happening.</b> The four steps that turn your weights into an order. These numbers change when you move the sample's sliders.</p>
+        <p><b>Why it matters.</b> Most rankings you meet were ordered by someone else's priorities, usually whoever paid for the top spot. This one runs on yours, and every step of it is on the page.</p>
+        <p><b>Devil's advocate.</b> The coffee is made up. Five types stand in for thousands of real bags. And an average can hide one terrible fact behind four good ones, which is why hard lines exist, and why the app caps a score when something you care about a lot scores 20 or less.</p>
+        <p><b>Rabbit hole.</b> <a href="../app/g/how-scores-work.html">How scores are calculated</a>, then <a href="../standard/index.html#formula">the worked formula</a> on the standard's page, which runs the real engine.</p>
+      </div>
+
+      <div class="bench">
+        <div>
+          <h3>Three experiments to run on the coffee ranking</h3>
+          <p class="guess">Guess the winner before you press, then check the four steps above.</p>
+          <ol class="exps">
+            <li><span class="exp-n">Exp. 1</span><span class="exp-q">Make price the thing that matters most.</span><button type="button" class="run" data-exp="cost">Run it</button><p class="exp-r" aria-live="polite"></p></li>
+            <li><span class="exp-n">Exp. 2</span><span class="exp-q">Care mostly about the world.</span><button type="button" class="run" data-exp="world">Run it</button><p class="exp-r" aria-live="polite"></p></li>
+            <li><span class="exp-n">Exp. 3</span><span class="exp-q">Care mostly about yourself.</span><button type="button" class="run" data-exp="you">Run it</button><p class="exp-r" aria-live="polite"></p></li>
+          </ol>
+          <button type="button" class="reset" id="bench-reset">reset to balanced</button>
+        </div>
+        <div>
+          <h3>Other tools that use the same files</h3>
+          <dl class="key">
+            <div><dt><a href="../assembly/index.html">Group values</a></dt><dd>Put several values files side by side. Everyone's hard lines hold, and where you disagree stays on the page.</dd></div>
+            <div><dt><a href="../slate/index.html">Shared plan</a></dt><dd>What a group decides to do. It keeps the reason for each step, and who disagreed.</dd></div>
+            <div><dt><a href="../workshop/index.html">Fact repair</a></dt><dd>Send a correction with its source. Once it is checked, the fact changes for everyone, and the change stays on record.</dd></div>
+            <div><dt><a href="../weave/index.html">Ownership map</a></dt><dd>Who owns a brand is a fact with a receipt too, so a look-alike choice can be traced to whoever is behind it.</dd></div>
+          </dl>
+          <p class="key-foot">Hard lines are checked before any arithmetic, so an allergen or a boycott removes an option outright. <a href="../app/index.html#you">Set yours</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stands">
+    <div class="wrap">
+      <p class="caption">How many decisions on the map have an answer. The hatched part of each bar is decisions nobody has built yet.</p>
+      <h2 class="sh">Where it stands</h2>
+      <p class="sd">About one decision in <span data-fig="one-in">six</span> has a ranking today. The map was drawn first, on purpose, so the gaps show.</p>
+      <div class="stands">
+        <div>
+          <h3 class="sub">What it can answer today</h3>
+          <p class="st-cap" id="cover-say">The map of everyday life names <b class="tnum">1,069</b> decisions. <b class="tnum">183</b> of them have a ranking you can use today. The rest are named and waiting to be built.</p>
+          <table class="cover" aria-describedby="cover-say">
+            <caption class="fine" style="caption-side:bottom;text-align:left">Each row is one area of life. Choose one to open it in the app.</caption>
+            <tbody id="cover-rows">
+          <tr><th scope="row"><a href="../app/index.html#need/nourish">Food and drink</a></th><td class="cb"><span class="cbar" style="width:80.6%"><span class="cdone" style="width:62.4%"></span></span></td><td class="cn tnum">83 of 133</td></tr>
+          <tr><th scope="row"><a href="../app/index.html#need/connect">Technology</a></th><td class="cb"><span class="cbar" style="width:60.6%"><span class="cdone" style="width:20.0%"></span></span></td><td class="cn tnum">20 of 100</td></tr>
+          <tr><th scope="row"><a href="../app/index.html#need/care">Personal care</a></th><td class="cb"><span class="cbar" style="width:50.3%"><span class="cdone" style="width:21.7%"></span></span></td><td class="cn tnum">18 of 83</td></tr>
+          <tr><th scope="row"><a href="../app/index.html#need/keep-a-home">Home</a></th><td class="cb"><span class="cbar" style="width:100.0%"><span class="cdone" style="width:6.7%"></span></span></td><td class="cn tnum">11 of 165</td></tr>
+          <tr><th scope="row"><a href="../app/index.html#need/care">Health</a></th><td class="cb"><span class="cbar" style="width:47.9%"><span class="cdone" style="width:8.9%"></span></span></td><td class="cn tnum">7 of 79</td></tr>
+          <tr><th scope="row"><a href="../app/index.html#need/move">Transport</a></th><td class="cb"><span class="cbar" style="width:33.3%"><span class="cdone" style="width:12.7%"></span></span></td><td class="cn tnum">7 of 55</td></tr>
+          <tr><th scope="row"><a href="../app/index.html#need/care">Clothing</a></th><td class="cb"><span class="cbar" style="width:40.6%"><span class="cdone" style="width:9.0%"></span></span></td><td class="cn tnum">6 of 67</td></tr>
+          <tr><th scope="row"><a href="../app/index.html#need/learn">Media and culture</a></th><td class="cb"><span class="cbar" style="width:43.0%"><span class="cdone" style="width:7.0%"></span></span></td><td class="cn tnum">5 of 71</td></tr>
+          <tr><th scope="row"><a href="../app/index.html#need/care">Family and care</a></th><td class="cb"><span class="cbar" style="width:36.4%"><span class="cdone" style="width:8.3%"></span></span></td><td class="cn tnum">5 of 60</td></tr>
+          <tr><th scope="row"><a href="../app/index.html#need/protect">Money</a></th><td class="cb"><span class="cbar" style="width:32.7%"><span class="cdone" style="width:9.3%"></span></span></td><td class="cn tnum">5 of 54</td></tr>
+          <tr><th scope="row"><a href="../app/index.html#need/learn">Learning</a></th><td class="cb"><span class="cbar" style="width:26.1%"><span class="cdone" style="width:7.0%"></span></span></td><td class="cn tnum">3 of 43</td></tr>
+          <tr><th scope="row"><a href="../app/index.html#need/move">Travel</a></th><td class="cb"><span class="cbar" style="width:26.1%"><span class="cdone" style="width:7.0%"></span></span></td><td class="cn tnum">3 of 43</td></tr>
+          <tr><th scope="row"><a href="../app/index.html#need/care">Animals</a></th><td class="cb"><span class="cbar" style="width:20.0%"><span class="cdone" style="width:9.1%"></span></span></td><td class="cn tnum">3 of 33</td></tr>
+          <tr><th scope="row"><a href="../app/index.html#need/give-and-act">Civic life and giving</a></th><td class="cb"><span class="cbar" style="width:18.8%"><span class="cdone" style="width:9.7%"></span></span></td><td class="cn tnum">3 of 31</td></tr>
+          <tr><th scope="row"><a href="../app/index.html#need/give-and-act">Organizations</a></th><td class="cb"><span class="cbar" style="width:14.5%"><span class="cdone" style="width:12.5%"></span></span></td><td class="cn tnum">3 of 24</td></tr>
+          <tr><th scope="row"><a href="../app/index.html#need/protect">Work and livelihood</a></th><td class="cb"><span class="cbar" style="width:17.0%"><span class="cdone" style="width:3.6%"></span></span></td><td class="cn tnum">1 of 28</td></tr>
+            </tbody>
+          </table>
+          <p class="legend"><span><i class="k"></i>has a ranking today</span><span><i class="h"></i>named on the map, not built yet</span></p>
+          <p class="receipt" id="cover-receipt"><span>Map of 16 Dec 2026</span><span>16 areas</span><span>1,069 decisions</span><span>183 with a ranking</span><span>858 open</span><span>25 held back</span><span>3 out of scope</span></p>
+          <p class="hand gap-hand" id="gap-hand">Biggest hole in the map: Home, with 151 decisions still unanswered.</p>
+        </div>
+        <div>
+          <h3 class="sub" id="changes">What changed lately</h3>
+          <ol class="changes" id="change-list">
+            <li><time datetime="2026-12-16">16 December</time><p>338 sources marked as due for a fresh check, in crowdfunding platforms, electric vehicles, hybrid and plug-in hybrid cars and 6 more.</p></li>
+            <li><time datetime="2026-11-08">8 November</time><p>New comparisons: <a href="../app/index.html#explore/bakery-and-pastries">Bakery and pastries</a>, <a href="../app/index.html#explore/body-lotion-and-moisturiser">Body lotion and moisturiser</a>, <a href="../app/index.html#explore/canned-fruit">Canned fruit</a> and <a href="../app/index.html#explore/chilled-pizza-and-dough">Chilled pizza and dough</a> and 31 more. Facts rebuilt in AI assistants, Biscuits, Butter and 32 more. Guides rewritten: Biscuits, Body wash, Bread and 5 more.</p></li>
+            <li><time datetime="2026-10-23">23 October</time><p>New comparisons: <a href="../app/index.html#explore/cardio-machines">Cardio machines</a>, <a href="../app/index.html#explore/care-homes">Care homes</a>, <a href="../app/index.html#explore/cloud-storage">Cloud storage</a> and <a href="../app/index.html#explore/electric-vehicles">Electric vehicles</a> and 14 more. New guides: Airlines, B Corporations and Bicycles. Facts rebuilt in AI assistants, Airlines, Bicycles and 4 more. Guides rewritten: AI assistants, Digital services, Banking and 2 more.</p></li>
+            <li><time datetime="2026-09-28">28 September</time><p>New comparisons: <a href="../app/index.html#explore/email">Email</a> and <a href="../app/index.html#explore/search">Search</a>. Guides rewritten: Banking and How scores are calculated.</p></li>
+            <li><time datetime="2026-09-22">22 September</time><p>New comparisons: <a href="../app/index.html#explore/ai-assistants">AI assistants</a>, <a href="../app/index.html#explore/airlines">Airlines</a>, <a href="../app/index.html#explore/b-corporations">B Corporations</a> and <a href="../app/index.html#explore/banking">Banking</a> and 64 more. New guide: Digital literacy.</p></li>
+          </ol>
+          <p class="fine">Each line comes from the data itself, tied to the change that made it. Sources get marked for a fresh check when they pass their review date.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="learn">
+    <div class="wrap">
+      <h2 class="sh">If you read four guides, read these, in this order</h2>
+      <ol class="route">
+        <li><span class="rn">1</span><h3><a href="../app/g/vote-with-your-money.html">Vote with your money: where to start</a></h3><p>What your spending pays for, and a plain place to begin.</p></li>
+        <li><span class="rn">2</span><h3><a href="../app/g/economic-prioritization.html">Which purchases carry the most weight</a></h3><p>Why a bank account or a phone plan matters more than a chocolate bar.</p></li>
+        <li><span class="rn">3</span><h3><a href="../app/g/how-scores-work.html">How scores are calculated</a></h3><p>Exactly how a number is made, so you can trust it or argue with it.</p></li>
+        <li><span class="rn">4</span><h3><a href="../app/g/leaving-locked-in-software.html">Leaving locked-in software</a></h3><p>How to get your things out of a service that makes leaving hard.</p></li>
+      </ol>
+      <p class="more"><a href="../app/g/index.html">The rest of the <span data-fig="guides">142</span> published guides, by subject &rarr;</a></p>
+    </div>
+  </section>
+
+  <section id="pieces">
+    <div class="wrap">
+      <h2 class="sh">The apps and what they share</h2>
+      <p class="sd">Values Commons is this site. It holds the open standard for values files and the tools that use those files, alone or in a group. Three apps use the same engine and the same file formats, so a values file you make in one works in the others.</p>
+      <div class="strata">
+        <div class="stratum"><p class="sl">Apps you use</p><p class="si"><a href="../app/index.html"><b>Conscious Consuming</b></a>, the app that ranks what you buy, where you bank and what you give to by your values, also at <a href="https://consciousconsuming.org/">consciousconsuming.org</a><span class="dot">&middot;</span><a href="https://kosplora.org/"><b>Kosplora</b></a>, learning routes from your own question, at kosplora.org. <a href="../kosplora/shelf/index.html">Its reading shelf</a> ranks places to learn by your values<span class="dot">&middot;</span><a href="../instances/messages/index.html"><b>Where to Message</b></a>, a demo: which messenger<span class="dot">&middot;</span><a href="../instances/index.html">See other apps built on it &rarr;</a></p></div>
+        <div class="stratum mid"><p class="sl">Shared by all of them</p><p class="si"><svg class="glyph v" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C7 16.7 4 13.7 4 10.3 4 8 5.9 6.2 8.2 6.2c1.5 0 2.9.8 3.8 2 .9-1.2 2.3-2 3.8-2C20 6.2 20 8 20 10.3 20 13.7 17 16.7 12 20Z"/></svg><a href="../passport/index.html"><b>Your values file</b></a> (step 1)<span class="dot">&middot;</span><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17l-1.8-1.2-1.9 1.2-1.8-1.2-1.8 1.2-1.9-1.2-1.8 1.2zM9.2 8.2h5.6M9.2 11.4h5.6M9.2 14.6h3.4"/></svg><a href="../app/c/index.html"><b>Sourced facts</b></a> (step 2)<span class="dot">&middot;</span><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5V19M8 19h8M6 7.5h12M6 7.5 3.5 13a2.5 2.5 0 0 0 5 0zM18 7.5 15.5 13a2.5 2.5 0 0 0 5 0zM9 6l3-1.5L15 6"/></svg><a href="../app/g/how-scores-work.html"><b>The engine</b></a> (step 3)</p></div>
+        <div class="stratum base"><p class="sl">The rules underneath</p><p class="si">Your values file follows an open standard, so any app can read it and anyone can build another app on the same files. For builders: <a href="../standard/index.html"><b>The Open Values Standard</b></a>.</p></div>
+      </div>
+      <p class="said">Bentley Moon makes Values Commons as a public-interest project of the <a href="https://futurisminstitute.org">Futurism Institute</a>, and Conscious Consuming is the first of its apps.</p>
+    </div>
+  </section>
+
+  <section id="promises">
+    <div class="wrap">
+      <h2 class="sh">What it will not do, and how to check</h2>
+      <table class="checks">
+        <thead><tr><th scope="col">The promise</th><th scope="col">How you can check it</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">No ads and no pay-to-rank</th><td>The order is facts times your weights. Step 3 above is the whole formula, and the app shows it for every score.</td></tr>
+          <tr><th scope="row">No account and no tracking</th><td>There is no sign-in anywhere. Your values file stays on your device unless you send it to someone.</td></tr>
+          <tr><th scope="row">Every fact shows its source</th><td>Open any score in the app and each fact links the page it came from. Every release is checked for a fact without a source, and fails if it finds one.</td></tr>
+          <tr><th scope="row">It says when the evidence is thin</th><td><a href="../awards/index.html"><span data-fig="withheld">442</span> measures are published as withheld</a>, next to the <span data-fig="awarded">470</span> that earned a top mark.</td></tr>
+          <tr><th scope="row">Same inputs, same result</th><td>The code and data are public, so anyone can rerun a ranking and compare. <a href="https://github.com/BentleyMoon/conscious-consuming">Source, data and audits</a>.</td></tr>
+          <tr><th scope="row">Yours to keep</th><td>It works offline and fits on a flash drive. If you dislike how it is run, take a copy and run your own.</td></tr>
+        </tbody>
+      </table>
+      <p class="fine">If you catch it breaking one of these, <a href="mailto:futurisminstitute@gmail.com">write in</a>.</p>
+    </div>
+  </section>
+
+  <section id="security">
+    <div class="wrap">
+      <h2 class="sh">Why it matters for security</h2>
+      <p class="sd">A data breach needs somewhere the data is kept. Values Commons keeps nothing about you on a server: no account, no password, no history. What you set stays in your browser.</p>
+      <table class="checks">
+        <thead><tr><th scope="col">What protects you</th><th scope="col">How you can check it</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">No account to break into</th><td>There is no sign-in, so there is no password to steal. <a href="../passport/index.html">Your values file</a> holds weights from 0 to 5 and nothing that says who you are.</td></tr>
+          <tr><th scope="row">Your browser blocks sending your data elsewhere</th><td>Every page comes with a security policy (the Content-Security-Policy header) that lets it connect only to this site. Open your browser's network panel, click the page, and read the <code>connect-src</code> line. The one exception is the barcode scanner. If a barcode is not in the app's own files, the app asks Open Food Facts about it, and the barcode is all it sends.</td></tr>
+          <tr><th scope="row">No code from other companies</th><td>The app uses no outside libraries and loads no scripts from other sites, so a hacked package somewhere else cannot reach it. <a href="https://github.com/BentleyMoon/conscious-consuming/blob/main/package.json">package.json</a> lists no runtime dependencies, and the same policy refuses scripts from anywhere else.</td></tr>
+          <tr><th scope="row">Security choices, compared with sources</th><td>The app compares <a href="../app/index.html#explore/password-managers">password managers</a>, <a href="../app/index.html#explore/vpn">VPNs</a>, <a href="../app/index.html#explore/messaging">messengers</a>, <a href="../app/index.html#explore/browsers">browsers</a> and <a href="../app/index.html#explore/email">email</a>, each fact with its source. <a href="../weave/index.html">The ownership map</a> shows four VPN brands that look like rivals and have one owner.</td></tr>
+        </tbody>
+      </table>
+      <p class="fine"><b>Devil's advocate.</b> Your values file is not signed, so a file someone sends you could have been edited and you would not know. The site runs on Cloudflare, so it is up only when Cloudflare is. If you find a way past any of this, <a href="https://github.com/BentleyMoon/conscious-consuming/blob/main/SECURITY.md">report it privately</a>.</p>
+    </div>
+  </section>
+
+  <section id="build">
+    <div class="wrap">
+      <h2 class="sh">Run your own copy</h2>
+      <p class="sd">A household, congregation or co-op can run its own copy, because the whole thing is a folder of files anyone can copy. <a href="../funders/index.html">What funding would pay for</a>.</p>
+      <div class="bb">
+        <a class="btn primary" href="../docs/ADOPTION-KIT.md">Read the adoption guide</a>
+        <a class="btn" href="mailto:futurisminstitute@gmail.com?subject=Values%20Commons%3A%20a%20problem">Report a problem</a>
+      </div>
+      <p class="said">Values Commons is one project of the Futurism Institute. Why it exists, and how it fits with the others, is on <a href="https://futurisminstitute.org/design">the Institute's design page</a>.</p>
+    </div>
+  </section>
+
+  <section id="reading">
+    <div class="wrap">
+      <h2 class="sh">Further reading</h2>
+      <p class="sd">Other people working on the same questions: rating what we buy, keeping our own data, and running things together.</p>
+      <div class="reading">
+        <div>
+          <h3>Rating products and their claims</h3>
+          <ul>
+            <li><a href="https://world.openfoodfacts.org/">Open Food Facts</a>. A free, open database of food products, built by volunteers. Most of the food facts on this site come from it.</li>
+            <li><a href="https://www.ethicalconsumer.org/">Ethical Consumer</a>. A UK not-for-profit that has rated companies on how they behave since 1989.</li>
+            <li><a href="https://environment.ec.europa.eu/topics/circular-economy/green-claims_en">Green claims</a>, European Commission. Its study found that 53% of green claims on products in the EU are vague, misleading or unfounded.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Keeping your own data</h3>
+          <ul>
+            <li><a href="https://www.inkandswitch.com/essay/local-first/">Local-first software</a>, Martin Kleppmann, Adam Wiggins, Peter van Hardenberg and Mark McGranaghan (Ink &amp; Switch, 2019). Why an app should keep your data on your own device and still let you share it. The values file here works that way.</li>
+            <li><a href="https://www.wired.com/story/tiktok-platforms-cory-doctorow/">The &lsquo;Enshittification&rsquo; of TikTok</a>, Cory Doctorow (Wired, January 2023). How platforms get worse for their users once those users cannot easily leave.</li>
+            <li><a href="https://solidproject.org/">Solid</a>, started by Tim Berners-Lee. People keep their data in stores they control, and apps ask to read it.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Running things together, and attention</h3>
+          <ul>
+            <li><a href="https://www.nobelprize.org/prizes/economic-sciences/2009/ostrom/lecture/">Beyond Markets and States</a>, Elinor Ostrom (Nobel Prize lecture, 2009). Her evidence that communities can look after shared resources themselves, without a company or a government running them.</li>
+            <li><a href="https://www.humanetech.com/">Center for Humane Technology</a>, co-founded by Tristan Harris. Work on how apps compete for people's attention, and what to do about it.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h3>What this is</h3>
+      <p><b style="color:var(--ink)">Values Commons</b> is free, open software for choosing by your values, alone or with other people. The coffee panel above uses made-up types of coffee; the live apps rank real entries on sourced facts.</p>
+    </div>
+    <div>
+      <h3>Pages</h3>
+      <ul class="cols">
+        <li><a href="../app/index.html">Open the app</a></li>
+        <li><a href="../tour/index.html">Two-minute tour</a></li>
+        <li><a href="../app/g/index.html">Guides</a></li>
+        <li><a href="../passport/index.html">Your values file</a></li>
+        <li><a href="../instances/index.html">The apps</a></li>
+        <li><a href="../awards/index.html">Awards</a></li>
+        <li><a href="../weave/index.html">Ownership map</a></li>
+        <li><a href="../assembly/index.html">Group values</a></li>
+        <li><a href="../workshop/index.html">Fact repair</a></li>
+        <li><a href="../slate/index.html">Shared plan</a></li>
+        <li><a href="../standard/index.html">For builders</a></li>
+        <li><a href="../funders/index.html">Funders</a></li>
+        <li><a href="../docs/FEDERATION.md">How file-sharing works</a></li>
+        <li><a href="https://github.com/BentleyMoon/conscious-consuming">Source, data and audits</a></li>
+        <li><a href="mailto:futurisminstitute@gmail.com">Tell us what is wrong</a></li>
+      </ul>
+    </div>
+    <div class="sign">
+      <span class="status" id="status">Values Commons &middot; static &amp; local &middot; works offline</span>
+      <span>Free, open source, no account</span>
+    </div>
+    <!-- family:start -->
+<style>
+  /* sizes, spacing and case follow research/design_system_audit.js: the eight-step scale, the 0.25rem grid, no uppercase */
+  .fam{border-top:1px solid var(--line,#e3e7e5);margin-top:1.5rem;padding-top:1.25rem;grid-column:1/-1;flex-basis:100%;width:100%}
+  .fam-foot{border-top:1px solid var(--line,#e3e7e5);padding:1.25rem 0 2.5rem}
+  .fam-foot .fam,.fam-after .fam{border-top:0;margin-top:0}
+  .fam>p{margin:0 0 1rem;font-family:var(--font-mono,ui-monospace,monospace);font-size:.75rem;color:var(--hint,var(--muted,#566560))}
+  .fam-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr));gap:1rem 1.5rem}
+  .fam-head{margin:0 0 .5rem;font-size:.86rem;font-weight:700;color:var(--ink,#18211d)}
+  .fam ul{list-style:none;margin:0;padding:0}
+  .fam li{margin:0 0 .5rem}
+  .fam a{display:block;text-decoration:none;color:inherit;border:0;box-shadow:none}
+  .fam a:hover .fam-name{text-decoration:underline}
+  .fam-name{display:block;font-size:.86rem;font-weight:600;color:var(--accent,#1d7a5a)}
+  .fam-desc{display:block;font-size:.75rem;line-height:1.4;color:var(--muted,#566560)}
+  .fam .fam-wrong{margin:1rem 0 0;font-family:inherit;font-size:.86rem;color:var(--muted,#566560)}
+  .fam .fam-wrong a{display:inline;text-decoration:underline;color:var(--accent,#1d7a5a)}
+  .fam-you{display:inline-block;margin-top:.25rem;font-family:var(--font-mono,ui-monospace,monospace);font-size:.64rem;color:var(--ink,#18211d)}
+</style>
+<nav class="fam" aria-label="The Futurism Institute family">
+  <p>The Futurism Institute family</p>
+  <div class="fam-cols"><div><p class="fam-head">Start here</p><ul><li><a href="https://futurisminstitute.org"><span class="fam-name">Futurism Institute</span><span class="fam-desc">How the projects fit together</span></a></li></ul></div><div><p class="fam-head">Research</p><ul><li><a href="https://bentleymoon.com"><span class="fam-name">Bentley Moon</span><span class="fam-desc">Research record and films</span></a></li></ul></div><div><p class="fam-head">Records</p><ul><li><a href="https://bentleymoon.com/research/checking-ai/"><span class="fam-name">Checking AI</span><span class="fam-desc">When one AI can check another</span></a></li><li class="fam-here"><a href="https://consciousconsuming.org"><span class="fam-name">Conscious Consuming</span><span class="fam-desc">Everyday choices ranked by what you care about</span><span class="fam-you">You are here</span></a></li><li><a href="https://dignityneeds.com"><span class="fam-name">Dignity Needs</span><span class="fam-desc">Start from what you need, not what to buy</span></a></li><li><a href="https://kosplora.org"><span class="fam-name">Kosplora</span><span class="fam-desc">Learning resources, simulations and tools for weighing evidence</span></a></li><li><a href="https://legibleai.org"><span class="fam-name">Legible AI</span><span class="fam-desc">What can be read of an AI system from outside</span></a></li><li><a href="https://legibleai.org/searches/"><span class="fam-name">AI Searches</span><span class="fam-desc">A planned record of AI answers, with their sources</span></a></li></ul></div><div><p class="fam-head">Groups</p><ul><li><a href="https://socratichearth.org"><span class="fam-name">The Socratic Hearth</span><span class="fam-desc">Say where you stand and what would change your mind</span></a></li><li><a href="https://theworkparty.org"><span class="fam-name">The Work Party</span><span class="fam-desc">What your group agreed, who does it, and by when</span></a></li></ul></div><div><p class="fam-head">Places</p><ul><li><a href="https://earthenbeings.com"><span class="fam-name">Earthen Beings</span><span class="fam-desc">Places to visit, live, work and gather</span></a></li><li><a href="https://basicdignity.com"><span class="fam-name">Basic Dignity</span><span class="fam-desc">Draft rules for whoever holds what a person needs</span></a></li></ul></div></div>
+  <p class="fam-wrong">Something wrong here? <a href="https://futurisminstitute.org/write/?wrong=https%3A%2F%2Fvaluescommons.org%2Fabout%2F">Tell me</a> · <a href="https://bentleymoon.com/changes/">What I've changed</a></p>
+</nav>
+<!-- family:end -->
+  </div>
+</footer>
+
+<script src="../app/engine.js"></script>
+<script>
+  // The working sample: five coffee archetypes, five factors under three value
+  // trunks (You / The world / Cost). Scoring is the same transparent weighted
+  // mean the "How a ranking is made" figure spells out: facts × your weights, no more.
+  (function(){
+    var TRUNKS=[
+      {key:"you",  name:"You",       hint:"good for you",
+       info:{t:"What lands on you: body, attention, safety. Evidence sets the starting weights here; the final say is always yours.",
+             s:"defaults disclosed and sourced",href:"app/g/how-scores-work.html",l:"How scores work"}},
+      {key:"world",name:"The world", hint:"good beyond you",
+       info:{t:"What lands on everyone else: climate, labor, power. No science ranks these against each other, so the start is equal and the presets are yours to choose.",
+             s:"your call, stated plainly",href:"app/g/vote-with-your-money.html",l:"Vote with your money"}},
+      {key:"cost", name:"Cost",      hint:"your wallet",
+       info:{t:"Your budget, honestly. For things that last, cost means cost over lifetime, not the sticker price.",
+             s:"unit math, shown",href:"app/g/vote-with-your-money.html",l:"Vote with your money"}}
+    ];
+    var FACTORS=[
+      {key:"proc",   trunk:"you",   label:"Gentle processing", short:"processing",
+       info:{t:"How close the coffee is to the bean. Instant and flavored mixes count as more processed.",
+             s:"NOVA scale, via Open Food Facts",href:"app/g/how-scores-work.html",l:"How scores work"}},
+      {key:"clean",  trunk:"you",   label:"Clean label", short:"label",
+       info:{t:"Additive and flavoring flags read straight from the ingredient list. Fewer contested additives scores higher.",
+             s:"Open Food Facts ingredient data",href:"app/g/how-scores-work.html",l:"How scores work"}},
+      {key:"climate",trunk:"world", label:"Climate", short:"climate",
+       info:{t:"Growing, roasting and shipping footprint. In coffee the biggest lever is usually how and where it was grown.",
+             s:"eco-labels + origin disclosures",href:"app/g/coffee.html",l:"The coffee guide"}},
+      {key:"pay",    trunk:"world", label:"Fair pay", short:"fair pay",
+       info:{t:"Whether growers get a price floor and a premium. The gap between the commodity price and a living income is the thing to know.",
+             s:"certification registers (Fairtrade and similar)",href:"app/g/coffee.html",l:"The coffee guide"}},
+      {key:"price",  trunk:"cost",  label:"Price", short:"price",
+       info:{t:"Price per cup, not per bag; concentration changes the math.",
+             s:"community price data (Open Prices)",href:"app/g/vote-with-your-money.html",l:"Vote with your money"}}
+    ];
+    var ENTRIES=[
+      {name:"Local roaster co-op",        src:"member disclosure", f:{proc:88,clean:92,climate:84,pay:92,price:38}},
+      {name:"Fairtrade supermarket line", src:"Fairtrade Intl.",   f:{proc:72,clean:80,climate:71,pay:86,price:80}},
+      {name:"Single-origin specialty",    src:"Open Food Facts",   f:{proc:93,clean:88,climate:77,pay:66,price:30}},
+      {name:"Global brand, house blend",  src:"company filing",    f:{proc:55,clean:52,climate:46,pay:39,price:88}},
+      {name:"Budget instant",             src:"Open Food Facts",   f:{proc:28,clean:40,climate:31,pay:26,price:96}}
+    ];
+    var DEFAULT=50;
+    var trunkW={}; TRUNKS.forEach(function(t){trunkW[t.key]=DEFAULT;});
+    var leafW={};  FACTORS.forEach(function(f){leafW[f.key]=DEFAULT;});
+    var rowsEl=document.getElementById("rows");
+    if(!rowsEl) return;
+    var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+    var controls=[];
+
+    function closePops(){
+      document.querySelectorAll(".slider.open").forEach(function(s){
+        s.classList.remove("open");
+        var b=s.querySelector(".whatis"); if(b) b.setAttribute("aria-expanded","false");
+      });
+    }
+    document.addEventListener("click",closePops);
+
+    function addSlider(container,id,labelText,store,key,aria,hint,info){
+      var wrap=document.createElement("div"); wrap.className="slider";
+      var lab=document.createElement("label"); lab.textContent=labelText; lab.setAttribute("for",id);
+      var val=document.createElement("span"); val.className="val tnum"; val.textContent=DEFAULT;
+      var input=document.createElement("input");
+      input.type="range"; input.min=0; input.max=100; input.step=1; input.value=DEFAULT;
+      input.id=id; input.setAttribute("aria-label",aria+": "+labelText);
+      input.addEventListener("input",function(){ store[key]=+input.value; val.textContent=input.value; render(); });
+      wrap.appendChild(lab);
+      if(info){
+        var wb=document.createElement("button");
+        wb.type="button"; wb.className="whatis"; wb.textContent="?";
+        wb.setAttribute("aria-expanded","false");
+        wb.setAttribute("aria-label","What is "+labelText+"?");
+        wb.addEventListener("click",function(e){
+          e.stopPropagation();
+          var wasOpen=wrap.classList.contains("open");
+          closePops();
+          if(!wasOpen){ wrap.classList.add("open"); wb.setAttribute("aria-expanded","true"); }
+        });
+        wrap.appendChild(wb);
+      }
+      wrap.appendChild(val); wrap.appendChild(input);
+      if(hint){var h=document.createElement("small");h.className="thint";h.textContent=hint;wrap.appendChild(h);}
+      if(info){
+        var pop=document.createElement("span"); pop.className="pop";
+        pop.addEventListener("click",function(e){e.stopPropagation();});
+        var pt=document.createElement("span"); pt.className="popt"; pt.textContent=info.t;
+        var ps=document.createElement("span"); ps.className="popsrc"; ps.textContent=info.s;
+        var pa=document.createElement("a"); pa.className="poplearn"; pa.href=info.href;
+        pa.innerHTML="Learn: "+info.l+" &rarr;";
+        pop.appendChild(pt); pop.appendChild(ps); pop.appendChild(pa);
+        wrap.appendChild(pop);
+      }
+      container.appendChild(wrap);
+      controls.push({input:input,val:val,store:store,key:key});
+    }
+
+    // the three value trunks: the surface you actually drive
+    TRUNKS.forEach(function(t){
+      var box=document.querySelector('.trunk[data-tslider="'+t.key+'"]');
+      if(box) addSlider(box,"t-"+t.key,t.name,trunkW,t.key,"Value weight",t.hint,t.info);
+    });
+    // the five factors: deeper modulation, one honest layer down
+    FACTORS.forEach(function(f){
+      var fs=document.querySelector('.leaf-group[data-trunk="'+f.trunk+'"]');
+      if(fs) addSlider(fs,"s-"+f.key,f.label,leafW,f.key,"Factor weight",null,f.info);
+    });
+
+    // rebuild the rows we own (replacing the static no-JS fallback)
+    rowsEl.innerHTML="";
+    var nodes={};
+    ENTRIES.forEach(function(e){
+      var li=document.createElement("li"); li.className="entry";
+      li.innerHTML='<span class="rk tnum"></span><span class="nm"></span><span class="sc tnum"></span>'+
+                   '<span class="why"></span><span class="bar"><span class="fill"></span></span>';
+      li.querySelector(".nm").textContent=e.name;
+      rowsEl.appendChild(li);
+      nodes[e.name]={el:li,rk:li.querySelector(".rk"),sc:li.querySelector(".sc"),
+                     why:li.querySelector(".why"),fill:li.querySelector(".fill")};
+    });
+
+    // effective weight of a factor = its trunk's weight × its own weight
+    var BALANCED=DEFAULT*DEFAULT;
+    function eff(f){ return trunkW[f.trunk]*leafW[f.key]; }
+    function score(e){
+      var num=0,den=0;
+      FACTORS.forEach(function(f){var w=eff(f);num+=e.f[f.key]*w;den+=w;});
+      return den===0?50:num/den;
+    }
+    function note(e,isLead){
+      var best=null,worst=null;
+      FACTORS.forEach(function(f){
+        var v=e.f[f.key], w=eff(f);
+        if(w>=BALANCED && v>=78 && (!best||v>best.v)) best={l:f.label,v:v};
+        if(w>BALANCED && v<55 && (!worst||v<worst.v)) worst={l:f.label,v:v};
+      });
+      if(isLead&&best) return "strong on "+best.l.toLowerCase();
+      if(worst) return "thin on "+worst.l.toLowerCase();
+      if(best) return "strong on "+best.l.toLowerCase();
+      return null;
+    }
+
+    /* The four plates of "How a ranking is made" follow the sample: what you set, the leader's
+       facts with their source, the leader's sum line by line, and the top three. */
+    function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;}
+    var stWeights=document.getElementById("st-weights"), stWho=document.getElementById("st-who"),
+        stFacts=document.getElementById("st-facts"), stSrc=document.getElementById("st-src"), stSum=document.getElementById("st-sum"),
+        stTotal=document.getElementById("st-total"), stList=document.getElementById("st-list");
+    function renderHow(scored){
+      if(!stWeights) return;
+      var top=scored[0], den=0; FACTORS.forEach(function(f){den+=eff(f);});
+      stWeights.innerHTML="";
+      TRUNKS.forEach(function(t){
+        var r=el("div","wrow"), b=el("span","wb"), i=el("i");
+        i.style.width=trunkW[t.key]+"%"; b.appendChild(i);
+        r.appendChild(el("span","wl",t.name)); r.appendChild(b); r.appendChild(el("span","wv tnum",String(trunkW[t.key])));
+        stWeights.appendChild(r);
+      });
+      stWho.textContent=top.e.name; if(stSrc) stSrc.textContent=top.e.src;
+      stFacts.innerHTML=""; stSum.innerHTML="";
+      FACTORS.forEach(function(f){
+        var fr=el("div","frow"); fr.appendChild(el("span",null,f.label)); fr.appendChild(el("span","fv tnum",String(top.e.f[f.key])));
+        stFacts.appendChild(fr);
+        var share=den===0?0:eff(f)/den, ar=el("div","arow"), lhs=el("span");
+        lhs.appendChild(el("b",null,String(top.e.f[f.key]))); lhs.appendChild(document.createTextNode(" × "));
+        lhs.appendChild(el("span","aw",Math.round(share*100)+"%"));
+        ar.appendChild(el("span","an",f.short)); ar.appendChild(lhs); ar.appendChild(el("span","tnum",(top.e.f[f.key]*share).toFixed(1)));
+        stSum.appendChild(ar);
+      });
+      stTotal.textContent=Math.round(top.s);
+      stList.innerHTML="";
+      scored.slice(0,3).forEach(function(row,k){
+        var r=el("div","lrow"+(k===0?" first":"")), b=el("span","lb"), i=el("i");
+        i.style.width=Math.round(row.s)+"%"; b.appendChild(i);
+        r.appendChild(el("span","lk",String(k+1))); r.appendChild(el("span","ln",row.e.name));
+        r.appendChild(el("span","ls tnum",String(Math.round(row.s)))); r.appendChild(b);
+        stList.appendChild(r);
+      });
+    }
+
+    function render(){
+      var scored=ENTRIES.map(function(e){return {e:e,s:score(e)};});
+      scored.sort(function(a,b){return b.s-a.s;});
+      var first={};
+      if(!reduce) ENTRIES.forEach(function(e){first[e.name]=nodes[e.name].el.getBoundingClientRect().top;});
+      scored.forEach(function(row,i){
+        var n=nodes[row.e.name];
+        rowsEl.appendChild(n.el);
+        n.el.classList.toggle("lead",i===0);
+        n.rk.textContent=(i+1);
+        n.sc.textContent=Math.round(row.s);
+        var t=note(row.e,i===0);
+        n.why.innerHTML='<span class="src"></span>'+(t?' &middot; '+t:'');
+        n.why.querySelector(".src").textContent=row.e.src;
+        n.fill.style.width=Math.round(row.s)+"%";
+      });
+      if(!reduce){
+        scored.forEach(function(row){
+          var el=nodes[row.e.name].el;
+          var dy=first[row.e.name]-el.getBoundingClientRect().top;
+          if(dy){
+            el.style.transition="none";
+            el.style.transform="translateY("+dy+"px)";
+            requestAnimationFrame(function(){
+              el.style.transition="transform .5s cubic-bezier(.2,.7,.2,1)";
+              el.style.transform="";
+            });
+          }
+        });
+      }
+      renderHow(scored);
+    }
+
+    var resetBtn=document.getElementById("reset");
+    if(resetBtn) resetBtn.addEventListener("click",function(){
+      controls.forEach(function(c){
+        c.store[c.key]=DEFAULT; c.input.value=DEFAULT; c.val.textContent=DEFAULT;
+      });
+      render();
+    });
+
+    /* THE BENCH. Each experiment sets the three value sliders, reruns the same arithmetic and
+       reports what moved, in words read off the new order. Nothing is scripted to a result. */
+    var ORD=["first","second","third","fourth","fifth"];
+    var EXPS={cost:{you:10,world:10,cost:100},world:{you:10,world:100,cost:10},you:{you:100,world:10,cost:10}};
+    function cheapest(){return ENTRIES.reduce(function(a,e){return e.f.price>a.f.price?e:a;});}
+    function order(){return ENTRIES.map(function(e){return {e:e,s:score(e)};}).sort(function(a,b){return b.s-a.s;});}
+    function setAll(w){
+      controls.forEach(function(c){
+        var v=(c.store===trunkW&&w[c.key]!=null)?w[c.key]:DEFAULT;
+        c.store[c.key]=v; c.input.value=v; c.val.textContent=v;
+      });
+      render();
+    }
+    document.querySelectorAll(".run[data-exp]").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        var was=order()[0].e;
+        setAll(EXPS[btn.getAttribute("data-exp")]);
+        var after=order(), lead=after[0], at=0;
+        after.forEach(function(r,i){ if(r.e===was) at=i; });
+        var out=btn.parentNode.querySelector(".exp-r");
+        if(out) out.textContent="Result: "+lead.e.name+" leads with "+Math.round(lead.s)+". "+
+          (lead.e===was?"It was first before, too.":was.name+" is now "+ORD[at]+".")+
+          (btn.getAttribute("data-exp")==="cost"&&lead.e!==cheapest()?" The cheapest one did not win: price is still one fact of five.":"");
+      });
+    });
+    var benchReset=document.getElementById("bench-reset");
+    if(benchReset) benchReset.addEventListener("click",function(){
+      setAll({});
+      document.querySelectorAll(".exp-r").forEach(function(r){r.textContent="";});
+    });
+
+    render();
+  })();
+
+  /* WHERE IT STANDS, read from the same files the app reads: the map of every decision
+     (app/data/map.json) and the dated change feed (app/data/pulse.json). The page ships with
+     the numbers as of its build, so it reads the same with scripts off; these only refresh them. */
+  (function(){
+    function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+    function num(n){return Number(n).toLocaleString("en-GB");}
+    function day(iso){try{return new Date(iso+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"long"});}catch(e){return iso;}}
+    function joinWords(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];}
+    function some(a,k){return a.length<=k?joinWords(a):a.slice(0,k).join(", ")+" and "+(a.length-k)+" more";}
+    function get(u){return fetch(u).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}
+
+    get("../app/data/map.json").then(function(m){
+      if(!m||!m.realms) return;
+      function count(n){var c={built:0,total:0};(function w(x){if(x.state){c.total++;if(x.state==="built")c.built++;}(x.fields||x.families||x.decisions||[]).forEach(w);})(n);return c;}
+      var rows=m.realms.map(function(r){var c=count(r);return {label:r.label,need:r.need,built:c.built,total:c.total};})
+        .filter(function(r){return r.total>0;});
+      rows.sort(function(a,b){return b.built-a.built||b.total-a.total;});
+      var max=Math.max.apply(null,rows.map(function(r){return r.total;}));
+      var body=document.getElementById("cover-rows");
+      if(body) body.innerHTML=rows.map(function(r){
+        return '<tr><th scope="row"><a href="../app/index.html#need/'+encodeURIComponent(r.need)+'">'+esc(r.label)+'</a></th>'+
+          '<td class="cb"><span class="cbar" style="width:'+(r.total/max*100).toFixed(1)+'%"><span class="cdone" style="width:'+(r.built/r.total*100).toFixed(1)+'%"></span></span></td>'+
+          '<td class="cn tnum">'+r.built+' of '+r.total+'</td></tr>';
+      }).join("");
+      /* The biggest open stretch of the map, said in the maker's hand. */
+      var open=m.realms.map(function(r){var n=0;(function w(x){if(x.state==="open")n++;(x.fields||x.families||x.decisions||[]).forEach(w);})(r);return {label:r.label,open:n};})
+        .sort(function(a,b){return b.open-a.open;})[0];
+      var gh=document.getElementById("gap-hand");
+      if(gh&&open) gh.textContent="Biggest hole in the map: "+open.label+", with "+open.open+" decisions still unanswered.";
+      var t=m.totals||{}, say=document.getElementById("cover-say"), rc=document.getElementById("cover-receipt");
+      if(rc&&t.decisions){
+        var built=m.built?new Date(m.built+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"";
+        rc.innerHTML=[built?"Map of "+built:"",num(t.realms)+" areas",num(t.decisions)+" decisions",num(t.built)+" with a ranking",num(t.open)+" open",num(t.held)+" held back",num(t.refused)+" out of scope"]
+          .filter(Boolean).map(function(x){return "<span>"+esc(x)+"</span>";}).join("");
+      }
+      if(say&&t.decisions) say.innerHTML='The map of everyday life names <b class="tnum">'+num(t.decisions)+'</b> decisions. <b class="tnum">'+num(t.built)+'</b> of them have a ranking you can use today. The rest are named and waiting to be built.';
+    });
+
+    get("../app/data/pulse.json").then(function(p){
+      if(!p||!p.entries||!p.entries.length) return;
+      var byDay={};
+      p.entries.forEach(function(e){
+        if(!e.date) return;
+        var d=byDay[e.date]||(byDay[e.date]={comps:[],guides:[],rebuilt:[],rewritten:[],staleN:0,stale:[]});
+        var w=String(e.what||""), m;
+        if(e.kind==="added"&&(m=w.match(/^Added 1 (category page|guide): (.+?)(, source: [0-9a-f]+)?\.?$/))){
+          var name=m[2].split(":")[0].trim(), href=/^ovs:cat\//.test(e.node||"")?"app/index.html#explore/"+String(e.node).slice(8):null;
+          (m[1]==="guide"?d.guides:d.comps).push({name:name,href:href});
+        }else if(e.kind==="corrected"&&(m=w.match(/^(.+?) guide had \d+ text rebuilds?/))){
+          var gname=m[1].replace(/: .*$/,"");
+          if(d.rewritten.indexOf(gname)<0) d.rewritten.push(gname);
+        }else if(e.kind==="corrected"&&(m=w.match(/^(.+?) had \d+ data rebuilds?/))){
+          var n=m[1].replace(/: .*$/,"");
+          if(d.rebuilt.indexOf(n)<0) d.rebuilt.push(n);
+        }else if(e.kind==="stale"&&(m=w.match(/^(\d+) (.+?) sources? needs? a fresher check/))){
+          d.staleN+=+m[1]; d.stale.push(m[2]);
+        }
+      });
+      function link(i){return i.href?'<a href="../'+esc(i.href)+'">'+esc(i.name)+'</a>':esc(i.name);}
+      var days=Object.keys(byDay).sort().reverse().slice(0,5), items=[], first=null;
+      days.forEach(function(iso){
+        var d=byDay[iso], parts=[];
+        if(d.staleN) parts.push(num(d.staleN)+" source"+(d.staleN===1?"":"s")+" marked as due for a fresh check, in "+esc(some(d.stale,3))+".");
+        if(d.comps.length) parts.push((d.comps.length===1?"New comparison: ":"New comparisons: ")+joinWords(d.comps.slice(0,4).map(link))+(d.comps.length>4?" and "+(d.comps.length-4)+" more":"")+".");
+        if(d.guides.length) parts.push((d.guides.length===1?"New guide: ":"New guides: ")+esc(some(d.guides.map(function(g){return g.name;}),3))+".");
+        if(d.rebuilt.length) parts.push("Facts rebuilt in "+esc(some(d.rebuilt,3))+".");
+        if(d.rewritten.length) parts.push((d.rewritten.length===1?"Guide rewritten: ":"Guides rewritten: ")+esc(some(d.rewritten,3))+".");
+        if(!parts.length) return;
+        if(!first) first={iso:iso,text:parts.length>1&&d.staleN?parts[1]:parts[0]};
+        items.push('<li><time datetime="'+iso+'">'+esc(day(iso))+'</time><p>'+parts.join(" ")+'</p></li>');
+      });
+      var list=document.getElementById("change-list");
+      if(list&&items.length) list.innerHTML=items.join("");
+      var now=document.getElementById("now-line");
+      if(now&&first) now.innerHTML="Made by one person and still changing. Updated "+esc(day(first.iso))+". "+first.text.replace(/<[^>]+>/g,"").replace(/, in .*$/,"").replace(/\.$/,"")+".";
+    });
+  })();
+
+  // Honest "am I current?" touch: show the live engine version if it loaded; degrade silently otherwise.
+  (function(){ try{ if(window.CC&&CC.engine){ var s=document.getElementById('status');
+    if(s)s.textContent='Values Commons · Open Values Engine v'+CC.engine.VERSION+' · static & local · works offline'; } }catch(e){} })();
+</script>
+<script type="module" src="../sky/boot.js"></script>
+<script src="../app/theme.js"></script>
+</body>
+</html>

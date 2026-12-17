@@ -46,11 +46,11 @@
     "counts": {
       "needs": 8,
       "categories": 18,
-      "subcategories": 40,
-      "decisions": 259,
-      "livePaths": 179,
-      "liveDatasets": 179,
-      "notYetCovered": 80
+      "subcategories": 41,
+      "decisions": 262,
+      "livePaths": 183,
+      "liveDatasets": 183,
+      "notYetCovered": 79
     },
     "needs": [
       {
@@ -547,6 +547,8 @@
                   "airlines",
                   "hotels",
                   "vacation-rentals",
+                  "home-swaps-and-house-sitting",
+                  "volunteering-trips",
                   "booking-platforms",
                   "tours-and-activities",
                   "cruises"
@@ -670,6 +672,13 @@
                   "worker-owned",
                   "local-independents",
                   "secondhand-marketplaces"
+                ]
+              },
+              {
+                "id": "unions",
+                "label": "Unions",
+                "decisionIds": [
+                  "trade-unions"
                 ]
               }
             ]
@@ -2909,14 +2918,15 @@
       {
         "id": "heat-pumps",
         "label": "Heat pumps",
-        "state": "not-yet-covered",
-        "route": "#not-yet-covered/heat-pumps",
+        "state": "live",
+        "route": "#decide/heat-pumps",
         "need": "keep-a-home",
         "category": "home-energy-and-outdoors",
         "subcategory": "energy-and-repairs",
         "type": "Products",
         "sourceDomain": "Energy & connectivity",
-        "sourceGroup": "Energy at home"
+        "sourceGroup": "Energy at home",
+        "cid": "heat-pumps"
       },
       {
         "id": "smart-thermostats",
@@ -3450,6 +3460,32 @@
         "sourceGroup": "Places to stay"
       },
       {
+        "id": "home-swaps-and-house-sitting",
+        "label": "Home swaps and house sitting",
+        "state": "live",
+        "route": "#decide/home-swaps-and-house-sitting",
+        "need": "move",
+        "category": "trips-and-outdoors",
+        "subcategory": "travel-and-stays",
+        "type": "Services",
+        "sourceDomain": "Travel & leisure",
+        "sourceGroup": "Places to stay",
+        "cid": "home-swaps-and-house-sitting"
+      },
+      {
+        "id": "volunteering-trips",
+        "label": "Volunteering trips",
+        "state": "live",
+        "route": "#decide/volunteering-trips",
+        "need": "move",
+        "category": "trips-and-outdoors",
+        "subcategory": "travel-and-stays",
+        "type": "Initiatives",
+        "sourceDomain": "Travel & leisure",
+        "sourceGroup": "Places to stay",
+        "cid": "volunteering-trips"
+      },
+      {
         "id": "booking-platforms",
         "label": "Booking platforms",
         "state": "not-yet-covered",
@@ -3859,6 +3895,19 @@
         "sourceDomain": "Companies & makers",
         "sourceGroup": "How a business is owned",
         "cid": "secondhand-marketplaces"
+      },
+      {
+        "id": "trade-unions",
+        "label": "Trade unions",
+        "state": "live",
+        "route": "#decide/trade-unions",
+        "need": "give-and-act",
+        "category": "organizations-and-shared-action",
+        "subcategory": "unions",
+        "type": "Organizations",
+        "sourceDomain": "Companies & makers",
+        "sourceGroup": "Voice at work",
+        "cid": "trade-unions"
       },
       {
         "id": "banking",
@@ -5630,17 +5679,17 @@
       "pageKind": "changes",
       "cases": [
         {
-          "id": "changes-rich-banking",
+          "id": "changes-rich-electric-vehicles",
           "state": "rich",
-          "title": "Changes affecting banking",
-          "route": "#changes/banking",
+          "title": "Changes affecting electric vehicles",
+          "route": "#changes/electric-vehicles",
           "sourceRefs": [
             {
               "path": "app/data/pulse.json",
               "collection": "entries",
               "match": {
                 "field": "node",
-                "equals": "ovs:cat/banking"
+                "equals": "ovs:cat/electric-vehicles"
               }
             }
           ],
@@ -5649,12 +5698,12 @@
             "action": "Filter changes",
             "path": [
               "Changes",
-              "Banking"
+              "Electric vehicles"
             ],
             "mustShow": [
-              "18 July 2026",
-              "Banking data rebuilt",
-              "Commit 59930db9"
+              "12 October 2026",
+              "Electric vehicles had 1 data rebuild",
+              "8f5ddf08"
             ],
             "mustNotClaim": [
               "One notification"
@@ -5974,5 +6023,5 @@
       }
     ]
   },
-  "checksum": "sha256:a93bb95b385d20834ea0258a3d0cadede1e1e1c11de2a52e21f6974a0d9aced3"
+  "checksum": "sha256:6ab373d9842d192d84079dde6e8f9aa7662b3d31880ab579951275ff502fa112"
 }

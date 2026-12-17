@@ -127,6 +127,7 @@ const COPY = {
   palm_oil: ['palm-oil signals', 'Palm-oil signals', 'Do you need palm-oil-free evidence?', 'Flexible', 'Palm-oil-free'],
   portability: ['data portability', 'Data portability', 'Does data portability matter more?', 'Flexible', 'More portable'],
   price: ['price', 'Price', 'Does lower price matter more?', 'Flexible', 'Lower price'],
+  autonomy: ['autonomy', 'Autonomy', 'How much say do you keep over your own profile?', 'Flexible', 'More say'],
   privacy: ['privacy', 'Privacy', 'Does less data exposure matter more?', 'Flexible', 'Less exposure'],
   processing: ['processing', 'Processing', 'Does simpler processing matter more?', 'Flexible', 'Simpler processing'],
   protein: ['protein', 'Protein', 'Does more protein matter more?', 'Flexible', 'More protein'],

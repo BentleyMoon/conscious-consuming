@@ -1,0 +1,1407 @@
+{
+ "meta": {
+  "id": "trade-unions",
+  "label": "Trade unions",
+  "type": "Organizations",
+  "primaryAxis": "economical",
+  "tradeoff": [
+   "economical",
+   "transparency"
+  ],
+  "tradeoffLabels": [
+   "lowest monthly subscription",
+   "most openly filed accounts"
+  ],
+  "source": "Conscious Consuming (compiled)",
+  "attribution": "Every union here is a trade union in Great Britain and appears on the Certification Officer's register, which holds each union's annual return of membership and finances. Transparency is scored from that register only: how recent the newest annual return listed on the union's own register page is, as read in November 2026. The scale is 100 for a 2025 return, 70 for 2024, 40 for 2023 and 5 for a union with no complete return since 2021. It measures whether a member can read the union's accounts, not whether the accounts are good. Economical is the monthly subscription for a full-time member earning about 30,000 pounds a year, taken from the union's own join page, on a scale where 15 pounds a month scores 50 and 30 pounds scores 0. It is filled in only for the eight unions whose rates could be read, and the unions cover very different jobs, so cost alone does not say which one you can join. Accessibility is how widely a union recruits, scored 100 for any job, 50 for several named sectors and 25 for one profession, and is filled in for seven unions. None of these figures include local branch subscriptions, optional political fund payments or the legal help each union includes, which differ and are worth asking about. The Unite score reflects that union's outstanding returns, which the Certification Officer's 2025 to 2026 annual report describes. Left out of the comparison: United States unions, whose filings sit in a different register and region; the subscription rate of NEU, NASUWT, UCU, PCS, BMA, FBU, Equity, IWGB, IWW, Unite, ASLEF, RCM, UVW, Community and EIS, whose rate pages could not be read; and the route of relying on a workplace representative or staff association, which exists but has no register to compare. Check each union's join page for the current rate before joining.",
+  "allergens": false,
+  "presets": {
+   "Balanced": {
+    "w": {
+     "economical": 3,
+     "transparency": 3,
+     "accessibility": 2
+    },
+    "x": []
+   },
+   "Cheapest": {
+    "w": {
+     "economical": 5,
+     "transparency": 1,
+     "accessibility": 1
+    },
+    "x": []
+   },
+   "Most open accounts": {
+    "w": {
+     "transparency": 5,
+     "economical": 1,
+     "accessibility": 1
+    },
+    "x": []
+   },
+   "Open to any job": {
+    "w": {
+     "accessibility": 5,
+     "economical": 2,
+     "transparency": 2
+    },
+    "x": []
+   }
+  },
+  "n": 24,
+  "valueSignatureProfile": {
+   "entryCount": 24,
+   "signedEntries": 24,
+   "drawableEntries": 9,
+   "minimumThemesForBloom": 2,
+   "themeCounts": {
+    "honesty": 24,
+    "cost": 9
+   }
+  },
+  "provenanceProfile": {
+   "entryCount": 24,
+   "singleSourceEntries": 24,
+   "multiSourceEntries": 0,
+   "noSourceEntries": 0,
+   "noteOnlyEntries": 0,
+   "averageSourceDomains": 1.38,
+   "topPrimarySources": [
+    {
+     "label": "gov.uk",
+     "entries": 18
+    },
+    {
+     "label": "gmb.org.uk",
+     "entries": 1
+    },
+    {
+     "label": "join.cwu.org",
+     "entries": 1
+    },
+    {
+     "label": "musiciansunion.org.uk",
+     "entries": 1
+    },
+    {
+     "label": "prospect.org.uk",
+     "entries": 1
+    },
+    {
+     "label": "rcn.org.uk",
+     "entries": 1
+    }
+   ]
+  },
+  "decision": {
+   "category": "trade-unions",
+   "reads": {
+    "text": "Compare trade unions by cost, disclosure, and everyday access.",
+    "basis": [
+     {
+      "criterion": "economical",
+      "readsAs": "cost"
+     },
+     {
+      "criterion": "transparency",
+      "readsAs": "disclosure"
+     },
+     {
+      "criterion": "accessibility",
+      "readsAs": "everyday access"
+     }
+    ],
+    "signature": {
+     "by": "Conscious Consuming",
+     "on": "2026-07-15",
+     "status": "approved-batch"
+    },
+    "receipt": {
+     "dataset": "trade-unions",
+     "entryCount": 24,
+     "criteria": [
+      {
+       "criterion": "economical",
+       "readsAs": "cost",
+       "known": 8,
+       "minimum": 14,
+       "maximum": 57,
+       "spread": 43
+      },
+      {
+       "criterion": "transparency",
+       "readsAs": "disclosure",
+       "known": 24,
+       "minimum": 5,
+       "maximum": 100,
+       "spread": 95
+      },
+      {
+       "criterion": "accessibility",
+       "readsAs": "everyday access",
+       "known": 7,
+       "minimum": 25,
+       "maximum": 100,
+       "spread": 75
+      }
+     ]
+    }
+   },
+   "axes": [
+    {
+     "id": "cost-or-values",
+     "kind": "cost-values",
+     "label": "Cost or overall fit",
+     "question": "Lower cost or a stronger overall fit?",
+     "criteria": [
+      "economical",
+      "transparency",
+      "accessibility"
+     ],
+     "poles": [
+      "Lower cost",
+      "Stronger overall fit"
+     ],
+     "default": 50
+    },
+    {
+     "id": "accessibility",
+     "kind": "criterion",
+     "label": "Access",
+     "question": "Do you need easier everyday access?",
+     "criteria": [
+      "accessibility"
+     ],
+     "poles": [
+      "Flexible",
+      "Easier access"
+     ],
+     "default": 50
+    }
+   ],
+   "budget": {
+    "available": true,
+    "mode": "assessed-affordability-rank",
+    "criterion": "economical",
+    "minimumKnown": 5,
+    "knownEntries": 8,
+    "coverage": 0.3333
+   },
+   "archetypes": [
+    "best-for-most",
+    "strictest-match",
+    "budget-honest"
+   ],
+   "page": {
+    "stage": "approved-batch",
+    "primaryRoute": true
+   },
+   "consumer": {
+    "reads": "Round 8 approved category differences reads.",
+    "axes": "Round 8 practical decision dials, with the S4 cost-or-values default where evidence permits.",
+    "budget": "Round 8 honest budget eligibility, with S4 refusing to guess missing cost data.",
+    "archetypes": "Round 8 computed answer slots matched to available category evidence.",
+    "page": "Round 7 personal precedence extended in Round 9 to the shared decision page for every live category."
+   }
+  }
+ },
+ "criteria": [
+  {
+   "key": "economical",
+   "label": "Economical (monthly subscription, full-time, about 30,000 pounds pay)",
+   "source": "curated",
+   "tier": "assessed"
+  },
+  {
+   "key": "transparency",
+   "label": "Transparency (recency of annual return on the Certification Officer register)",
+   "source": "curated",
+   "tier": "assessed"
+  },
+  {
+   "key": "accessibility",
+   "label": "Accessibility (how widely the union recruits, so how easily a person can join)",
+   "source": "curated",
+   "tier": "assessed"
+  }
+ ],
+ "products": [
+  {
+   "code": "unison",
+   "name": "UNISON",
+   "brand": "trade union",
+   "allergens": [],
+   "allergensDeclared": true,
+   "scores": {
+    "transparency": 100,
+    "economical": 43
+   },
+   "provenance": {
+    "transparency": {
+     "note": "The Certification Officer's register page for UNISON lists 14 annual returns, the newest titled 'UNISON: The Public Service Union: 2025 Annual Return', so the latest return on the register is for 2025. Scored 100 on the rule that a 2025 return scores 100, 2024 scores 70 and 2023 scores 40. This reflects what is published on the register in November 2026, and publication can lag the date a return was received.",
+     "source": "https://www.gov.uk/government/publications/unison-the-public-service-union-annual-returns-pdf-format",
+     "asof": "2026-11"
+    },
+    "economical": {
+     "note": "UNISON's membership fees page lists eleven pay-related bands; the band for annual pay of £25,001 to £30,000 is £17.25 a month, which is the cost used here for someone on about £30,000. Lower earners pay less, from £1.30 a month, and over £35,000 the rate is £22.50. Northern Ireland rates exclude the political fund. Scored 43 on the rule 100 minus the monthly cost as a share of 30 pounds, so a cost of 15 pounds scores 50.",
+     "source": "https://unison.org.uk/join/membership-fees",
+     "asof": "2026-11"
+    }
+   },
+   "description": "Public service workers, including contracted-out staff in health, local government, education and energy.",
+   "focuses": [],
+   "links": [
+    {
+     "label": "Certification Officer register",
+     "url": "https://www.gov.uk/government/publications/unison-the-public-service-union-annual-returns-pdf-format"
+    },
+    {
+     "label": "Website",
+     "url": "https://www.unison.org.uk/"
+    }
+   ],
+   "region": [
+    "UK"
+   ],
+   "valueSignature": {
+    "honesty": 100,
+    "cost": 43
+   },
+   "provenanceSummary": {
+    "factCount": 2,
+    "sourcedFactCount": 2,
+    "sourceDomainCount": 2,
+    "singleSource": false,
+    "primarySource": "gov.uk",
+    "sourceLabels": [
+     "gov.uk",
+     "unison.org.uk"
+    ],
+    "independentSourceCount": 1,
+    "ownSiteCited": true
+   }
+  },
+  {
+   "code": "unite",
+   "name": "Unite the Union",
+   "brand": "trade union",
+   "allergens": [],
+   "allergensDeclared": true,
+   "scores": {
+    "transparency": 5
+   },
+   "provenance": {
+    "transparency": {
+     "note": "The Certification Officer's register page for Unite lists 13 annual returns, the newest titled 'Unite the Union: 2021 Annual Return', with a partial 2023 return also listed. The Certification Officer's 2025 to 2026 annual report says Unite's returns have been outstanding since 2021, that a full 2021 return has now been received but not published pending statutory processes, and that only partial returns containing membership figures were submitted for 2022 and 2023 and none for 2024. Scored 5, the lowest on this scale, because no complete recent return is public.",
+     "source": "https://www.gov.uk/government/publications/unite-the-union-annual-returns--2",
+     "asof": "2026-11"
+    }
+   },
+   "description": "General union with members across manufacturing, transport, services and the public sector.",
+   "focuses": [],
+   "links": [
+    {
+     "label": "Certification Officer register",
+     "url": "https://www.gov.uk/government/publications/unite-the-union-annual-returns--2"
+    },
+    {
+     "label": "Website",
+     "url": "https://www.unitetheunion.org/"
+    }
+   ],
+   "region": [
+    "UK"
+   ],
+   "valueSignature": {
+    "honesty": 5
+   },
+   "provenanceSummary": {
+    "factCount": 1,
+    "sourcedFactCount": 1,
+    "sourceDomainCount": 1,
+    "singleSource": true,
+    "primarySource": "gov.uk",
+    "independentSourceCount": 1
+   }
+  },
+  {
+   "code": "gmb",
+   "name": "GMB",
+   "brand": "trade union",
+   "allergens": [],
+   "allergensDeclared": true,
+   "scores": {
+    "transparency": 100,
+    "economical": 49,
+    "accessibility": 100
+   },
+   "provenance": {
+    "transparency": {
+     "note": "The Certification Officer's register page for GMB lists 14 annual returns, the newest titled 'GMB: Annual Return 2025', so the latest return on the register is for 2025. Scored 100 on the rule that a 2025 return scores 100, 2024 scores 70 and 2023 scores 40. This reflects what is published on the register in November 2026, and publication can lag the date a return was received.",
+     "source": "https://www.gov.uk/government/publications/gmb-annual-returns",
+     "asof": "2026-11"
+    },
+    "economical": {
+     "note": "GMB's join page lists £15.18 a month for a full-time member working more than 20 hours a week, £8.57 for part time or under 18, £3.00 for apprentices and £1 for non-working students. GMB's optional political fund is a further 1p a week. Scored 49 on the rule 100 minus the monthly cost as a share of 30 pounds, so a cost of 15 pounds scores 50.",
+     "source": "https://www.gmb.org.uk/join",
+     "asof": "2026-11"
+    },
+    "accessibility": {
+     "note": "GMB's join page says GMB is a trade union for everyone, with members in every job imaginable in the public sector and in private companies. Scored 100 on the rule that a union open to any job scores 100, several named sectors 50 and one profession 25.",
+     "source": "https://www.gmb.org.uk/join",
+     "asof": "2026-11"
+    }
+   },
+   "description": "General union open to workers in any job, in the public and private sectors.",
+   "focuses": [],
+   "links": [
+    {
+     "label": "Certification Officer register",
+     "url": "https://www.gov.uk/government/publications/gmb-annual-returns"
+    },
+    {
+     "label": "Website",
+     "url": "https://www.gmb.org.uk/"
+    }
+   ],
+   "region": [
+    "UK"
+   ],
+   "valueSignature": {
+    "honesty": 100,
+    "cost": 74.5
+   },
+   "provenanceSummary": {
+    "factCount": 3,
+    "sourcedFactCount": 3,
+    "sourceDomainCount": 2,
+    "singleSource": false,
+    "primarySource": "gmb.org.uk",
+    "sourceLabels": [
+     "gmb.org.uk",
+     "gov.uk"
+    ],
+    "independentSourceCount": 1,
+    "ownSiteCited": true
+   }
+  },
+  {
+   "code": "usdaw",
+   "name": "Usdaw",
+   "brand": "trade union",
+   "allergens": [],
+   "allergensDeclared": true,
+   "scores": {
+    "transparency": 100,
+    "economical": 57,
+    "accessibility": 100
+   },
+   "provenance": {
+    "transparency": {
+     "note": "The Certification Officer's register page for Usdaw lists 14 annual returns, the newest titled 'Union of Shop, Distributive & allied Workers: 2025 Annual Return', so the latest return on the register is for 2025. Scored 100 on the rule that a 2025 return scores 100, 2024 scores 70 and 2023 scores 40. This reflects what is published on the register in November 2026, and publication can lag the date a return was received.",
+     "source": "https://www.gov.uk/government/publications/union-of-shop-distributive-and-allied-workers-annual-returns",
+     "asof": "2026-11"
+    },
+    "economical": {
+     "note": "Usdaw's join page states membership is £2.98 a week, a flat rate for every member; over a 52-week year that is about £12.91 a month. The figure here is that conversion. Scored 57 on the rule 100 minus the monthly cost as a share of 30 pounds, so a cost of 15 pounds scores 50.",
+     "source": "https://www.usdaw.org.uk/join-us",
+     "asof": "2026-11"
+    },
+    "accessibility": {
+     "note": "Usdaw's join page says it is there to help workers whatever their job and whether employed full time, part time or casually. Scored 100 on the rule that a union open to any job scores 100, several named sectors 50 and one profession 25.",
+     "source": "https://www.usdaw.org.uk/join-us",
+     "asof": "2026-11"
+    }
+   },
+   "description": "Union of shop, distribution and allied workers, open to workers whatever their job.",
+   "focuses": [],
+   "links": [
+    {
+     "label": "Certification Officer register",
+     "url": "https://www.gov.uk/government/publications/union-of-shop-distributive-and-allied-workers-annual-returns"
+    },
+    {
+     "label": "Website",
+     "url": "https://www.usdaw.org.uk/"
+    }
+   ],
+   "region": [
+    "UK"
+   ],
+   "valueSignature": {
+    "honesty": 100,
+    "cost": 78.5
+   },
+   "provenanceSummary": {
+    "factCount": 3,
+    "sourcedFactCount": 3,
+    "sourceDomainCount": 2,
+    "singleSource": false,
+    "primarySource": "usdaw.org.uk",
+    "sourceLabels": [
+     "usdaw.org.uk",
+     "gov.uk"
+    ],
+    "independentSourceCount": 1,
+    "ownSiteCited": true
+   }
+  },
+  {
+   "code": "nasuwt",
+   "name": "NASUWT",
+   "brand": "trade union",
+   "allergens": [],
+   "allergensDeclared": true,
+   "scores": {
+    "transparency": 100
+   },
+   "provenance": {
+    "transparency": {
+     "note": "The Certification Officer's register page for NASUWT lists 14 annual returns, the newest titled 'National Association of Schoolmasters Union of Women Teachers: 2025 Annual', so the latest return on the register is for 2025. Scored 100 on the rule that a 2025 return scores 100, 2024 scores 70 and 2023 scores 40. This reflects what is published on the register in November 2026, and publication can lag the date a return was received.",
+     "source": "https://www.gov.uk/government/publications/national-association-of-schoolmasters-union-of-women-teachers-annual-returns",
+     "asof": "2026-11"
+    }
+   },
+   "description": "Teachers union, one of the two large teaching unions in the UK.",
+   "focuses": [],
+   "links": [
+    {
+     "label": "Certification Officer register",
+     "url": "https://www.gov.uk/government/publications/national-association-of-schoolmasters-union-of-women-teachers-annual-returns"
+    },
+    {
+     "label": "Website",
+     "url": "https://www.nasuwt.org.uk/"
+    }
+   ],
+   "region": [
+    "UK"
+   ],
+   "valueSignature": {
+    "honesty": 100
+   },
+   "provenanceSummary": {
+    "factCount": 1,
+    "sourcedFactCount": 1,
+    "sourceDomainCount": 1,
+    "singleSource": true,
+    "primarySource": "gov.uk",
+    "independentSourceCount": 1
+   }
+  },
+  {
+   "code": "neu",
+   "name": "National Education Union",
+   "brand": "trade union",
+   "allergens": [],
+   "allergensDeclared": true,
+   "scores": {
+    "transparency": 100
+   },
+   "provenance": {
+    "transparency": {
+     "note": "The Certification Officer's register page for National Education Union lists 8 annual returns, the newest titled 'National Education Union: 2025 Annual Return', so the latest return on the register is for 2025. Scored 100 on the rule that a 2025 return scores 100, 2024 scores 70 and 2023 scores 40. This reflects what is published on the register in November 2026, and publication can lag the date a return was received.",
+     "source": "https://www.gov.uk/government/publications/national-education-union-annual-returns",
+     "asof": "2026-11"
+    }
+   },
+   "description": "Education union for teachers, leaders and support staff.",
+   "focuses": [],
+   "links": [
+    {
+     "label": "Certification Officer register",
+     "url": "https://www.gov.uk/government/publications/national-education-union-annual-returns"
+    },
+    {
+     "label": "Website",
+     "url": "https://neu.org.uk/"
+    }
+   ],
+   "region": [
+    "UK"
+   ],
+   "valueSignature": {
+    "honesty": 100
+   },
+   "provenanceSummary": {
+    "factCount": 1,
+    "sourcedFactCount": 1,
+    "sourceDomainCount": 1,
+    "singleSource": true,
+    "primarySource": "gov.uk",
+    "independentSourceCount": 1
+   }
+  },
+  {
+   "code": "rcn",
+   "name": "Royal College of Nursing",
+   "brand": "trade union",
+   "allergens": [],
+   "allergensDeclared": true,
+   "scores": {
+    "transparency": 100,
+    "economical": 43,
+    "accessibility": 25
+   },
+   "provenance": {
+    "transparency": {
+     "note": "The Certification Officer's register page for Royal College of Nursing lists 14 annual returns, the newest titled 'Royal College of Nursing of the United Kingdom: 2025 Annual Return', so the latest return on the register is for 2025. Scored 100 on the rule that a 2025 return scores 100, 2024 scores 70 and 2023 scores 40. This reflects what is published on the register in November 2026, and publication can lag the date a return was received.",
+     "source": "https://www.gov.uk/government/publications/royal-college-of-nursing-of-the-united-kingdom-annual-returns",
+     "asof": "2026-11"
+    },
+    "economical": {
+     "note": "The RCN's fees page lists £17.07 a month (£204.85 a year) for full nurse membership, £8.53 a month in the first year of registration and £8.53 a month for nursing support workers from their second year. Rates changed from 1 September 2025. The figure used is the full nurse rate. Scored 43 on the rule 100 minus the monthly cost as a share of 30 pounds, so a cost of 15 pounds scores 50.",
+     "source": "https://www.rcn.org.uk/membership/Membership-fees",
+     "asof": "2026-11"
+    },
+    "accessibility": {
+     "note": "The RCN's fees page lists membership categories only for nurses, nursing support workers, nursing associates and nursing students. Scored 25 on the rule that a union open to any job scores 100, several named sectors 50 and one profession 25.",
+     "source": "https://www.rcn.org.uk/membership/Membership-fees",
+     "asof": "2026-11"
+    }
+   },
+   "description": "Professional body and trade union for nurses and nursing support workers.",
+   "focuses": [],
+   "links": [
+    {
+     "label": "Certification Officer register",
+     "url": "https://www.gov.uk/government/publications/royal-college-of-nursing-of-the-united-kingdom-annual-returns"
+    },
+    {
+     "label": "Website",
+     "url": "https://www.rcn.org.uk/"
+    }
+   ],
+   "region": [
+    "UK"
+   ],
+   "valueSignature": {
+    "honesty": 100,
+    "cost": 34
+   },
+   "provenanceSummary": {
+    "factCount": 3,
+    "sourcedFactCount": 3,
+    "sourceDomainCount": 2,
+    "singleSource": false,
+    "primarySource": "rcn.org.uk",
+    "sourceLabels": [
+     "rcn.org.uk",
+     "gov.uk"
+    ],
+    "independentSourceCount": 1,
+    "ownSiteCited": true
+   }
+  },
+  {
+   "code": "bma",
+   "name": "British Medical Association",
+   "brand": "trade union",
+   "allergens": [],
+   "allergensDeclared": true,
+   "scores": {
+    "transparency": 100
+   },
+   "provenance": {
+    "transparency": {
+     "note": "The Certification Officer's register page for British Medical Association lists 14 annual returns, the newest titled 'British Medical Association: 2025 Annual Return', so the latest return on the register is for 2025. Scored 100 on the rule that a 2025 return scores 100, 2024 scores 70 and 2023 scores 40. This reflects what is published on the register in November 2026, and publication can lag the date a return was received.",
+     "source": "https://www.gov.uk/government/publications/british-medical-association-annual-returns",
+     "asof": "2026-11"
+    }
+   },
+   "description": "Professional body and trade union for doctors and medical students.",
+   "focuses": [],
+   "links": [
+    {
+     "label": "Certification Officer register",
+     "url": "https://www.gov.uk/government/publications/british-medical-association-annual-returns"
+    },
+    {
+     "label": "Website",
+     "url": "https://www.bma.org.uk/"
+    }
+   ],
+   "region": [
+    "UK"
+   ],
+   "valueSignature": {
+    "honesty": 100
+   },
+   "provenanceSummary": {
+    "factCount": 1,
+    "sourcedFactCount": 1,
+    "sourceDomainCount": 1,
+    "singleSource": true,
+    "primarySource": "gov.uk",
+    "independentSourceCount": 1
+   }
+  },
+  {
+   "code": "cwu",
+   "name": "Communication Workers Union",
+   "brand": "trade union",
+   "allergens": [],
+   "allergensDeclared": true,
+   "scores": {
+    "transparency": 100,
+    "economical": 43,
+    "accessibility": 50
+   },
+   "provenance": {
+    "transparency": {
+     "note": "The Certification Officer's register page for Communication Workers Union lists 14 annual returns, the newest titled 'Communication Workers Union: 2025 Annual Return', so the latest return on the register is for 2025. Scored 100 on the rule that a 2025 return scores 100, 2024 scores 70 and 2023 scores 40. This reflects what is published on the register in November 2026, and publication can lag the date a return was received.",
+     "source": "https://www.gov.uk/government/publications/communication-workers-union-annual-returns",
+     "asof": "2026-11"
+    },
+    "economical": {
+     "note": "CWU's join page says members pay between £4.84 and £17.03 a month depending on where they work and how many hours they work, with no further table on the page. The score uses the top of that range, so it is the least favourable cost the page allows. Scored 43 on the rule 100 minus the monthly cost as a share of 30 pounds, so a cost of 15 pounds scores 50.",
+     "source": "https://join.cwu.org/",
+     "asof": "2026-11"
+    },
+    "accessibility": {
+     "note": "CWU's join page says it represents people who work in postal, telecoms, finance or tech, naming Royal Mail, BT, EE, Santander and Virgin. Scored 50 on the rule that a union open to any job scores 100, several named sectors 50 and one profession 25.",
+     "source": "https://join.cwu.org/",
+     "asof": "2026-11"
+    }
+   },
+   "description": "Union for postal, telecoms, finance and technology workers.",
+   "focuses": [],
+   "links": [
+    {
+     "label": "Certification Officer register",
+     "url": "https://www.gov.uk/government/publications/communication-workers-union-annual-returns"
+    },
+    {
+     "label": "Website",
+     "url": "https://www.cwu.org/"
+    }
+   ],
+   "region": [
+    "UK"
+   ],
+   "valueSignature": {
+    "honesty": 100,
+    "cost": 46.5
+   },
+   "provenanceSummary": {
+    "factCount": 3,
+    "sourcedFactCount": 3,
+    "sourceDomainCount": 2,
+    "singleSource": false,
+    "primarySource": "join.cwu.org",
+    "sourceLabels": [
+     "join.cwu.org",
+     "gov.uk"
+    ],
+    "independentSourceCount": 1,
+    "ownSiteCited": true
+   }
+  },
+  {
+   "code": "prospect",
+   "name": "Prospect",
+   "brand": "trade union",
+   "allergens": [],
+   "allergensDeclared": true,
+   "scores": {
+    "transparency": 100,
+    "economical": 53,
+    "accessibility": 50
+   },
+   "provenance": {
+    "transparency": {
+     "note": "The Certification Officer's register page for Prospect lists 14 annual returns, the newest titled 'Prospect: 2025 Annual Return', so the latest return on the register is for 2025. Scored 100 on the rule that a 2025 return scores 100, 2024 scores 70 and 2023 scores 40. This reflects what is published on the register in November 2026, and publication can lag the date a return was received.",
+     "source": "https://www.gov.uk/government/publications/prospect-annual-returns",
+     "asof": "2026-11"
+    },
+    "economical": {
+     "note": "Prospect's join page lists monthly subscriptions by salary: £5.68 up to £15,197, £8.10 to £21,699, £11.15 to £26,761, £14.18 from £26,762 to £33,271, and £20.79 above £44,841. The band containing £30,000 is used. Energy sector members pay 0.55% of salary up to £20.79. Scored 53 on the rule 100 minus the monthly cost as a share of 30 pounds, so a cost of 15 pounds scores 50.",
+     "source": "https://prospect.org.uk/join/",
+     "asof": "2026-11"
+    },
+    "accessibility": {
+     "note": "Prospect's join page says its members work in a variety of sectors, from energy to heritage, defence to public services, tech and aviation. Scored 50 on the rule that a union open to any job scores 100, several named sectors 50 and one profession 25.",
+     "source": "https://prospect.org.uk/join/",
+     "asof": "2026-11"
+    }
+   },
+   "description": "Union for professionals and specialists in energy, heritage, defence, public services, tech and aviation.",
+   "focuses": [],
+   "links": [
+    {
+     "label": "Certification Officer register",
+     "url": "https://www.gov.uk/government/publications/prospect-annual-returns"
+    },
+    {
+     "label": "Website",
+     "url": "https://prospect.org.uk/"
+    }
+   ],
+   "region": [
+    "UK"
+   ],
+   "valueSignature": {
+    "honesty": 100,
+    "cost": 51.5
+   },
+   "provenanceSummary": {
+    "factCount": 3,
+    "sourcedFactCount": 3,
+    "sourceDomainCount": 2,
+    "singleSource": false,
+    "primarySource": "prospect.org.uk",
+    "sourceLabels": [
+     "prospect.org.uk",
+     "gov.uk"
+    ],
+    "independentSourceCount": 1,
+    "ownSiteCited": true
+   }
+  },
+  {
+   "code": "ucu",
+   "name": "University and College Union",
+   "brand": "trade union",
+   "allergens": [],
+   "allergensDeclared": true,
+   "scores": {
+    "transparency": 100
+   },
+   "provenance": {
+    "transparency": {
+     "note": "The Certification Officer's register page for University and College Union lists 14 annual returns, the newest titled 'University and College Union: 2025 Annual Return', so the latest return on the register is for 2025. Scored 100 on the rule that a 2025 return scores 100, 2024 scores 70 and 2023 scores 40. This reflects what is published on the register in November 2026, and publication can lag the date a return was received.",
+     "source": "https://www.gov.uk/government/publications/university-and-college-union-annual-returns",
+     "asof": "2026-11"
+    }
+   },
+   "description": "Union for academic and related staff in universities and colleges.",
+   "focuses": [],
+   "links": [
+    {
+     "label": "Certification Officer register",
+     "url": "https://www.gov.uk/government/publications/university-and-college-union-annual-returns"
+    },
+    {
+     "label": "Website",
+     "url": "https://www.ucu.org.uk/"
+    }
+   ],
+   "region": [
+    "UK"
+   ],
+   "valueSignature": {
+    "honesty": 100
+   },
+   "provenanceSummary": {
+    "factCount": 1,
+    "sourcedFactCount": 1,
+    "sourceDomainCount": 1,
+    "singleSource": true,
+    "primarySource": "gov.uk",
+    "independentSourceCount": 1
+   }
+  },
+  {
+   "code": "pcs",
+   "name": "Public and Commercial Services Union",
+   "brand": "trade union",
+   "allergens": [],
+   "allergensDeclared": true,
+   "scores": {
+    "transparency": 40
+   },
+   "provenance": {
+    "transparency": {
+     "note": "The Certification Officer's register page for Public and Commercial Services Union lists 12 annual returns, the newest titled 'Public and Commercial Services Union: 2023 Annual Return', so the latest return on the register is for 2023. Scored 40 on the rule that a 2025 return scores 100, 2024 scores 70 and 2023 scores 40. This reflects what is published on the register in November 2026, and publication can lag the date a return was received.",
+     "source": "https://www.gov.uk/government/publications/public-and-commercial-services-union-annual-returns",
+     "asof": "2026-11"
+    }
+   },
+   "description": "Union for civil servants and public body staff.",
+   "focuses": [],
+   "links": [
+    {
+     "label": "Certification Officer register",
+     "url": "https://www.gov.uk/government/publications/public-and-commercial-services-union-annual-returns"
+    },
+    {
+     "label": "Website",
+     "url": "https://www.pcs.org.uk/"
+    }
+   ],
+   "region": [
+    "UK"
+   ],
+   "valueSignature": {
+    "honesty": 40
+   },
+   "provenanceSummary": {
+    "factCount": 1,
+    "sourcedFactCount": 1,
+    "sourceDomainCount": 1,
+    "singleSource": true,
+    "primarySource": "gov.uk",
+    "independentSourceCount": 1
+   }
+  },
+  {
+   "code": "fbu",
+   "name": "Fire Brigades Union",
+   "brand": "trade union",
+   "allergens": [],
+   "allergensDeclared": true,
+   "scores": {
+    "transparency": 100
+   },
+   "provenance": {
+    "transparency": {
+     "note": "The Certification Officer's register page for Fire Brigades Union lists 14 annual returns, the newest titled 'Fire Brigades Union: 2025 annual returns', so the latest return on the register is for 2025. Scored 100 on the rule that a 2025 return scores 100, 2024 scores 70 and 2023 scores 40. This reflects what is published on the register in November 2026, and publication can lag the date a return was received.",
+     "source": "https://www.gov.uk/government/publications/fire-brigades-union-annual-returns",
+     "asof": "2026-11"
+    }
+   },
+   "description": "Union for firefighters and fire service staff.",
+   "focuses": [],
+   "links": [
+    {
+     "label": "Certification Officer register",
+     "url": "https://www.gov.uk/government/publications/fire-brigades-union-annual-returns"
+    },
+    {
+     "label": "Website",
+     "url": "https://www.fbu.org.uk/"
+    }
+   ],
+   "region": [
+    "UK"
+   ],
+   "valueSignature": {
+    "honesty": 100
+   },
+   "provenanceSummary": {
+    "factCount": 1,
+    "sourcedFactCount": 1,
+    "sourceDomainCount": 1,
+    "singleSource": true,
+    "primarySource": "gov.uk",
+    "independentSourceCount": 1
+   }
+  },
+  {
+   "code": "equity",
+   "name": "Equity",
+   "brand": "trade union",
+   "allergens": [],
+   "allergensDeclared": true,
+   "scores": {
+    "transparency": 100
+   },
+   "provenance": {
+    "transparency": {
+     "note": "The Certification Officer's register page for Equity lists 14 annual returns, the newest titled 'Equity: 2025 Annual returns', so the latest return on the register is for 2025. Scored 100 on the rule that a 2025 return scores 100, 2024 scores 70 and 2023 scores 40. This reflects what is published on the register in November 2026, and publication can lag the date a return was received.",
+     "source": "https://www.gov.uk/government/publications/equity-incorporating-the-variety-artistes-federation-annual-returns",
+     "asof": "2026-11"
+    }
+   },
+   "description": "Union for performers and creative practitioners, including variety artistes.",
+   "focuses": [],
+   "links": [
+    {
+     "label": "Certification Officer register",
+     "url": "https://www.gov.uk/government/publications/equity-incorporating-the-variety-artistes-federation-annual-returns"
+    },
+    {
+     "label": "Website",
+     "url": "https://www.equity.org.uk/"
+    }
+   ],
+   "region": [
+    "UK"
+   ],
+   "valueSignature": {
+    "honesty": 100
+   },
+   "provenanceSummary": {
+    "factCount": 1,
+    "sourcedFactCount": 1,
+    "sourceDomainCount": 1,
+    "singleSource": true,
+    "primarySource": "gov.uk",
+    "independentSourceCount": 1
+   }
+  },
+  {
+   "code": "nuj",
+   "name": "National Union of Journalists",
+   "brand": "trade union",
+   "allergens": [],
+   "allergensDeclared": true,
+   "scores": {
+    "transparency": 70,
+    "accessibility": 25
+   },
+   "provenance": {
+    "transparency": {
+     "note": "The Certification Officer's register page for National Union of Journalists lists 13 annual returns, the newest titled 'National Union of Journalists: 2024 Annual Return', so the latest return on the register is for 2024. Scored 70 on the rule that a 2025 return scores 100, 2024 scores 70 and 2023 scores 40. This reflects what is published on the register in November 2026, and publication can lag the date a return was received.",
+     "source": "https://www.gov.uk/government/publications/national-union-of-journalists-annual-returns",
+     "asof": "2026-11"
+    },
+    "accessibility": {
+     "note": "The NUJ join page says it represents staff and freelance journalists, media and communications workers in the UK and Ireland. Scored 25 on the rule that a union open to any job scores 100, several named sectors 50 and one profession 25.",
+     "source": "https://www.nuj.org.uk/join/",
+     "asof": "2026-11"
+    }
+   },
+   "description": "Union for staff and freelance journalists and media workers in the UK and Ireland.",
+   "focuses": [],
+   "links": [
+    {
+     "label": "Certification Officer register",
+     "url": "https://www.gov.uk/government/publications/national-union-of-journalists-annual-returns"
+    },
+    {
+     "label": "Website",
+     "url": "https://www.nuj.org.uk/"
+    }
+   ],
+   "region": [
+    "UK"
+   ],
+   "valueSignature": {
+    "honesty": 70,
+    "cost": 25
+   },
+   "provenanceSummary": {
+    "factCount": 2,
+    "sourcedFactCount": 2,
+    "sourceDomainCount": 2,
+    "singleSource": false,
+    "primarySource": "gov.uk",
+    "sourceLabels": [
+     "gov.uk",
+     "nuj.org.uk"
+    ],
+    "independentSourceCount": 1,
+    "ownSiteCited": true
+   }
+  },
+  {
+   "code": "musicians-union",
+   "name": "Musicians' Union",
+   "brand": "trade union",
+   "allergens": [],
+   "allergensDeclared": true,
+   "scores": {
+    "transparency": 100,
+    "economical": 17,
+    "accessibility": 25
+   },
+   "provenance": {
+    "transparency": {
+     "note": "The Certification Officer's register page for Musicians' Union lists 14 annual returns, the newest titled 'Musicians' Union: annual returns 2025', so the latest return on the register is for 2025. Scored 100 on the rule that a 2025 return scores 100, 2024 scores 70 and 2023 scores 40. This reflects what is published on the register in November 2026, and publication can lag the date a return was received.",
+     "source": "https://www.gov.uk/government/publications/musicians-union-annual-returns",
+     "asof": "2026-11"
+    },
+    "economical": {
+     "note": "The Musicians' Union join page describes standard membership as under £25 a month, including the political fund contribution, with joint membership under £19, disabled musicians' membership under £15 and student membership £24.48 a year. The page gives a ceiling rather than an exact figure, so the score uses £25 and is the least favourable reading. Scored 17 on the rule 100 minus the monthly cost as a share of 30 pounds, so a cost of 15 pounds scores 50.",
+     "source": "https://musiciansunion.org.uk/join",
+     "asof": "2026-11"
+    },
+    "accessibility": {
+     "note": "The Musicians' Union join page is addressed to musicians, from gig players to part-time teachers and professionals, with categories for students, joint and disabled members. Scored 25 on the rule that a union open to any job scores 100, several named sectors 50 and one profession 25.",
+     "source": "https://musiciansunion.org.uk/join",
+     "asof": "2026-11"
+    }
+   },
+   "description": "Union for professional and part-time musicians, including freelances.",
+   "focuses": [],
+   "links": [
+    {
+     "label": "Certification Officer register",
+     "url": "https://www.gov.uk/government/publications/musicians-union-annual-returns"
+    },
+    {
+     "label": "Website",
+     "url": "https://musiciansunion.org.uk/"
+    }
+   ],
+   "region": [
+    "UK"
+   ],
+   "valueSignature": {
+    "honesty": 100,
+    "cost": 21
+   },
+   "provenanceSummary": {
+    "factCount": 3,
+    "sourcedFactCount": 3,
+    "sourceDomainCount": 2,
+    "singleSource": false,
+    "primarySource": "musiciansunion.org.uk",
+    "sourceLabels": [
+     "musiciansunion.org.uk",
+     "gov.uk"
+    ],
+    "independentSourceCount": 1,
+    "ownSiteCited": true
+   }
+  },
+  {
+   "code": "iwgb",
+   "name": "Independent Workers Union of Great Britain",
+   "brand": "trade union",
+   "allergens": [],
+   "allergensDeclared": true,
+   "scores": {
+    "transparency": 100
+   },
+   "provenance": {
+    "transparency": {
+     "note": "The Certification Officer's register page for Independent Workers Union of Great Britain lists 13 annual returns, the newest titled 'Independent Workers Union of Great Britain: Annual Return 2025', so the latest return on the register is for 2025. Scored 100 on the rule that a 2025 return scores 100, 2024 scores 70 and 2023 scores 40. This reflects what is published on the register in November 2026, and publication can lag the date a return was received.",
+     "source": "https://www.gov.uk/government/publications/independent-workers-union-of-great-britain-iwgb-annual-returns",
+     "asof": "2026-11"
+    }
+   },
+   "description": "Grassroots union organising by job type, including couriers, cleaners and private hire drivers.",
+   "focuses": [],
+   "links": [
+    {
+     "label": "Certification Officer register",
+     "url": "https://www.gov.uk/government/publications/independent-workers-union-of-great-britain-iwgb-annual-returns"
+    },
+    {
+     "label": "Website",
+     "url": "https://iwgb.org.uk/"
+    }
+   ],
+   "region": [
+    "UK"
+   ],
+   "valueSignature": {
+    "honesty": 100
+   },
+   "provenanceSummary": {
+    "factCount": 1,
+    "sourcedFactCount": 1,
+    "sourceDomainCount": 1,
+    "singleSource": true,
+    "primarySource": "gov.uk",
+    "independentSourceCount": 1
+   }
+  },
+  {
+   "code": "iww",
+   "name": "Industrial Workers of the World",
+   "brand": "trade union",
+   "allergens": [],
+   "allergensDeclared": true,
+   "scores": {
+    "transparency": 70
+   },
+   "provenance": {
+    "transparency": {
+     "note": "The Certification Officer's register page for Industrial Workers of the World lists 12 annual returns, the newest titled 'Industrial Workers of the World: 2024 Annual Return', so the latest return on the register is for 2024. Scored 70 on the rule that a 2025 return scores 100, 2024 scores 70 and 2023 scores 40. This reflects what is published on the register in November 2026, and publication can lag the date a return was received.",
+     "source": "https://www.gov.uk/government/publications/industrial-workers-of-the-world-annual-returns",
+     "asof": "2026-11"
+    }
+   },
+   "description": "Member-run general union open across industries.",
+   "focuses": [],
+   "links": [
+    {
+     "label": "Certification Officer register",
+     "url": "https://www.gov.uk/government/publications/industrial-workers-of-the-world-annual-returns"
+    },
+    {
+     "label": "Website",
+     "url": "https://www.iww.org.uk/"
+    }
+   ],
+   "region": [
+    "UK"
+   ],
+   "valueSignature": {
+    "honesty": 70
+   },
+   "provenanceSummary": {
+    "factCount": 1,
+    "sourcedFactCount": 1,
+    "sourceDomainCount": 1,
+    "singleSource": true,
+    "primarySource": "gov.uk",
+    "independentSourceCount": 1
+   }
+  },
+  {
+   "code": "community",
+   "name": "Community",
+   "brand": "trade union",
+   "allergens": [],
+   "allergensDeclared": true,
+   "scores": {
+    "transparency": 100
+   },
+   "provenance": {
+    "transparency": {
+     "note": "The Certification Officer's register page for Community lists 14 annual returns, the newest titled 'Community: 2025 Annual Return', so the latest return on the register is for 2025. Scored 100 on the rule that a 2025 return scores 100, 2024 scores 70 and 2023 scores 40. This reflects what is published on the register in November 2026, and publication can lag the date a return was received.",
+     "source": "https://www.gov.uk/government/publications/community-annual-returns",
+     "asof": "2026-11"
+    }
+   },
+   "description": "General union with sections for steel, textiles, retail, education and others.",
+   "focuses": [],
+   "links": [
+    {
+     "label": "Certification Officer register",
+     "url": "https://www.gov.uk/government/publications/community-annual-returns"
+    },
+    {
+     "label": "Website",
+     "url": "https://community-tu.org/"
+    }
+   ],
+   "region": [
+    "UK"
+   ],
+   "valueSignature": {
+    "honesty": 100
+   },
+   "provenanceSummary": {
+    "factCount": 1,
+    "sourcedFactCount": 1,
+    "sourceDomainCount": 1,
+    "singleSource": true,
+    "primarySource": "gov.uk",
+    "independentSourceCount": 1
+   }
+  },
+  {
+   "code": "rmt",
+   "name": "RMT",
+   "brand": "trade union",
+   "allergens": [],
+   "allergensDeclared": true,
+   "scores": {
+    "transparency": 100,
+    "economical": 14
+   },
+   "provenance": {
+    "transparency": {
+     "note": "The Certification Officer's register page for RMT lists 14 annual returns, the newest titled 'National Union of Rail Maritime, and Transport Workers: 2025 Annual Return', so the latest return on the register is for 2025. Scored 100 on the rule that a 2025 return scores 100, 2024 scores 70 and 2023 scores 40. This reflects what is published on the register in November 2026, and publication can lag the date a return was received.",
+     "source": "https://www.gov.uk/government/publications/national-union-of-rail-maritime-and-transport-workers-annual-returns",
+     "asof": "2026-11"
+    },
+    "economical": {
+     "note": "RMT's join page publishes 2026 contribution rates of £25.87 a month at the full rate and £11.14 at a low rate, which applies where basic salary is below £26,100. The full rate is used here for someone on about £30,000. Scored 14 on the rule 100 minus the monthly cost as a share of 30 pounds, so a cost of 15 pounds scores 50.",
+     "source": "https://www.rmt.org.uk/join/",
+     "asof": "2026-11"
+    }
+   },
+   "description": "Union for rail, maritime and transport workers.",
+   "focuses": [],
+   "links": [
+    {
+     "label": "Certification Officer register",
+     "url": "https://www.gov.uk/government/publications/national-union-of-rail-maritime-and-transport-workers-annual-returns"
+    },
+    {
+     "label": "Website",
+     "url": "https://www.rmt.org.uk/"
+    }
+   ],
+   "region": [
+    "UK"
+   ],
+   "valueSignature": {
+    "honesty": 100,
+    "cost": 14
+   },
+   "provenanceSummary": {
+    "factCount": 2,
+    "sourcedFactCount": 2,
+    "sourceDomainCount": 2,
+    "singleSource": false,
+    "primarySource": "gov.uk",
+    "sourceLabels": [
+     "gov.uk",
+     "rmt.org.uk"
+    ],
+    "independentSourceCount": 1,
+    "ownSiteCited": true
+   }
+  },
+  {
+   "code": "aslef",
+   "name": "ASLEF",
+   "brand": "trade union",
+   "allergens": [],
+   "allergensDeclared": true,
+   "scores": {
+    "transparency": 100
+   },
+   "provenance": {
+    "transparency": {
+     "note": "The Certification Officer's register page for ASLEF lists 14 annual returns, the newest titled 'Associated Society of Locomotive Engineers and Firemen: 2025 Annual Return', so the latest return on the register is for 2025. Scored 100 on the rule that a 2025 return scores 100, 2024 scores 70 and 2023 scores 40. This reflects what is published on the register in November 2026, and publication can lag the date a return was received.",
+     "source": "https://www.gov.uk/government/publications/associated-society-of-locomotive-engineers-and-firemen-annual-returns--2",
+     "asof": "2026-11"
+    }
+   },
+   "description": "Train drivers union.",
+   "focuses": [],
+   "links": [
+    {
+     "label": "Certification Officer register",
+     "url": "https://www.gov.uk/government/publications/associated-society-of-locomotive-engineers-and-firemen-annual-returns--2"
+    },
+    {
+     "label": "Website",
+     "url": "https://www.aslef.org.uk/"
+    }
+   ],
+   "region": [
+    "UK"
+   ],
+   "valueSignature": {
+    "honesty": 100
+   },
+   "provenanceSummary": {
+    "factCount": 1,
+    "sourcedFactCount": 1,
+    "sourceDomainCount": 1,
+    "singleSource": true,
+    "primarySource": "gov.uk",
+    "independentSourceCount": 1
+   }
+  },
+  {
+   "code": "rcm",
+   "name": "Royal College of Midwives",
+   "brand": "trade union",
+   "allergens": [],
+   "allergensDeclared": true,
+   "scores": {
+    "transparency": 100
+   },
+   "provenance": {
+    "transparency": {
+     "note": "The Certification Officer's register page for Royal College of Midwives lists 14 annual returns, the newest titled 'Royal College of Midwives: 2025 Annual Return', so the latest return on the register is for 2025. Scored 100 on the rule that a 2025 return scores 100, 2024 scores 70 and 2023 scores 40. This reflects what is published on the register in November 2026, and publication can lag the date a return was received.",
+     "source": "https://www.gov.uk/government/publications/royal-college-of-midwives-annual-returns",
+     "asof": "2026-11"
+    }
+   },
+   "description": "Professional body and trade union for midwives and maternity support workers.",
+   "focuses": [],
+   "links": [
+    {
+     "label": "Certification Officer register",
+     "url": "https://www.gov.uk/government/publications/royal-college-of-midwives-annual-returns"
+    },
+    {
+     "label": "Website",
+     "url": "https://www.rcm.org.uk/"
+    }
+   ],
+   "region": [
+    "UK"
+   ],
+   "valueSignature": {
+    "honesty": 100
+   },
+   "provenanceSummary": {
+    "factCount": 1,
+    "sourcedFactCount": 1,
+    "sourceDomainCount": 1,
+    "singleSource": true,
+    "primarySource": "gov.uk",
+    "independentSourceCount": 1
+   }
+  },
+  {
+   "code": "uvw",
+   "name": "United Voices of the World",
+   "brand": "trade union",
+   "allergens": [],
+   "allergensDeclared": true,
+   "scores": {
+    "transparency": 100
+   },
+   "provenance": {
+    "transparency": {
+     "note": "The Certification Officer's register page for United Voices of the World lists 12 annual returns, the newest titled 'United Voices of the World: 2025 Annual Return', so the latest return on the register is for 2025. Scored 100 on the rule that a 2025 return scores 100, 2024 scores 70 and 2023 scores 40. This reflects what is published on the register in November 2026, and publication can lag the date a return was received.",
+     "source": "https://www.gov.uk/government/publications/united-voices-of-the-world-annual-returns",
+     "asof": "2026-11"
+    }
+   },
+   "description": "Grassroots union for low-paid and migrant workers, mainly cleaners and hospitality staff.",
+   "focuses": [],
+   "links": [
+    {
+     "label": "Certification Officer register",
+     "url": "https://www.gov.uk/government/publications/united-voices-of-the-world-annual-returns"
+    },
+    {
+     "label": "Website",
+     "url": "https://www.uvwunion.org.uk/"
+    }
+   ],
+   "region": [
+    "UK"
+   ],
+   "valueSignature": {
+    "honesty": 100
+   },
+   "provenanceSummary": {
+    "factCount": 1,
+    "sourcedFactCount": 1,
+    "sourceDomainCount": 1,
+    "singleSource": true,
+    "primarySource": "gov.uk",
+    "independentSourceCount": 1
+   }
+  },
+  {
+   "code": "eis",
+   "name": "Educational Institute of Scotland",
+   "brand": "trade union",
+   "allergens": [],
+   "allergensDeclared": true,
+   "scores": {
+    "transparency": 100
+   },
+   "provenance": {
+    "transparency": {
+     "note": "The Certification Officer's register page for Educational Institute of Scotland lists 14 annual returns, the newest titled 'Educational Institute of Scotland: 2025 Annual Return', so the latest return on the register is for 2025. Scored 100 on the rule that a 2025 return scores 100, 2024 scores 70 and 2023 scores 40. This reflects what is published on the register in November 2026, and publication can lag the date a return was received.",
+     "source": "https://www.gov.uk/government/publications/educational-institute-of-scotland-annual-returns--2",
+     "asof": "2026-11"
+    }
+   },
+   "description": "Scotland-wide teaching union.",
+   "focuses": [],
+   "links": [
+    {
+     "label": "Certification Officer register",
+     "url": "https://www.gov.uk/government/publications/educational-institute-of-scotland-annual-returns--2"
+    },
+    {
+     "label": "Website",
+     "url": "https://www.eis.org.uk/"
+    }
+   ],
+   "region": [
+    "UK"
+   ],
+   "valueSignature": {
+    "honesty": 100
+   },
+   "provenanceSummary": {
+    "factCount": 1,
+    "sourcedFactCount": 1,
+    "sourceDomainCount": 1,
+    "singleSource": true,
+    "primarySource": "gov.uk",
+    "independentSourceCount": 1
+   }
+  }
+ ]
+}

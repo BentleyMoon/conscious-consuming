@@ -23,9 +23,6 @@
 <meta name="twitter:description" content="A small file with no name in it: how much each of ten shared values matters to you, and any hard rules you set. You keep it, and any app that reads the format can rank choices with it, no account needed.">
 <meta name="twitter:image" content="https://valuescommons.org/og-standard.png">
 <style>
-  /* The values file, in the lab-notebook register of the front page, the standard and the tour.
-     Green is the reader's values: the weights in the file and the primary button. Ochre is
-     provenance and nothing else: here, the two lines of the file that say where it came from. */
   :root{--bg:#f8f5ee;--surface:#ffffff;--sunk:#eef1ef;--ink:#18211d;--muted:#566560;--hint:#607068;
     --line:#e3e7e5;--line-strong:#cfd8d3;--accent:#1d7a5a;--accent-bright:#17936a;--accent-soft:#e9f3ee;
     --track:#eef1ef;--warn:#a8432f;--ochre:#8a5514;--band:#eef2f0;--code:#f3f5f3;--on-accent:#ffffff;--graphite:#4d5357;--hatch:rgba(24,33,29,.36);
@@ -63,22 +60,20 @@
   .hero h1{font-size:clamp(1.95rem,3.8vw,2.75rem);line-height:1.08;margin:0 0 .9rem;max-width:22ch}
   .lede{font-size:1.12rem;color:var(--muted);max-width:58ch;margin:0}
   .lede b{color:var(--ink);font-weight:600}
-  .receipt{display:flex;flex-wrap:wrap;gap:.2rem 1.3rem;margin:1.4rem 0 0;padding:.45rem 0;border-top:1px solid color-mix(in srgb,var(--ink) 55%,transparent);border-bottom:1px dotted color-mix(in srgb,var(--ink) 55%,transparent);font-family:var(--font-mono);font-size:0.75rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .receipt{display:flex;flex-wrap:wrap;gap:.2rem 1.3rem;margin:1.4rem 0 0;padding:.45rem 0;border-top:1px solid color-mix(in srgb,var(--ink) 55%,transparent);border-bottom:1px dotted color-mix(in srgb,var(--ink) 55%,transparent);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:0.75rem;color:var(--muted)}
   .actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.4rem}
   .btn{font-family:var(--font-mono);font-size:0.75rem;font-weight:600;display:inline-flex;align-items:center;min-height:2.75rem;padding:.55rem 1rem;border-radius:3px;border:1px solid var(--line-strong);color:var(--muted);background:transparent}
   .btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none;background:var(--surface)}
   .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
   .btn.primary:hover{background:var(--accent-bright);color:var(--on-accent)}
 
-  .plate-id{display:flex;justify-content:space-between;align-items:baseline;gap:.3rem 1rem;flex-wrap:wrap;margin:0 0 1rem;padding-bottom:.4rem;border-bottom:1px solid color-mix(in srgb,var(--ink) 55%,transparent)}
-  .plate-id .pn{font-family:var(--font-mono);font-size:0.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
-  .plate-id .fig{font-style:italic;font-size:0.92rem;color:var(--muted)}
+  .caption{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.86rem;line-height:1.5;color:var(--muted);margin:0 0 1rem;max-width:68ch}.caption b{color:var(--ink);font-weight:600}
   .plate{padding:clamp(2.2rem,5vw,3.4rem) 0;border-top:1px solid var(--line)}
   .plate:nth-of-type(odd){background:var(--band)}
-  .plate h2{font-size:clamp(1.45rem,2.5vw,1.9rem);font-style:italic;font-weight:500;margin:0 0 .4rem}
+  .plate h2{font-size:clamp(1.45rem,2.5vw,1.9rem);font-weight:600;margin:0 0 .4rem}
   .lead{color:var(--muted);max-width:62ch;margin:0 0 1.4rem}
   .two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(1.4rem,4vw,2.6rem);align-items:start}
-  .hand{font-family:"Segoe Print","Ink Free","Bradley Hand","Chalkboard SE","Marker Felt",cursive;color:var(--graphite);font-size:0.98rem;line-height:1.4;transform:rotate(-1.4deg);transform-origin:left top;margin:.4rem 0 0;max-width:30ch}
+  .hand{font-family:inherit;font-style:normal;color:var(--muted);font-size:1rem;line-height:1.5;border-left:2px solid color-mix(in srgb,var(--ink) 25%,transparent);padding-left:.75rem;margin:.4rem 0 0;max-width:30ch}
 
   /* The specimen: the file the app writes, one button per line, and the note it opens */
   .specimen{border:1px solid var(--line-strong);border-radius:4px;background:var(--surface);box-shadow:var(--e1);overflow:hidden;min-width:0}
@@ -110,7 +105,7 @@
   /* the promises: rule, what it means, how to check it yourself */
   .conf{width:100%;border-collapse:collapse;font-size:0.95rem}
   .conf th,.conf td{text-align:left;vertical-align:baseline;padding:.75rem 1rem .75rem 0;border-bottom:1px solid var(--line)}
-  .conf thead th{font-family:var(--font-mono);font-size:0.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--hint);font-weight:600;padding-top:0}
+  .conf thead th{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:0.75rem;color:var(--hint);font-weight:600;padding-top:0}
   .conf tbody th{font-weight:650;width:21%}
   .conf td{color:var(--muted);font-size:0.92rem}
   .conf td.how{font-family:var(--font-mono);font-size:0.75rem;line-height:1.55;width:33%}
@@ -119,7 +114,7 @@
   /* where the file works today */
   .where{width:100%;border-collapse:collapse;font-size:0.95rem}
   .where th,.where td{text-align:left;vertical-align:baseline;padding:.65rem 1rem .65rem 0;border-bottom:1px solid var(--line)}
-  .where thead th{font-family:var(--font-mono);font-size:0.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--hint);font-weight:600;padding-top:0}
+  .where thead th{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:0.75rem;color:var(--hint);font-weight:600;padding-top:0}
   .where tbody th{font-weight:650;width:30%}
   .where tbody th a{color:var(--ink);border-bottom:1px solid var(--line-strong)}
   .where tbody th a:hover{text-decoration:none;border-bottom-color:var(--accent)}
@@ -152,19 +147,19 @@
 <header class="masthead">
   <div class="wrap">
     <a class="brand" href="../index.html">&#9671; Values Commons</a>
-    <nav class="topnav" aria-label="Core files">
-      <a aria-current="page" href="../passport/index.html">Your values file</a>
-      <a href="../instances/index.html">Apps</a>
-      <a href="../weave/index.html">Ownership map</a>
-      <a class="open" href="../assembly/index.html">Add up your group&rsquo;s values</a>
-    </nav>
+    <nav class="topnav sitemenu" aria-label="Values Commons">
+      <a href="../passport/index.html" aria-current="page">Your values file</a>
+      <a href="../app/g/index.html">Guides</a>
+      <a href="../about/index.html">How it works</a>
+      <a href="../standard/index.html">For builders</a>
+      <a class="open" href="../app/index.html">Open the app &rarr;</a>
+    </nav><style>.masthead nav.sitemenu{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.masthead nav.sitemenu a{font-family:inherit;font-size:1rem;letter-spacing:0;text-transform:none}.masthead nav.sitemenu a.open,.masthead nav.sitemenu a.go{color:var(--accent);font-weight:600}@media (max-width:40rem){.masthead nav.sitemenu a{font-size:.86rem}}</style>
   </div>
 </header>
 
 <main id="main" tabindex="-1">
   <header class="hero">
     <div class="wrap">
-      <p class="plate-id"><span class="pn">Values Passport</span><span class="fig">The file you keep, and what goes in it.</span></p>
       <h1>Your values, saved as a file you keep</h1>
       <p class="lede">Your file is small, nameless, and yours to keep. It holds how much each of ten shared values matters to you, from 0 to 5, and any hard rules you set, such as <b>no peanuts</b> or <b>nothing from Nestl&eacute;</b>. Any app that reads the format can rank choices with it, and none of them asks you for an account. The technical format is called an Open Values Passport.</p>
       <div class="actions">
@@ -178,7 +173,6 @@
 
   <section class="plate" id="file">
     <div class="wrap">
-      <p class="plate-id"><span class="pn">Plate I</span><span class="fig">Fig. 1. The file, as the app writes it, with made-up numbers.</span></p>
       <h2>The whole file, one line at a time</h2>
       <p class="lead">This is what you get when you press <b>Download your file</b> in the app. Tap a line to see what it does. The second tab lists what an advertising profile would hold, and this file has nowhere to put any of it.</p>
       <div class="two">
@@ -187,7 +181,7 @@
             <button class="spec-tab" id="tab-file" role="tab" aria-selected="true" aria-controls="spec-file" type="button">The whole file</button>
             <button class="spec-tab" id="tab-profile" role="tab" aria-selected="false" aria-controls="spec-profile" type="button">What a profile would carry</button>
           </div>
-          <pre class="spec-code" id="spec-file" role="tabpanel"><code><button class="ln" type="button" data-note="The whole file fits on one screen. Yours will have different numbers and maybe different rules.">{</button><button class="ln" type="button" data-note="Says what kind of file this is, so any app can recognise it. It says nothing about you.">  <span class="k">"format"</span>: "open-values-passport",</button><button class="ln" type="button" data-note="Which version of the format wrote it, so a later app can convert an old file instead of guessing.">  <span class="k">"version"</span>: "0.1",</button><button class="ln" type="button" data-note="Which app wrote the file. Every file the app writes says the same thing here, so it tells nobody who you are.">  <span class="k">"source"</span>: <span class="p">"conscious-consuming"</span>,</button><button class="ln" type="button" data-note="How much each of eight shared values matters to you, from 0 (ignore it) to 5 (matters most).">  <span class="k">"values"</span>: {</button><button class="ln" type="button" data-note="You set this with a slider. No app worked it out from what you bought.">    "planet": <span class="v">4</span>,</button><button class="ln" type="button" data-note="Fair pay, ethics and impact, in the app's words.">    "people": <span class="v">4</span>,</button><button class="ln" type="button" data-note="Every value starts at 3. This one was never touched.">    "wellbeing": <span class="v">3</span>,</button><button class="ln" type="button" data-note="The app calls this Honesty. The file uses the shared name, so an app with different labels can still read it.">    "openness": <span class="v">3</span>,</button><button class="ln" type="button" data-note="The app calls this Privacy. Five is as high as it goes.">    "autonomy": <span class="v">5</span>,</button><button class="ln" type="button" data-note="Cruelty-free and vegan options, in the app's words.">    "animals": <span class="v">3</span>,</button><button class="ln" type="button" data-note="Cost and ease, in the app. A low number is still an answer. This person would pay more to get the rest.">    "access": <span class="v">2</span>,</button><button class="ln" type="button" data-note="Local, independent and co-operative. That is all eight; there is no ninth field further down.">    "community": <span class="v">3</span></button><button class="ln" type="button" data-note="End of the values.">  },</button><button class="ln" type="button" data-note="When you pressed Download. The only date in the file.">  <span class="k">"exported"</span>: <span class="p">"2026-09-29T14:02:11Z"</span>,</button><button class="ln" type="button" data-note="Your hard rules, if you set any. An option that breaks one is taken off the list, not just marked down.">  <span class="k">"lines"</span>: {</button><button class="ln" type="button" data-note="The rules come from a shared list of 40, so another app knows exactly what each one means.">    "format": "open-values-line-selection",</button><button class="ln" type="button" data-note="The version of the rule format.">    "version": "0.1",</button><button class="ln" type="button" data-note="The version of the shared list these rules were picked from.">    "registryVersion": "0.2",</button><button class="ln" type="button" data-note="Two rules from the shared list. An app that does not know one says so and skips it, rather than guessing what it meant.">    "ids": [<span class="v">"allergy:peanut"</span>, <span class="v">"avoid:nestle"</span>],</button><button class="ln" type="button" data-note="Rules you wrote yourself, such as a brand the shared list does not have yet. None here.">    "custom": []</button><button class="ln" type="button" data-note="End of the rules.">  }</button><button class="ln" type="button" data-note="That is the entire file. Nothing in it says who you are or what you bought.">}</button></code></pre>
+          <pre class="spec-code" id="spec-file" role="tabpanel"><code><button class="ln" type="button" data-note="The whole file fits on one screen. Yours will have different numbers and maybe different rules.">{</button><button class="ln" type="button" data-note="Says what kind of file this is, so any app can recognise it. It says nothing about you.">  <span class="k">"format"</span>: "open-values-passport",</button><button class="ln" type="button" data-note="Which version of the format wrote it, so a later app can convert an old file instead of guessing.">  <span class="k">"version"</span>: "0.2",</button><button class="ln" type="button" data-note="Which app wrote the file. Every file the app writes says the same thing here, so it tells nobody who you are.">  <span class="k">"source"</span>: <span class="p">"conscious-consuming"</span>,</button><button class="ln" type="button" data-note="How much each of eight shared values matters to you, from 0 (ignore it) to 5 (matters most).">  <span class="k">"values"</span>: {</button><button class="ln" type="button" data-note="You set this to Matters most, which is 5. No app worked it out from what you bought.">    "planet": <span class="v">5</span>,</button><button class="ln" type="button" data-note="Fair pay, ethics and impact, in the app's words. Also set to Matters most.">    "people": <span class="v">5</span>,</button><button class="ln" type="button" data-note="Every value starts at 3. This one was never touched.">    "wellbeing": <span class="v">3</span>,</button><button class="ln" type="button" data-note="The app calls this Honesty. The file uses the shared name, so an app with different labels can still read it.">    "openness": <span class="v">3</span>,</button><button class="ln" type="button" data-note="The app calls this Privacy. Five is as high as it goes.">    "autonomy": <span class="v">5</span>,</button><button class="ln" type="button" data-note="Cruelty-free and vegan options, in the app's words.">    "animals": <span class="v">3</span>,</button><button class="ln" type="button" data-note="Cost and ease, in the app. Set to Leave out, which is 0: this person would pay more to get the rest.">    "access": <span class="v">0</span>,</button><button class="ln" type="button" data-note="Local, independent and co-operative. That is all eight; there is no ninth field further down.">    "community": <span class="v">3</span></button><button class="ln" type="button" data-note="End of the values.">  },</button><button class="ln" type="button" data-note="When you pressed Download. The only date in the file.">  <span class="k">"exported"</span>: <span class="p">"2026-09-29T14:02:11Z"</span>,</button><button class="ln" type="button" data-note="Your hard rules, if you set any. An option that breaks one is taken off the list, not just marked down.">  <span class="k">"lines"</span>: {</button><button class="ln" type="button" data-note="The rules come from a shared list of 40, so another app knows exactly what each one means.">    "format": "open-values-line-selection",</button><button class="ln" type="button" data-note="The version of the rule format.">    "version": "0.1",</button><button class="ln" type="button" data-note="The version of the shared list these rules were picked from.">    "registryVersion": "0.2",</button><button class="ln" type="button" data-note="Two rules from the shared list. An app that does not know one says so and skips it, rather than guessing what it meant.">    "ids": [<span class="v">"allergy:peanut"</span>, <span class="v">"avoid:nestle"</span>],</button><button class="ln" type="button" data-note="Rules you wrote yourself, such as a brand the shared list does not have yet. None here.">    "custom": []</button><button class="ln" type="button" data-note="End of the rules.">  }</button><button class="ln" type="button" data-note="That is the entire file. Nothing in it says who you are or what you bought.">}</button></code></pre>
           <pre class="spec-code absent" id="spec-profile" role="tabpanel" hidden><code>{
   <b>"name"</b>:             never carried
   <b>"email"</b>:            never carried
@@ -217,7 +211,6 @@
 
   <section class="plate" id="promise">
     <div class="wrap">
-      <p class="plate-id"><span class="pn">Plate II</span><span class="fig">The four privacy rules, and how to check each one.</span></p>
       <h2>What the file will not do</h2>
       <p class="lead">Each rule below is something you can test yourself in a few minutes, without taking my word for it.</p>
       <table class="conf">
@@ -234,13 +227,12 @@
 
   <section class="plate" id="next">
     <div class="wrap">
-      <p class="plate-id"><span class="pn">Plate III</span><span class="fig">Every page that writes or reads the file today.</span></p>
       <h2>Where the same file works</h2>
       <p class="lead">Six places so far. The values are the same everywhere; each app translates them into its own questions.</p>
       <table class="where">
         <thead><tr><th scope="col">Where</th><th scope="col">What it does with your file</th></tr></thead>
         <tbody>
-          <tr><th scope="row"><a href="../app/index.html#you">Conscious Consuming</a></th><td>Writes it with <b>Download your file</b>, reads one back, and tells you which values and rules it applied. <span data-fig="ranked">179</span> everyday decisions, from banks to bread.</td></tr>
+          <tr><th scope="row"><a href="../app/index.html#you">Conscious Consuming</a></th><td>Writes it with <b>Download your file</b>, reads one back, and tells you which values and rules it applied. <span data-fig="ranked">183</span> everyday decisions, from banks to bread.</td></tr>
           <tr><th scope="row"><a href="../tour/index.html">The two-minute tour</a></th><td>Writes a short one with <b>Keep these as a file</b>, holding three values from its four sliders.</td></tr>
           <tr><th scope="row"><a href="../kosplora/shelf/index.html">Kosplora</a></th><td>Reads it with <b>Upload your file</b> and uses it to choose learning resources.</td></tr>
           <tr><th scope="row"><a href="../instances/messages/index.html">Where to Message</a></th><td>Reads it to rank messaging apps, and says how many of your priorities it could use.</td></tr>
@@ -277,11 +269,14 @@
   .fam a:hover .fam-name{text-decoration:underline}
   .fam-name{display:block;font-size:.86rem;font-weight:600;color:var(--accent,#1d7a5a)}
   .fam-desc{display:block;font-size:.75rem;line-height:1.4;color:var(--muted,#566560)}
+  .fam .fam-wrong{margin:1rem 0 0;font-family:inherit;font-size:.86rem;color:var(--muted,#566560)}
+  .fam .fam-wrong a{display:inline;text-decoration:underline;color:var(--accent,#1d7a5a)}
   .fam-you{display:inline-block;margin-top:.25rem;font-family:var(--font-mono,ui-monospace,monospace);font-size:.64rem;color:var(--ink,#18211d)}
 </style>
 <nav class="fam" aria-label="The Futurism Institute family">
   <p>The Futurism Institute family</p>
-  <div class="fam-cols"><div><p class="fam-head">Start here</p><ul><li><a href="https://futurisminstitute.org"><span class="fam-name">Futurism Institute</span><span class="fam-desc">How the projects fit together</span></a></li></ul></div><div><p class="fam-head">Research</p><ul><li><a href="https://bentleymoon.com"><span class="fam-name">Bentley Moon</span><span class="fam-desc">Research record and films</span></a></li></ul></div><div><p class="fam-head">Records</p><ul><li><a href="https://bentleymoon.com/research/checking-ai/"><span class="fam-name">Checking AI</span><span class="fam-desc">When one AI can check another</span></a></li><li class="fam-here"><a href="https://valuescommons.org/app/"><span class="fam-name">Conscious Consuming</span><span class="fam-desc">Products and services, by what you care about</span><span class="fam-you">You are here</span></a></li><li><a href="https://dignityneeds.com"><span class="fam-name">Dignity Needs</span><span class="fam-desc">What every person should be able to expect</span></a></li><li><a href="https://kosplora.org"><span class="fam-name">Kosplora</span><span class="fam-desc">Learning and research tools</span></a></li><li><a href="https://legibleai.org"><span class="fam-name">Legible AI</span><span class="fam-desc">A first road into AI safety</span></a></li><li><a href="https://legibleai.org/searches/"><span class="fam-name">AI Searches</span><span class="fam-desc">A shared record of AI answers, with their sources</span></a></li></ul></div><div><p class="fam-head">Groups</p><ul><li><a href="https://socratichearth.org"><span class="fam-name">The Socratic Hearth</span><span class="fam-desc">Talk a question through, disagreements kept</span></a></li><li><a href="https://theworkparty.org"><span class="fam-name">The Work Party</span><span class="fam-desc">What a group agreed, as a file it keeps</span></a></li></ul></div><div><p class="fam-head">Places</p><ul><li><a href="https://earthenbeings.com"><span class="fam-name">Earthen Beings</span><span class="fam-desc">Communities and land projects in the Pacific Northwest</span></a></li><li><a href="https://basicdignity.com"><span class="fam-name">Basic Dignity</span><span class="fam-desc">Draft rules for whoever holds what a person needs, from a shared house to the companies that own AI.</span></a></li></ul></div></div>
+  <div class="fam-cols"><div><p class="fam-head">Start here</p><ul><li><a href="https://futurisminstitute.org"><span class="fam-name">Futurism Institute</span><span class="fam-desc">How the projects fit together</span></a></li></ul></div><div><p class="fam-head">Research</p><ul><li><a href="https://bentleymoon.com"><span class="fam-name">Bentley Moon</span><span class="fam-desc">Research record and films</span></a></li></ul></div><div><p class="fam-head">Records</p><ul><li><a href="https://bentleymoon.com/research/checking-ai/"><span class="fam-name">Checking AI</span><span class="fam-desc">When one AI can check another</span></a></li><li class="fam-here"><a href="https://consciousconsuming.org"><span class="fam-name">Conscious Consuming</span><span class="fam-desc">Everyday choices ranked by what you care about</span><span class="fam-you">You are here</span></a></li><li><a href="https://dignityneeds.com"><span class="fam-name">Dignity Needs</span><span class="fam-desc">Start from what you need, not what to buy</span></a></li><li><a href="https://kosplora.org"><span class="fam-name">Kosplora</span><span class="fam-desc">Learning resources, simulations and tools for weighing evidence</span></a></li><li><a href="https://legibleai.org"><span class="fam-name">Legible AI</span><span class="fam-desc">What can be read of an AI system from outside</span></a></li><li><a href="https://legibleai.org/searches/"><span class="fam-name">AI Searches</span><span class="fam-desc">A planned record of AI answers, with their sources</span></a></li></ul></div><div><p class="fam-head">Groups</p><ul><li><a href="https://socratichearth.org"><span class="fam-name">The Socratic Hearth</span><span class="fam-desc">Say where you stand and what would change your mind</span></a></li><li><a href="https://theworkparty.org"><span class="fam-name">The Work Party</span><span class="fam-desc">What your group agreed, who does it, and by when</span></a></li></ul></div><div><p class="fam-head">Places</p><ul><li><a href="https://earthenbeings.com"><span class="fam-name">Earthen Beings</span><span class="fam-desc">Places to visit, live, work and gather</span></a></li><li><a href="https://basicdignity.com"><span class="fam-name">Basic Dignity</span><span class="fam-desc">Draft rules for whoever holds what a person needs</span></a></li></ul></div></div>
+  <p class="fam-wrong">Something wrong here? <a href="https://futurisminstitute.org/write/?wrong=https%3A%2F%2Fvaluescommons.org%2Fpassport%2F">Tell me</a> · <a href="https://bentleymoon.com/changes/">What I've changed</a></p>
 </nav>
 <!-- family:end -->
   </div>

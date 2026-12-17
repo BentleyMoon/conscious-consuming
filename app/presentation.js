@@ -74,14 +74,14 @@ function displayNeed(label){return DISPLAY_NEED[String(label||'').toUpperCase()]
       if(index===all.length-1)return '<span aria-current="page">'+label+'</span>';
       return item.href?'<a href="'+esc(item.href)+'">'+label+'</a>':'<span>'+label+'</span>';
     }).join('<i aria-hidden="true">›</i>');
+    /* 2026-11-11: the page opens the way it did before 2026-10-28, under the breadcrumb at the top
+       with one link back to the full list. The search box and second trail added that day repeated
+       the search in the top bar and the breadcrumb directly above them. */
+    const back=model.back&&model.back.href?'<a class="back" href="'+esc(model.back.href)+'">&larr; '+esc(model.back.label||'all')+'</a>':'';
     return '<article class="presentation-page presentation-category dp" data-presentation-kind="category"'+
       ' data-presentation-state="'+esc(model.state||'rich')+'" data-presentation-route="'+esc(route)+'"'+
       ' data-presentation-instance="'+esc(model.instance||'conscious-consuming')+'">'+
-      '<form class="presentation-search" data-presentation-part="search" data-presentation-search-form role="search">'+
-        '<label for="presentation-search-input" class="sr-only">'+esc(search.label||'Search')+'</label>'+
-        '<span><input id="presentation-search-input" type="search" placeholder="'+esc(search.placeholder||'Search')+'" autocomplete="off">'+
-        '<button type="submit">'+esc(search.submit||'Search')+'</button></span></form>'+
-      '<nav class="presentation-path" data-presentation-part="path" aria-label="Where this decision sits">'+path+'</nav>'+
+      (back||'<nav class="presentation-path" data-presentation-part="path" aria-label="Where this decision sits">'+path+'</nav>')+
       '<header class="decision-head presentation-lead dp-lead" data-presentation-part="lead"><h1>'+esc(model.title)+'</h1>'+
         (model.read?'<p class="decision-read">'+esc(model.read)+'</p>':'')+'</header>'+
       '<div class="dp-status">'+
@@ -97,6 +97,8 @@ function displayNeed(label){return DISPLAY_NEED[String(label||'').toUpperCase()]
       '<nav class="dp-links" aria-label="More about this comparison">'+
         '<span data-presentation-part="links-here">'+(model.guideHref?'<a href="'+esc(model.guideHref)+'">Read the guide</a>':'')+'</span>'+
         '<span data-presentation-part="correction-history"><a href="#contribute/problem/'+esc(model.category)+'">'+esc(actions.suggestCorrection||'Suggest a correction')+'</a>'+
+          ' <a href="#suggest/'+esc(model.category)+'">Suggest a missing entry</a>'+
+          ' <a href="#propose/'+esc(model.category)+'">Propose a change to this list</a>'+
           (model.changesHref?' <a href="'+esc(model.changesHref)+'">Recent changes</a>':'')+'</span>'+
         '<span class="presentation-machine" data-presentation-part="machine-twin"><a href="'+esc(datasetHref)+'" download>Download the data</a></span>'+
       '</nav></article>';
@@ -258,5 +260,42 @@ function displayNeed(label){return DISPLAY_NEED[String(label||'').toUpperCase()]
   }
 
 
-  return {load:load,current:current,fixtureFor:fixtureFor,categoryFrame:categoryFrame,entryFrame:entryFrame,unknownFrame:unknownFrame};
+  /* Product names as Open Food Facts publishes them (2026-11-11): about one in twenty arrives in
+     capitals ("KING COOKIES"), all lower case ("profiteroles"), with a shelf code and a line break
+     in front ("1312\nTORTA DE ACEITE"), or with underscores. Shown as written they read as a data
+     dump. This writes them the way a shop label would: one line, sentence case, the brand's own
+     words capitalised. Only barcode records are touched; a curated name is whatever its editor
+     wrote. The stored record keeps the source's spelling. */
+  function tidyName(name,brand){
+    let s=String(name||'');
+    if(!s)return s;
+    s=s.replace(/^\s*\d{3,}\s*[\r\n]+/,'').replace(/[\r\n\t]+/g,' ').replace(/_+/g,' ').replace(/\s{2,}/g,' ').trim();
+    const letters=s.replace(/[^\p{L}]/gu,'');
+    if(letters.length<4)return s;
+    const upper=letters.replace(/[^\p{Lu}]/gu,'').length/letters.length;
+    const allLower=letters===letters.toLowerCase();
+    if(upper<=0.8&&!allLower)return s;
+    if(!/\s/.test(s)&&letters.length<=5&&!allLower)return s;   // one short word in capitals is an acronym: IKEA, HSBC
+    let out=s.toLowerCase();
+    // Keep the brand's own words capitalised when the name carries them.
+    const b=String(brand||'').trim();
+    if(b){
+      const words=b.split(/\s+/).filter(w=>w.replace(/[^\p{L}]/gu,'').length>=2);
+      for(const w of words){
+        const n=w.replace(/[^\p{L}]/gu,'').length, lw=w.toLowerCase();
+        const cased=w===lw?w.charAt(0).toUpperCase()+w.slice(1)
+          :(w===w.toUpperCase()&&n>4)?w.charAt(0).toUpperCase()+w.slice(1).toLowerCase():w;
+        const re=new RegExp('(^|[^\\p{L}])'+lw.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?=$|[^\\p{L}])','gu');
+        out=out.replace(re,(m,pre)=>pre+cased);
+      }
+    }
+    return out.charAt(0).toUpperCase()+out.slice(1);
+  }
+  function tidyDataset(ds){
+    const list=ds&&(ds.products||ds.resources);
+    if(!Array.isArray(list))return ds;
+    for(const p of list)if(p&&p.code&&p.name){const t=tidyName(p.name,p.brand);if(t!==p.name){p.nameSource=p.nameSource||p.name;p.name=t;}}
+    return ds;
+  }
+  return {load:load,current:current,fixtureFor:fixtureFor,categoryFrame:categoryFrame,entryFrame:entryFrame,unknownFrame:unknownFrame,tidyName:tidyName,tidyDataset:tidyDataset};
 });
